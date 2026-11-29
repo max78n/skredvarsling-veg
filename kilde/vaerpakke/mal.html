@@ -829,6 +829,9 @@ details.fold[open]>summary::before{transform:rotate(90deg)}details.fold>summary:
     <div class="nrad"><button class="b til" id="obsTilVarsel">Overfør til Notat («Været fram til nå») →</button><span class="note" id="obsNotatInfo"></span></div></div>
   <table id="obsTbl"></table>
   <div class="charts charts3" style="margin-top:14px"><div class="chartbox"><canvas id="cObsT"></canvas></div><div class="chartbox"><canvas id="cObsW"></canvas></div><div class="chartbox rosebox" id="rObs"></div></div>
+  <h2>regObs – snø, siste 7 døgn, innen 3 km fra veg</h2>
+  <p class="note" id="robsNote"></p>
+  <table id="robsTbl"></table>
   <h2>seNorge ved løsneområdene (døgnverdier 06–06 UTC)</h2>
   <table id="gtsTbl"></table>
   <p class="note">Kilde: NVE seNorge (1 × 1 km), punkt = tyngdepunkt av løsneområdene. Rutens høyde kan avvike fra løsneområdet.</p>
@@ -1258,7 +1261,15 @@ function renderObs(){
     <td class="l">${s.src==='Frost'?s.kildeTxt:s.utenData?'<span class="note">ikke åpent API</span>':'<span class="warn">ingen data</span>'}</td></tr>`}).join('')+
    `<tr><td class="l note" colspan="15">Døgn ${fmtD(addD(SEL,-1))} 06 – ${fmtD(SEL)} 06 UTC. Enheter: °C, mm, m/s, cm. «Timer» = antall timer med data (&lt; 24 = ufullstendig døgn).${erObs(SEL)?'':' Valgt dato er et prognosedøgn – ingen stasjonsdata.'}</td></tr>`;
   obsNote.textContent=`Tabell: valgt døgn. Klikk en stasjon for grafer (siste 72 t, timesverdier fra siste kjøring).`;
-  renderGts(d);renderObsCharts();
+  renderGts(d);renderRegobs(d);renderObsCharts();
+}
+function renderRegobs(d){
+  const L=BAKED?.regobs?.[d.id];
+  if(!L){robsTbl.innerHTML='';robsNote.textContent=BAKED?.regobs?'Ingen regObs-data for strekningen i denne kjøringen.':'regObs er ikke hentet i denne versjonen av siden (krever bygging med nettilgang til api.regobs.no).';return}
+  const sk=L.filter(x=>x.harSkred).length;
+  robsNote.textContent=`${L.length} observasjoner, ${sk} med skredaktivitet. Hentet ${BAKED.regobs_hentet?new Date(BAKED.regobs_hentet).toLocaleString('nb-NO',{dateStyle:'short',timeStyle:'short'}):'–'}. Avstand = til veglinja. Kilde: regObs (NVE).`;
+  robsTbl.innerHTML=L.length?`<tr><th class="l">Tidspunkt</th><th class="l">Sted</th><th>moh.</th><th>Avstand (m)</th><th class="l">Skredaktivitet</th><th class="l">Faretegn</th><th class="l">Registreringer</th><th class="l">regObs</th></tr>`+
+   L.map(x=>`<tr style="${x.harSkred?'font-weight:700':''}"><td class="l">${esc((x.t||'').slice(0,16).replace('T',' '))}</td><td class="l">${esc(x.sted||'–')}</td><td>${x.moh??'–'}</td><td>${x.avst}</td><td class="l">${esc(x.skred||'–')}</td><td class="l">${esc(x.faretegn||'–')}</td><td class="l">${esc((x.typer||[]).join(', '))}</td><td class="l"><a href="https://regobs.no/Registration/${x.id}" target="_blank" rel="noopener">${x.id}</a></td></tr>`).join(''):'<tr><td class="l note">Ingen observasjoner i perioden.</td></tr>';
 }
 function renderGts(d){
   const win=[-2,-1,0].map(n=>addD(SEL,n));

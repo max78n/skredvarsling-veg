@@ -546,6 +546,55 @@ def skyggevarsel(sk, dager):
                 res[en][1].append([p.get('ptype'), S, D, rel, spes, K, nv, nrs, vin]); res[en][0] = max(res[en][0], nv)
         ut[dato] = {'region': w.get('region'), 'utstedt': w.get('utstedt'), 'enheter': res}
     return ut
+# ---------------- regObs (snø, 7 døgn, buffer 3 km rundt veglinja) ----------------
+ROBS_BUFFER_M, ROBS_DAGER = 3000, 7
+def _avstand_m(px, py, a, b):
+    ax, ay = a; bx, by = b; dx, dy = bx - ax, by - ay
+    t = 0 if dx == dy == 0 else max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+def regobs(r):
+    linjer = [[utm33(la, lo) for la, lo in l] for l in r['veglinje']['linjer']]
+    pts = [p for l in linjer for p in l]
+    lat = [la for l in r['veglinje']['linjer'] for la, lo in l]; lon = [lo for l in r['veglinje']['linjer'] for la, lo in l]
+    dlat, dlon = ROBS_BUFFER_M / 111000 * 1.2, ROBS_BUFFER_M / (111000 * math.cos(math.radians(sum(lat) / len(lat)))) * 1.2
+    fra = (NOW - dt.timedelta(days=ROBS_DAGER)).strftime('%Y-%m-%dT%H:%M:%S')
+    body = {'FromDtObsTime': fra, 'SelectedGeoHazards': [10], 'LangKey': 1,
+            'Extent': {'TopLeft': {'Latitude': max(lat) + dlat, 'Longitude': min(lon) - dlon},
+                       'BottomRight': {'Latitude': min(lat) - dlat, 'Longitude': max(lon) + dlon}}}
+    hdr = {'Content-Type': 'application/json'}
+    alle, off = [], 0
+    while True:
+        b = dict(body, NumberOfRecords=100, Offset=off)
+        side = get('https://api.regobs.no/v5/Search', data=json.dumps(b).encode(), headers=hdr, timeout=120)
+        alle += side
+        if len(side) < 100 or off > 1500: break
+        off += 100
+    ut = {}
+    for o in alle:
+        loc = o.get('ObsLocation') or {}
+        if loc.get('Latitude') is None: continue
+        x, y = utm33(loc['Latitude'], loc['Longitude'])
+        d = min((_avstand_m(x, y, l[i], l[i + 1]) for l in linjer for i in range(len(l) - 1)), default=min(math.hypot(x - px, y - py) for px, py in pts))
+        if d > ROBS_BUFFER_M: continue
+        typer, skred = [], None
+        for sm in o.get('Summaries') or []:
+            navn = sm.get('RegistrationName'); typer.append(navn)
+            if navn == 'Skredaktivitet':
+                v = ' – '.join(f"{z.get('Value')}" for z in (sm.get('Summaries') or []) if z.get('Header') != 'Tid' and z.get('Value'))
+                skred = v or 'Skredaktivitet'
+        ingen = skred is not None and 'ingen skredaktivitet' in skred.lower()
+        ut[o['RegId']] = {'id': o['RegId'], 't': o.get('DtObsTime'), 'lat': round(loc['Latitude'], 5), 'lon': round(loc['Longitude'], 5),
+                          'sted': loc.get('LocationName') or loc.get('Title'), 'moh': loc.get('Height'), 'avst': round(d),
+                          'typer': typer, 'skred': skred, 'harSkred': bool(skred) and not ingen,
+                          'faretegn': next((z.get('Value') for sm in o.get('Summaries') or [] if sm.get('RegistrationName') == 'Faretegn' for z in (sm.get('Summaries') or []) if z.get('Header') == 'Type'), None)}
+    return sorted(ut.values(), key=lambda z: z['t'] or '', reverse=True)
+B['regobs'] = {}
+for r in cfg['strekninger']:
+    try:
+        if r.get('veglinje', {}).get('linjer'): B['regobs'][r['id']] = regobs(r)
+    except Exception as e: B['feil'].append(f"regObs {r['id']}: {type(e).__name__}: {e}")
+B['regobs_hentet'] = iso(NOW)
+
 B['skygge'] = {}
 for r in cfg['strekninger']:
     sk = (cfg.get('skygge') or {}).get('strekninger', {}).get(r['id'])

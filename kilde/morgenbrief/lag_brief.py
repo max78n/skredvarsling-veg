@@ -196,6 +196,16 @@ for r in CFG['strekninger']:
     for lbl, v in (('i dag', P['varsom']['i_dag']), ('i morgen', P['varsom']['i_morgen'])):
         if v and str(v.get('fg')) in ('3', '4', '5'): m.append(f"Faregrad {v['fg']} i {v['region']} {lbl}")
     for f in P['farevarsler']: m.append(f"MET farevarsel: {f['tittel']} ({f['niva']})")
+    ro = (B.get('regobs') or {}).get(rid)
+    if ro is not None:
+        nu = dt.datetime.now(dt.timezone.utc)
+        def _t(x):
+            try: return dt.datetime.fromisoformat(x['t'])
+            except Exception: return None
+        sk = [x for x in ro if x.get('harSkred')]
+        sk24 = [x for x in sk if _t(x) and nu - _t(x) <= dt.timedelta(hours=24)]
+        P['regobs'] = {'n7': len(ro), 'skred7': len(sk), 'skred24': len(sk24), 'siste_skred': sk[0]['t'] if sk else None}
+        if sk: m.append(f"regObs: {len(sk)} obs. med skredaktivitet siste 7 d innen 3 km av veg ({len(sk24)} siste døgn; nyeste {sk[0]['t'][:10]})")
     mangler = [s['navn'] for s in st if not s['data']]
     P['merknader'] = m; P['mangler'] = mangler
     PROSJ[rid] = P
