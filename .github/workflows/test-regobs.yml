@@ -1,0 +1,42 @@
+# Engangstest: når GitHub-runneren api.regobs.no? Kjøres bare manuelt. Kan slettes etter test.
+name: Test regObs-tilgang
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Kall regObs v5
+        run: |
+          python3 - <<'EOF'
+          import json, urllib.request, datetime as dt
+          UA = {'User-Agent': 'skredvarsling-veg (github.com/max78n/skredvarsling-veg)',
+                'Content-Type': 'application/json'}
+          fra = (dt.datetime.utcnow() - dt.timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%S')
+          # Boks rundt E134 Haukelifjell
+          body = {"FromDtObsTime": fra, "SelectedGeoHazards": [10], "LangKey": 1,
+                  "Extent": {"TopLeft": {"Latitude": 59.90, "Longitude": 6.80},
+                             "BottomRight": {"Latitude": 59.70, "Longitude": 7.40}},
+                  "NumberOfRecords": 20}
+          for ep in ['Search/Count', 'Search']:
+              url = 'https://api.regobs.no/v5/' + ep
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), UA), timeout=30)
+                  d = json.load(r)
+                  print(ep, 'HTTP', r.status)
+                  if isinstance(d, list):
+                      print(' antall:', len(d))
+                      for o in d[:5]:
+                          print(' ', o.get('RegId'), o.get('DtObsTime'), (o.get('ObsLocation') or {}).get('LocationName'))
+                  else:
+                      print(' ', json.dumps(d)[:300])
+              except Exception as e:
+                  print(ep, 'FEIL:', repr(e))
+                  if hasattr(e, 'read'): print(e.read()[:500])
+          EOF
