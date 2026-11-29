@@ -18,12 +18,12 @@ jobs:
           import json, urllib.request, datetime as dt
           UA = {'User-Agent': 'skredvarsling-veg (github.com/max78n/skredvarsling-veg)',
                 'Content-Type': 'application/json'}
-          fra = (dt.datetime.utcnow() - dt.timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%S')
+          fra = (dt.datetime.utcnow() - dt.timedelta(days=14)).strftime('%Y-%m-%dT%H:%M:%S')
           # Boks rundt E134 Haukelifjell
           body = {"FromDtObsTime": fra, "SelectedGeoHazards": [10], "LangKey": 1,
-                  "Extent": {"TopLeft": {"Latitude": 59.90, "Longitude": 6.80},
-                             "BottomRight": {"Latitude": 59.70, "Longitude": 7.40}},
-                  "NumberOfRecords": 20}
+                  "Extent": {"TopLeft": {"Latitude": 61.2, "Longitude": 6.0},
+                             "BottomRight": {"Latitude": 60.5, "Longitude": 7.5}},
+                  "NumberOfRecords": 200}
           for ep in ['Search/Count', 'Search']:
               url = 'https://api.regobs.no/v5/' + ep
               try:
@@ -32,6 +32,18 @@ jobs:
                   print(ep, 'HTTP', r.status)
                   if isinstance(d, list):
                       print(' antall:', len(d))
+                      if ep == 'Search' and d:
+                          print(' KEYS:', sorted(d[0].keys()))
+                          print(' LOC:', json.dumps(d[0].get('ObsLocation'))[:400])
+                          print(' OBS:', json.dumps(d[0].get('Observer'))[:200])
+                          names = {}
+                          for o in d:
+                              for sm in (o.get('Summaries') or []):
+                                  names[sm.get('RegistrationName')] = names.get(sm.get('RegistrationName'), 0) + 1
+                          print(' REGNAMES:', names)
+                          for o in d:
+                              if any('kred' in (sm.get('RegistrationName') or '') for sm in (o.get('Summaries') or [])):
+                                  print(' SKRED-EKS:', json.dumps({k: o.get(k) for k in ('RegId','DtObsTime','Summaries','AvalancheObs','AvalancheActivityObs2')}, ensure_ascii=False)[:900]); break
                       for o in d[:5]:
                           print(' ', o.get('RegId'), o.get('DtObsTime'), (o.get('ObsLocation') or {}).get('LocationName'))
                   else:
