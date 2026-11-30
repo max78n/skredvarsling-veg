@@ -59,7 +59,7 @@ h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}
 #brief .hi{background:#fff1b8}#brief .hi2{background:#ffd0a1}
 #brief .fv{font-size:12.5px;margin:2px 0}#brief .fvn{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 #brief .yellow{background:#f2d21a}#brief .orange{background:#ed9300}#brief .red{background:#d0342c}
-#brief .merk{margin:4px 0 8px;padding-left:18px;font-size:12.5px}#brief .merk li{margin:1px 0}
+#brief .merk{margin:4px 0 8px;padding-left:18px;font-size:12.5px}#brief .merk li{margin:1px 0}#brief .merk ul{margin:1px 0 4px;padding-left:16px}#brief .merk ul li{list-style:none;margin:2px 0}
 #brief .gr{color:#9aa4a9}
 #brief{--obs:#e4eedf;--obs2:#f6f9f4;--prog:#dbe8f6;--prog2:#f3f7fc}
 #brief .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:3px;margin-right:4px;vertical-align:1px}
@@ -159,6 +159,7 @@ const wv=v=>{if(!ok_(v))return f(v);v=+v;const k=v>=24.5?3:v>=17.2?2:v>=10.8?1:0
 const rC=t=>!t?'':/^(NV|N|NØ)$/.test(t)?`<span class="vv vdn">${t}</span>`:/^(S|SØ)$/.test(t)?`<span class="vv vds">${t}</span>`:`<span class="note">${esc(t)}</span>`;
 const pilN=(a,b)=>a==null||b==null||+a===+b?'':+a>+b?'<span class="vopp" title="øker fra i dag">▲</span>':'<span class="vned" title="avtar fra i dag">▼</span>';
 const txt=t=>esc(t).replace(/^\s*Observert siste døgn:/gm,'<span class="tag o">OBS</span><b>Observert siste døgn:</b>').replace(/^\s*Prognose i dag og i morgen:/gm,'<span class="tag p">PROGNOSE</span><b>Prognose i dag og i morgen:</b>').replace(/^\s*Varsler:/gm,'<span class="tag p">VARSEL</span><b>Varsler:</b>');
+const mk=m=>{const i=m.indexOf(': ');return i>0&&i<14?`<b>${esc(m.slice(0,i))}:</b> ${esc(m.slice(i+2))}`:esc(m)};
 const maks=xs=>{const v=xs.filter(x=>x!=null&&!isNaN(x));return v.length?Math.max(...v):null};
 const fvTxt=x=>`${esc(x.type||'')}, ${esc(x.omrade||'')}, ${tid(x.fra)} – ${tid(x.til)}`;
 let B=null,PID='';
@@ -188,7 +189,7 @@ function tegn(){
   briefLd.innerHTML=Object.entries(B.landsdeler).map(([k,L])=>{
     const reg=L.regioner.filter(r=>r.navn);
     const fv=L.farevarsler.length?L.farevarsler.map(x=>`<div class="fv"><span class="fvn ${esc(x.niva)}"></span>${fvTxt(x)}</div>`).join(''):'<span class="note">Ingen farevarsler for land.</span>';
-    const merk=L.prosj.flatMap(id=>(B.prosjekt[id].merknader||[]).map(m=>`<li><b>${esc(B.prosjekt[id].navn)}:</b> ${esc(m)}</li>`));
+    const merk=L.prosj.filter(id=>(B.prosjekt[id].merknader||[]).length).map(id=>`<li><b>${esc(B.prosjekt[id].navn)}</b><ul>${B.prosjekt[id].merknader.map(m=>`<li>${mk(m)}</li>`).join('')}</ul></li>`);
     const tx=T.landsdel?.[k];
     return `<div class="card"><h3>${esc(L.navn)}</h3>
       <div class="tekst ${tx?'':'auto2'}">${tx?txt(tx):'Ingen skrevet oppsummering i denne kjøringen – se tallene under.'}</div>

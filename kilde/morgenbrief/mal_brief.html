@@ -35,7 +35,7 @@ tr.klikk{cursor:pointer}tr.klikk:hover td{background:#f6efe2}
 .prosj{margin-top:12px}
 .prosj .hode{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
 .prosj.laast{box-shadow:0 0 0 3px var(--acc)}
-.merk{margin:6px 0 8px;padding:0 0 0 18px;font-size:13px}.merk li{margin:1px 0}
+.merk{margin:6px 0 8px;padding:0 0 0 18px;font-size:13px}.merk li{margin:1px 0;list-style:none;padding-left:0}
 .grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:8px}@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
 .vp{font-size:12.5px;border-top:1px solid var(--line);padding:4px 0}
 a.knapp{font-size:12px;border:1px solid var(--line);border-radius:3px;padding:2px 8px;text-decoration:none;color:var(--ink);background:#fff;margin-left:auto}
@@ -108,6 +108,7 @@ const SKN=['Grønt','Gult','Oransje','Rødt'];
 const fgB=v=>{const n=v==null?null:+v;return n==null?'<span class="fg fg0">–</span>':`<span class="fg fg${n}" title="${n?'Faregrad '+n:'Ikke vurdert'}">${n||'–'}</span>`};
 const skB=s=>s==null?'<span class="sk skx">–</span>':`<span class="sk sk${s.maks}">${SKN[s.maks]}</span>`;
 const hl=(v,g,g2)=>v!=null&&g2!=null&&v>=g2?'hi2':v!=null&&v>=g?'hi':'';
+const mk=m=>{const i=m.indexOf(': ');return i>0&&i<14?`<b>${esc(m.slice(0,i))}:</b> ${esc(m.slice(i+2))}`:esc(m)};
 const M=BRIEF.merk;
 const fvTxt=x=>`${esc(x.type||'')}, ${esc(x.omrade||'')}, ${tid(x.fra)} – ${tid(x.til)}`;
 function render(){
@@ -159,7 +160,7 @@ function render(){
        <span class="note">Skyggevarsel: ${skB(p.skygge.i_dag)} i dag, ${skB(p.skygge.i_morgen)}${pilN(p.skygge.i_morgen?.maks,p.skygge.i_dag?.maks)} i morgen</span>
        <a class="knapp" href="#" onclick="SKRED.gaa('vaerpakke');return false">Åpne Værpakke ↗</a></div>
      ${tx?`<div class="tekst">${txt(tx)}</div>`:''}
-     ${p.merknader.length?`<ul class="merk">${p.merknader.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'<p class="note" style="margin:4px 0">Ingen merknader etter de indikative grensene.</p>'}
+     ${p.merknader.length?`<ul class="merk">${p.merknader.map(m=>`<li>${mk(m)}</li>`).join('')}</ul>`:'<p class="note" style="margin:4px 0">Ingen merknader etter de indikative grensene.</p>'}
      <table class="dt"><tr><th class="l" rowspan="2">Delområde</th><th colspan="5" class="go gs" style="text-align:center"><span class="tag o">OBS</span>Observert siste døgn (seNorge, døgnet til ${dag(BRIEF.d0)} 07:00)</th><th colspan="7" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I dag (MEPS, 24 t fra 07:00)</th><th colspan="5" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I morgen</th></tr>
       <tr class="h2"><th>RR</th><th>Nysnø</th><th>Tm</th><th>HS</th><th>ΔHS 3 d</th><th>RR (maks)</th><th>Snø est.</th><th>T topp min/maks</th><th>T bunn maks</th><th>Vind / kast</th><th>Fra</th><th>0-iso maks</th><th>RR</th><th>T topp</th><th>Vind / kast</th><th>Fra</th><th>0-iso</th></tr>
       ${p.deler.map(rad).join('')}</table>

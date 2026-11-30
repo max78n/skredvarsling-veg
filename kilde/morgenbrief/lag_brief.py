@@ -146,6 +146,73 @@ def frost_rader24(sid):
     f = B.get('frost', {}).get(sid)
     return f['rows'][-24:] if f else []
 
+# ---------------- merknader: slått sammen per strekning og døgn ----------------
+def nb(v):
+    return str(v).replace('.', ',')
+
+def omr(xs, e=''):
+    xs = [x for x in xs if x is not None]
+    if not xs: return ''
+    a, b = min(xs), max(xs)
+    return f'{nb(a)}{e}' if a == b else f'{nb(a)}–{nb(b)}{e}'
+
+def lag_merknader(P):
+    """Én linje per døgn (siste døgn, i dag, i morgen) og én for varsler. Delområdene slås sammen: verdiområde og
+    «alle delområder» når alle treffer, ellers navn. Grensene i MERK er indikative, ikke terskler."""
+    deler, st, m = P['deler'], P['stasjoner'], []
+    n = len(deler)
+    def hvem(ds):
+        if n < 2: return ''
+        return 'alle delområder' if len(ds) == n else ', '.join(d['navn'] for d in ds)
+    def linje(lbl, deler_deler):
+        if deler_deler: m.append(f"{lbl}: " + '; '.join(deler_deler))
+    # siste døgn
+    ob = []
+    for k, e, g, tekst in (('rr', ' mm', MERK['rr'], 'nedbør'), ('nysno', ' cm', MERK['nysno'], 'nysnø'), ('dhs3', ' cm', MERK['dHS3'], 'snødybde +')):
+        ds = [d for d in deler if ((d['obs'] or {}).get(k) or 0) >= g]
+        if ds:
+            h = hvem(ds)
+            ob.append(f"{tekst}{'' if tekst.endswith('+') else ' '}{omr([d['obs'][k] for d in ds], e)}{' på 3 døgn' if k == 'dhs3' else ''}" + (f" ({h})" if h else ''))
+    kst = [s for s in st if (s.get('FGmax') or 0) >= MERK['kast']]
+    if kst: ob.append('kast ' + ', '.join(f"{nb(s['FGmax'])} m/s ved {s['navn']}" + (f" fra {s['retn']}" if s.get('retn') else '') for s in kst))
+    rrsn = mx([(d['obs'] or {}).get('rr') for d in deler] + [(d['p1'] or {}).get('rrx') for d in deler]) or 0
+    for s in st:
+        if (s.get('RR') or 0) >= 30 and s['RR'] > 3 * max(rrsn, 5): ob.append(f"kontroller {s['navn']}: {nb(s['RR'])} mm, mye mer enn seNorge (mulig målefeil)")
+    linje('Siste døgn', ob)
+    # prognose i dag / i morgen
+    for lbl, per in (('I dag', 'p1'), ('I morgen', 'p2')):
+        pr = []
+        rr = [d for d in deler if ((d[per] or {}).get('rr') or 0) >= MERK['rr']]
+        if rr:
+            h = hvem(rr)
+            pr.append(f"nedbør {omr([d[per]['rr'] for d in rr], ' mm')} (maks {omr([d[per]['rrx'] for d in rr], ' mm')}" + (f"; {h}" if h else '') + ')')
+        rg = [d for d in deler if d[per] and (d[per].get('regn_bunn') or 0) >= MERK['regn_pa_sno_rr'] and ((d['obs'] or {}).get('hs') or 0) > 0]
+        if rg:
+            h = '' if rg == rr else hvem(rg)
+            pr.append(f"regn i løsneområdet {omr([d[per]['regn_bunn'] for d in rg], ' mm')}, 0-isoterm opp til {omr([d[per]['iso1'] for d in rg], ' moh.')}" + (f" ({h})" if h else ''))
+        vi = [d for d in deler if d[per] and ((d[per].get('fg') or 0) >= MERK['kast'] or (d[per].get('ff') or 0) >= MERK['vind'])]
+        if vi:
+            rt = sorted({d[per]['retn'] for d in vi if d[per].get('retn')})
+            h = hvem(vi)
+            pr.append(f"vind {omr([d[per]['ff'] for d in vi])}, kast {omr([d[per]['fg'] for d in vi], ' m/s')}" + (f" fra {'/'.join(rt)}" if rt else '') + (f" ({h})" if h else ''))
+        linje(lbl, pr)
+    # varsler
+    vs = []
+    sk = [(l, P['skygge'][k]) for l, k in (('i dag', 'i_dag'), ('i morgen', 'i_morgen'))]
+    sk = [(l, x) for l, x in sk if x and x['maks'] > 0]
+    if sk:
+        niv = ['grønt', 'gult', 'oransje', 'rødt']
+        t = 'skyggevarsel ' + ', '.join(f"{l} {niv[x['maks']]}" + (f" ({', '.join(x['baner'][:4])}{' …' if len(x['baner']) > 4 else ''})" if l == sk[-1][0] else '') for l, x in sk)
+        s0, s1 = P['skygge']['i_dag'], P['skygge']['i_morgen']
+        if s0 and s1 and s1['maks'] > s0['maks']: t += ', øker'
+        vs.append(t)
+    fgs = [f"{v['fg']} {l}" for l, v in (('i dag', P['varsom']['i_dag']), ('i morgen', P['varsom']['i_morgen'])) if v and str(v.get('fg')) in ('3', '4', '5')]
+    if fgs: vs.append(f"faregrad {', '.join(fgs)} ({(P['varsom']['i_dag'] or P['varsom']['i_morgen'] or {}).get('region')})")
+    nv = {'yellow': 'gult', 'orange': 'oransje', 'red': 'rødt'}
+    for f in P['farevarsler']: vs.append(f"MET farevarsel {(f.get('type') or f['tittel']).lower()} {nv.get(f['niva'], f['niva'])}" + (f" ({f['omrade']})" if f.get('omrade') else ''))
+    linje('Varsler', vs)
+    return m
+
 PROSJ = {}
 for r in CFG['strekninger']:
     rid = r['id']; d0m3 = (dt.date.fromisoformat(D0) - dt.timedelta(days=3)).isoformat()
@@ -171,31 +238,7 @@ for r in CFG['strekninger']:
          'varsom': {'i_dag': varsom_dag(vs.get(I_DAG.isoformat())), 'i_morgen': varsom_dag(vs.get(I_MORGEN.isoformat()))},
          'skygge': {'i_dag': skygge_dag(rid, I_DAG.isoformat()), 'i_morgen': skygge_dag(rid, I_MORGEN.isoformat())},
          'farevarsler': FVP.get(rid, [])}
-    # merknader (regelbaserte)
-    m = []
-    for dl in deler:
-        o, p1, p2 = dl['obs'] or {}, dl['p1'] or {}, dl['p2'] or {}
-        if (o.get('rr') or 0) >= MERK['rr']: m.append(f"{dl['navn']}: {o['rr']} mm nedbør siste døgn (seNorge)")
-        if (o.get('nysno') or 0) >= MERK['nysno']: m.append(f"{dl['navn']}: {o['nysno']} cm nysnø siste døgn (seNorge)")
-        if (o.get('dhs3') or 0) >= MERK['dHS3']: m.append(f"{dl['navn']}: snødybde +{o['dhs3']} cm siste 3 døgn (seNorge)")
-        for lbl, p in (('i dag', p1), ('i morgen', p2)):
-            if not p: continue
-            if (p.get('rr') or 0) >= MERK['rr']: m.append(f"{dl['navn']}: {p['rr']} mm nedbør {lbl} (maks {p['rrx']} mm)")
-            if (p.get('fg') or 0) >= MERK['kast'] or (p.get('ff') or 0) >= MERK['vind']:
-                m.append(f"{dl['navn']}: vind {p['ff']} m/s, kast {p['fg']} m/s {lbl}" + (f" fra {p['retn']}" if p.get('retn') else ''))
-            if (p.get('regn_bunn') or 0) >= MERK['regn_pa_sno_rr'] and ((o.get('hs') or 0) > 0):
-                m.append(f"{dl['navn']}: ca. {p['regn_bunn']} mm som regn i løsneområdet {lbl} (0-isoterm opp til {p['iso1']} moh.)")
-    rrsn = mx([(dl['obs'] or {}).get('rr') for dl in deler] + [(dl['p1'] or {}).get('rrx') for dl in deler]) or 0
-    for s in st:
-        if (s.get('RR') or 0) >= 30 and s['RR'] > 3 * max(rrsn, 5): m.append(f"{s['navn']}: {s['RR']} mm nedbør siste døgn – mye mer enn seNorge, kontroller (mulig målefeil)")
-        if (s.get('FGmax') or 0) >= MERK['kast']: m.append(f"{s['navn']}: vindkast {s['FGmax']} m/s siste døgn" + (f" fra {s['retn']}" if s.get('retn') else ''))
-    for lbl, sk in (('i dag', P['skygge']['i_dag']), ('i morgen', P['skygge']['i_morgen'])):
-        if sk and sk['maks'] > 0: m.append(f"Skyggevarsel {lbl}: {['grønt', 'gult', 'oransje', 'rødt'][sk['maks']]} for {', '.join(sk['baner'][:4])}{' …' if len(sk['baner']) > 4 else ''}")
-    s0, s1 = P['skygge']['i_dag'], P['skygge']['i_morgen']
-    if s0 and s1 and s1['maks'] > s0['maks']: m.append('Skyggevarselet øker fra i dag til i morgen')
-    for lbl, v in (('i dag', P['varsom']['i_dag']), ('i morgen', P['varsom']['i_morgen'])):
-        if v and str(v.get('fg')) in ('3', '4', '5'): m.append(f"Faregrad {v['fg']} i {v['region']} {lbl}")
-    for f in P['farevarsler']: m.append(f"MET farevarsel: {f['tittel']} ({f['niva']})")
+    m = lag_merknader(P)
     ro = (B.get('regobs') or {}).get(rid)
     if ro is not None:
         nu = dt.datetime.now(dt.timezone.utc)
