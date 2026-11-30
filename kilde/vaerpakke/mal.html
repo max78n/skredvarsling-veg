@@ -708,6 +708,14 @@ th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;white
 th{background:#eef0f1;font-weight:600;position:sticky;top:0}
 td.l,th.l{text-align:left}
 tr.sel td{background:#eef6ff}tr.click{cursor:pointer}
+.cv{font-weight:700;text-align:center;white-space:nowrap}
+.cv-K0{background:#FFCC66;color:#000}.cv-K1{background:#FF9933;color:#000}.cv-K2{background:#FF6600;color:#000}.cv-K3{background:#C00000;color:#fff}
+.cv-D1{background:#E2EFDA;color:#000}.cv-D2{background:#C6E0B4;color:#000}.cv-D3{background:#A9D08E;color:#000}.cv-D4{background:#548235;color:#fff}.cv-D5{background:#375623;color:#fff}
+.cv-OV{background:#002060;color:#fff}.cv-NV,.cv-SNV{background:#104861;color:#fff}.cv-NIV{background:#538DD5;color:#fff}.cv-UL{background:#C5D9F1;color:#000}
+.cv-L{background:#6600FF;color:#fff}.cv-M{background:#9966FF;color:#000}.cv-Kort{background:#CC99FF;color:#000}
+.cv-st0{background:#008000;color:#fff}.cv-st1{background:#33CC33;color:#000}.cv-st2{background:#66FF66;color:#000}.cv-st3{background:#99FF99;color:#000}
+.cv-ub0{background:#CC9900;color:#000}.cv-ub1{background:#996633;color:#fff}.cv-ub2{background:#663300;color:#fff}
+.cv-S1{background:#FF99FF;color:#000}.cv-S2{background:#FF66FF;color:#000}.cv-S3{background:#FF00FF;color:#000}.cv-S4{background:#CC00CC;color:#fff}.cv-S5{background:#7030A0;color:#fff}
 .sk0{background:#3a9b5c;color:#fff}.sk1{background:#f2d21a;color:#000}.sk2{background:#ed9300;color:#000}.sk3{background:#d0342c;color:#fff}.skx{background:#eef0f1;color:#8a979e}
 td.skc{text-align:center;cursor:pointer;font-weight:600;min-width:74px}td.skc.tsel{outline:3px solid #1f2a30;outline-offset:-3px}
 .c0{background:var(--g)}.c1{background:var(--y)}.c2{background:var(--o)}.c3{background:var(--r)}
@@ -1150,6 +1158,7 @@ terRoad.onchange=renderTer;
 
 /* ---------- skyggevarsel ---------- */
 const SKN=['Grønt','Gult','Oransje','Rødt'],RELN={K:'Kort',M:'Middels',L:'Lang'};
+const SKSTAB={'Naturlig':0,'Svært lett å løse ut':1,'Lett å løse ut':1,'Vanskelig å løse ut':2,'Svært vanskelig å løse ut':3},SKUB={'Få bratte heng':0,'Noen bratte heng':1,'Mange bratte heng':2},RELC={L:'L',M:'M',K:'Kort'};
 const SKS=['','S1 Høyst usannsynlig','S2 Lite sannsynlig','S3 Mulig','S4 Sannsynlig','S5 Veldig sannsynlig'];
 CONFIG.strekninger.forEach(r=>{if(BAKED?.skygge?.[r.id])skRoad.add(new Option(r.navn,r.id))});
 const skMaks=(rid,d)=>{const x=BAKED?.skygge?.[rid]?.[d];if(!x||!x.utstedt)return null;return Math.max(0,...Object.values(x.enheter).map(e=>e[0]))};
@@ -1174,7 +1183,7 @@ function skVis(rid,d,en,stille){skSel=[rid,d,en];const v=BAKED.skygge[rid]?.[d]?
   skDet.innerHTML=`<h3>${esc(E.navn)} – ${fmtD(d)}: <span class="badge sk${v[0]}">${SKN[v[0]]}</span> <span class="note">Varsomregion ${esc(reg)} · delområde ${esc(E.del||'')}</span></h3>`+(v[1].length?
    `<table style="max-width:1300px"><tr><th class="l" colspan="5" style="background:#e3edf6">Fra Varsom</th><th class="l" colspan="6" style="background:#f4ece0">Beregnet for skredbanen</th></tr>
    <tr><th class="l">Skredproblem</th><th class="l">Utsatt høyde (moh.)</th><th class="l">Himmelretning</th><th class="l">Utløsbarhet / utbredelse</th><th>Størrelse</th><th class="l">Sannsynlighet</th><th>Utløp</th><th>Spesifikt utløp</th><th>K</th><th>Nivå</th><th class="l">Løsneområder (nr)</th></tr>`+
-    v[1].map(b=>{const x=b[8]||{};return`<tr><td class="l">${esc(b[0])}</td><td class="l">${esc(x.h||'–')}</td><td class="l">${esc(x.eksp||'–')}</td><td class="l">${esc(x.sens||'–')} / ${esc(x.utb||'–')}</td><td>D${b[2]}</td><td class="l">${SKS[b[1]]}</td><td>${RELN[b[3]]}${b[3]==='K'?' <span class="note">(våt snø)</span>':''}</td><td>${b[4]??'–'}</td><td>${b[5]==null?'–':'K'+b[5]}</td><td>${b[6]==null?'<span class="note">'+(b[4]==='UL'?'utelukket':'ingen matrise')+'</span>':`<span class="badge sk${b[6]}">${SKN[b[6]]}</span>`}</td><td class="l">${b[7].join(', ')}</td></tr>`}).join('')+'</table><p class="note">Skredbanens nivå er det høyeste av skredproblemene som treffer løsneområdene.</p>':'<p class="note">Ingen skredproblem i varselet treffer løsneområdene (høyde og himmelretning).</p>');
+    v[1].map(b=>{const x=b[8]||{};const si=SKSTAB[x.sens],ui=SKUB[x.utb];return`<tr><td class="l">${esc(b[0])}</td><td class="l">${esc(x.h||'–')}</td><td class="l">${esc(x.eksp||'–')}</td><td class="l"><span class="cv ${si==null?'':'cv-st'+si}" style="padding:0 6px;border-radius:3px">${esc(x.sens||'–')}</span> / <span class="cv ${ui==null?'':'cv-ub'+ui}" style="padding:0 6px;border-radius:3px">${esc(x.utb||'–')}</span></td><td class="cv cv-D${b[2]}">D${b[2]}</td><td class="cv cv-S${b[1]}" style="text-align:left">${SKS[b[1]]}</td><td class="cv cv-${RELC[b[3]]}">${RELN[b[3]]}${b[3]==='K'?' <span style="font-weight:400">(våt snø)</span>':''}</td><td class="cv${b[4]?' cv-'+b[4]:''}">${b[4]??'–'}</td><td class="cv${b[5]==null?'':' cv-K'+b[5]}">${b[5]==null?'–':'K'+b[5]}</td><td>${b[6]==null?'<span class="note">'+(b[4]==='UL'?'utelukket':'ingen matrise')+'</span>':`<span class="badge sk${b[6]}">${SKN[b[6]]}</span>`}</td><td class="l">${b[7].join(', ')}</td></tr>`}).join('')+'</table><p class="note">Skredbanens nivå er det høyeste av skredproblemene som treffer løsneområdene.</p>':'<p class="note">Ingen skredproblem i varselet treffer løsneområdene (høyde og himmelretning).</p>');
   if(!stille)skDet.scrollIntoView({block:'nearest'})}
 skRoad.onchange=renderSkygge;
 /* ---------- webkamera ---------- */
