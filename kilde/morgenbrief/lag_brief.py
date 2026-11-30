@@ -133,7 +133,7 @@ def varsom_dag(w):
 
 def skygge_dag(rid, dato):
     x = (B.get('skygge') or {}).get(rid, {}).get(dato)
-    if not x: return None
+    if not x or not x.get('utstedt'): return None
     E = (CFG.get('skygge') or {}).get('enheter', {}).get(rid, {})
     per = {}
     for en, v in x['enheter'].items():
