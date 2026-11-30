@@ -61,7 +61,7 @@ def langformat(fil, prosjekt):
     for r in ws.iter_rows(min_row=5, values_only=True):
         _, sesong, d, lop, n = (list(r) + [None] * 5)[:5]
         d = dato(d); n = niv(n)
-        if d is None or n is None or not lop: continue
+        if d is None or n is None or not lop or d.month == 11: continue  # november: ingen varsel utstedt
         if 'samlet' in str(lop).lower():
             for p in PLAN_DEL.get(prosjekt, [str(lop)]): dager[d][p] = n
         else:
