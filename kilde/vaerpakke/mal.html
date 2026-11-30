@@ -745,6 +745,15 @@ button.b{cursor:pointer}
 .legend i{display:inline-block;vertical-align:middle;margin-right:6px}
 .vprob{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
 .vprob svg{flex:none}
+.vsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:1000px){.vsgrid{grid-template-columns:1fr}}
+.vsd{border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-width:0}.vsd.sel{background:#eef6ff;border-color:#9cc0e6}
+.vsd h4{margin:0 0 3px;font-size:13px}
+.vp2{display:grid;grid-template-columns:40px 132px minmax(0,1fr);gap:8px;align-items:center;border-top:1px solid var(--line);padding:5px 0}
+.vp2 .t{font-size:12px;line-height:1.4}.vp2 .t b{font-size:13px}
+.vp2 .eaws{width:40px;height:40px;border-radius:5px;display:block}
+.vp2 .dia{display:flex;gap:4px;align-items:center}
+.vp2 .fj{display:flex;flex-direction:column;align-items:center}.vp2 .fj small{font-size:10.5px;color:#5d6b73;line-height:1.1;white-space:nowrap}
+
 .kartstor img{max-width:100%;max-height:78vh;border:1px solid var(--line);background:#fff;display:block}
 .kartrad{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
 .kartrad img{width:100%;cursor:zoom-in;border:1px solid var(--line);background:#fff}
@@ -1304,17 +1313,26 @@ function renderObsCharts(){
 obsRoad.onchange=()=>{obsStation.value='';renderObs();lastNotat('obs')};obsStation.onchange=renderObsCharts;
 
 /* ---------- Varsom ---------- */
-function rose(eksp){const s=String(eksp||'00000000');let p='';for(let i=0;i<8;i++){const a0=(i*45-22.5-90)*Math.PI/180,a1=(i*45+22.5-90)*Math.PI/180;
-  p+=`<path d="M30,30 L${30+26*Math.cos(a0)},${30+26*Math.sin(a0)} A26,26 0 0,1 ${30+26*Math.cos(a1)},${30+26*Math.sin(a1)} Z" fill="${s[i]==='1'?'#d0342c':'#eef0f1'}" stroke="#fff" stroke-width="1"/>`}
-  return`<svg width="60" height="60" viewBox="0 0 60 60" role="img" aria-label="Utsatte himmelretninger">${p}<text x="30" y="9" font-size="8" text-anchor="middle">N</text></svg>`}
+function rose(p){const e=String(p.eksp||'00000000');let w='';for(let i=0;i<8;i++){const a0=(i*45-22.5-90)*Math.PI/180,a1=(i*45+22.5-90)*Math.PI/180;
+  w+=`<path d="M24,26 L${24+20*Math.cos(a0)},${26+20*Math.sin(a0)} A20,20 0 0,1 ${24+20*Math.cos(a1)},${26+20*Math.sin(a1)} Z" fill="${e[i]==='1'?'#d0342c':'#eef0f1'}" stroke="#fff" stroke-width="1"/>`}
+  return`<svg width="48" height="52" viewBox="0 0 48 52" role="img" aria-label="Utsatte himmelretninger">${w}<circle cx="24" cy="26" r="20" fill="none" stroke="#9aa4a9" stroke-width=".8"/><text x="24" y="4.5" font-size="6.5" text-anchor="middle" fill="#5d6b73">N</text></svg>`}
+let fjN=0;
+const hKort=p=>p.h1==null?'alle høyder':p.fill===1?`over ${p.h1} moh.`:p.fill===2?`under ${p.h1} moh.`:`${Math.min(p.h1,p.h2)}–${Math.max(p.h1,p.h2)} moh.`;
+function fjell(p){const id='fj'+(++fjN),f=p.fill,y=p.h1==null?[0,52]:f===1?[0,26]:f===2?[26,52]:[17,35];
+  const m='M2 50L15 29L21 35L38 8L48 25L53 20L62 50Z';
+  return`<span class="fj"><svg width="58" height="47" viewBox="0 0 64 52" role="img" aria-label="Utsatt høyde"><defs><clipPath id="${id}"><path d="${m}"/></clipPath></defs><path d="${m}" fill="#eef0f1"/><rect x="0" y="${y[0]}" width="64" height="${y[1]-y[0]}" fill="#d0342c" clip-path="url(#${id})"/><path d="${m}" fill="none" stroke="#5d6b73" stroke-width="1.3" stroke-linejoin="round"/></svg><small>${hKort(p)}</small></span>`}
+function eaws(t){t=String(t||'').toLowerCase();let f,k;
+  if(/glid/.test(t)){f='glid';k='Glideskred'}else if(/fokk/.test(t)){f='fokk';k='Fokksnø'}else if(/vedvarende|svakt/.test(t)){f='svakt';k='Vedvarende svakt lag'}
+  else if(/våt/.test(t)){f='vat';k='Våt snø'}else if(/nysnø|ny snø/.test(t)){f='ny';k='Nysnø'}else return'';
+  return`<img class="eaws" src="ikoner/eaws/${f}.svg" alt="${k}" title="${k} (© EAWS)">`}
 function hoyde(p){const h1=p.h1,h2=p.h2;if(h1==null)return'–';if(p.fill===1)return`over ${h1} moh.`;if(p.fill===2)return`under ${h1} moh.`;return`<span title="Varsom høydekode ${p.fill}">mellom ${Math.min(h1,h2)} og ${Math.max(h1,h2)} moh.</span>`}
 function renderVarsom(d){
   const win=[-1,0,1].map(n=>addD(SEL,n)).filter(x=>d.varsom[x]);
   if(!win.length){varsomBox.innerHTML=`<h3>Varsom</h3><p class="note">Ingen data fra Varsom for ${fmtD(SEL)}.</p>`;return}
-  varsomBox.innerHTML=`<h3>Varsom – skredproblem (${esc(d.region)})</h3>`+win.map(x=>{const v=d.varsom[x];return`<div${x===SEL?' style="background:#eef6ff"':''}><b>${fmtD(x)}</b> ${v.problemer.length?'':'<span class="note">– '+(v.utstedt?'ingen skredproblem':'ingen varsel utstedt')+'</span>'}
-   ${v.problemer.map(p=>`<div class="vprob">${rose(p.eksp)}<div><b>${esc(p.type)}</b> – ${esc(p.arsak)}<br><span class="note">Utsatt høyde: ${hoyde(p)} · Himmelretning: ${[...String(p.eksp||'')].map((c,i)=>c==='1'?["N","NØ","Ø","SØ","S","SV","V","NV"][i]:null).filter(Boolean).join(', ')||'–'}<br>
-   ${esc(p.storrelse)} · ${esc(p.utlosning)} · ${esc(p.sannsynlighet)} · ${esc(p.utbredelse)}</span></div></div>`).join('')}</div>`}).join('')+
-   `<p class="note" style="margin-top:6px">Kilde: varsom.no (NVE). Faregrad vises ikke.</p>`;
+  const RET=["N","NØ","Ø","SØ","S","SV","V","NV"],D8=e=>[...String(e||'')].map((c,i)=>c==='1'?RET[i]:null).filter(Boolean).join(', ')||'–';
+  varsomBox.innerHTML=`<h3>Varsom – skredproblem (${esc(d.region)})</h3><div class="vsgrid">`+win.map(x=>{const v=d.varsom[x];return`<div class="vsd${x===SEL?' sel':''}"><h4>${fmtD(x)}${v.problemer.length?'':' <span class="note" style="font-weight:400">– '+(v.utstedt?'ingen skredproblem':'ingen varsel utstedt')+'</span>'}</h4>
+   ${v.problemer.map(p=>`<div class="vp2">${eaws(p.type)||'<span></span>'}<span class="dia" title="Utsatt høyde: ${esc(hoyde(p).replace(/<[^>]+>/g,''))} · Himmelretning: ${D8(p.eksp)}">${fjell(p)}${rose(p)}</span><div class="t"><b>${esc(p.type)}</b>${p.arsak?` <span class="note">${esc(p.arsak)}</span>`:''}<br><span class="note">${[p.storrelse,p.utlosning,p.sannsynlighet,p.utbredelse].filter(Boolean).map(esc).join(' · ')}</span></div></div>`).join('')}</div>`}).join('')+`</div>
+   <p class="note" style="margin-top:6px">Kilde: varsom.no (NVE). Ikoner © EAWS. Røde sektorer = utsatte himmelretninger, rødt i fjellet = utsatt høyde (skjematisk). Faregrad vises ikke.</p>`;
 }
 
 /* ---------- prognose ---------- */
