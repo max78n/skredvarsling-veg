@@ -25,3 +25,8 @@ python3 kilde/tverrprofil/lag_profil.py --fra-html site/vaerpakke.html --profil 
 ## Ikke gjort (prototype)
 - Ikke koblet inn i `oppdater.yml` eller menyen (`index.html`), for å unngå konflikt med åpne PR-er. Ett steg etter «Værpakke» i arbeidsflyten holder: kommandoen over med `--data data.json`.
 - Bare Rv13. Andre strekninger trenger `hent_profil.py` per strekning. E134 har oppdelt veglinje og lange tunneler; DTM gir da terreng over tunnelen, ikke veghøyde. Det trengs tunnel-/brusegmenter fra NVDB for å tegne vegen riktig.
+
+## Fargeflate og konturer (01.12.2026)
+- Fargeflaten under terrengsilhuetten gjelder hele strekningen. Verdiene er hentet i delområdene (ramme og nummer) og interpolert langs vegen mellom dem; temperatur interpoleres med høydegradient (−0,012 til +0,004 °C/m, ellers −0,0065). Interpolert verdi er modellert, ikke målt.
+- Høydekonturer i grunnen under vegen er idealisert fra DTM-profilen (høyde som funksjon av kjørelengde), ikke ekte kart-konturer.
+- Himmelen er nøytral for at farge ikke skal leses som temperatur.
