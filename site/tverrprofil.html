@@ -26,10 +26,10 @@ button.on{background:var(--svv);color:#fff;border-color:var(--svv)}
 .lite{font-size:12px;color:var(--muted)}
 #profilBoks{position:relative}
 svg text{font-family:"Segoe UI",Arial,sans-serif}
-#profil{display:block;width:100%;height:460px;cursor:crosshair;user-select:none;touch-action:none}
-.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}
+#profil{display:block;width:100%;cursor:crosshair;user-select:none;touch-action:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 @media (max-width:1000px){.grid{grid-template-columns:1fr}}
-#kart,#snitt{display:block;width:100%;height:330px}
+#kart{display:block;width:100%;height:330px}
 #tip{position:fixed;pointer-events:none;background:rgba(31,42,48,.94);color:#fff;padding:6px 9px;border-radius:4px;font-size:12.5px;line-height:1.4;max-width:340px;display:none;z-index:9}
 #tip b{color:#ffd27a}
 .tegn{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px}
@@ -65,7 +65,7 @@ a{color:#0b5f8a}
     <span id="tidTxt"></span>
   </div>
   <div class="rad" style="margin-top:8px">
-    <span>Farge i løsneområdene:
+    <span>Farge på fjellet:
       <select id="param">
         <option value="T">Temperatur (°C)</option>
         <option value="RR">Nedbør (mm)</option>
@@ -87,26 +87,23 @@ a{color:#0b5f8a}
 <div class="card" id="profilBoks">
   <div class="rad" style="justify-content:space-between;margin-bottom:4px">
     <div class="rad" id="zoomKnapper"></div>
-    <span class="lite">Rull = zoom, dra = flytt, dobbeltklikk = hele strekningen, klikk = tverrsnitt</span>
+    <span class="lite">Rull = zoom, dra = flytt, dobbeltklikk = hele strekningen</span>
   </div>
   <svg id="profil"></svg>
 </div>
 
 <div class="grid">
-  <div class="card"><h2 id="snittTittel">Tverrsnitt</h2><svg id="snitt"></svg><div class="lite" id="snittInfo"></div></div>
-  <div class="card"><h2>Kart</h2><svg id="kart"></svg><div class="lite">Skjematisk kart (UTM 33N, nord opp). Gul ramme = utsnittet i profilet.</div></div>
+  <div class="card"><h2>Kart</h2><svg id="kart"></svg><div class="lite">Skjematisk kart (UTM 33N, nord opp). Oransje = utsnittet i profilet. Klikk flytter profilet.</div></div>
+  <div class="card"><h2>Valgt</h2><div id="detalj" class="lite">Hold musa over eller klikk på fjell, stasjon, regObs-punkt eller isoterm i profilet.</div></div>
 </div>
-
-<div class="card"><h2>Valgt</h2><div id="detalj" class="lite">Hold musa over eller klikk på et element i profilet, tverrsnittet eller kartet.</div></div>
 
 <div class="card">
   <h2>Hva er målt, modellert og tolket</h2>
   <table>
     <tr><th>Element</th><th>Grunnlag</th><th>Status</th></tr>
     <tr><td>Veglinje og veghøyde</td><td>Veglinje fra NVDB (config.json). Høyde = Kartverket DTM 1 m i vegsenter, hvert 25 m. Bru, tunnel og overbygg gir terrenghøyde, ikke veghøyde.</td><td><span class="tag t-malt">målt</span></td></tr>
-    <tr><td>Terrengsilhuett</td><td>Høyeste DTM-verdi innen valgt avstand på hver side av vegen (tverrsnitt hvert 250 m, punkt hvert 100 m). Viser ikke én bestemt fjellside.</td><td><span class="tag t-tolk">idealisert</span></td></tr>
-    <tr><td>Løsneområder</td><td>Polygoner med høyde topp/bunn fra skredvarslingsplanen. Plassert ved kjørelengden de ligger ut for, i riktig høyde.</td><td><span class="tag t-malt">kartlagt</span></td></tr>
-    <tr><td>Skredløp til veg</td><td>Stiplet linje fra løsneområdet til nærmeste punkt der et skredløp møter vegen. Skjematisk, ikke utløpslengde.</td><td><span class="tag t-tolk">skjematisk</span></td></tr>
+    <tr><td>Terrengsilhuett</td><td>Høyeste DTM-verdi innen valgt avstand på hver side av vegen (tverrsnitt hvert 250 m, punkt hvert 100 m). Viser ikke én bestemt fjellside. Høydeaksen starter ved 0 moh. bare når 0-isotermen ligger lavere enn vegen.</td><td><span class="tag t-tolk">idealisert</span></td></tr>
+    <tr><td>Delområder</td><td>Fjellet er farget per delområde, mellom vegen og terrengsilhuetten, over delområdets kjørelengde (løsneområder og skredløp ±150 m). Lysere utenfor høydeintervallet til løsneområdene (oppgitt på kortet). Temperatur er en gradient mellom topp og bunn av løsneområdene, andre parametere én verdi per delområde. Løsneområder og skredløp ligger i config.json fra skredvarslingsplanen.</td><td><span class="tag t-malt">kartlagt</span> <span class="tag t-tolk">fargeflate idealisert</span></td></tr>
     <tr><td>Stasjoner</td><td>Posisjon og høyde fra Frost/Skred AS/Wyssen. Verdier er målt. Stasjoner mer enn 1 km fra vegen er tegnet hule.</td><td><span class="tag t-malt">målt</span></td></tr>
     <tr><td>Prognose topp/bunn</td><td>MET Locationforecast (MEPS) for prognosepunktet, høydejustert til topp og bunn av løsneområdene.</td><td><span class="tag t-mod">modell</span></td></tr>
     <tr><td>0-isoterm</td><td>Prognose: fra temperatur topp og bunn (lineær gradient, ellers −0,65 °C/100 m), som i Værpakke. Observert døgn: fra seNorge døgnmiddel i to gridpunkt. Mellom delområdene er linja interpolert (stiplet).</td><td><span class="tag t-mod">modell</span> <span class="tag t-tolk">interpolert</span></td></tr>
@@ -204,10 +201,10 @@ function tegnSkala(){const p=$('param').value,s=SK[p];let h='';
   $('skala').innerHTML=h}
 
 /* ---------- lag ---------- */
-const LAG=[['terr','Terrengsilhuett',1],['delomr','Delområder',1],['losne','Løsneområder',1],['lop','Skredløp til veg',1],['skredpkt','Skredpunkt',1],['prog','Prognosepunkt topp/bunn',1],
-  ['iso','0-isoterm',1],['sen','seNorge-gridpunkt',0],['st','Stasjoner',1],['ro','regObs',1],['vind','Vindpil',1],['varsom','Varsom skredproblem (høyde)',0]];
-const PA={};let lagre={};try{lagre=JSON.parse(localStorage.getItem('skred.profil.lag')||'{}')}catch(e){}
-LAG.forEach(([k,n,def])=>{PA[k]=lagre[k]??!!def;const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${PA[k]?'checked':''}> ${n}`;l.querySelector('input').onchange=e=>{PA[k]=e.target.checked;try{localStorage.setItem('skred.profil.lag',JSON.stringify(PA))}catch(_){};tegnAlt()};$('lag').appendChild(l)});
+const LAG=[['terr','Terrengsilhuett',1],['delomr','Delområder (fargelagt fjell)',1],['iso','0-isoterm',1],['st','Stasjoner',1],['ro','regObs',1],
+  ['skredpkt','Skredpunkt',0],['sen','seNorge-gridpunkt',0],['prog','Prognosepunkt topp/bunn',0],['varsom','Varsom skredproblem (høyde)',0]];
+const PA={};let lagre={};try{lagre=JSON.parse(localStorage.getItem('skred.profil.lag2')||'{}')}catch(e){}
+LAG.forEach(([k,n,def])=>{PA[k]=lagre[k]??!!def;const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${PA[k]?'checked':''}> ${n}`;l.querySelector('input').onchange=e=>{PA[k]=e.target.checked;try{localStorage.setItem('skred.profil.lag2',JSON.stringify(PA))}catch(_){};tegnAlt()};$('lag').appendChild(l)});
 
 /* ---------- tooltip ---------- */
 const tip=$('tip');
@@ -228,154 +225,147 @@ function stTekst(s){const v=stVerdi(s,ST());return `<b>${esc(s.navn)}</b> (${esc
 function roTekst(o){return `<b>regObs ${o.id}</b> ${fmtT(new Date(o.t))}<br>${esc(o.sted||'')}<br>${o.moh!=null?o.moh+' moh.':'høyde ukjent, '+r0(o.zEst)+' moh. fra DTM (interpolert)'} · km ${km(o.s)}, ${r0(Math.abs(o.d))} m ${o.d>=0?'venstre':'høyre'}<br>${esc((o.typer||[]).join(', '))}${o.skred?'<br>Skredaktivitet: '+esc(o.skred):''}<br><a href="https://regobs.no/Registration/${o.id}" target="_blank" rel="noopener" style="color:#9fd3ff">regobs.no/Registration/${o.id}</a>`}
 
 /* ---------- profil ---------- */
-let X0=0,X1=LEN,SNITT=null,HOVER=null;
+let X0=0,X1=LEN,HOVER=null,GRN=0;
 const svg=$('profil');
-const M={l:52,r:14,t:30,b:58};
-function vis(){return{W:svg.clientWidth||900,Hh:svg.clientHeight||460}}
-let sx,sy,W,Hh;
+const M={l:52,r:14,t:36,b:58},PLOTH=400,CH=122,CGAP=8;
+let sx,sy,W,Hh,PB;
+const parVal=(v,p)=>p==='T'?v.T:p==='SD'?v.SD:v[p];
+function kortLayout(W,n){const aw=W-M.l-M.r;if(!n)return{cols:1,cw:0,rows:0,enrad:true};
+  let cw=Math.min(300,(aw-(n-1)*CGAP)/n);if(cw>=205)return{cols:n,cw,rows:1,enrad:true};
+  const cols=Math.max(1,Math.floor((aw+CGAP)/(205+CGAP)));cw=Math.min(320,(aw-(cols-1)*CGAP)/cols);return{cols,cw,rows:Math.ceil(n/cols),enrad:false}}
+function gradT(d,v,defs){let pts;
+  if(v.kilde==='prog'&&v.T!=null&&v.Tb!=null&&Math.abs(d.topp-d.bunn)>=5)pts=[[d.topp,v.T],[d.bunn,v.Tb]];
+  else if(v.kilde==='obs'&&v.T!=null&&v.Tb!=null&&d.gts_moh!=null&&d.gtsveg_moh!=null&&Math.abs(d.gts_moh-d.gtsveg_moh)>=50)pts=[[d.gts_moh,v.T],[d.gtsveg_moh,v.Tb]];
+  else return farge('T',v.T);
+  const id='gr'+(++GRN),lg=el('linearGradient',{id,gradientUnits:'userSpaceOnUse',x1:0,x2:0,y1:sy(pts[0][0]),y2:sy(pts[1][0])},defs);
+  el('stop',{offset:'0','stop-color':farge('T',pts[0][1])},lg);el('stop',{offset:'1','stop-color':farge('T',pts[1][1])},lg);return `url(#${id})`}
+const nivTxt=v=>v.RPS==null?'–':v.RPS?`nivå ${v.RPS} (${r1(v.RPSmm)} mm)`:'ingen';
+function kortLinjer(v){const p=v.kilde==='prog';
+  return[['T',p?'T topp / bunn':'T løsneomr. / veg',`${r1(v.T)} / ${r1(v.Tb)} °C`],
+    ['RR',p?'Nedbør neste 24 t':'Nedbør døgn',`${r1(v.RR)} mm`],
+    ['FF',p?'Vind (kast)':'Vind ved veg',p?`${r1(v.FF)}${v.FG!=null?' ('+r1(v.FG)+')':''} m/s ${dirTxt(v.DD)}`:`${r1(v.FF)} m/s`],
+    ['SD','Snødybde seNorge',`${r0(v.SD)} cm`],
+    ['ISO','0-isoterm',v.iso==null?'–':v.iso<=0?'≤ 0 moh.':v.iso+' moh.'],
+    ['RPS','Regn på snø (prøve)',nivTxt(v)]]}
 function tegnProfil(){
-  ({W,Hh}=vis());svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML='';
+  W=svg.clientWidth||900;
+  const st=ST(),nk=+$('korr').value,par=$('param').value;
+  const vd=D.delomr.filter(d=>d.s[1]+150>=X0&&d.s[0]-150<=X1);
+  const kl=kortLayout(W,vd.length),stripH=vd.length?kl.rows*(CH+CGAP):0;
+  PB=M.t+PLOTH;Hh=PB+M.b+stripH+4;svg.style.height=Hh+'px';svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML='';
   const defs=el('defs',{},svg);
   const pat=el('pattern',{id:'skr',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);el('line',{x1:0,y1:0,x2:0,y2:6,stroke:'#b08a00','stroke-width':2,'stroke-opacity':.35},pat);
-  const st=ST(),nk=+$('korr').value;
-  /* y-skala ut fra synlig utsnitt */
   const iv=D.veg.filter(v=>v[0]>=X0-200&&v[0]<=X1+200&&v[1]!=null),ks=D.korridor.filter(k=>k.s>=X0-300&&k.s<=X1+300);
-  let zmin=Math.min(...iv.map(v=>v[1])),zmax=Math.max(...iv.map(v=>v[1]));
-  if(PA.terr)ks.forEach(k=>{const m=mx(k.v.slice(0,nk).concat(k.h.slice(0,nk)));if(m!=null)zmax=Math.max(zmax,m)});
-  D.delomr.forEach(d=>{if(d.s[1]>=X0&&d.s[0]<=X1)zmax=Math.max(zmax,d.topp)});
-  if(PA.st)D.stasjoner.forEach(s=>{if(s.s>=X0&&s.s<=X1&&s.moh!=null){zmax=Math.max(zmax,s.moh);zmin=Math.min(zmin,s.moh)}});
-  zmin=Math.floor((zmin-60)/50)*50;zmax=Math.ceil((zmax+80)/50)*50;
-  sx=s=>M.l+(s-X0)/(X1-X0)*(W-M.l-M.r);sy=z=>M.t+(zmax-z)/(zmax-zmin)*(Hh-M.t-M.b);
-  const clip=el('clipPath',{id:'pc'},defs);el('rect',{x:M.l,y:M.t-20,width:W-M.l-M.r,height:Hh-M.t-M.b+20},clip);
+  const V=D.delomr.map(d=>({d,v:verdi(d,st)})),vv=d=>V.find(x=>x.d===d).v;
+  const tmax=k=>mx(k.v.slice(0,nk).concat(k.h.slice(0,nk)).concat([vegZ(k.s)]));
+  /* høydeakse: tett rundt vegen; 0 moh bare når 0-isotermen ligger lavere enn vegen; mer luft over fjellene */
+  let zlo=Math.min(...iv.map(v=>v[1])),zhi=Math.max(...iv.map(v=>v[1]));
+  ks.forEach(k=>{const m=tmax(k);if(m!=null)zhi=Math.max(zhi,m)});
+  vd.forEach(d=>{zhi=Math.max(zhi,d.topp)});
+  const stNaer=D.stasjoner.filter(s=>s.moh!=null&&Math.abs(s.d)<=1000&&s.s>=X0&&s.s<=X1);
+  if(PA.st)stNaer.forEach(s=>{zhi=Math.max(zhi,s.moh);zlo=Math.min(zlo,s.moh)});
+  if(PA.iso)vd.forEach(d=>{const z=vv(d).iso;if(z!=null&&z<zlo)zlo=z});
+  const zmin=Math.max(0,Math.floor((zlo-40)/50)*50),zmax=Math.ceil((zhi+170)/50)*50;
+  sx=s=>M.l+(s-X0)/(X1-X0)*(W-M.l-M.r);sy=z=>M.t+(zmax-z)/(zmax-zmin)*PLOTH;
+  const clip=el('clipPath',{id:'pc'},defs);el('rect',{x:M.l,y:M.t-24,width:W-M.l-M.r,height:PLOTH+24},clip);
+  /* konnektorer fra delområde til kort (under aksetekst) */
+  const gk=el('g',{},svg);
   /* akser */
   const ax=el('g',{},svg);const zst=(zmax-zmin)>800?200:(zmax-zmin)>400?100:50;
   for(let z=Math.ceil(zmin/zst)*zst;z<=zmax;z+=zst){el('line',{x1:M.l,x2:W-M.r,y1:sy(z),y2:sy(z),stroke:'#eceff1'},ax);txt(ax,M.l-6,sy(z)+4,z,{'text-anchor':'end','font-size':11,fill:'#5d6b73'})}
   const span=X1-X0,per=span/Math.max(2,(W-M.l-M.r)/70),kst=[100,200,500,1000,2000,5000].find(v=>v>=per)||5000;
-  for(let s=Math.ceil(X0/kst)*kst;s<=X1;s+=kst){el('line',{x1:sx(s),x2:sx(s),y1:Hh-M.b,y2:Hh-M.b+4,stroke:'#888'},ax);txt(ax,sx(s),Hh-M.b+16,km(s),{'text-anchor':'middle','font-size':11,fill:'#5d6b73'})}
-  txt(ax,(M.l+W-M.r)/2,Hh-M.b+30,'Kjørelengde (km) fra sør · overdrevet høydeskala',{'text-anchor':'middle','font-size':11.5,fill:'#5d6b73'});
-  txt(ax,14,(M.t+Hh-M.b)/2,'moh.',{'font-size':11.5,fill:'#5d6b73',transform:`rotate(-90 14 ${(M.t+Hh-M.b)/2})`,'text-anchor':'middle'});
-  if(X0<=50)txt(ax,M.l+2,Hh-M.b+44,'◀ '+(D.ende[0]?D.ende[0]+' (sør)':'sør'),{'font-size':11.5,fill:'#1f2a30'});
-  if(X1>=LEN-50)txt(ax,W-M.r-2,Hh-M.b+44,(D.ende[1]?D.ende[1]+' (nord)':'nord')+' ▶',{'font-size':11.5,fill:'#1f2a30','text-anchor':'end'});
+  for(let s=Math.ceil(X0/kst)*kst;s<=X1;s+=kst){el('line',{x1:sx(s),x2:sx(s),y1:PB,y2:PB+4,stroke:'#888'},ax);txt(ax,sx(s),PB+16,km(s),{'text-anchor':'middle','font-size':11,fill:'#5d6b73'})}
+  txt(ax,(M.l+W-M.r)/2,PB+46,'Kjørelengde (km) fra sør · overdrevet høydeskala',{'text-anchor':'middle','font-size':11.5,fill:'#5d6b73',stroke:'#fff','stroke-width':3,'paint-order':'stroke'});
+  txt(ax,14,(M.t+PB)/2,'moh.',{'font-size':11.5,fill:'#5d6b73',transform:`rotate(-90 14 ${(M.t+PB)/2})`,'text-anchor':'middle'});
+  if(X0<=50)txt(ax,M.l+2,PB+46,'◀ '+(D.ende[0]?D.ende[0]+' (sør)':'sør'),{'font-size':11.5,fill:'#1f2a30'});
+  if(X1>=LEN-50)txt(ax,W-M.r-2,PB+46,(D.ende[1]?D.ende[1]+' (nord)':'nord')+' ▶',{'font-size':11.5,fill:'#1f2a30','text-anchor':'end'});
   const g=el('g',{'clip-path':'url(#pc)'},svg);
-  /* delområder */
-  let forrigeLab=-1e9,lagNr=0;
-  if(PA.delomr)D.delomr.forEach(d=>{const a=sx(d.s[0]-150),b=sx(d.s[1]+150);if(b<M.l||a>W)return;const r=el('rect',{x:a,y:M.t-18,width:Math.max(4,b-a),height:Hh-M.t-M.b+18,fill:'#eef3f6'},g);
-    const cx=(a+b)/2;lagNr=cx-forrigeLab<d.navn.length*7.5?(lagNr+1)%2:0;forrigeLab=cx;
-    const t=txt(g,cx,M.t-6+lagNr*13,d.navn,{'text-anchor':'middle','font-size':12,'font-weight':600,fill:'#33424a'});info(r,()=>delTekst(d));info(t,()=>delTekst(d))});
   /* Varsom-høyder */
   if(PA.varsom){const dato=st.type==='obs'?st.dato:fmt(new Date(st.t),{year:'numeric',month:'2-digit',day:'2-digit'}).split('.').reverse().join('-');const w=D.varsom[dato];
     (w?.problemer||[]).forEach((p,i)=>{if(p.h1==null)return;let a,b;if(p.fill===1){a=p.h1;b=zmax}else if(p.fill===2){a=zmin;b=p.h1}else{a=Math.min(p.h1,p.h2??p.h1);b=Math.max(p.h1,p.h2??p.h1)}
       const r=el('rect',{x:M.l,width:W-M.l-M.r,y:sy(b),height:Math.max(1,sy(a)-sy(b)),fill:'url(#skr)',stroke:'#b08a00','stroke-opacity':.4},g);txt(g,W-M.r-4,sy(b)+13+i*13,`Varsom: ${p.type}`,{'text-anchor':'end','font-size':11,fill:'#6b5200'});
       info(r,()=>`<b>Varsom ${esc(w.region)}</b> ${fmtD(dato)}<br>${esc(p.type)}<br>Høyde: ${p.fill===1?'over '+p.h1:p.fill===2?'under '+p.h1:a+'–'+b} moh.<br>Regionalt varsel, ikke stedsspesifikt.`)})}
-  /* terreng */
-  if(PA.terr){let dd=`M${sx(ks[0]?.s??X0)},${Hh-M.b}`;ks.forEach(k=>{const m=mx(k.v.slice(0,nk).concat(k.h.slice(0,nk)).concat([vegZ(k.s)]));dd+=` L${sx(k.s)},${sy(m)}`});dd+=` L${sx(ks[ks.length-1]?.s??X1)},${Hh-M.b} Z`;
-    el('path',{d:dd,fill:'#e3e6e2',stroke:'#c9cfc8','stroke-width':1},g)}
-  /* veg og grunn */
-  let vd='',gd=`M${sx(iv[0][0])},${Hh-M.b}`;iv.forEach((v,i)=>{vd+=(i?' L':'M')+sx(v[0])+','+sy(v[1]);gd+=` L${sx(v[0])},${sy(v[1])}`});gd+=` L${sx(iv[iv.length-1][0])},${Hh-M.b} Z`;
+  /* fjell: silhuett og delområder */
+  if(ks.length){let dd=`M${sx(ks[0].s)},${PB}`;ks.forEach(k=>{dd+=` L${sx(k.s)},${sy(Math.max(zmin,tmax(k)))}`});dd+=` L${sx(ks[ks.length-1].s)},${PB} Z`;
+    if(PA.terr)el('path',{d:dd,fill:'#e3e6e2',stroke:'#c9cfc8','stroke-width':1},g);
+    if(PA.delomr){const cp=el('clipPath',{id:'tc'},defs);el('path',{d:dd},cp);const gc=el('g',{'clip-path':'url(#tc)'},g);
+      vd.forEach(d=>{const v=vv(d),a=sx(d.s[0]-150),w=Math.max(6,sx(d.s[1]+150)-a),y0=M.t-24;
+        const fill=par==='T'?gradT(d,v,defs):farge(par,parVal(v,par));
+        const r=el('rect',{x:a,y:y0,width:w,height:PB-y0,fill},gc);
+        el('rect',{x:a,y:y0,width:w,height:Math.max(0,sy(d.topp)-y0),fill:'#fff','fill-opacity':.55,'pointer-events':'none'},gc);
+        el('rect',{x:a,y:sy(d.bunn),width:w,height:Math.max(0,PB-sy(d.bunn)),fill:'#fff','fill-opacity':.55,'pointer-events':'none'},gc);
+        info(r,()=>delTekst(d))})}}
+  /* grunn under vegen */
+  let vd2='',gd=`M${sx(iv[0][0])},${PB}`;iv.forEach((v,i)=>{vd2+=(i?' L':'M')+sx(v[0])+','+sy(v[1]);gd+=` L${sx(v[0])},${sy(v[1])}`});gd+=` L${sx(iv[iv.length-1][0])},${PB} Z`;
   el('path',{d:gd,fill:'#cdd3cf'},g);
   /* 0-isoterm */
-  const V=D.delomr.map(d=>({d,v:verdi(d,st)}));
   if(PA.iso){const pts=V.filter(x=>x.v.iso!=null).map(x=>({s:x.d.prog_s,z:x.v.iso,d:x.d})).sort((a,b)=>a.s-b.s);
-    const under=pts.filter(p=>p.z<=zmin);if(under.length)txt(g,M.l+6,Hh-M.b-6,`0-isoterm under utsnittet (${zmin} moh.) i ${under.map(p=>p.d.navn).join(', ')}`,{'font-size':11,fill:'#c0392b'});
     if(pts.length){const full=[{s:-1000,z:pts[0].z}].concat(pts,[{s:LEN+1000,z:pts[pts.length-1].z}]);
-      for(let i=0;i<full.length-1;i++){const a=full[i],b=full[i+1];if(a.z<=zmin&&b.z<=zmin)continue;el('line',{x1:sx(a.s),y1:sy(Math.max(zmin,a.z)),x2:sx(b.s),y2:sy(Math.max(zmin,b.z)),stroke:'#c0392b','stroke-width':1.6,'stroke-dasharray':'6 4','stroke-opacity':.8},g)}
-      pts.filter(p=>p.z>zmin).forEach(p=>{const a=sx(p.d.s[0]-150),b=sx(p.d.s[1]+150),y=sy(Math.max(zmin,p.z));const l=el('line',{x1:a,x2:b,y1:y,y2:y,stroke:'#c0392b','stroke-width':2.6},g);
-        txt(g,b+3,y-3,p.z<=0?'0° ≤ 0':`0° ${p.z}`,{'font-size':11,fill:'#c0392b','font-weight':600});info(l,()=>`<b>0-isoterm ${esc(p.d.navn)}</b>: ${p.z<=0?'≤ 0':p.z+' moh.'}<br>${V.find(x=>x.d===p.d).v.isoTxt}. Stiplet = interpolert mellom delområdene.`)})}}
+      for(let i=0;i<full.length-1;i++){const a=full[i],b=full[i+1];el('line',{x1:sx(a.s),y1:sy(Math.max(zmin,a.z)),x2:sx(b.s),y2:sy(Math.max(zmin,b.z)),stroke:'#c0392b','stroke-width':1.6,'stroke-dasharray':'6 4','stroke-opacity':.8},g)}
+      pts.forEach(p=>{const a=sx(p.d.s[0]-150),b=sx(p.d.s[1]+150),y=sy(Math.max(zmin,p.z));const l=el('line',{x1:a,x2:b,y1:y,y2:y,stroke:'#c0392b','stroke-width':2.8},g);
+        txt(g,b+3,y-4,p.z<=0?'0° ≤ 0':`0° ${p.z}`,{'font-size':11,fill:'#c0392b','font-weight':600,stroke:'#fff','stroke-width':3,'paint-order':'stroke'});info(l,()=>`<b>0-isoterm ${esc(p.d.navn)}</b>: ${p.z<=0?'≤ 0':p.z+' moh.'}<br>${vv(p.d).isoTxt}. Stiplet = interpolert mellom delområdene.`)})}}
   /* veglinje */
-  el('path',{d:vd,fill:'none',stroke:'#1f2a30','stroke-width':2.4},g);
-  /* skredløp (skjematisk) */
-  if(PA.lop)D.delomr.forEach(d=>d.polys.forEach(p=>{if(!d.lop.length)return;const c=(p.s[0]+p.s[1])/2;const l=d.lop.reduce((a,b)=>Math.abs(b.veg_s-c)<Math.abs(a.veg_s-c)?b:a);
-    el('line',{x1:sx(c),y1:sy(p.z[0]),x2:sx(l.veg_s),y2:sy(vegZ(l.veg_s)),stroke:'#a3332b','stroke-width':1,'stroke-dasharray':'3 3','stroke-opacity':.7},g)}));
-  /* løsneområder */
-  const par=$('param').value;
-  if(PA.losne)D.delomr.forEach(d=>{const v=V.find(x=>x.d===d).v;d.polys.forEach(p=>{const a=sx(p.s[0]),b=sx(p.s[1]),w=Math.max(5,b-a),x=(a+b)/2-w/2;
-    let fill;if(par==='T'&&v.T!=null&&v.Tb!=null){const id='gr'+Math.random().toString(36).slice(2,8);const lg=el('linearGradient',{id,x1:0,y1:0,x2:0,y2:1},defs);
-      el('stop',{offset:'0%','stop-color':farge('T',v.T)},lg);el('stop',{offset:'100%','stop-color':farge('T',v.Tb)},lg);fill=`url(#${id})`}
-    else fill=farge(par,par==='T'?v.T:par==='SD'?v.SD:v[par]);
-    const r=el('rect',{x,y:sy(p.z[1]),width:w,height:Math.max(3,sy(p.z[0])-sy(p.z[1])),fill,stroke:'#a3332b','stroke-width':1.2},g);
-    info(r,()=>`<b>Løsneområde ${esc(p.n)}</b><br>${p.z[0]}–${p.z[1]} moh., km ${km(p.s[0])}–${km(p.s[1])}, ${r0(Math.abs(p.d))} m ${p.d>=0?'venstre':'høyre'} for vegen<hr style="border:0;border-top:1px solid #567;margin:4px 0">`+delTekst(d),()=>settSnitt((p.s[0]+p.s[1])/2))})});
-  /* verdietikett per delområde */
-  if(PA.losne)V.forEach(({d,v})=>{const c=sx((d.s[0]+d.s[1])/2);if(c<M.l||c>W-M.r)return;let s;
-    if(par==='T')s=v.Tb!=null&&v.kilde==='prog'?`${r1(v.T)} / ${r1(v.Tb)} °C`:`${r1(v.T)} °C`;else if(par==='RR')s=`${r1(v.RR)} mm (${v.periode})`;else if(par==='FF')s=`${r1(v.FF)} m/s`;else if(par==='SD')s=`HS ${r0(v.SD)} cm`;else s=v.RPS==null?'–':v.RPS?`nivå ${v.RPS} (${r1(v.RPSmm)} mm)`:'ingen';
-    const y=sy(d.topp)-8;const t=txt(g,c,y,s,{'text-anchor':'middle','font-size':11.5,'font-weight':600,fill:'#1f2a30',stroke:'#fff','stroke-width':3,'paint-order':'stroke'});info(t,()=>delTekst(d))});
-  /* vindpil */
-  if(PA.vind)V.forEach(({d,v})=>{if(v.DD==null||v.FF==null)return;const c=sx((d.s[0]+d.s[1])/2),y=sy(d.topp)-30;if(c<M.l||c>W-M.r)return;const gg=el('g',{transform:`translate(${c},${y})`},g);
-    el('circle',{r:11,fill:'#fff',stroke:'#99a4aa'},gg);const L=Math.min(10,4+v.FF/2);
-    el('path',{d:`M0,${-L} L0,${L} M-3.5,${L-4} L0,${L} L3.5,${L-4}`,stroke:farge('FF',v.FF)==='#eef2e6'?'#555':'#1f2a30','stroke-width':2,fill:'none',transform:`rotate(${v.DD})`},gg);
-    info(gg,()=>`<b>Vind ${esc(d.navn)}</b> (topp, ${d.topp} moh.)<br>${r1(v.FF)} m/s, kast ${r1(v.FG)} m/s, fra ${dirTxt(v.DD)} (${Math.round(v.DD)}°)<br>Pila viser hvor vinden blåser mot, nord opp.`)});
-  /* prognosepunkt topp/bunn */
-  if(PA.prog&&st.type==='prog')V.forEach(({d,v})=>{const c=sx(d.prog_s);[[d.topp,v.T,'topp'],[d.bunn,v.Tb,'bunn']].forEach(([z,T,n])=>{if(T==null)return;const k=el('circle',{cx:c,cy:sy(z),r:4,fill:farge('T',T),stroke:'#8a4b00','stroke-width':1.5},g);
-    info(k,()=>`<b>Prognosepunkt ${esc(d.navn)} ${n}</b> ${z} moh.<br>T ${r1(T)} °C (MET Locationforecast, høydejustert)`)})});
-  /* seNorge */
-  if(PA.sen)V.forEach(({d,v})=>{[[d.gts_s,d.gts_moh,'løsneområde',v.T,v.SD],[d.gtsveg_s,d.gtsveg_moh,'veg',v.kilde==='obs'?v.Tb:null,v.kilde==='obs'?v.SDveg:null]].forEach(([s,z,n,T,SD])=>{if(s==null||z==null)return;
-    const r=el('rect',{x:sx(s)-4,y:sy(z)-4,width:8,height:8,fill:'#fff',stroke:'#1b4f8a','stroke-width':1.5},g);
-    info(r,()=>`<b>seNorge-gridcelle ${esc(d.navn)} (${n})</b><br>${z} moh. (gridcellens høyde), km ${km(s)}<br>${v.kilde==='obs'?`Døgn til ${fmtD(ST().dato)}: T ${r1(T)} °C, snødybde ${r0(SD)} cm`:`Siste snødybde ${r0(v.SD)} cm`}`)})});
+  el('path',{d:vd2,fill:'none',stroke:'#1f2a30','stroke-width':2.4},g);
   /* skredpunkt */
   if(PA.skredpkt)D.skredpunkt.forEach(p=>{const x=sx(p.s);if(x<M.l||x>W-M.r)return;const y=sy(p.z);const gg=el('g',{},g);
-    el('path',{d:`M${x},${y+3} l-5,9 l10,0 z`,fill:'#a3332b'},gg);if((X1-X0)<9000)txt(gg,x+2,y+16,p.n,{'font-size':10.5,fill:'#7a2620',transform:`rotate(55 ${x+2} ${y+16})`});
-    info(gg,()=>`<b>Skredpunkt ${esc(p.n)}</b><br>km ${km(p.s)}, veg ${r0(p.z)} moh.`,()=>settSnitt(p.s))});
+    el('path',{d:`M${x},${y+3} l-4,7 l8,0 z`,fill:'#a3332b'},gg);if((X1-X0)<9000)txt(gg,x+2,y+14,p.n,{'font-size':10.5,fill:'#7a2620',transform:`rotate(55 ${x+2} ${y+14})`});
+    info(gg,()=>`<b>Skredpunkt ${esc(p.n)}</b><br>km ${km(p.s)}, veg ${r0(p.z)} moh.`)});
+  /* seNorge og prognosepunkt */
+  if(PA.sen)V.forEach(({d,v})=>{[[d.gts_s,d.gts_moh,'løsneområde'],[d.gtsveg_s,d.gtsveg_moh,'veg']].forEach(([s,z,n])=>{if(s==null||z==null)return;
+    const r=el('rect',{x:sx(s)-4,y:sy(z)-4,width:8,height:8,fill:'#fff',stroke:'#1b4f8a','stroke-width':1.5},g);info(r,()=>`<b>seNorge-gridcelle ${esc(d.navn)} (${n})</b><br>${z} moh. (gridcellens høyde), km ${km(s)}`)})});
+  if(PA.prog&&st.type==='prog')V.forEach(({d,v})=>{const c=sx(d.prog_s);[[d.topp,v.T,'topp'],[d.bunn,v.Tb,'bunn']].forEach(([z,T,n])=>{if(T==null)return;const k=el('circle',{cx:c,cy:sy(z),r:4,fill:farge('T',T),stroke:'#8a4b00','stroke-width':1.5},g);
+    info(k,()=>`<b>Prognosepunkt ${esc(d.navn)} ${n}</b> ${z} moh.<br>T ${r1(T)} °C (MET Locationforecast, høydejustert)`)})});
   /* stasjoner */
-  if(PA.st)D.stasjoner.forEach(s=>{if(s.moh==null)return;const x=sx(s.s),y=sy(s.moh);if(x<M.l-5||x>W)return;const v=stVerdi(s,st);const lang=Math.abs(s.d)>1000;const gg=el('g',{},g);
+  if(PA.st)D.stasjoner.forEach(s=>{if(s.moh==null||s.moh<zmin||s.moh>zmax)return;const x=sx(s.s),y=sy(s.moh);if(x<M.l-5||x>W)return;const v=stVerdi(s,st);const lang=Math.abs(s.d)>1000;const gg=el('g',{},g);
     el('circle',{cx:x,cy:y,r:6,fill:lang?'#fff':'#0b5f8a',stroke:'#0b5f8a','stroke-width':2},gg);
     let lab='';if(v){if(par==='RR'||par==='RPS')lab=v.RR!=null?r1(v.RR)+' mm':'';else if(par==='FF')lab=v.FF!=null?r1(v.FF)+' m/s':'';else if(par==='SD')lab=v.HS!=null?r0(v.HS)+' cm':'';else lab=v.T!=null?r1(v.T)+' °C':''}
-    if(lab)txt(gg,x+8,y+4,lab,{'font-size':11,fill:v.gammel?'#7d8a91':'#0b5f8a','font-weight':600,stroke:'#fff','stroke-width':3,'paint-order':'stroke'});
-    info(gg,()=>stTekst(s),()=>settSnitt(s.s))});
+    if(lab)txt(gg,x+8,y+4,lab,{'font-size':11,fill:v.gammel?'#5d6b73':'#0b5f8a','font-weight':600,stroke:'#fff','stroke-width':3,'paint-order':'stroke'});
+    info(gg,()=>stTekst(s))});
   /* regObs */
   if(PA.ro){const tSel=st.type==='obs'?new Date(st.dato+'T06:00:00Z').getTime():new Date(st.t).getTime();
-    D.regobs.forEach(o=>{const t=new Date(o.t).getTime();if(t>tSel)return;o.zEst=o.moh??terrZ(o.s,o.d);const x=sx(o.s),y=sy(o.zEst);const ny=tSel-t<24*H;const gg=el('g',{opacity:ny?1:.55},g);
+    D.regobs.forEach(o=>{const t=new Date(o.t).getTime();if(t>tSel)return;o.zEst=o.moh??terrZ(o.s,o.d);if(o.zEst<zmin)return;const x=sx(o.s),y=sy(o.zEst);const ny=tSel-t<24*H;const gg=el('g',{opacity:ny?1:.55},g);
       el('path',{d:`M${x},${y-7} L${x+6},${y} L${x},${y+7} L${x-6},${y} Z`,fill:o.harSkred?'#d0342c':'#6a3fa0',stroke:'#fff','stroke-width':1.2},gg);
-      info(gg,()=>roTekst(o),()=>settSnitt(o.s))})}
-  /* snittmarkør og hover */
-  if(SNITT!=null){const x=sx(SNITT);el('line',{x1:x,x2:x,y1:M.t-18,y2:Hh-M.b,stroke:'#ed9300','stroke-width':2},svg)}
-  HOVER=el('line',{x1:0,x2:0,y1:M.t-18,y2:Hh-M.b,stroke:'#555','stroke-dasharray':'2 3',visibility:'hidden'},svg);
+      info(gg,()=>roTekst(o))})}
+  /* delområdenavn øverst, stolpe på aksen og kort under */
+  let forrigeLab=-1e9,lagNr=0;
+  vd.forEach((d,i)=>{const a=sx(d.s[0]-150),b=sx(d.s[1]+150),cx=(a+b)/2,v=vv(d);
+    if(b>=M.l&&a<=W){const cxn=Math.max(M.l+30,Math.min(W-M.r-30,cx));lagNr=cxn-forrigeLab<d.navn.length*7.5?(lagNr+1)%2:0;forrigeLab=cxn;
+      const t=txt(svg,cxn,M.t-8+lagNr*-14+14,d.navn,{'text-anchor':'middle','font-size':12.5,'font-weight':600,fill:'#1f2a30',stroke:'#fff','stroke-width':3,'paint-order':'stroke'});t.setAttribute('y',M.t-10-(lagNr?14:0));info(t,()=>delTekst(d))}
+    const bar=el('rect',{x:a,y:PB-2,width:Math.max(4,b-a),height:5,fill:'#33424a'},svg);info(bar,()=>delTekst(d));
+    const rad=kl.enrad?0:Math.floor(i/kl.cols),kol=kl.enrad?i:i%kl.cols,aw=W-M.l-M.r;
+    const kcx=kl.enrad?M.l+aw*(i+.5)/vd.length:M.l+kol*(kl.cw+CGAP)+kl.cw/2;
+    const kx=kcx-kl.cw/2,ky=PB+M.b+rad*(CH+CGAP);
+    el('path',{d:`M${Math.max(M.l,Math.min(W-M.r,cx))},${PB+5} L${kcx},${ky}`,stroke:'#9aa7ad','stroke-width':1,fill:'none'},gk);
+    const kg=el('g',{},svg);el('rect',{x:kx,y:ky,width:kl.cw,height:CH,rx:5,fill:'#fff',stroke:'#c4ccd0'},kg);
+    const mid=par==='T'?farge('T',v.T!=null&&v.Tb!=null?(v.T+v.Tb)/2:v.T):farge(par,parVal(v,par));
+    el('rect',{x:kx+8,y:ky+9,width:12,height:12,fill:mid,stroke:'#8a979e'},kg);
+    txt(kg,kx+26,ky+20,d.navn,{'font-size':13,'font-weight':700,fill:'#1f2a30'});
+    txt(kg,kx+kl.cw-8,ky+20,`${d.bunn}–${d.topp} moh.`,{'font-size':11,fill:'#5d6b73','text-anchor':'end'});
+    kortLinjer(v).forEach(([k,l,val],j)=>{const y=ky+40+j*15.5,hi=k===par;
+      if(hi)el('rect',{x:kx+3,y:y-12,width:kl.cw-6,height:15,fill:'#eef3f6'},kg);
+      txt(kg,kx+8,y,l,{'font-size':11.5,fill:'#5d6b73','font-weight':hi?700:400});txt(kg,kx+kl.cw-8,y,val,{'font-size':12,fill:'#1f2a30','font-weight':hi?700:600,'text-anchor':'end'})});
+    info(kg,()=>delTekst(d))});
+  HOVER=el('line',{x1:0,x2:0,y1:M.t-24,y2:PB,stroke:'#555','stroke-dasharray':'2 3',visibility:'hidden'},svg);
 }
 
 /* interaksjon profil */
 const sFraX=x=>X0+(x-M.l)/(W-M.l-M.r)*(X1-X0);
-function klemm(){const w=X1-X0;if(w<600){const c=(X0+X1)/2;X0=c-300;X1=c+300}if(X0<0){X1-=X0;X0=0}if(X1>LEN){X0-=X1-LEN;X1=LEN}X0=Math.max(0,X0)}
-function svgX(e){const r=svg.getBoundingClientRect();return(e.clientX-r.left)*(W/r.width)}
-svg.addEventListener('wheel',e=>{e.preventDefault();const s=sFraX(svgX(e)),f=e.deltaY>0?1.25:0.8;X0=s-(s-X0)*f;X1=s+(X1-s)*f;klemm();tegnProfil();tegnKart()},{passive:false});
+function klemm(){const w=X1-X0;if(w<600){const c=(X0+X1)/2;X0=c-300;X1=c+300}if(X0<0){X1-=X0;X0=0}if(X1>LEN){X0-=X1-LEN;X0=Math.max(0,X0);X1=LEN}}
+function svgPt(e){const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*(W/r.width),(e.clientY-r.top)*(Hh/r.height)]}
+svg.addEventListener('wheel',e=>{e.preventDefault();const s=sFraX(svgPt(e)[0]),f=e.deltaY>0?1.25:0.8;X0=s-(s-X0)*f;X1=s+(X1-s)*f;klemm();tegnProfil();tegnKart()},{passive:false});
 let drag=null;
-svg.addEventListener('pointerdown',e=>{drag={x:svgX(e),X0,X1,flytt:false,id:e.pointerId}});
-svg.addEventListener('pointermove',e=>{const x=svgX(e);
+svg.addEventListener('pointerdown',e=>{const[x,y]=svgPt(e);if(y>PB+M.b-10)return;drag={x,X0,X1,flytt:false,id:e.pointerId}});
+svg.addEventListener('pointermove',e=>{const[x,y]=svgPt(e);
   if(drag){const dx=x-drag.x;if(Math.abs(dx)>3&&!drag.flytt){drag.flytt=true;try{svg.setPointerCapture(drag.id)}catch(_){}}if(drag.flytt){const ds=dx/(W-M.l-M.r)*(drag.X1-drag.X0);X0=drag.X0-ds;X1=drag.X1-ds;klemm();tegnProfil();tegnKart()}return}
-  if(HOVER&&x>=M.l&&x<=W-M.r){HOVER.setAttribute('x1',x);HOVER.setAttribute('x2',x);HOVER.setAttribute('visibility','visible');const s=sFraX(x);markerKart(s);
-    if(!e._info){const d=D.delomr.find(d=>s>=d.s[0]-150&&s<=d.s[1]+150);const sk=D.skredpunkt.reduce((a,b)=>Math.abs(b.s-s)<Math.abs(a.s-s)?b:a);
-      visTip(e,`km ${km(s)} · veg ${r0(vegZ(s))} moh.${d?'<br>Delområde '+esc(d.navn):''}<br>Nærmeste skredpunkt: ${esc(sk.n)} (${r0(Math.abs(sk.s-s))} m)<br><span style="opacity:.8">Klikk for tverrsnitt</span>`)}}});
-svg.addEventListener('pointerup',e=>{const d=drag;drag=null;if(d&&!d.flytt&&!e.target.closest('[data-i]'))settSnitt(sFraX(svgX(e)))});
+  if(HOVER&&x>=M.l&&x<=W-M.r&&y<=PB){HOVER.setAttribute('x1',x);HOVER.setAttribute('x2',x);HOVER.setAttribute('visibility','visible');const s=sFraX(x);markerKart(s);
+    if(!e._info){const d=D.delomr.find(d=>s>=d.s[0]-150&&s<=d.s[1]+150);visTip(e,`km ${km(s)} · veg ${r0(vegZ(s))} moh.${d?'<br>Delområde '+esc(d.navn):''}`)}}
+  else if(HOVER){HOVER.setAttribute('visibility','hidden');markerKart(null)}});
+svg.addEventListener('pointerup',()=>{drag=null});
 svg.addEventListener('mouseleave',()=>{if(HOVER)HOVER.setAttribute('visibility','hidden');skjulTip();markerKart(null)});
 svg.addEventListener('dblclick',()=>{X0=0;X1=LEN;tegnProfil();tegnKart()});
 function zoomTil(a,b){X0=a;X1=b;klemm();tegnProfil();tegnKart()}
 (()=>{const z=$('zoomKnapper');const b=document.createElement('button');b.textContent='Hele strekningen';b.onclick=()=>zoomTil(0,LEN);z.appendChild(b);
-  D.delomr.forEach(d=>{const k=document.createElement('button');k.textContent=d.navn;k.onclick=()=>{zoomTil(d.s[0]-1200,d.s[1]+1200);settSnitt((d.s[0]+d.s[1])/2)};z.appendChild(k)})})();
-
-/* ---------- tverrsnitt ---------- */
-function settSnitt(s){SNITT=Math.max(0,Math.min(LEN,s));tegnProfil();tegnSnitt();tegnKart()}
-function retning(s){const i=Math.max(0,Math.min(D.vegxy.length-2,Math.round(s/(STEG*4))));const a=D.vegxy[Math.max(0,i-2)],b=D.vegxy[Math.min(D.vegxy.length-1,i+2)];return Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math.PI}
-const KOMP=b=>["N","NØ","Ø","SØ","S","SV","V","NV"][Math.round(((b%360)+360)%360/45)%8];
-function tegnSnitt(){const sv=$('snitt');sv.innerHTML='';if(SNITT==null){$('snittTittel').textContent='Tverrsnitt (klikk i profilet)';return}
-  const k=snitt(SNITT),s=k.s,W2=sv.clientWidth||600,H2=sv.clientHeight||330,m={l:46,r:12,t:24,b:40};sv.setAttribute('viewBox',`0 0 ${W2} ${H2}`);
-  const n=k.v.length,DM=n*KS,zr=vegZ(s);const zs=k.v.concat(k.h,[zr]).filter(v=>v!=null);
-  const st=ST(),V=D.delomr.map(d=>({d,v:verdi(d,st)}));const naer=D.delomr.find(d=>s>=d.s[0]-400&&s<=d.s[1]+400);
-  let zmin=Math.min(...zs),zmax=Math.max(...zs);const polys=[];D.delomr.forEach(d=>d.polys.forEach(p=>{if(s>=p.s[0]-300&&s<=p.s[1]+300){polys.push({p,d});zmax=Math.max(zmax,p.z[1])}}));
-  zmin=Math.floor((zmin-40)/50)*50;zmax=Math.ceil((zmax+60)/50)*50;
-  const X=d=>m.l+(DM-d)/(2*DM)*(W2-m.l-m.r),Y=z=>m.t+(zmax-z)/(zmax-zmin)*(H2-m.t-m.b);
-  const br=retning(s);$('snittTittel').textContent=`Tverrsnitt km ${km(s)} (snitt hvert 250 m)`;
-  for(let z=Math.ceil(zmin/100)*100;z<=zmax;z+=100){el('line',{x1:m.l,x2:W2-m.r,y1:Y(z),y2:Y(z),stroke:'#eceff1'},sv);txt(sv,m.l-5,Y(z)+4,z,{'text-anchor':'end','font-size':10.5,fill:'#5d6b73'})}
-  [-DM,-DM/2,0,DM/2,DM].forEach(d=>{txt(sv,X(d),H2-m.b+14,d===0?'veg':(Math.abs(d)/1000).toLocaleString('no-NO')+' km',{'text-anchor':'middle','font-size':10.5,fill:'#5d6b73'})});
-  txt(sv,m.l,H2-6,`◀ venstre (${KOMP(br-90)})`,{'font-size':11,fill:'#1f2a30'});txt(sv,W2-m.r,H2-6,`høyre (${KOMP(br+90)}) ▶`,{'font-size':11,fill:'#1f2a30','text-anchor':'end'});
-  txt(sv,m.l+4,m.t-8,`Sett i kjøreretningen (mot ${KOMP(br)})`,{'font-size':10.5,fill:'#5d6b73'});
-  const pts=[];for(let i=n-1;i>=0;i--)if(k.v[i]!=null)pts.push([ (i+1)*KS,k.v[i]]);pts.push([0,zr]);for(let i=0;i<n;i++)if(k.h[i]!=null)pts.push([-(i+1)*KS,k.h[i]]);
-  let dd=`M${X(pts[0][0])},${H2-m.b}`;pts.forEach(p=>dd+=` L${X(p[0])},${Y(p[1])}`);dd+=` L${X(pts[pts.length-1][0])},${H2-m.b} Z`;
-  el('path',{d:dd,fill:'#d7dcd6',stroke:'#7f8a80','stroke-width':1.2},sv);
-  if(PA.iso&&naer){const v=V.find(x=>x.d===naer).v;if(v.iso!=null&&v.iso>zmin){el('line',{x1:m.l,x2:W2-m.r,y1:Y(v.iso),y2:Y(v.iso),stroke:'#c0392b','stroke-width':1.6,'stroke-dasharray':'6 4'},sv);txt(sv,W2-m.r-2,Y(v.iso)-4,`0-isoterm ${v.iso} moh. (${naer.navn})`,{'text-anchor':'end','font-size':10.5,fill:'#c0392b'})}}
-  const par=$('param').value;
-  polys.forEach(({p,d})=>{const v=V.find(x=>x.d===d).v;const x=X(p.d);const r=el('rect',{x:x-10,y:Y(p.z[1]),width:20,height:Math.max(3,Y(p.z[0])-Y(p.z[1])),fill:farge(par,par==='T'?v.T:par==='SD'?v.SD:v[par]),stroke:'#a3332b','stroke-width':1.2,opacity:Math.abs(((p.s[0]+p.s[1])/2)-s)<200?1:.5},sv);
-    info(r,()=>`<b>Løsneområde ${esc(p.n)}</b> ${p.z[0]}–${p.z[1]} moh.<br>${r0(Math.abs(p.d))} m ${p.d>=0?'venstre':'høyre'}, ${r0(Math.abs((p.s[0]+p.s[1])/2-s))} m langs vegen fra snittet (projisert inn)`)});
-  const vg=el('g',{},sv);el('rect',{x:X(0)-5,y:Y(zr)-4,width:10,height:6,fill:'#1f2a30'},vg);info(vg,()=>`<b>Veg</b> km ${km(s)}, ${r0(zr)} moh. (DTM)`);
-  D.stasjoner.forEach(x=>{if(Math.abs(x.s-s)>1500||Math.abs(x.d)>DM||x.moh==null)return;const c=el('circle',{cx:X(x.d),cy:Y(x.moh),r:5,fill:'#0b5f8a',stroke:'#fff'},sv);info(c,()=>stTekst(x))});
-  D.regobs.forEach(o=>{if(Math.abs(o.s-s)>1500||Math.abs(o.d)>DM)return;const z=o.moh??terrZ(o.s,o.d),x=X(o.d),y=Y(z);const p=el('path',{d:`M${x},${y-6} L${x+5},${y} L${x},${y+6} L${x-5},${y} Z`,fill:o.harSkred?'#d0342c':'#6a3fa0'},sv);o.zEst=z;info(p,()=>roTekst(o))});
-  $('snittInfo').innerHTML=`Terreng fra DTM hvert 100 m ut til ${(DM/1000).toLocaleString('no-NO')} km. Løsneområder innenfor 300 m langs vegen er projisert inn i snittet (svakere farge = lenger unna). ${naer?'Delområde: '+esc(naer.navn)+'.':''} Høydeskala overdrevet.`}
+  D.delomr.forEach(d=>{const k=document.createElement('button');k.textContent=d.navn;k.onclick=()=>zoomTil(d.s[0]-1200,d.s[1]+1200);z.appendChild(k)})})();
 
 /* ---------- kart ---------- */
 const kart=$('kart');let KM=null,kartMark=null;
@@ -385,32 +375,30 @@ function tegnKart(){kart.innerHTML='';const W3=kart.clientWidth||500,H3=kart.cli
   const X=x=>ox+(x-x0)*sk,Y=y=>H3-oy-(y-y0)*sk;KM={X,Y};
   const vp=D.vegxy.map((p,i)=>(i?'L':'M')+X(p[0])+','+Y(p[1])).join(' ');el('path',{d:vp,fill:'none',stroke:'#1f2a30','stroke-width':2.2},kart);
   const ut=D.vegxy.filter((p,i)=>{const s=i*STEG*4;return s>=X0&&s<=X1});if(ut.length>1&&(X1-X0)<LEN-1)el('path',{d:ut.map((p,i)=>(i?'L':'M')+X(p[0])+','+Y(p[1])).join(' '),fill:'none',stroke:'#ed9300','stroke-width':6,'stroke-opacity':.55},kart);
-  D.delomr.forEach(d=>{d.lop.forEach(l=>el('path',{d:l.xy.map((p,i)=>(i?'L':'M')+X(p[0])+','+Y(p[1])).join(' '),fill:'none',stroke:'#a3332b','stroke-width':1,'stroke-dasharray':'2 2'},kart));
-    d.polys.forEach(p=>{const q=el('path',{d:p.xy.map((c,i)=>(i?'L':'M')+X(c[0])+','+Y(c[1])).join(' ')+'Z',fill:'#d0342c','fill-opacity':.5,stroke:'#a3332b'},kart);info(q,()=>`<b>Løsneområde ${esc(p.n)}</b> ${p.z[0]}–${p.z[1]} moh.`,()=>settSnitt((p.s[0]+p.s[1])/2))});
+  D.delomr.forEach(d=>{d.polys.forEach(p=>{const q=el('path',{d:p.xy.map((c,i)=>(i?'L':'M')+X(c[0])+','+Y(c[1])).join(' ')+'Z',fill:'#d0342c','fill-opacity':.5,stroke:'#a3332b'},kart);info(q,()=>delTekst(d))});
     const c=D.vegxy[Math.min(D.vegxy.length-1,Math.round(((d.s[0]+d.s[1])/2)/(STEG*4)))];txt(kart,X(c[0])+10,Y(c[1])+4,d.navn,{'font-size':11,fill:'#33424a','font-weight':600,stroke:'#fff','stroke-width':3,'paint-order':'stroke'})});
-  D.stasjoner.forEach(s=>{const c=el('circle',{cx:X(s.xy[0]),cy:Y(s.xy[1]),r:4.5,fill:Math.abs(s.d)>1000?'#fff':'#0b5f8a',stroke:'#0b5f8a','stroke-width':1.6},kart);info(c,()=>stTekst(s),()=>settSnitt(s.s))});
-  D.regobs.forEach(o=>{const x=X(o.xy[0]),y=Y(o.xy[1]);const p=el('path',{d:`M${x},${y-5} L${x+4},${y} L${x},${y+5} L${x-4},${y} Z`,fill:o.harSkred?'#d0342c':'#6a3fa0'},kart);o.zEst=o.moh??terrZ(o.s,o.d);info(p,()=>roTekst(o),()=>settSnitt(o.s))});
+  D.stasjoner.forEach(s=>{const c=el('circle',{cx:X(s.xy[0]),cy:Y(s.xy[1]),r:4.5,fill:Math.abs(s.d)>1000?'#fff':'#0b5f8a',stroke:'#0b5f8a','stroke-width':1.6},kart);info(c,()=>stTekst(s))});
+  D.regobs.forEach(o=>{const x=X(o.xy[0]),y=Y(o.xy[1]);const p=el('path',{d:`M${x},${y-5} L${x+4},${y} L${x},${y+5} L${x-4},${y} Z`,fill:o.harSkred?'#d0342c':'#6a3fa0'},kart);o.zEst=o.moh??terrZ(o.s,o.d);info(p,()=>roTekst(o))});
   if(D.ende[0])txt(kart,X(D.vegxy[0][0])+8,Y(D.vegxy[0][1])+12,D.ende[0],{'font-size':11,fill:'#5d6b73'});
   if(D.ende[1])txt(kart,X(D.vegxy[D.vegxy.length-1][0])+8,Y(D.vegxy[D.vegxy.length-1][1]),D.ende[1],{'font-size':11,fill:'#5d6b73'});
   const nb=el('g',{transform:`translate(${W3-20},22)`},kart);el('path',{d:'M0,-12 L5,4 L0,0 L-5,4 Z',fill:'#1f2a30'},nb);txt(nb,0,16,'N',{'text-anchor':'middle','font-size':11});
   const L=5000*sk;el('line',{x1:10,x2:10+L,y1:H3-12,y2:H3-12,stroke:'#1f2a30','stroke-width':2},kart);txt(kart,10+L/2,H3-17,'5 km',{'text-anchor':'middle','font-size':10.5});
-  if(SNITT!=null){const p=D.vegxy[Math.min(D.vegxy.length-1,Math.round(SNITT/(STEG*4)))];el('circle',{cx:X(p[0]),cy:Y(p[1]),r:7,fill:'none',stroke:'#ed9300','stroke-width':2.5},kart)}
   kartMark=el('circle',{r:5,fill:'#555',visibility:'hidden'},kart);
   kart.onclick=e=>{const r=kart.getBoundingClientRect(),x=(e.clientX-r.left)*(W3/r.width),y=(e.clientY-r.top)*(H3/r.height);let b=0,bd=1e18;D.vegxy.forEach((p,i)=>{const d=(X(p[0])-x)**2+(Y(p[1])-y)**2;if(d<bd){bd=d;b=i}});
-    const s=b*STEG*4;if((X1-X0)<LEN-1){const w=X1-X0;X0=s-w/2;X1=s+w/2;klemm()}settSnitt(s)}}
+    const s=b*STEG*4;if((X1-X0)<LEN-1){const w=X1-X0;X0=s-w/2;X1=s+w/2;klemm();tegnProfil();tegnKart()}}}
 function markerKart(s){if(!kartMark||!KM)return;if(s==null){kartMark.setAttribute('visibility','hidden');return}const p=D.vegxy[Math.min(D.vegxy.length-1,Math.round(s/(STEG*4)))];kartMark.setAttribute('cx',KM.X(p[0]));kartMark.setAttribute('cy',KM.Y(p[1]));kartMark.setAttribute('visibility','visible')}
 
 /* ---------- tid ---------- */
 const sl=$('tid');sl.max=STEGLISTE.length-1;
 function tidTekst(){const st=ST();if(st.type==='obs')return`<span class="kildeObs">Observert døgn til ${fmtD(st.dato)} kl. 07</span> <span class="lite">(seNorge og stasjoner, døgn 06–06 UTC)</span>`;
   const t=new Date(st.t);return`<span class="kildeProg">Prognose ${fmtT(t)}${st.lang?' (6-t-oppløsning)':''}</span> <span class="lite">(${(t-NAA)>=0?'+':'−'}${Math.abs(Math.round((t-NAA)/H))} t fra datauttak)</span>`}
-function settTid(i){IX=Math.max(0,Math.min(STEGLISTE.length-1,i));sl.value=IX;$('tidTxt').innerHTML=tidTekst();tegnProfil();tegnSnitt()}
+function settTid(i){IX=Math.max(0,Math.min(STEGLISTE.length-1,i));sl.value=IX;$('tidTxt').innerHTML=tidTekst();tegnProfil()}
 sl.oninput=()=>settTid(+sl.value);$('forrige').onclick=()=>settTid(IX-1);$('neste').onclick=()=>settTid(IX+1);$('naa').onclick=()=>settTid(forsteProg);
 let spill=null;$('spill').onclick=()=>{if(spill){clearInterval(spill);spill=null;$('spill').textContent='▶︎ Spill';$('spill').classList.remove('on');return}
   $('spill').textContent='■ Stopp';$('spill').classList.add('on');spill=setInterval(()=>{if(IX>=STEGLISTE.length-1)settTid(0);else settTid(IX+1)},700)};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'&&e.target.type!=='range')return;if(e.key==='ArrowLeft'){settTid(IX-1);e.preventDefault()}if(e.key==='ArrowRight'){settTid(IX+1);e.preventDefault()}});
-$('param').onchange=()=>{tegnSkala();tegnProfil();tegnSnitt()};$('korr').onchange=()=>tegnProfil();
-function tegnAlt(){tegnProfil();tegnSnitt();tegnKart()}
+$('param').onchange=()=>{tegnSkala();tegnProfil()};$('korr').onchange=()=>tegnProfil();
+function tegnAlt(){tegnProfil();tegnKart()}
 addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(tegnAlt,120)});
 
 /* ---------- start ---------- */

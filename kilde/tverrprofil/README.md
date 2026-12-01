@@ -5,9 +5,9 @@ Frittstående side (`site/tverrprofil.html`) som viser én strekning som lengdep
 Prototype for Rv13 Vikafjellet. Data er et uttak fra Værpakke 24.11.2026 (siste versjon av `site/vaerpakke.html` i repoet) og regObs for samme vindu.
 
 ## Innhold
-- **Lengdeprofil:** veghøyde (DTM 1 m), terrengsilhuett (høyeste terreng innen 0,5/1/2 km), delområder, løsneområder i riktig høyde (farget etter valgt parameter), skredløp til veg (skjematisk), skredpunkt, prognosepunkt topp/bunn, 0-isoterm, seNorge-gridceller, stasjoner, regObs, vindpil, Varsom skredproblem (bare høyde, ikke faregrad).
+- **Lengdeprofil:** veghøyde (DTM 1 m), terrengsilhuett, fjellet farget per delområde (valgbar parameter, temperatur som gradient topp–bunn), 0-isoterm, stasjoner, regObs, valgfritt skredpunkt, seNorge-gridceller og Varsom skredproblem (bare høyde, ikke faregrad). Høydeaksen starter ved 0 moh. bare når 0-isotermen ligger lavere enn vegen. Delområdedata (T, nedbør, vind, snødybde, 0-isoterm, regn på snø) står som kort under profilet.
 - **Tidsglidebryter:** observerte døgn (seNorge og stasjoner, 06–06 UTC) og prognosetimer (MET Locationforecast), 6-t-oppløsning til slutt.
-- **Tverrsnitt:** klikk i profilet eller kartet gir terrengsnitt vinkelrett på vegen (±2 km) med løsneområder, stasjoner og regObs i nærheten.
+
 - **Kart:** skjematisk planvisning koblet til profilet.
 - Tabell nederst på sida skiller målt, modellert og tolket.
 
