@@ -29,7 +29,10 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 #profil{display:block;width:100%;cursor:crosshair;user-select:none;touch-action:none}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 @media (max-width:1000px){.grid{grid-template-columns:1fr}}
-#kart{display:block;width:100%;height:330px}
+#kart{display:block;width:100%;height:560px}
+.topp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;align-items:start;margin-bottom:10px}
+.topp .card{margin-bottom:0}
+@media (max-width:1100px){.topp{grid-template-columns:1fr}#kart{height:380px}}
 #tip{position:fixed;pointer-events:none;background:rgba(31,42,48,.94);color:#fff;padding:6px 9px;border-radius:4px;font-size:12.5px;line-height:1.4;max-width:340px;display:none;z-index:9}
 #tip b{color:#ffd27a}
 .tegn{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px}
@@ -78,6 +81,7 @@ a{color:#0b5f8a}
   <div class="rad" style="margin-top:6px" id="lag"></div>
 </div>
 
+<div class="topp">
 <div class="card" id="profilBoks">
   <div class="rad" style="justify-content:space-between;margin-bottom:4px">
     <div class="rad" id="zoomKnapper"></div>
@@ -86,11 +90,10 @@ a{color:#0b5f8a}
   <svg id="profil"></svg>
   <div class="lite" style="margin-top:4px">Vindpiler over delområdene: retning vinden blåser mot (nord opp som på kart), lengde og farge etter styrke (grå &lt; 5, grønn 5–8, oransje 8–15, rød ≥ 15 m/s). Prognose: topp av løsneområdet. Observert døgn: bare styrke (ved veg).</div>
 </div>
-
-<div class="grid">
-  <div class="card"><h2>Kart</h2><svg id="kart"></svg><div class="lite">Skjematisk kart (UTM 33N, nord opp). Oransje = utsnittet i profilet. Klikk flytter profilet.</div></div>
-  <div class="card"><h2>Valgt</h2><div id="detalj" class="lite">Hold musa over eller klikk på fjell, stasjon, regObs-punkt eller isoterm i profilet.</div></div>
+<div class="card kartboks"><h2>Kart</h2><svg id="kart"></svg><div class="lite">Skjematisk kart (UTM 33N, nord opp). Oransje = utsnittet i profilet. Klikk flytter profilet.</div></div>
 </div>
+
+<div class="card"><h2>Valgt</h2><div id="detalj" class="lite">Hold musa over eller klikk på fjell, stasjon, regObs-punkt eller isoterm i profilet.</div></div>
 
 <div class="card">
   <h2>Hva er målt, modellert og tolket</h2>
