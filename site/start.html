@@ -84,7 +84,7 @@ h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}
 </head>
 <body>
 <main>
-  <div class="topp"><img src="logo.png" alt="Skredvarsling for veg – Statens vegvesen" style="width:88px;height:88px;align-self:center"><h1>Morgenbrief <span id="briefDato" style="font-size:15px;font-weight:400"></span></h1><span class="klokke" id="klokke"></span><span class="note" id="dato"></span></div>
+  <div class="topp"><img src="logo.png" alt="Skredvarsling for veg – Statens vegvesen" style="width:88px;height:88px;align-self:center"><h1>Morgenbrief <span id="briefDato" style="font-size:15px;font-weight:400"></span></h1><label class="note" style="align-self:center">Arkiv <select id="briefArkiv" title="Morgenbriefen fryses kl. 07 og arkiveres per dato"><option value="">Dagens</option></select></label><span class="klokke" id="klokke"></span><span class="note" id="dato"></span></div>
   <section id="brief">
     <div class="chips" id="briefChips"></div>
     <div class="auto" id="briefNote"></div>
@@ -112,7 +112,7 @@ const L={
 };
 const KODER=[['E134 Haukelifjell','C14097-DB04'],['Rv15 Strynefjellet','C13671-DB04'],['Rv13 Vikafjellet','C16477-DB04'],['Rv85 Gullesfjord',''],['E69 Nordkapp',''],['Rv94 Hammerfest','']];
 const TID=[ // [klokkeslett hverdag, helg, tekst, lenkenøkkel, dager (0=søn..6=lør) eller null]
-  ['07:30','07:30','Les morgenbriefen nedenfor (lages automatisk kl. 07:15, ferdig ca. 07:25)','morgenbrief',null],
+  ['07:30','07:30','Les morgenbriefen nedenfor (lages automatisk kl. 07:00, ferdig ca. 07:05)','morgenbrief',null],
   ['08:40','08:40','Morgenmøte med snøskredvarslinga og skredvakt N/S',null,null],
   ['09:00','09:45','Met-brief','metbrief',null],
   ['09:00',null,'Snødekke statusmøte (Varsom-observatører og skredvarsler)',null,[4]],
@@ -143,7 +143,7 @@ function tegnTid(){const o=oslo(),helg=o.wd===0||o.wd===6,naa=o.h*60+o.m;klokke.
 tegnTid();setInterval(tegnTid,30e3);
 </script>
 <script>
-/* Morgenbrief: data hentes fra morgenbrief.html (bygges automatisk kl. 07:15) og vises her. */
+/* Morgenbrief: data hentes fra morgenbrief.html (bygges kl. 07:00 og fryses) eller fra arkivet morgenbrief/<dato>.html. */
 (function(){
 const f=(v,e='')=>v==null||v===''?'<span class="gr">–</span>':`${String(v).replace('.',',')}${e}`;
 const tid=s=>s?new Date(s).toLocaleString('nb-NO',{timeZone:'Europe/Oslo',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–';
@@ -180,7 +180,7 @@ function rad(id){
 function tegn(){
   const T=B.tekst||{},M=B.merk;
   briefDato.textContent=dag(B.i_dag);
-  const alder=(Date.now()-new Date(B.laget))/36e5;
+  const alder=VIS?0:(Date.now()-new Date(B.laget))/36e5;
   briefChips.innerHTML=[`<span class="chip ${alder>20?'adv':'ok'}">Laget ${tid(B.laget)}</span>`,`<span class="chip">Obs til ${tid(B.obs_siste)}</span>`,
     `<span class="chip">MEPS ${esc(B.meps||'–')}</span>`,`<span class="chip ${B.feil.length?'adv':'ok'}">${B.feil.length?B.feil.length+' feil ved henting':'Alle kilder hentet'}</span>`,
     B.varsom_utstedt?'':`<span class="chip">Varsom: ingen regionale varsler utstedt</span>`].join('');
@@ -203,15 +203,19 @@ function tegn(){
           <div style="columns:2;font-size:12.5px;margin-top:4px">${reg.map(r=>`<div title="${esc(r.i_dag?.tekst||'')}">${fgB(r.i_dag?.fg)} ${fgB(r.i_morgen?.fg)}${+r.i_dag?.fg&&+r.i_morgen?.fg?pilN(r.i_morgen.fg,r.i_dag.fg):''} ${esc(r.navn)}</div>`).join('')}</div></div>
         <div><b style="font-size:13px"><span class="tag p">VARSEL</span>MET farevarsler</b><div style="margin-top:4px">${fv}</div></div>
       </div></div>`}).join('');
-  briefFot.innerHTML=`Briefen lages automatisk kl. 07:15 (ferdig ca. 07:25). Detaljer per delområde, grafer og kart: fanen Værpakke.`+
+  briefFot.innerHTML=`Briefen lages automatisk kl. 07:00 (ferdig ca. 07:05) og endres ikke av senere oppdateringer samme dag. Eldre utgaver: velg dato under Arkiv. Oppdaterte data gjennom dagen: fanen Værpakke.`+
     (B.feil.length?`<br><b>Feil ved henting:</b> ${B.feil.map(esc).join(' · ')}`:'');
 }
+let VIS='';
 async function hent(){
-  try{const r=await fetch('morgenbrief.html',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+  try{const r=await fetch(VIS?`morgenbrief/${VIS}.html`:'morgenbrief.html',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
     const m=(await r.text()).match(/^const BRIEF=(\{.*\});\s*$/m);if(!m)throw new Error('fant ikke data i morgenbrief.html');
     B=JSON.parse(m[1]);tegn()}
   catch(e){if(!B)briefLd.innerHTML=`<div class="card"><span style="color:#b0302a">Kunne ikke laste morgenbriefen: ${esc(e.message)}</span></div>`}}
-hent();setInterval(hent,30*60e3);
+async function arkiv(){try{const r=await fetch('morgenbrief/arkiv.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();
+  briefArkiv.innerHTML='<option value="">Dagens</option>'+a.map(d=>`<option value="${esc(d)}"${d===VIS?' selected':''}>${esc(dag(d))}</option>`).join('')}catch(e){}}
+briefArkiv.onchange=()=>{VIS=briefArkiv.value;B=null;briefLd.innerHTML='<div class="card note">Henter morgenbriefen …</div>';hent()};
+hent();arkiv();setInterval(()=>{if(!VIS)hent();arkiv()},30*60e3);
 SKRED.on(id=>{PID=id||'';document.querySelectorAll('#brief tr[data-id]').forEach(e=>e.classList.toggle('laast',e.dataset.id===PID))});
 })();
 </script>

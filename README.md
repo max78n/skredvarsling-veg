@@ -15,11 +15,12 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 | `.github/workflows/oppdater.yml` | Kjøreplan |
 
 ## Kjøreplan
-- Værpakke: hver time kl. xx:23, 05:23–21:23 norsk vintertid (sommertid: én time senere).
-- Morgenbrief: første vellykkede forsøk etter kl. 07:00 (forsøk hvert 20. min til ca. 08:00). Briefen viser tall og merknader, men ikke skrevet tekst.
-- Utsendte skredvarsel: hentes fra Gmail ved hver kjøring, og i tillegg kl. xx:08, xx:38 og xx:53 i 10–13 UTC (11–14 vintertid). Sida publiseres bare når det har kommet nye varsel.
-- GitHub kan forsinke eller hoppe over planlagte kjøringer; derfor kjøres de ofte.
-- Manuell kjøring: **Actions → Oppdater data → Run workflow**. Den lager også en ny morgenbrief.
+- Hovedstyring: cron-job.org starter **Oppdater data** (workflow_dispatch) kl. 07:00, 10:00, 13:00 og 16:20 norsk tid (16:20 = etter regionale Varsom-varsel). Ingen kjøring om kvelden og natta.
+- Samme plan står i `kilde/vaerpakke/config.json` (`kjoreplan`). Endres planen i cron-job.org, endre også `tider` der. Sidehodet i Værpakke viser «neste oppdatering» fra denne lista, og varsler bare når en planlagt oppdatering mangler (gult for én, rødt for to eller flere), ikke om kvelden og natta.
+- Morgenbrief: lages én gang per dag, ved første kjøring kl. 07–09 (eller første kjøring med modus `brief`). Den **fryses**: senere kjøringer samme dag oppdaterer bare Værpakke. Hver utgave arkiveres i `site/morgenbrief/<dato>.html` og kan velges under Arkiv i Morgenbrief-fanen.
+- Utsendte skredvarsel: hentes fra Gmail ved hver kjøring, og i tillegg kl. xx:08, xx:38 og xx:53 i 10–14 UTC. Sida publiseres bare når det har kommet nye varsel.
+- GitHub-planlagte kjøringer (cron i `oppdater.yml`) er reserve. GitHub forsinker eller hopper over dem ofte.
+- Manuell kjøring: **Actions → Oppdater data → Run workflow**. Standard er `vaerpakke`. `brief` lager briefen bare hvis dagens mangler; `brief_ny` lager en ny brief selv om den finnes (arkivutgaven for dagen beholdes).
 
 ## Oppsett (én gang)
 1. Lag et offentlig repo, for eksempel `skredvarsling-veg`, og last opp innholdet i denne mappa.

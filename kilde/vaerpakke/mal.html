@@ -786,7 +786,7 @@ details.fold[open]>summary::before{transform:rotate(90deg)}details.fold>summary:
 <header>
   <h1>Værpakke veg – stedsspesifikk skredvarsling</h1>
   <span id="hdrStatus"></span>
-  <button class="b" id="btnRefresh" title="Henter fersk MET-prognose direkte (virker bare når fila åpnes lokalt)">Oppdater prognose</button>
+  <button class="b" id="btnRefresh" style="display:none" title="Henter fersk MET-prognose direkte (bare når fila åpnes lokalt)">Oppdater prognose</button>
 </header>
 <div id="status"><details id="statusBox"><summary id="statusSum"></summary><div id="statusBody"></div></details></div>
 <div id="datobar"><button class="b" id="dPrev" title="Forrige døgn">◀ Forrige døgn</button><span class="note" id="dFra"></span><input type="range" id="dSlider" min="0" step="1" aria-label="Velg døgn"><span class="note" id="dTil"></span><button class="b" id="dNext" title="Neste døgn">Neste døgn ▶</button><button class="b" id="dIdag">Siste observerte døgn</button><span id="dLbl"></span></div>
@@ -897,7 +897,7 @@ details.fold[open]>summary::before{transform:rotate(90deg)}details.fold>summary:
 
 <section id="kamera">
   <div class="ctrl"><label>Strekning <select id="kamRoad"></select></label>
-        <span class="note">Offentlige kamerabilder hentes ved hver oppdatering av sida (hver 3. time). «Ferskt» åpner siste bilde direkte. Fargen viser bildets alder.</span></div>
+        <span class="note">Offentlige kamerabilder hentes ved hver oppdatering av sida (<span class="kjorTxt"></span>). «Ferskt» åpner siste bilde direkte. Fargen viser bildets alder.</span></div>
   <div id="kamInt" style="margin:8px 0"></div>
   <div id="kamBody" class="kamgrid"></div>
   <p class="note">Kilde: svvcam.synology.me og Statens vegvesens webkameraer.</p>
@@ -909,12 +909,12 @@ details.fold[open]>summary::before{transform:rotate(90deg)}details.fold>summary:
       <tr><th class="l">Data</th><th class="l">Kilde</th><th class="l">Punkt</th><th class="l">Oppdatering hos kilden</th></tr>
       <tr><td class="l">Stasjonsobservasjoner</td><td class="l">MET Frost</td><td class="l">Værstasjoner (SVV, MET, NVE, Avinor) funnet via NVDB (objekttype 153) og Frost</td><td class="l">Timesverdier, fortløpende</td></tr>
       <tr><td class="l">Døgnverdier vær/snø</td><td class="l">NVE seNorge (GTS)</td><td class="l">Løsneområde (tyngdepunkt) og vegpunkt (nedre ende av skredløp)</td><td class="l">Én gang per døgn (døgn 06–06 UTC)</td></tr>
-      <tr><td class="l">Prognose</td><td class="l">MET Locationforecast 2.0 (MEPS)</td><td class="l">Topp/bunn av løsneområdene; vegpunkt for terskler</td><td class="l">Om lag hver time (MEPS-kjøring hver 3. time)</td></tr>
+      <tr><td class="l">Prognose</td><td class="l">MET Locationforecast 2.0 (MEPS)</td><td class="l">Topp/bunn av løsneområdene; vegpunkt for terskler</td><td class="l">Om lag hver time hos MET; hentes ved hver oppdatering av sida</td></tr>
       <tr><td class="l">Skredproblem</td><td class="l">Varsom snøskredvarsel</td><td class="l">Varslingsregion for strekningen</td><td class="l">Daglig, i sesong; oppdateres ved behov</td></tr>
       <tr><td class="l">Prognosekart</td><td class="l">MET Norway, MEPS deterministisk 2,5 km via thredds.met.no (CC BY 4.0)</td><td class="l">Nedbør 3 t og døgn, snøfall døgn, middelvind med piler, vindkast, våttemperatur 0 °C-høyde. Sør- og Nord-Norge.</td><td class="l">MEPS kjøres hver time; siste komplette kjøring hentes ved hver oppdatering</td></tr>
       <tr class="ta"><td class="l">Terskler</td><td class="l">Prosjektet «Skredvarslingsplaner» (15.11.2026)</td><td class="l">seNorge-celler ved vegen</td><td class="l">Statisk</td></tr>
     </table>
-    <p class="note">Sida bygges på forhånd (bygg.py) etter kjøreplanen øverst. «Oppdater prognose» henter fersk MET-prognose bare når fila åpnes lokalt; på den publiserte sida blokkeres eksterne kall.</p>
+    <p class="note">Sida bygges på forhånd (bygg.py) etter kjøreplanen: <span class="kjorTxt"></span>. Ingen kjøring om kvelden og natta. Knappen «Oppdater prognose» vises bare når fila åpnes lokalt; på den publiserte sida blokkeres eksterne kall.</p>
     <h3>Merknader</h3><div id="mangler"></div>
   </div>
 </section>
@@ -1027,11 +1027,20 @@ let liveInfo='';
 
 /* ---------- statuspanel ---------- */
 function osloParts(d){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);const o={};p.forEach(x=>o[x.type]=x.value);return o}
-function nesteKjoring(){const o=osloParts(new Date()),nowMin=+o.hour*60+ +o.minute;const t=CONFIG.kjoreplan.tider.map(s=>{const[h,m]=s.split(':').map(Number);return h*60+m});
-  const nx=t.find(x=>x>nowMin+2);const mm=nx??t[0];return `${nx==null?'i morgen ':'i dag '}kl. ${String(Math.floor(mm/60)).padStart(2,'0')}:${String(mm%60).padStart(2,'0')}`}
+const KJ=(CONFIG.kjoreplan?.tider||[]).map(x=>{const[h,m]=x.split(':').map(Number);return h*60+m}).sort((a,b)=>a-b);
+const hhmm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+const kjorTekst=()=>{const t=KJ.map(hhmm);return t.length?'kl. '+(t.length>1?t.slice(0,-1).join(', ')+' og '+t[t.length-1]:t[0]):'ukjent kjøreplan'};
+/* Oslo-tid som minutter fra epoke-døgn (sommertid håndteres via Intl) */
+function osloMin(d){const o=osloParts(d);return Math.round(Date.UTC(+o.year,+o.month-1,+o.day)/864e5)*1440+ +o.hour*60+ +o.minute}
+function nesteKjoring(){if(!KJ.length)return 'ukjent';const n=osloMin(new Date()),dag=Math.floor(n/1440),nowMin=n-dag*1440;
+  const nx=KJ.find(x=>x>nowMin+2);const mm=nx??KJ[0];return `${nx==null?'i morgen ':'i dag '}kl. ${hhmm(mm)}`}
+/* Planlagte kjøringer de siste 3 døgnene som burde vært ferdige (start + slingring) uten at dataene er nyere */
+function manglendeKjoringer(){const slg=CONFIG.kjoreplan?.slingring_min??60,n=osloMin(new Date()),c=osloMin(new Date(BAKED.created)),dag=Math.floor(n/1440),ut=[];
+  for(let d=dag-2;d<=dag;d++)for(const m of KJ){const t=d*1440+m;if(t+slg<=n&&c<t-5)ut.push(t)}
+  return ut.map(t=>({kl:hhmm(t%1440),idag:Math.floor(t/1440)===dag}))}
 function renderStatus(){
   if(!BAKED){statusSum.innerHTML='<span class="badge b-err">Ingen innebygde data</span>';return}
-  const S=BAKED.status,alder=(Date.now()-new Date(BAKED.created))/H,gammel=alder>3.5;
+  const S=BAKED.status,mk=manglendeKjoringer(),gammel=mk.length>=2,sist=mk[mk.length-1];
   const b=(ok,tot)=>ok===tot?'b-ok':ok>0?'b-warn':'b-err';
   const rows=[
    ['Stasjonsobservasjoner (Frost, Skred AS)',b(S.frost.ok-S.frost.tomme.length,S.frost.tot),`${S.frost.ok-S.frost.tomme.length}/${S.frost.tot} stasjoner`,S.frost.siste?`siste måling ${fmtT(new Date(S.frost.siste))}`:'–'],
@@ -1044,8 +1053,9 @@ function renderStatus(){
   DATA.forEach(r=>r.st.forEach(s=>{if(!s.obs.some(x=>x.T!=null||x.FF!=null||x.RR!=null))mangler.push(`${r.navn}: ${s.navn} – ${s.utenData?'ikke åpent API':(s.kilde==='skredas'?'ingen data fra Skred AS':s.kilde==='wyssen'?'ingen data fra Wyssen':'ingen data fra Frost')}`)}));
   (BAKED.feil||[]).forEach(f=>mangler.push('Feil: '+f));
   const allOk=rows.every(x=>x[1]==='b-ok');
-  hdrStatus.innerHTML=`<span class="badge ${gammel?'b-err':allOk?'b-ok':'b-warn'}">${gammel?'Data er eldre enn 3,5 t':allOk?'Alle kilder OK':'Noen data mangler'}</span> <span style="font-size:12px">Hentet ${fmtT(new Date(BAKED.created))} · neste oppdatering ${nesteKjoring()}</span>`;
-  statusSum.innerHTML=`<b>Datastatus</b> – hentet ${fmtT(new Date(BAKED.created))} (${S.sekunder} s), neste oppdatering ${nesteKjoring()}. Kjøreplan: ${CONFIG.kjoreplan.tider.join(', ')}. Datovelger: ${ARK.fra?fmtD(ARK.fra):''} – ${fmtD(DAGER[DAGER.length-1])}. ${liveInfo?'· '+esc(liveInfo):''} <span class="note">(klikk for detaljer)</span>`;
+  const mkTxt=mk.length?(gammel?`${mk.length} planlagte oppdateringer mangler`:`Oppdateringen ${sist.idag?'':'i går '}kl. ${sist.kl} mangler`):'';
+  hdrStatus.innerHTML=`<span class="badge ${gammel?'b-err':mk.length||!allOk?'b-warn':'b-ok'}" title="${mk.length?'Data er ikke oppdatert etter siste planlagte kjøring (kjøreplan '+kjorTekst()+')':''}">${mkTxt||(allOk?'Alle kilder OK':'Noen data mangler')}</span> <span style="font-size:12px">Hentet ${fmtT(new Date(BAKED.created))} · neste oppdatering ${nesteKjoring()}</span>`;
+  statusSum.innerHTML=`<b>Datastatus</b> – hentet ${fmtT(new Date(BAKED.created))} (${S.sekunder} s), neste oppdatering ${nesteKjoring()}. Kjøreplan: ${kjorTekst()} (ingen kveld/natt). Datovelger: ${ARK.fra?fmtD(ARK.fra):''} – ${fmtD(DAGER[DAGER.length-1])}. ${liveInfo?'· '+esc(liveInfo):''} <span class="note">(klikk for detaljer)</span>`;
   statusBody.innerHTML=`<table style="max-width:1100px"><tr><th class="l">Kilde</th><th class="l">Status</th><th class="l">Omfang</th><th class="l">Gjelder</th></tr>`+
    rows.map(x=>`<tr><td class="l">${x[0]}</td><td class="l"><span class="badge ${x[1]}">${x[1]==='b-ok'?'OK':x[1]==='b-warn'?'Delvis':'Feilet'}</span></td><td class="l">${x[2]}</td><td class="l">${x[3]}</td></tr>`).join('')+`</table>`+
    (mangler.length?`<p class="note" style="margin:6px 0 2px"><b>Mangler (${mangler.length}):</b></p><ul class="note" style="margin:0;columns:2">${mangler.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'');
@@ -1430,7 +1440,8 @@ kZoom.onchange=()=>{const d=DATA.find(x=>x.id===kZoom.value);if(!d){kmap.setView
 /* ---------- oppstart ---------- */
 mangler.innerHTML='<ul class="note">'+(CONFIG.mangler||[]).map(m=>`<li>${esc(m)}</li>`).join('')+'</ul>';
 function renderAll(){renderCards();renderMap();const a=document.querySelector('section.active')?.id;({prog:renderProg,obs:renderObs,terskel:renderTer,skygge:renderSkygge})[a]?.()}
-btnRefresh.onclick=liveProg;
+btnRefresh.onclick=liveProg;if(location.protocol==='file:')btnRefresh.style.display='';
+document.querySelectorAll('.kjorTxt').forEach(e=>e.textContent=kjorTekst());
 function setSel(i){i=Math.max(0,Math.min(DAGER.length-1,i));SEL=DAGER[i];dSlider.value=i;dPrev.disabled=i===0;dNext.disabled=i===DAGER.length-1;
   dLbl.innerHTML=`<b>${fmtD(SEL)}</b> <span class="note">døgn ${fmtD(addD(SEL,-1))} 06 – ${fmtD(SEL)} 06 UTC · ${SEL===D0?'siste observerte døgn':SEL>D0?'<b>prognose</b>':'observert'}</span>`;
   renderAll();renderRank()}
