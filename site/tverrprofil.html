@@ -5,49 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lengdeprofil veg – prototype</title>
 <style>
-:root{--ink:#1f2a30;--muted:#5d6b73;--line:#d9dee1;--bg:#f4f5f6;--svv:#444f55;--acc:#ed9300;--card:#fff;--terr:#e3e6e2;--terr2:#c9cfc8;--road:#1f2a30;--band:#eef3f6;--polyS:#a3332b;--iso:#c0392b;--st:#0b5f8a;--ro:#6a3fa0;--var:#8a6d00}
+:root{--ink:#1f2a30;--muted:#66747c;--line:#e3e8eb;--bg:#eceff1;--svv:#444f55;--acc:#ed9300;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
-header{background:var(--svv);color:#fff;padding:10px 16px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-header h1{font-size:18px;margin:0;font-weight:600}
-header .sub{font-size:12.5px;opacity:.85}
-.proto{background:#fff1b8;color:#5a4500;border:1px solid #e6c200;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600}
-main{padding:10px 16px 30px;max-width:1500px;margin:0 auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:10px}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+header{background:var(--svv);color:#fff;padding:14px 20px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;font-weight:600;letter-spacing:.2px}
+header .sub{font-size:12.5px;opacity:.8}
+.proto{background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:1px 9px;font-size:11px;font-weight:600;letter-spacing:.8px}
+main{padding:14px 16px 30px;max-width:1560px;margin:0 auto}
+.card{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(31,42,48,.07),0 2px 10px rgba(31,42,48,.04)}
 .rad{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.rad label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.rad label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
 .tid{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tid input[type=range]{flex:1;min-width:220px}
-#tidTxt{font-weight:600;min-width:270px}
+.tid input[type=range]{flex:1;min-width:220px;accent-color:#444f55}
+#tidTxt{font-size:18px;font-weight:600;margin:8px 0 10px}
+#tidTxt .lite{font-weight:400}
 .kildeObs{color:#0b5f8a}.kildeProg{color:#8a4b00}
-button,select{font:inherit;padding:3px 9px;border:1px solid #b8c0c4;border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
-button:hover{background:#eef1f2}
+button,select{font:inherit;padding:5px 11px;border:1px solid #c3cbd0;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#f1f4f5}
 button.on{background:var(--svv);color:#fff;border-color:var(--svv)}
+.seg{display:inline-flex;border:1px solid #c3cbd0;border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:6px 13px;background:#fff}
+.seg button+button{border-left:1px solid #dde3e6}
+.seg button.on{background:var(--svv);color:#fff}
+.kont{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+details.lagvalg{margin-left:auto}
+details.lagvalg summary{cursor:pointer;color:#33424a;font-weight:600;padding:4px 2px}
+details.lagvalg .rad{margin-top:8px;max-width:640px}
 .lite{font-size:12px;color:var(--muted)}
 #profilBoks{position:relative}
-svg text{font-family:"Segoe UI",Arial,sans-serif}
+svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
 #profil{display:block;width:100%;cursor:crosshair;user-select:none;touch-action:none}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-@media (max-width:1000px){.grid{grid-template-columns:1fr}}
 #kart{display:block;width:100%;height:560px}
-.topp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;align-items:start;margin-bottom:10px}
+.topp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start;margin-bottom:12px}
 .topp .card{margin-bottom:0}
 @media (max-width:1100px){.topp{grid-template-columns:1fr}#kart{height:380px}}
-#tip{position:fixed;pointer-events:none;background:rgba(31,42,48,.94);color:#fff;padding:6px 9px;border-radius:4px;font-size:12.5px;line-height:1.4;max-width:340px;display:none;z-index:9}
+#tip{position:fixed;pointer-events:none;background:rgba(31,42,48,.95);color:#fff;padding:7px 10px;border-radius:7px;font-size:12.5px;line-height:1.45;max-width:340px;display:none;z-index:9}
 #tip b{color:#ffd27a}
-.tegn{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px}
-.tegn span{display:inline-flex;align-items:center;gap:5px}
-.sw{display:inline-block;width:18px;height:10px;border:1px solid #888}
-h2{font-size:15px;margin:0 0 6px}
-h3{font-size:13.5px;margin:10px 0 4px}
+h2{font-size:15px;margin:0 0 8px}
 table{border-collapse:collapse;font-size:12.5px}
-td,th{padding:2px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td,th{padding:3px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-weight:600;color:var(--muted)}
-.tag{display:inline-block;font-size:11px;padding:0 5px;border-radius:3px;margin-left:4px;vertical-align:1px}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;margin-left:4px;vertical-align:1px}
 .t-malt{background:#dff0e2;color:#1d5b2a}.t-mod{background:#e3eefb;color:#1b4f8a}.t-tolk{background:#fff1b8;color:#6b5200}
 #detalj{min-height:40px}
-.skala{display:flex;align-items:center;gap:6px;font-size:12px}
-.skala i{display:inline-block;width:26px;height:10px}
+.skala{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.skala i{display:inline-block;width:22px;height:10px;border-radius:2px}
 a{color:#0b5f8a}
 </style>
 </head>
@@ -61,24 +64,24 @@ a{color:#0b5f8a}
 <div class="card">
   <div class="tid">
     <button id="forrige" title="Forrige tidssteg (←)">◀</button>
-    <input type="range" id="tid" min="0" max="1" value="0">
     <button id="neste" title="Neste tidssteg (→)">▶</button>
+    <input type="range" id="tid" min="0" max="1" value="0">
     <button id="spill" title="Spill av">▶︎ Spill</button>
     <button id="naa" title="Første prognosetime">Nå</button>
-    <span id="tidTxt"></span>
   </div>
-  <div class="rad" style="margin-top:8px">
-    <span>Farge på fjellet:
-      <select id="param">
-        <option value="T">Temperatur (°C)</option>
-        <option value="RR">Nedbør (mm)</option>
-        <option value="FF">Vind (m/s)</option>
-        <option value="SD">Snødybde seNorge (cm)</option>
-        <option value="RPS">Regn på snø (prøve)</option>
-      </select></span>
+  <div id="tidTxt"></div>
+  <div class="kont">
+    <div class="seg" id="paramSeg"></div>
+    <select id="param" hidden>
+      <option value="T">Temperatur (°C)</option>
+      <option value="RR">Nedbør (mm)</option>
+      <option value="FF">Vind (m/s)</option>
+      <option value="SD">Snødybde seNorge (cm)</option>
+      <option value="RPS">Regn på snø (prøve)</option>
+    </select>
     <span class="skala" id="skala"></span>
+    <details class="lagvalg"><summary>Lag</summary><div class="rad" id="lag"></div></details>
   </div>
-  <div class="rad" style="margin-top:6px" id="lag"></div>
 </div>
 
 <div class="topp">
@@ -225,7 +228,7 @@ function roTekst(o){return `<b>regObs ${o.id}</b> ${fmtT(new Date(o.t))}<br>${es
 /* ---------- profil ---------- */
 let X0=0,X1=LEN,HOVER=null,GRN=0;
 const svg=$('profil');
-const M={l:52,r:14,t:36,b:58},PLOTH=400,CH=122,CGAP=8;
+const M={l:52,r:14,t:40,b:58},PLOTH=420,CH=150,CGAP=10;
 let sx,sy,W,Hh,PB;
 const vindC=f=>f<5?'#6f7d85':f<8?'#4f9a3f':f<15?'#e08a00':f<20?'#d0342c':'#8c1c13';
 const parVal=(v,p)=>p==='T'?v.T:p==='SD'?v.SD:v[p];
@@ -245,7 +248,9 @@ function kortLinjer(v){const p=v.kilde==='prog';
     ['FF',p?'Vind (kast)':'Vind ved veg',p?`${r1(v.FF)}${v.FG!=null?' ('+r1(v.FG)+')':''} m/s ${dirTxt(v.DD)}`:`${r1(v.FF)} m/s`],
     ['SD','Snødybde seNorge',`${r0(v.SD)} cm`],
     ['ISO','0-isoterm',v.iso==null?'–':v.iso<=0?'≤ 0 moh.':v.iso+' moh.'],
-    ['RPS','Regn på snø (prøve)',nivTxt(v)]]}
+    ['RPS','Regn på snø',nivTxt(v)]]}
+function glatt(p){if(p.length<2)return'';let d=`L${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],e=p[Math.min(p.length-1,i+2)];
+  d+=` C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`}return d}
 function tegnProfil(){
   W=svg.clientWidth||900;
   const st=ST(),nk=5,par=$('param').value;
@@ -267,11 +272,16 @@ function tegnProfil(){
   const zmin=Math.max(0,Math.floor((zlo-40)/50)*50),zmax=Math.ceil((zhi+170)/50)*50;
   sx=s=>M.l+(s-X0)/(X1-X0)*(W-M.l-M.r);sy=z=>M.t+(zmax-z)/(zmax-zmin)*PLOTH;
   const clip=el('clipPath',{id:'pc'},defs);el('rect',{x:M.l,y:M.t-24,width:W-M.l-M.r,height:PLOTH+24},clip);
+  const mk=(id,y1,y2,st)=>{const lg=el('linearGradient',{id,gradientUnits:'userSpaceOnUse',x1:0,x2:0,y1,y2},defs);st.forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},lg))};
+  mk('sky',M.t-24,PB,[['0','#cfdde8'],['.6','#e9f0f5'],['1','#f8fafb']]);
+  mk('tg',M.t,PB,[['0','#f1f3ef'],['1','#d3dad3']]);
+  mk('gg',M.t,PB,[['0','#c8d0c8'],['1','#a7b2aa']]);
+  el('rect',{x:M.l,y:M.t-24,width:W-M.l-M.r,height:PLOTH+24,rx:8,fill:'url(#sky)'},svg);
   /* konnektorer fra delområde til kort (under aksetekst) */
   const gk=el('g',{},svg);
   /* akser */
   const ax=el('g',{},svg);const zst=(zmax-zmin)>800?200:(zmax-zmin)>400?100:50;
-  for(let z=Math.ceil(zmin/zst)*zst;z<=zmax;z+=zst){el('line',{x1:M.l,x2:W-M.r,y1:sy(z),y2:sy(z),stroke:'#eceff1'},ax);txt(ax,M.l-6,sy(z)+4,z,{'text-anchor':'end','font-size':11,fill:'#5d6b73'})}
+  for(let z=Math.ceil(zmin/zst)*zst;z<=zmax;z+=zst){el('line',{x1:M.l,x2:W-M.r,y1:sy(z),y2:sy(z),stroke:'#fff','stroke-opacity':.75},ax);txt(ax,M.l-6,sy(z)+4,z,{'text-anchor':'end','font-size':11,fill:'#5d6b73'})}
   const span=X1-X0,per=span/Math.max(2,(W-M.l-M.r)/70),kst=[100,200,500,1000,2000,5000].find(v=>v>=per)||5000;
   for(let s=Math.ceil(X0/kst)*kst;s<=X1;s+=kst){el('line',{x1:sx(s),x2:sx(s),y1:PB,y2:PB+4,stroke:'#888'},ax);txt(ax,sx(s),PB+16,km(s),{'text-anchor':'middle','font-size':11,fill:'#5d6b73'})}
   txt(ax,(M.l+W-M.r)/2,PB+46,'Kjørelengde (km) fra sør · overdrevet høydeskala',{'text-anchor':'middle','font-size':11.5,fill:'#5d6b73',stroke:'#fff','stroke-width':3,'paint-order':'stroke'});
@@ -285,8 +295,9 @@ function tegnProfil(){
       const r=el('rect',{x:M.l,width:W-M.l-M.r,y:sy(b),height:Math.max(1,sy(a)-sy(b)),fill:'url(#skr)',stroke:'#b08a00','stroke-opacity':.4},g);txt(g,W-M.r-4,sy(b)+13+i*13,`Varsom: ${p.type}`,{'text-anchor':'end','font-size':11,fill:'#6b5200'});
       info(r,()=>`<b>Varsom ${esc(w.region)}</b> ${fmtD(dato)}<br>${esc(p.type)}<br>Høyde: ${p.fill===1?'over '+p.h1:p.fill===2?'under '+p.h1:a+'–'+b} moh.<br>Regionalt varsel, ikke stedsspesifikt.`)})}
   /* fjell: silhuett og delområder */
-  if(ks.length){let dd=`M${sx(ks[0].s)},${PB}`;ks.forEach(k=>{dd+=` L${sx(k.s)},${sy(Math.max(zmin,tmax(k)))}`});dd+=` L${sx(ks[ks.length-1].s)},${PB} Z`;
-    if(PA.terr)el('path',{d:dd,fill:'#e3e6e2',stroke:'#c9cfc8','stroke-width':1},g);
+  if(ks.length){const raw=ks.map(k=>Math.max(zmin,tmax(k))),sm=raw.map((v,i)=>(raw[Math.max(0,i-1)]+2*v+raw[Math.min(raw.length-1,i+1)])/4);
+    const sp=ks.map((k,i)=>[sx(k.s),sy(sm[i])]);const dd=`M${sp[0][0]},${PB} ${glatt(sp)} L${sp[sp.length-1][0]},${PB} Z`;
+    if(PA.terr)el('path',{d:dd,fill:'url(#tg)',stroke:'#aab5ad','stroke-width':1.2},g);
     if(PA.delomr){const cp=el('clipPath',{id:'tc'},defs);el('path',{d:dd},cp);const gc=el('g',{'clip-path':'url(#tc)'},g);
       vd.forEach(d=>{const v=vv(d),a=sx(d.s[0]-150),w=Math.max(6,sx(d.s[1]+150)-a),y0=M.t-24;
         const fill=par==='T'?gradT(d,v,defs):farge(par,parVal(v,par));
@@ -296,7 +307,7 @@ function tegnProfil(){
         info(r,()=>delTekst(d))})}}
   /* grunn under vegen */
   let vd2='',gd=`M${sx(iv[0][0])},${PB}`;iv.forEach((v,i)=>{vd2+=(i?' L':'M')+sx(v[0])+','+sy(v[1]);gd+=` L${sx(v[0])},${sy(v[1])}`});gd+=` L${sx(iv[iv.length-1][0])},${PB} Z`;
-  el('path',{d:gd,fill:'#cdd3cf'},g);
+  el('path',{d:gd,fill:'url(#gg)'},g);
   /* 0-isoterm */
   if(PA.iso){const pts=V.filter(x=>x.v.iso!=null).map(x=>({s:x.d.prog_s,z:x.v.iso,d:x.d})).sort((a,b)=>a.s-b.s);
     if(pts.length){const full=[{s:-1000,z:pts[0].z}].concat(pts,[{s:LEN+1000,z:pts[pts.length-1].z}]);
@@ -304,7 +315,7 @@ function tegnProfil(){
       pts.forEach(p=>{const a=sx(p.d.s[0]-150),b=sx(p.d.s[1]+150),y=sy(Math.max(zmin,p.z));const l=el('line',{x1:a,x2:b,y1:y,y2:y,stroke:'#c0392b','stroke-width':2.8},g);
         txt(g,b+3,y-4,p.z<=0?'0° ≤ 0':`0° ${p.z}`,{'font-size':11,fill:'#c0392b','font-weight':600,stroke:'#fff','stroke-width':3,'paint-order':'stroke'});info(l,()=>`<b>0-isoterm ${esc(p.d.navn)}</b>: ${p.z<=0?'≤ 0':p.z+' moh.'}<br>${vv(p.d).isoTxt}. Stiplet = interpolert mellom delområdene.`)})}}
   /* veglinje */
-  el('path',{d:vd2,fill:'none',stroke:'#1f2a30','stroke-width':2.4},g);
+  el('path',{d:vd2,fill:'none',stroke:'#fff','stroke-width':6,'stroke-linejoin':'round','stroke-linecap':'round','stroke-opacity':.9},g);el('path',{d:vd2,fill:'none',stroke:'#263137','stroke-width':2.6,'stroke-linejoin':'round','stroke-linecap':'round'},g);
   /* skredpunkt */
   if(PA.skredpkt)D.skredpunkt.forEach(p=>{const x=sx(p.s);if(x<M.l||x>W-M.r)return;const y=sy(p.z);const gg=el('g',{},g);
     el('path',{d:`M${x},${y+3} l-4,7 l8,0 z`,fill:'#a3332b'},gg);if((X1-X0)<9000)txt(gg,x+2,y+14,p.n,{'font-size':10.5,fill:'#7a2620',transform:`rotate(55 ${x+2} ${y+14})`});
@@ -316,7 +327,7 @@ function tegnProfil(){
     info(k,()=>`<b>Prognosepunkt ${esc(d.navn)} ${n}</b> ${z} moh.<br>T ${r1(T)} °C (MET Locationforecast, høydejustert)`)})});
   /* stasjoner */
   if(PA.st)D.stasjoner.forEach(s=>{if(s.moh==null||s.moh<zmin||s.moh>zmax)return;const x=sx(s.s),y=sy(s.moh);if(x<M.l-5||x>W)return;const v=stVerdi(s,st);const lang=Math.abs(s.d)>1000;const gg=el('g',{},g);
-    el('circle',{cx:x,cy:y,r:6,fill:lang?'#fff':'#0b5f8a',stroke:'#0b5f8a','stroke-width':2},gg);
+    el('circle',{cx:x,cy:y,r:5.5,fill:lang?'#fff':'#0b5f8a',stroke:lang?'#0b5f8a':'#fff','stroke-width':lang?2:1.8},gg);
     let lab='';if(v){if(par==='RR'||par==='RPS')lab=v.RR!=null?r1(v.RR)+' mm':'';else if(par==='FF')lab=v.FF!=null?r1(v.FF)+' m/s':'';else if(par==='SD')lab=v.HS!=null?r0(v.HS)+' cm':'';else lab=v.T!=null?r1(v.T)+' °C':''}
     if(lab)txt(gg,x+8,y+4,lab,{'font-size':11,fill:v.gammel?'#5d6b73':'#0b5f8a','font-weight':600,stroke:'#fff','stroke-width':3,'paint-order':'stroke'});
     info(gg,()=>stTekst(s))});
@@ -339,19 +350,22 @@ function tegnProfil(){
   vd.forEach((d,i)=>{const a=sx(d.s[0]-150),b=sx(d.s[1]+150),cx=(a+b)/2,v=vv(d);
     if(b>=M.l&&a<=W){const cxn=Math.max(M.l+30,Math.min(W-M.r-30,cx));lagNr=cxn-forrigeLab<d.navn.length*7.5?(lagNr+1)%2:0;forrigeLab=cxn;
       const t=txt(svg,cxn,M.t-8+lagNr*-14+14,d.navn,{'text-anchor':'middle','font-size':12.5,'font-weight':600,fill:'#1f2a30',stroke:'#fff','stroke-width':3,'paint-order':'stroke'});t.setAttribute('y',M.t-10-(lagNr?14:0));info(t,()=>delTekst(d))}
-    const bar=el('rect',{x:a,y:PB+1,width:Math.max(4,b-a),height:4,fill:'#33424a'},svg);info(bar,()=>delTekst(d));
+    const bar=el('rect',{x:a,y:PB+1,width:Math.max(4,b-a),height:4,rx:2,fill:'#33424a'},svg);info(bar,()=>delTekst(d));
     const rad=kl.enrad?0:Math.floor(i/kl.cols),kol=kl.enrad?i:i%kl.cols,aw=W-M.l-M.r;
     const kcx=kl.enrad?M.l+aw*(i+.5)/vd.length:M.l+kol*(kl.cw+CGAP)+kl.cw/2;
     const kx=kcx-kl.cw/2,ky=PB+M.b+rad*(CH+CGAP);
     el('path',{d:`M${Math.max(M.l,Math.min(W-M.r,cx))},${PB+5} L${kcx},${ky}`,stroke:'#9aa7ad','stroke-width':1,fill:'none'},gk);
-    const kg=el('g',{},svg);el('rect',{x:kx,y:ky,width:kl.cw,height:CH,rx:5,fill:'#fff',stroke:'#c4ccd0'},kg);
+    const kg=el('g',{},svg);
+    el('rect',{x:kx+.5,y:ky+.5,width:kl.cw-1,height:CH-1,rx:10,fill:'#fff',stroke:'#d3dade'},kg);
     const mid=par==='T'?farge('T',v.T!=null&&v.Tb!=null?(v.T+v.Tb)/2:v.T):farge(par,parVal(v,par));
-    el('rect',{x:kx+8,y:ky+9,width:12,height:12,fill:mid,stroke:'#8a979e'},kg);
-    txt(kg,kx+26,ky+20,d.navn,{'font-size':13,'font-weight':700,fill:'#1f2a30'});
-    txt(kg,kx+kl.cw-8,ky+20,`${d.bunn}–${d.topp} moh.`,{'font-size':11,fill:'#5d6b73','text-anchor':'end'});
-    kortLinjer(v).forEach(([k,l,val],j)=>{const y=ky+40+j*15.5,hi=k===par;
-      if(hi)el('rect',{x:kx+3,y:y-12,width:kl.cw-6,height:15,fill:'#eef3f6'},kg);
-      txt(kg,kx+8,y,l,{'font-size':11.5,fill:'#5d6b73','font-weight':hi?700:400});txt(kg,kx+kl.cw-8,y,val,{'font-size':12,fill:'#1f2a30','font-weight':hi?700:600,'text-anchor':'end'})});
+    el('rect',{x:kx+7,y:ky+10,width:5,height:CH-20,rx:2.5,fill:mid,stroke:'#9aa7ad','stroke-width':.8},kg);
+    const L=kortLinjer(v);
+    txt(kg,kx+20,ky+25,d.navn,{'font-size':14.5,'font-weight':700,fill:'#1f2a30'});
+    txt(kg,kx+20,ky+41,`løsneområder ${d.bunn}–${d.topp} moh.`,{'font-size':11,fill:'#66747c'});
+    L.forEach(([k,l,val],j)=>{const y=ky+66+j*16,hi=k===par;
+      if(hi)el('rect',{x:kx+16,y:y-12.5,width:kl.cw-28,height:16.5,rx:4,fill:'#eaf0f4'},kg);
+      txt(kg,kx+21,y,l,{'font-size':11.5,fill:hi?'#1f2a30':'#66747c','font-weight':hi?700:400});
+      txt(kg,kx+kl.cw-19,y,val,{'font-size':hi?13:12,fill:'#1f2a30','font-weight':hi?700:600,'text-anchor':'end'})});
     info(kg,()=>delTekst(d))});
   HOVER=el('line',{x1:0,x2:0,y1:M.t-24,y2:PB,stroke:'#555','stroke-dasharray':'2 3',visibility:'hidden'},svg);
 }
@@ -413,6 +427,8 @@ addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(te
 $('tittel').textContent=D.navn+' – lengdeprofil';
 $('undertittel').textContent=`${D.ref} · ${km(D.lengde)} km · datauttak ${fmtT(NAA)}`;
 $('kilder').innerHTML=`Kilder: veglinje NVDB (${esc(D.ref)}); høyder ${esc(D.profil_kilde)}, hentet ${esc(D.profil_hentet)}; løsneområder og skredløp fra skredvarslingsplanen (config.json); MET Frost, Skred AS, Wyssen; MET Locationforecast (MEPS); NVE seNorge; regObs (${esc(D.regobs_kilde)}); Varsom API. Faregrad vises ikke.`;
+(()=>{const sel=$('param'),seg=$('paramSeg');[...sel.options].forEach(o=>{const b=document.createElement('button');b.textContent=o.textContent.replace(/ \(.*\)/,'').replace(' seNorge','');b.dataset.v=o.value;b.onclick=()=>{sel.value=o.value;sel.onchange();mark()};seg.appendChild(b)});
+  function mark(){[...seg.children].forEach(b=>b.classList.toggle('on',b.dataset.v===sel.value))}mark()})();
 tegnSkala();settTid(IX);tegnKart();
 </script>
 </body>
