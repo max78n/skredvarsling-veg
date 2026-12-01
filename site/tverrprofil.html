@@ -73,12 +73,6 @@ a{color:#0b5f8a}
         <option value="SD">Snødybde seNorge (cm)</option>
         <option value="RPS">Regn på snø (prøve)</option>
       </select></span>
-    <span>Terrengsilhuett:
-      <select id="korr">
-        <option value="5">høyeste terreng innen 500 m</option>
-        <option value="10" selected>høyeste terreng innen 1 km</option>
-        <option value="20">høyeste terreng innen 2 km</option>
-      </select></span>
     <span class="skala" id="skala"></span>
   </div>
   <div class="rad" style="margin-top:6px" id="lag"></div>
@@ -87,9 +81,10 @@ a{color:#0b5f8a}
 <div class="card" id="profilBoks">
   <div class="rad" style="justify-content:space-between;margin-bottom:4px">
     <div class="rad" id="zoomKnapper"></div>
-    <span class="lite">Rull = zoom, dra = flytt, dobbeltklikk = hele strekningen</span>
+    <span class="lite">Rull = zoom (minst 500 m), dra = flytt, dobbeltklikk = hele strekningen</span>
   </div>
   <svg id="profil"></svg>
+  <div class="lite" style="margin-top:4px">Vindpiler over delområdene: retning vinden blåser mot (nord opp som på kart), lengde og farge etter styrke (grå &lt; 5, grønn 5–8, oransje 8–15, rød ≥ 15 m/s). Prognose: topp av løsneområdet. Observert døgn: bare styrke (ved veg).</div>
 </div>
 
 <div class="grid">
@@ -201,7 +196,7 @@ function tegnSkala(){const p=$('param').value,s=SK[p];let h='';
   $('skala').innerHTML=h}
 
 /* ---------- lag ---------- */
-const LAG=[['terr','Terrengsilhuett',1],['delomr','Delområder (fargelagt fjell)',1],['iso','0-isoterm',1],['st','Stasjoner',1],['ro','regObs',1],
+const LAG=[['terr','Terrengsilhuett (høyeste terreng innen 500 m)',1],['delomr','Delområder (fargelagt fjell)',1],['iso','0-isoterm',1],['vind','Vindpiler',1],['st','Stasjoner',1],['ro','regObs',1],
   ['skredpkt','Skredpunkt',0],['sen','seNorge-gridpunkt',0],['prog','Prognosepunkt topp/bunn',0],['varsom','Varsom skredproblem (høyde)',0]];
 const PA={};let lagre={};try{lagre=JSON.parse(localStorage.getItem('skred.profil.lag2')||'{}')}catch(e){}
 LAG.forEach(([k,n,def])=>{PA[k]=lagre[k]??!!def;const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${PA[k]?'checked':''}> ${n}`;l.querySelector('input').onchange=e=>{PA[k]=e.target.checked;try{localStorage.setItem('skred.profil.lag2',JSON.stringify(PA))}catch(_){};tegnAlt()};$('lag').appendChild(l)});
@@ -229,6 +224,7 @@ let X0=0,X1=LEN,HOVER=null,GRN=0;
 const svg=$('profil');
 const M={l:52,r:14,t:36,b:58},PLOTH=400,CH=122,CGAP=8;
 let sx,sy,W,Hh,PB;
+const vindC=f=>f<5?'#6f7d85':f<8?'#4f9a3f':f<15?'#e08a00':f<20?'#d0342c':'#8c1c13';
 const parVal=(v,p)=>p==='T'?v.T:p==='SD'?v.SD:v[p];
 function kortLayout(W,n){const aw=W-M.l-M.r;if(!n)return{cols:1,cw:0,rows:0,enrad:true};
   let cw=Math.min(300,(aw-(n-1)*CGAP)/n);if(cw>=205)return{cols:n,cw,rows:1,enrad:true};
@@ -249,7 +245,7 @@ function kortLinjer(v){const p=v.kilde==='prog';
     ['RPS','Regn på snø (prøve)',nivTxt(v)]]}
 function tegnProfil(){
   W=svg.clientWidth||900;
-  const st=ST(),nk=+$('korr').value,par=$('param').value;
+  const st=ST(),nk=5,par=$('param').value;
   const vd=D.delomr.filter(d=>d.s[1]+150>=X0&&d.s[0]-150<=X1);
   const kl=kortLayout(W,vd.length),stripH=vd.length?kl.rows*(CH+CGAP):0;
   PB=M.t+PLOTH;Hh=PB+M.b+stripH+4;svg.style.height=Hh+'px';svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML='';
@@ -326,12 +322,21 @@ function tegnProfil(){
     D.regobs.forEach(o=>{const t=new Date(o.t).getTime();if(t>tSel)return;o.zEst=o.moh??terrZ(o.s,o.d);if(o.zEst<zmin)return;const x=sx(o.s),y=sy(o.zEst);const ny=tSel-t<24*H;const gg=el('g',{opacity:ny?1:.55},g);
       el('path',{d:`M${x},${y-7} L${x+6},${y} L${x},${y+7} L${x-6},${y} Z`,fill:o.harSkred?'#d0342c':'#6a3fa0',stroke:'#fff','stroke-width':1.2},gg);
       info(gg,()=>roTekst(o))})}
+  /* vindpiler i lufta over delområdene: vind ved toppen av løsneområdet, retning vinden blåser mot (nord opp) */
+  if(PA.vind)vd.forEach(d=>{const v=vv(d);if(v.FF==null)return;const a=sx(d.s[0]-150),b=sx(d.s[1]+150),w=Math.max(6,b-a);
+    const tx=()=>`<b>Vind ${esc(d.navn)}</b> (${st.type==='obs'?'ved veg, døgn':'topp, '+d.topp+' moh.'})<br>${r1(v.FF)} m/s${v.FG!=null?', kast '+r1(v.FG)+' m/s':''}${v.DD!=null?' fra '+dirTxt(v.DD)+' ('+Math.round(v.DD)+'°)<br>Pila viser hvor vinden blåser mot, nord opp som på kart.':'<br>Retning er ikke tilgjengelig for observert døgn.'}`;
+    if(v.DD==null){const t=txt(g,a+w/2,M.t+26,`${r1(v.FF)} m/s`,{'text-anchor':'middle','font-size':11.5,'font-weight':600,fill:vindC(v.FF),stroke:'#fff','stroke-width':3,'paint-order':'stroke'});t.setAttribute('y',Math.max(M.t+14,sy(mx(ks.filter(k=>k.s>=d.s[0]-150&&k.s<=d.s[1]+150).map(tmax).concat([d.topp])))-10));info(t,tx);return}
+    const n=Math.max(1,Math.min(6,Math.floor(w/70))),col=vindC(v.FF),L=Math.min(34,10+v.FF*2.2);
+    const top=mx(ks.filter(k=>k.s>=d.s[0]-150&&k.s<=d.s[1]+150).map(tmax).concat([d.topp])),yb=Math.max(M.t+L/2+2,sy(top)-L/2-12);
+    for(let i=0;i<n;i++){const gg=el('g',{transform:`translate(${a+w*(i+.5)/n},${yb-(i%2?9:0)}) rotate(${v.DD})`},g);const p=`M0,${-L/2} L0,${L/2} M-4.5,${L/2-7} L0,${L/2} L4.5,${L/2-7}`;
+      el('path',{d:p,stroke:'#fff','stroke-width':5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},gg);el('path',{d:p,stroke:col,'stroke-width':2.2,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},gg);
+      el('rect',{x:-8,y:-L/2-2,width:16,height:L+4,fill:'transparent'},gg);info(gg,tx)}});
   /* delområdenavn øverst, stolpe på aksen og kort under */
   let forrigeLab=-1e9,lagNr=0;
   vd.forEach((d,i)=>{const a=sx(d.s[0]-150),b=sx(d.s[1]+150),cx=(a+b)/2,v=vv(d);
     if(b>=M.l&&a<=W){const cxn=Math.max(M.l+30,Math.min(W-M.r-30,cx));lagNr=cxn-forrigeLab<d.navn.length*7.5?(lagNr+1)%2:0;forrigeLab=cxn;
       const t=txt(svg,cxn,M.t-8+lagNr*-14+14,d.navn,{'text-anchor':'middle','font-size':12.5,'font-weight':600,fill:'#1f2a30',stroke:'#fff','stroke-width':3,'paint-order':'stroke'});t.setAttribute('y',M.t-10-(lagNr?14:0));info(t,()=>delTekst(d))}
-    const bar=el('rect',{x:a,y:PB-2,width:Math.max(4,b-a),height:5,fill:'#33424a'},svg);info(bar,()=>delTekst(d));
+    const bar=el('rect',{x:a,y:PB+1,width:Math.max(4,b-a),height:4,fill:'#33424a'},svg);info(bar,()=>delTekst(d));
     const rad=kl.enrad?0:Math.floor(i/kl.cols),kol=kl.enrad?i:i%kl.cols,aw=W-M.l-M.r;
     const kcx=kl.enrad?M.l+aw*(i+.5)/vd.length:M.l+kol*(kl.cw+CGAP)+kl.cw/2;
     const kx=kcx-kl.cw/2,ky=PB+M.b+rad*(CH+CGAP);
@@ -350,7 +355,7 @@ function tegnProfil(){
 
 /* interaksjon profil */
 const sFraX=x=>X0+(x-M.l)/(W-M.l-M.r)*(X1-X0);
-function klemm(){const w=X1-X0;if(w<600){const c=(X0+X1)/2;X0=c-300;X1=c+300}if(X0<0){X1-=X0;X0=0}if(X1>LEN){X0-=X1-LEN;X0=Math.max(0,X0);X1=LEN}}
+function klemm(){const w=X1-X0;if(w<500){const c=(X0+X1)/2;X0=c-250;X1=c+250}if(X0<0){X1-=X0;X0=0}if(X1>LEN){X0-=X1-LEN;X0=Math.max(0,X0);X1=LEN}}
 function svgPt(e){const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*(W/r.width),(e.clientY-r.top)*(Hh/r.height)]}
 svg.addEventListener('wheel',e=>{e.preventDefault();const s=sFraX(svgPt(e)[0]),f=e.deltaY>0?1.25:0.8;X0=s-(s-X0)*f;X1=s+(X1-s)*f;klemm();tegnProfil();tegnKart()},{passive:false});
 let drag=null;
@@ -397,7 +402,7 @@ sl.oninput=()=>settTid(+sl.value);$('forrige').onclick=()=>settTid(IX-1);$('nest
 let spill=null;$('spill').onclick=()=>{if(spill){clearInterval(spill);spill=null;$('spill').textContent='▶︎ Spill';$('spill').classList.remove('on');return}
   $('spill').textContent='■ Stopp';$('spill').classList.add('on');spill=setInterval(()=>{if(IX>=STEGLISTE.length-1)settTid(0);else settTid(IX+1)},700)};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'&&e.target.type!=='range')return;if(e.key==='ArrowLeft'){settTid(IX-1);e.preventDefault()}if(e.key==='ArrowRight'){settTid(IX+1);e.preventDefault()}});
-$('param').onchange=()=>{tegnSkala();tegnProfil()};$('korr').onchange=()=>tegnProfil();
+$('param').onchange=()=>{tegnSkala();tegnProfil()};
 function tegnAlt(){tegnProfil();tegnKart()}
 addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(tegnAlt,120)});
 
