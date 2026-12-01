@@ -176,7 +176,7 @@ function render(){
        <b style="font-size:13px;display:block;margin-top:8px"><span class="tag p">VARSEL</span>MET farevarsler for strekningen</b>
        ${p.farevarsler.length?p.farevarsler.map(x=>`<div class="fv"><span class="fvn ${esc(x.niva)}"></span>${fvTxt(x)}</div>`).join(''):'<span class="note">Ingen.</span>'}</div>
      </div></div>`}).join('');
-  fot.innerHTML=`Briefen lages automatisk hver morgen ca. kl. 07:15 (GitHub kan forsinke kjøringen 5–30 min), etter at observasjonsdøgnet er avsluttet kl. 07:00 og MEPS-kjøringen fra 03 UTC er tilgjengelig. Detaljer, grafer og kart: fanen Værpakke.`+
+  fot.innerHTML=`Briefen lages automatisk kl. 07:00 (ferdig ca. 07:05), etter at observasjonsdøgnet er avsluttet, og endres ikke av senere oppdateringer samme dag. Utgaven arkiveres per dato. Detaljer, grafer og kart: fanen Værpakke.`+
     (B.feil.length?`<br><b>Feil ved henting:</b> ${B.feil.map(esc).join(' · ')}`:'');
 }
 render();
