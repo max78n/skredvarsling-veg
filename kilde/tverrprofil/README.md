@@ -34,3 +34,4 @@ python3 kilde/tverrprofil/lag_profil.py --fra-html site/vaerpakke.html --profil 
 ## Skredtårn og regObs
 - Skredtårn (14 på Rv13) hentes av `hent_taarn.py` fra `site/varsler/kart_data.js` (posisjon) med terrenghøyde fra DTM 1 m. Høyden er terreng i posisjonen, ikke tårnhøyde; plassering er projisert på vegen og omtrentlig. Skredene 1 har 862 moh. i Værpakke-konfigurasjonen, men 898 moh. fra DTM i tårnposisjonen (S1).
 - regObs vises som oransje punkt med hvit midtprikk; rød ring betyr registrert skredaktivitet.
+- Vindfelt: når Vind er valgt vises piler over hele profilet (rutenett i lufta over terrengsilhuetten), interpolert langs vegen mellom delområdene (retning som vektor, styrke lineært). Samme verdi i hele luftsøyla: datagrunnlaget har ingen høydeprofil for vind. Observert døgn har ikke retning, så feltet vises ikke da.

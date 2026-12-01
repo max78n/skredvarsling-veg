@@ -359,7 +359,7 @@ function tegnProfil(){
     if(X1-X0<6000)txt(gt,x,y-13,`${t.navn} · ${t.moh}`,{'text-anchor':'middle','font-size':10,'font-weight':600,fill:'#4a2a78',stroke:'#fff','stroke-width':3,'paint-order':'stroke'});
     info(gt,()=>`<b>Skredtårn ${esc(t.navn)}</b>${t.plan?' (planlagt)':''}<br>ca. ${t.moh} moh. (terrenghøyde i posisjonen, DTM 1 m; tårnhøyde ikke inkludert)<br>km ${km(t.s)}, ${r0(Math.abs(t.d))} m ${t.d>=0?'venstre':'høyre'} for vegen<br>Plassering projisert på vegen, omtrentlig.`)});
   /* vindpiler i lufta over delområdene: vind ved toppen av løsneområdet, retning vinden blåser mot (nord opp) */
-  if(PA.vind)vd.forEach(d=>{const v=vv(d);if(v.FF==null)return;const a=sx(d.s[0]-150),b=sx(d.s[1]+150),w=Math.max(6,b-a);
+  if(PA.vind&&par!=='FF')vd.forEach(d=>{const v=vv(d);if(v.FF==null)return;const a=sx(d.s[0]-150),b=sx(d.s[1]+150),w=Math.max(6,b-a);
     const tx=()=>`<b>Vind ${esc(d.navn)}</b> (${st.type==='obs'?'ved veg, døgn':'topp, '+d.topp+' moh.'})<br>${r1(v.FF)} m/s${v.FG!=null?', kast '+r1(v.FG)+' m/s':''}${v.DD!=null?' fra '+dirTxt(v.DD)+' ('+Math.round(v.DD)+'°)<br>Pila viser hvor vinden blåser mot, nord opp som på kart.':'<br>Retning er ikke tilgjengelig for observert døgn.'}`;
     if(v.DD==null){const t=txt(g,a+w/2,M.t+26,`${r1(v.FF)} m/s`,{'text-anchor':'middle','font-size':11.5,'font-weight':600,fill:vindC(v.FF),stroke:'#fff','stroke-width':3,'paint-order':'stroke'});t.setAttribute('y',Math.max(M.t+14,sy(mx(ks.filter(k=>k.s>=d.s[0]-150&&k.s<=d.s[1]+150).map(tmax).concat([d.topp])))-10));info(t,tx);return}
     const n=Math.max(1,Math.min(6,Math.floor(w/70))),col=vindC(v.FF),L=Math.min(34,10+v.FF*2.2);
@@ -367,6 +367,18 @@ function tegnProfil(){
     for(let i=0;i<n;i++){const gg=el('g',{transform:`translate(${a+w*(i+.5)/n},${yb-(i%2?9:0)}) rotate(${v.DD})`},g);const p=`M0,${-L/2} L0,${L/2} M-4.5,${L/2-7} L0,${L/2} L4.5,${L/2-7}`;
       el('path',{d:p,stroke:'#fff','stroke-width':5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},gg);el('path',{d:p,stroke:col,'stroke-width':2.2,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},gg);
       el('rect',{x:-8,y:-L/2-2,width:16,height:L+4,fill:'transparent'},gg);info(gg,tx)}});
+  /* vindfelt: bare når Vind er valgt. Piler i lufta over terrengsilhuetten, interpolert langs vegen mellom delområdene (retning som vektor). Ingen høydeprofil i vinden: samme verdi i hele luftsøyla. */
+  if(par==='FF'){const VA=V.filter(x=>x.v.FF!=null&&x.v.DD!=null&&x.d.prog_s!=null).map(x=>({s:x.d.prog_s,d:x.d,FF:x.v.FF,DD:x.v.DD})).sort((p,q)=>p.s-q.s);
+    if(!VA.length){txt(svg,(M.l+W-M.r)/2,M.t+34,'Vindretning er ikke tilgjengelig for observert døgn (bare styrke)',{'text-anchor':'middle','font-size':12,fill:'#5d6b73',stroke:'#fff','stroke-width':3,'paint-order':'stroke'})}
+    else{const gv=el('g',{},g);const sil=s=>{let i=0;while(i<ks.length-2&&ks[i+1].s<s)i++;const a=ks[i],b=ks[Math.min(ks.length-1,i+1)],ta=tmax(a),tb=tmax(b);if(b.s===a.s)return ta;return ta+(tb-ta)*Math.max(0,Math.min(1,(s-a.s)/(b.s-a.s)))};
+      const vindVed=s=>{const[i,j,t]=segAt(VA,s),A=VA[i],B=VA[j],r=q=>q*Math.PI/180;const ux=Math.sin(r(A.DD))*A.FF*(1-t)+Math.sin(r(B.DD))*B.FF*t,uy=Math.cos(r(A.DD))*A.FF*(1-t)+Math.cos(r(B.DD))*B.FF*t;
+        return{FF:A.FF*(1-t)+B.FF*t,DD:(Math.atan2(ux,uy)*180/Math.PI+360)%360,a:A.d,b:B.d}};
+      const dxp=34,dyp=30,yTop=M.t+8;
+      for(let px=M.l+dxp/2;px<W-M.r;px+=dxp){const s=sFraX(px),zs=sil(s),yS=sy(zs);const w=vindVed(s),col=vindC(w.FF),L=Math.min(26,9+w.FF*1.7);
+        for(let py=yS-14;py>=yTop;py-=dyp){const gg=el('g',{transform:`translate(${px},${py}) rotate(${w.DD})`,opacity:.92},gv);const p=`M0,${-L/2} L0,${L/2} M-4,${L/2-6} L0,${L/2} L4,${L/2-6}`;
+          el('path',{d:p,stroke:'#fff','stroke-width':4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},gg);el('path',{d:p,stroke:col,'stroke-width':1.9,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},gg);
+          el('rect',{x:-8,y:-L/2-3,width:16,height:L+6,fill:'transparent'},gg);
+          info(gg,()=>`<b>Vindfelt</b> km ${km(s)}<br>${r1(w.FF)} m/s fra ${dirTxt(w.DD)} (${Math.round(w.DD)}°)<br>Interpolert langs vegen mellom ${esc(w.a.navn)} og ${esc(w.b.navn)}. Samme verdi i hele luftsøyla (ingen høydeprofil i datagrunnlaget). Pila viser hvor vinden blåser mot, nord opp som på kart.`)}}}}
   /* delområdenavn øverst, stolpe på aksen og kort under */
   let forrigeLab=-1e9,lagNr=0;
   vd.forEach((d,i)=>{const a=sx(d.s[0]-150),b=sx(d.s[1]+150),cx=(a+b)/2,v=vv(d);
