@@ -57,6 +57,16 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 - Eksempelet for rv. 15 (utkast 25.11.2026, merket «test») kan slettes når ekte varsel kommer.
 - Ny geometri: `python3 kilde/varslinger/lag_kartdata.py <prosjektinfo data.json> kilde/vaerpakke/config.json site/varsler/kart_data.js`.
 
+## Værpakke og morgenbrief – innhold (fra 01.12.2026)
+- **Oversikt** i Værpakke er én tabell per strekning (samme oppbygning som briefen hadde): observert døgn fra seNorge i løsneområdet (følger datovelgeren), prognose for de to neste døgnene fra MEPS i løsneområdet, Varsom skredproblem og skyggevarsel. Landskartet er fjernet (løsneområdene vises i Prognosekart).
+- **Morgenbrief** har ikke lenger egen strekningstabell under «Det store bildet» (den ligger i Værpakke → Oversikt). Briefen beholder MET farevarsler, merknader og detaljtabellene per strekning, og fryses kl. 07.
+- **Faregrad** vises ikke noe sted (Værpakke, brief, tekstsammendrag).
+- **Tid**: alle døgn vises i norsk tid (06–06 UTC = kl. 07–07 vintertid, 08–08 sommertid).
+- **Punkt og høyde**: Prognose og Varsom bruker tyngdepunktet av løsneområdene (temperatur for topp og bunn). Meteogram bruker yr-punktene og viser høydeforskjellen til nærmeste delområde.
+- **Regn på snø (prøve)**: regn i bunnen av løsneområdet når T ≥ 1 °C og seNorge har ≥ 10 cm snø. Nivå 1/2/3 ved ≥ 5/15/30 mm per døgn (eller ≥ 5/15 mm helt til topps). Observert: RR − nysnø når seNorge Tm ≥ −1 °C. Grensene står i `config.json` (`regn_pa_sno`).
+- **Vind (prøve)**: farger og vindrose etter snøtransport (5/8/15/20 m/s) i stedet for Beaufort, timer med middelvind ≥ 8 m/s, og ingen fargekoding av retning. Grensene står i `config.json` (`vind_transport`).
+- Tomme kolonner i stasjonstabellene skjules; stasjoner uten data listes under tabellen.
+
 ## Merknader
 - Repoet er offentlig. Ikke legg inn nøkler, passord eller telefonnumre i filene. Nøkler hører bare hjemme i Secrets.
 - Lagrede notater, innstillinger og lærte setninger ligger i nettleseren (localStorage) for hver adresse. Det som er lagret på claude.ai-versjonen, følger ikke med automatisk.
