@@ -779,11 +779,6 @@ details.fold>summary::before{content:'▶';display:inline-block;margin-right:8px
 details.fold[open]>summary::before{transform:rotate(90deg)}details.fold>summary::-webkit-details-marker{display:none}
 .charts3{grid-template-columns:1fr 1fr 290px}@media(max-width:1200px){.charts3{grid-template-columns:1fr 1fr}}@media(max-width:900px){.charts3{grid-template-columns:1fr}}
 .rosebox{height:320px;display:flex;flex-direction:column;align-items:center;font-size:12px}.rosebox h4{margin:0 0 2px;font-size:12px;text-align:center}
-/* Oversikt: observert (grønngrå) og prognose (blå) som i morgenbriefen */
-:root{--obs:#e4eedf;--obs2:#f6f9f4;--prog:#dbe8f6;--prog2:#f3f7fc}
-.ovt th.go{background:var(--obs)}.ovt th.gp{background:var(--prog)}.ovt td.go{background:var(--obs2)}.ovt td.gp{background:var(--prog2)}.ovt .gs{border-left:2px solid #8a979e}
-.ovt td,.ovt th{padding:4px 6px;font-size:12.5px}.ovt tr.click:hover td{background:#f6efe2}
-.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:3px;margin-right:4px;vertical-align:1px}.tag.o{background:#5d7a52;color:#fff}.tag.p{background:#2b6cb0;color:#fff}.tag.x{background:#7b3fc4;color:#fff}
 /* regn på snø (prøve): lilla skala, bevisst ikke trafikklys */
 .rs{display:inline-block;padding:0 5px;border-radius:3px;white-space:nowrap}.rs0{color:#9aa4a9}.rsn{color:#9aa4a9;font-style:italic}
 .rs1{background:#ece2f6;color:#3d1a66}.rs2{background:#c3a5e6;color:#2a0f4d;font-weight:600}.rs3{background:#6a2fb0;color:#fff;font-weight:700}
@@ -800,10 +795,9 @@ details.fold[open]>summary::before{transform:rotate(90deg)}details.fold>summary:
 <div id="status"><details id="statusBox"><summary id="statusSum"></summary><div id="statusBody"></div></details></div>
 <div id="datobar"><button class="b" id="dPrev" title="Forrige døgn">◀ Forrige døgn</button><span class="note" id="dFra"></span><input type="range" id="dSlider" min="0" step="1" aria-label="Velg døgn"><span class="note" id="dTil"></span><button class="b" id="dNext" title="Neste døgn">Neste døgn ▶</button><button class="b" id="dIdag">Siste observerte døgn</button><span id="dLbl"></span></div>
 <nav>
-  <button data-tab="oversikt" class="active">Oversikt</button>
   <button data-tab="terskel" class="ta">Terskler</button>
   <button data-tab="obs">Observasjoner</button>
-  <button data-tab="prog">Prognose og Varsom</button>
+  <button data-tab="prog" class="active">Prognose og Varsom</button>
   <button data-tab="mgram">Meteogram</button>
   <button data-tab="kart">Prognosekart</button>
   <button data-tab="skygge">Skyggevarsel</button>
@@ -811,19 +805,6 @@ details.fold[open]>summary::before{transform:rotate(90deg)}details.fold>summary:
   <button data-tab="kilder">Datakilder</button>
 </nav>
 <main>
-
-<section id="oversikt" class="active">
-  <h3>Strekningene – siste oppdatering</h3>
-  <div class="card" style="padding:6px 8px;overflow-x:auto"><table id="ovTbl" class="ovt"></table></div>
-  <p class="note" id="ovNote"></p>
-  <h2>Værstasjoner rangert – valgt døgn</h2>
-  <div class="ctrl">
-    <label>Parameter <select id="rankParam"></select></label>
-    <label>Strekning <select id="rankRoad"><option value="">Alle</option></select></label>
-    <button class="b" id="rankToggle">Vis alle</button><span class="note" id="rankPeriod"></span>
-  </div>
-  <table id="rankTbl"></table>
-</section>
 
 <section id="terskel">
   <div class="ctrl"><label>Strekning <select id="terRoad"></select></label></div>
@@ -857,7 +838,7 @@ details.fold[open]>summary::before{transform:rotate(90deg)}details.fold>summary:
   <p class="note">Kilde: NVE seNorge (1 × 1 km), punkt = tyngdepunkt av løsneområdene.</p>
 </section>
 
-<section id="prog">
+<section id="prog" class="active">
   <div class="ctrl"><label>Strekning <select id="progRoad"></select></label><label>Nedbør i grafer <select class="nbMod" id="nbPr"><option value="t">per time/periode</option><option value="d" class="dgnTxt">døgnsum</option><option value="a">akkumulert per døgn</option></select></label><span class="note" id="progMeta"></span></div>
   <div class="card notat"><b>Notat – kommentar til værprognose</b> <span class="note">(lagres i nettleseren per strekning)</span>
     <textarea id="progNotat" placeholder="Referer til prognoseverdier. Spesifiser for hvilket delområde beskrivelsen gjelder."></textarea>
@@ -1101,7 +1082,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   ({prog:renderProg,obs:renderObs,terskel:renderTer,kart:renderKart,skygge:renderSkygge,kamera:renderKamera,mgram:renderMgram})[b.dataset.tab]?.();
 });
 function gotoTab(tab,id){if(SKRED.laas)id=SKRED.id;if(id){[obsRoad,progRoad,terRoad,skRoad,kamRoad,mgRoad].forEach(s=>{if([...s.options].some(o=>o.value===id))s.value=id});selDel=0}document.querySelector(`nav button[data-tab="${tab}"]`).click()}
-DATA.forEach(d=>[obsRoad,progRoad,terRoad,rankRoad].forEach(s=>s.add(new Option(d.navn,d.id))));
+DATA.forEach(d=>[obsRoad,progRoad,terRoad].forEach(s=>s.add(new Option(d.navn,d.id))));
 
 /* ---------- bakgrunnskart: flisepakker (Kartverket) i egne filer ---------- */
 const FL=CONFIG.fliser||{},PAKKER={},PAKKEDATA={};
@@ -1120,56 +1101,6 @@ const Pakkelag=L.GridLayer.extend({createTile(c,done){
 function bakgrunnLag(m){
   if(location.protocol==='file:'){L.tileLayer('https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png',{maxZoom:18,attribution:'© Kartverket',pane:'bg'}).addTo(m);return}
   new Pakkelag({pane:'bg',maxZoom:18,attribution:'© Kartverket',updateWhenZooming:false,keepBuffer:3}).addTo(m)}
-
-/* ---------- oversikt: én tabell per strekning (samme oppbygning som i morgenbriefen, men alltid siste oppdatering) ---------- */
-const FARGE=['#7fbf8e','#e6c200','#ed9300','#d0342c'];
-const probTxt=w=>w?.problemer?.length?w.problemer.map(p=>esc(p.type)).join(', '):(w?(w.utstedt?'ingen skredproblem':'ingen varsel utstedt'):'–');
-const dagRader=(d,dato)=>(d.prog||[]).filter(x=>{const t=new Date(x.t.getTime()-6*H-60e3);t.setUTCDate(t.getUTCDate()+1);return t.toISOString().slice(0,10)===dato});
-const maksBy=(L,f)=>{let b=null,bv=null;L.forEach(x=>{const v=f(x);if(v!=null&&isFinite(v)&&(bv==null||v>bv)){bv=v;b=x}});return b};
-function ovProg(r,dato){
-  const per=r.delomr.map(d=>{const rows=dagRader(d,dato);if(!rows.length)return null;const iso=max(rows,'ISO'),tr=transport(rows);
-    return{d,rows,rr:+sum(rows,'RR').toFixed(1),rrx:+sum(rows,'RRmax').toFixed(1),fg:max(rows,'FG'),ff:max(rows,'FF'),iso,isoOver:iso!=null&&iso>d.bunn?iso-d.bunn:null,tr,rs:rsProg(d,rows,d.gts[D0]?.sd??null),timer:rows.length}}).filter(Boolean);
-  if(!per.length)return null;
-  const rs=maksBy(per,x=>x.rs?(x.rs.niva*1000+x.rs.rb):null),iso=maksBy(per,x=>x.iso==null?null:x.iso-x.d.bunn),tr=maksBy(per,x=>x.tr.t);
-  return{rr:mx(per.map(x=>x.rr)),rrx:mx(per.map(x=>x.rrx)),fg:mx(per.map(x=>x.fg)),ff:mx(per.map(x=>x.ff)),tr:tr?.tr,trDel:tr?.d.navn,rs:rs?.rs,rsDel:rs?.d.navn,iso:iso?.iso,isoDel:iso?.d,timer:mx(per.map(x=>x.timer))}}
-function ovObs(r,dato){
-  const g=r.delomr.map(d=>({d,x:d.gts[dato],rs:rsObs(d,dato)})).filter(o=>o.x);
-  const st=r.st.map(s=>({s,x:s.dag[dato]})).filter(o=>o.x&&o.x.FGmax!=null),kst=maksBy(st,o=>o.x.FGmax);
-  const rs=maksBy(g,o=>o.rs?(o.rs.niva*1000+o.rs.rb):null);
-  return{rr:mx(g.map(o=>o.x.rr)),ns:mx(g.map(o=>o.x.sdfsw)),hs:g.length?[Math.min(...g.map(o=>o.x.sd??1e9)),mx(g.map(o=>o.x.sd))]:null,rs:rs?.rs,rsDel:rs?.d.navn,kast:kst?{v:kst.x.FGmax,navn:kst.s.navn,moh:kst.s.moh}:null}}
-function renderOversikt(){
-  const O=erObs(SEL)?SEL:D0,P1=addD(D0,1),P2=addD(D0,2);
-  const tim=dato=>{const t=mx(DATA.flatMap(r=>r.delomr.map(d=>dagRader(d,dato).length)));return t!=null&&t<24?` <span class="note" title="Prognosen dekker bare de gjenstående timene av døgnet">(${t} t)</span>`:''};
-  const hode=`<tr><th class="l" rowspan="2">Strekning<br><span class="note" style="font-weight:400">løsneområder (moh.)</span></th>
-    <th colspan="5" class="go gs" style="text-align:center"><span class="tag o">OBS</span>${O===D0?'Siste døgn':'Valgt døgn'} ${dognTxt(O)}</th>
-    <th colspan="4" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>${dognTxt(P1)}${tim(P1)}</th>
-    <th colspan="4" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>${dognTxt(P2)}${tim(P2)}</th>
-    <th class="l gs" rowspan="2">Varsom skredproblem<br>${fmtD(D0)}</th><th rowspan="2">Skyggevarsel<br>${fmtD(D0)} / ${fmtD(P1)}</th></tr>
-   <tr><th class="go gs">RR mm</th><th class="go">Nysnø cm</th><th class="go">HS cm</th><th class="go">Regn på snø</th><th class="go" title="Høyeste vindkast på værstasjonene langs strekningen">Kast m/s<br><span class="note" style="font-weight:400">værstasjon</span></th>
-    ${[1,2].map(()=>`<th class="gp gs">RR mm (maks)</th><th class="gp">Regn på snø</th><th class="gp" title="Høyeste middelvind / timer med middelvind ≥ ${VT.transport} m/s (prøve)">Vind m/s<br><span class="note" style="font-weight:400">maks / t ≥ ${VT.transport}</span></th><th class="gp">0-iso maks</th>`).join('')}</tr>`;
-  const pc=(p)=>p?`<td class="gp gs">${nb(p.rr)}${p.rrx>p.rr?` <span class="note">(${r1(p.rrx)})</span>`:''}</td><td class="gp">${rsCelle(p.rs)}${p.rs&&p.rs.niva>0&&p.rsDel?`<br><span class="note">${esc(p.rsDel)}</span>`:''}</td>
-     <td class="gp" title="${p.trDel?esc(p.trDel)+(p.tr?.fra?', mest fra '+p.tr.fra:''):''}">${wv(p.ff)} / ${p.tr?.t??'–'} t${p.tr?.t&&p.tr.fra?' <span class="note">'+p.tr.fra+'</span>':''}</td>
-     <td class="gp">${p.iso!=null?isoC(p.iso,p.isoDel.bunn):'–'}</td>`:`<td class="gp gs note" colspan="4">ingen prognose</td>`;
-  ovTbl.innerHTML=hode+DATA.map(r=>{const o=ovObs(r,O),a=ovProg(r,P1),b=ovProg(r,P2),w=r.varsom[D0];
-    const hb=r.delomr.map(d=>d.bunn).filter(v=>v!=null),ht=r.delomr.map(d=>d.topp).filter(v=>v!=null);
-    const sk=d=>{const v=skMaks(r.id,d);return v==null?'<span class="badge skx">–</span>':`<span class="badge sk${v}">${SKN[v]}</span>`};
-    return`<tr class="click" style="${SKRED.laas&&SKRED.id!==r.id?'opacity:.4':''}" onclick="gotoTab('prog','${r.id}')" title="Åpne Prognose og Varsom for ${esc(r.navn)}"><td class="l"><b>${esc(r.navn)}</b><br><span class="note">${hb.length?Math.min(...hb)+'–'+Math.max(...ht):''} · ${r.delomr.length} delområde${r.delomr.length>1?'r':''}</span></td>
-     <td class="go gs">${nb(o.rr)}</td><td class="go">${ns(o.ns)}</td><td class="go">${o.hs&&o.hs[1]!=null?(Math.round(o.hs[0])===Math.round(o.hs[1])?Math.round(o.hs[1]):Math.round(o.hs[0])+'–'+Math.round(o.hs[1])):'–'}</td><td class="go">${rsCelle(o.rs)}</td>
-     <td class="go" style="white-space:normal;max-width:150px;line-height:1.2">${o.kast?`${wv(o.kast.v)}<br><span class="note" style="font-size:11px">${esc(o.kast.navn)}${o.kast.moh!=null?', '+o.kast.moh+' moh.':''}</span>`:'–'}</td>
-     ${pc(a)}${pc(b)}<td class="l gs" style="white-space:normal;min-width:130px">${probTxt(w)}</td><td>${sk(D0)} ${sk(P1)}</td></tr>`}).join('');
-  ovNote.innerHTML=`Én rad per strekning, høyeste verdi blant delområdene. <b>Observert</b>: nedbør, nysnø, snødybde og regn på snø fra seNorge (1 × 1 km-ruta ved tyngdepunktet av løsneområdene); kast fra værstasjonene (navn og høyde under tallet), ikke fra løsneområdet. <b>Prognose</b>: MET Locationforecast (MEPS) i tyngdepunktet av løsneområdene, temperatur korrigert til topp og bunn; vind gjelder 10 m i modellruta. Observert-delen følger datovelgeren; prognosen er alltid fra siste oppdatering. Klikk en rad for Prognose og Varsom.<br>
-   ${rsForkl()}<br>Vind (prøve): gul ≥ ${VT.transport}, oransje ≥ ${VT.kraftig}, rød ≥ ${VT.sterk} m/s. «t ≥ ${VT.transport}» = timer med middelvind ≥ ${VT.transport} m/s i døgnet (løs tørr snø transporteres vanligvis fra ca. 7–8 m/s; Li og Pomeroy 1997). 0-iso rød = over bunnen av løsneområdet. Faregrad vises ikke.`;
-}
-
-/* ---------- rangert ---------- */
-const RANK=[{k:'RR',navn:'Nedbør døgn (mm)'},{k:'FFmax',navn:'Vind middel maks (m/s)'},{k:'FGmax',navn:'Vindkast maks (m/s)'},{k:'Tmax',navn:'Maks temperatur (°C)'},{k:'Tmin',navn:'Min temperatur (°C)',asc:true},{k:'Tm',navn:'Middeltemperatur (°C)'},{k:'HS',navn:'Snødybde (cm)'}];
-RANK.forEach((p,i)=>rankParam.add(new Option(p.navn,i)));let rankAll=false;
-function renderRank(){const p=RANK[rankParam.value];let rows=[];DATA.forEach(d=>{if(rankRoad.value&&rankRoad.value!==d.id)return;d.st.forEach(s=>{const x=s.dag[SEL];if(x&&x[p.k]!=null)rows.push({d,s,x})})});
-  rows.sort((a,b)=>p.asc?a.x[p.k]-b.x[p.k]:b.x[p.k]-a.x[p.k]);
-  rankTbl.innerHTML=`<tr><th>${p.navn}</th><th class="l">Stasjon</th><th class="l">ID</th><th class="l">Eier</th><th>moh.</th><th class="l">Strekning</th><th>Timer</th></tr>`+
-   ((rankAll?rows:rows.slice(0,10)).map(({d,s,x})=>`<tr><td>${/^T/.test(p.k)?tC(x[p.k]):p.k==='RR'?nb(x[p.k]):/^F/.test(p.k)?wv(x[p.k]):r1(x[p.k])}</td><td class="l">${esc(s.navn)}</td><td class="l">${s.sn||(s.kilde==='wyssen'?s.wid:'cs001')}</td><td class="l">${s.eier}</td><td>${s.moh??'–'}</td><td class="l">${d.navn}</td><td class="${x.n<24?'warn':''}">${x.n}</td></tr>`).join('')||`<tr><td class="l note" colspan="7">Ingen stasjonsdata for ${fmtD(SEL)}${erObs(SEL)?'':' (prognosedøgn)'}</td></tr>`);
-  rankToggle.textContent=rankAll?'Vis færre':'Vis alle';rankPeriod.textContent=`Døgn ${dognTxt(SEL)}`}
-rankParam.onchange=rankRoad.onchange=renderRank;rankToggle.onclick=()=>{rankAll=!rankAll;renderRank()};
 
 /* ---------- terskler ---------- */
 function renderTer(){
@@ -1464,12 +1395,12 @@ kZoom.onchange=()=>{const d=DATA.find(x=>x.id===kZoom.value);if(!d){kmap.setView
 /* ---------- oppstart ---------- */
 mangler.innerHTML='<ul class="note">'+(CONFIG.mangler||[]).map(m=>`<li>${esc(m)}</li>`).join('')+'</ul>';
 document.querySelectorAll('.dgnTxt').forEach(o=>o.textContent=`døgnsum (kl. ${kl06()}–${kl06()})`);document.querySelectorAll('.dgnTxt2').forEach(o=>o.textContent=`kl. ${kl06()}–${kl06()} norsk tid`);kDognGrp.label=`Døgn kl. ${kl06()}–${kl06()}`;
-function renderAll(){renderOversikt();const a=document.querySelector('section.active')?.id;({prog:renderProg,obs:renderObs,terskel:renderTer,skygge:renderSkygge})[a]?.()}
+function renderAll(){const a=document.querySelector('section.active')?.id;({prog:renderProg,obs:renderObs,terskel:renderTer,skygge:renderSkygge})[a]?.()}
 btnRefresh.onclick=liveProg;if(location.protocol==='file:')btnRefresh.style.display='';
 document.querySelectorAll('.kjorTxt').forEach(e=>e.textContent=kjorTekst());
 function setSel(i){i=Math.max(0,Math.min(DAGER.length-1,i));SEL=DAGER[i];dSlider.value=i;dPrev.disabled=i===0;dNext.disabled=i===DAGER.length-1;
   dLbl.innerHTML=`<b>${fmtD(SEL)}</b> <span class="note">døgn ${dognTxt(SEL)} · ${SEL===D0?'siste observerte døgn':SEL>D0?'<b>prognose</b>':'observert'}</span>`;
-  renderAll();renderRank()}
+  renderAll()}
 dSlider.max=DAGER.length-1;dFra.textContent=fmtD(DAGER[0]);dTil.textContent=fmtD(DAGER[DAGER.length-1]);
 dSlider.oninput=()=>setSel(+dSlider.value);dPrev.onclick=()=>setSel(DAGER.indexOf(SEL)-1);dNext.onclick=()=>setSel(DAGER.indexOf(SEL)+1);dIdag.onclick=()=>setSel(DAGER.indexOf(D0));
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target!==dSlider||e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft'&&e.target!==dSlider)setSel(DAGER.indexOf(SEL)-1);if(e.key==='ArrowRight'&&e.target!==dSlider)setSel(DAGER.indexOf(SEL)+1)});
@@ -1612,10 +1543,9 @@ Object.entries(NOT).forEach(([k,n])=>{const ta=document.getElementById(n.ta);
     document.getElementById(n.info).textContent=`Sendt til «${n.navn}» for ${r?.navn||id}.`}});
 
 /* ---------- arbeidsprosjekt (låst fra menysiden) ---------- */
-SKRED.on((id,laas)=>{const sel=[obsRoad,progRoad,terRoad,skRoad,kamRoad,mgRoad,rankRoad];
+SKRED.on((id,laas)=>{const sel=[obsRoad,progRoad,terRoad,skRoad,kamRoad,mgRoad];
   sel.forEach(s=>{if(laas&&[...s.options].some(o=>o.value===id))s.value=id;s.disabled=laas;s.title=laas?'Låst til arbeidsprosjektet (velges i menyen øverst)':''});
-  if(!laas){rankRoad.value='';}
-  selDel=0;renderAll();renderRank();
+  selDel=0;renderAll();
   const a=document.querySelector('section.active')?.id;if(a==='kamera')renderKamera();if(a==='mgram')renderMgram();lastNotat('obs');lastNotat('prog')});
 
 renderStatus();setSel(DAGER.indexOf(SEL));setInterval(renderStatus,60e3);lastNotat('obs');lastNotat('prog');

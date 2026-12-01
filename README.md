@@ -58,8 +58,8 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 - Ny geometri: `python3 kilde/varslinger/lag_kartdata.py <prosjektinfo data.json> kilde/vaerpakke/config.json site/varsler/kart_data.js`.
 
 ## Værpakke og morgenbrief – innhold (fra 01.12.2026)
-- **Oversikt** i Værpakke er én tabell per strekning (samme oppbygning som briefen hadde): observert døgn fra seNorge i løsneområdet (følger datovelgeren), prognose for de to neste døgnene fra MEPS i løsneområdet, Varsom skredproblem og skyggevarsel. Landskartet er fjernet (løsneområdene vises i Prognosekart).
-- **Morgenbrief** har ikke lenger egen strekningstabell under «Det store bildet» (den ligger i Værpakke → Oversikt). Briefen beholder MET farevarsler, merknader og detaljtabellene per strekning, og fryses kl. 07.
+- **Oversikt**-fanen i Værpakke er fjernet (redundant), også rangeringen av værstasjoner. Værpakke åpner på Prognose og Varsom. Landskartet er fjernet (løsneområdene vises i Prognosekart).
+- **Morgenbrief** har ikke egen strekningstabell under «Det store bildet» og ingen automatiske merknader. Briefen beholder MET farevarsler og detaljtabellene per strekning, og fryses kl. 07.
 - **Faregrad** vises ikke noe sted (Værpakke, brief, tekstsammendrag).
 - **Tid**: alle døgn vises i norsk tid (06–06 UTC = kl. 07–07 vintertid, 08–08 sommertid).
 - **Punkt og høyde**: Prognose og Varsom bruker tyngdepunktet av løsneområdene (temperatur for topp og bunn). Meteogram bruker yr-punktene og viser høydeforskjellen til nærmeste delområde.
