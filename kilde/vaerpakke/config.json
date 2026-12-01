@@ -25195,5 +25195,7 @@
     "moh": 618
    }
   ]
- }
+ },
+ "regn_pa_sno": {"merknad": "PRØVE. Regn på snø: timenedbør er regn i en høyde når T i høyden ≥ T (°C). Nivå 1: regn i bunnen ≥ g[0] mm/døgn; 2: ≥ g[1] i bunnen eller ≥ gt[0] til topps; 3: ≥ g[2] i bunnen eller ≥ gt[1] til topps. Krever seNorge HS ≥ hs cm. Observert: RR − nysnø når seNorge Tm ≥ tmObs.", "T": 1.0, "tmObs": -1, "hs": 10, "g": [5, 15, 30], "gt": [5, 15]},
+ "vind_transport": {"merknad": "PRØVE. Vindgrenser for snøtransport (m/s) i stedet for Beaufort: lav = løs snø kan flyttes, transport = vanlig transport (timer over grensen telles), kraftig og sterk = fargetrinn.", "lav": 5, "transport": 8, "kraftig": 15, "sterk": 20}
 }
