@@ -163,12 +163,22 @@ def endenavn(ix):
         if dd < 4500 and abs((m.get('moh') or 0) - (VEG[ix][3] or 0)) < 250 and (best is None or dd < best[0]): best = (dd, m['n'])
     return best[1] if best else None
 
+# ---------- skredtårn (hent_taarn.py) ----------
+taarn = []
+import os; _tf = arg('--taarn', os.path.join(os.path.dirname(os.path.abspath(arg('--profil'))), f'taarn_{SID}.json'))
+try:
+    for t in json.load(open(_tf, encoding='utf-8'))['taarn']:
+        ss, dd = proj(t['lat'], t['lon']); E, N = utm33(t['lat'], t['lon'])
+        taarn.append({'navn': t['navn'], 's': ss, 'd': dd, 'moh': t['moh'], 'plan': t['plan'], 'xy': [round(E), round(N)]})
+except FileNotFoundError:
+    pass
+
 UT = {
     'strekning': SID, 'navn': R['navn'], 'ref': P['ref'], 'lengde': P['lengde_m'], 'steg': P['steg_m'],
     'ende': [endenavn(0), endenavn(len(VEG) - 1)],
     'veg': [[v[0], v[3]] for v in VEG], 'vegxy': [[v[1], v[2]] for v in VEG[::4]] + [[VEG[-1][1], VEG[-1][2]]],
     'korridor': P['korridor'], 'korridor_steg': P.get('korridor_steg_m', 100), 'profil_kilde': P['kilde'], 'profil_hentet': P['hentet'],
-    'delomr': delomr, 'skredpunkt': skredpunkt, 'stasjoner': stasjoner, 'regobs': regobs, 'regobs_kilde': ro_kilde, 'varsom': varsom,
+    'delomr': delomr, 'skredpunkt': skredpunkt, 'stasjoner': stasjoner, 'taarn': taarn, 'regobs': regobs, 'regobs_kilde': ro_kilde, 'varsom': varsom,
     'created': B['created'], 'd0': B['d0'], 'arkiv_fra': ARK.get('fra'),
 }
 mal = open(arg('--mal'), encoding='utf-8').read()

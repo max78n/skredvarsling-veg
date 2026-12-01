@@ -30,3 +30,7 @@ python3 kilde/tverrprofil/lag_profil.py --fra-html site/vaerpakke.html --profil 
 - Fargeflaten under terrengsilhuetten gjelder hele strekningen. Verdiene er hentet i delområdene (ramme og nummer) og interpolert langs vegen mellom dem; temperatur interpoleres med høydegradient (−0,012 til +0,004 °C/m, ellers −0,0065). Interpolert verdi er modellert, ikke målt.
 - Høydekonturer i grunnen under vegen er idealisert fra DTM-profilen (høyde som funksjon av kjørelengde), ikke ekte kart-konturer.
 - Himmelen er nøytral for at farge ikke skal leses som temperatur.
+
+## Skredtårn og regObs
+- Skredtårn (14 på Rv13) hentes av `hent_taarn.py` fra `site/varsler/kart_data.js` (posisjon) med terrenghøyde fra DTM 1 m. Høyden er terreng i posisjonen, ikke tårnhøyde; plassering er projisert på vegen og omtrentlig. Skredene 1 har 862 moh. i Værpakke-konfigurasjonen, men 898 moh. fra DTM i tårnposisjonen (S1).
+- regObs vises som oransje punkt med hvit midtprikk; rød ring betyr registrert skredaktivitet.

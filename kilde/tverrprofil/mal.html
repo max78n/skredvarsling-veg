@@ -202,7 +202,7 @@ function tegnSkala(){const p=$('param').value,s=SK[p];let h='';
   $('skala').innerHTML=h}
 
 /* ---------- lag ---------- */
-const LAG=[['terr','Terrengsilhuett (høyeste terreng innen 500 m)',1],['delomr','Delområder (fargelagt fjell)',1],['iso','0-isoterm',1],['vind','Vindpiler',1],['st','Stasjoner',1],['ro','regObs',1],
+const LAG=[['terr','Terrengsilhuett (høyeste terreng innen 500 m)',1],['delomr','Delområder (fargelagt fjell)',1],['iso','0-isoterm',1],['vind','Vindpiler',1],['st','Stasjoner',1],['ro','regObs',1],['taarn','Skredtårn (høyde fra DTM, omtrentlig plassering)',1],
   ['skredpkt','Skredpunkt',0],['sen','seNorge-gridpunkt',0],['prog','Prognosepunkt topp/bunn',0],['varsom','Varsom skredproblem (høyde)',0]];
 const PA={};let lagre={};try{lagre=JSON.parse(localStorage.getItem('skred.profil.lag2')||'{}')}catch(e){}
 LAG.forEach(([k,n,def])=>{PA[k]=lagre[k]??!!def;const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${PA[k]?'checked':''}> ${n}`;l.querySelector('input').onchange=e=>{PA[k]=e.target.checked;try{localStorage.setItem('skred.profil.lag2',JSON.stringify(PA))}catch(_){};tegnAlt()};$('lag').appendChild(l)});
@@ -352,8 +352,12 @@ function tegnProfil(){
   /* regObs */
   if(PA.ro){const tSel=st.type==='obs'?new Date(st.dato+'T06:00:00Z').getTime():new Date(st.t).getTime();
     D.regobs.forEach(o=>{const t=new Date(o.t).getTime();if(t>tSel)return;o.zEst=o.moh??terrZ(o.s,o.d);if(o.zEst<zmin)return;const x=sx(o.s),y=sy(o.zEst);const ny=tSel-t<24*H;const gg=el('g',{opacity:ny?1:.55},g);
-      el('path',{d:`M${x},${y-7} L${x+6},${y} L${x},${y+7} L${x-6},${y} Z`,fill:o.harSkred?'#d0342c':'#6a3fa0',stroke:'#fff','stroke-width':1.2},gg);
+      el('circle',{cx:x,cy:y,r:7,fill:'#f28c00',stroke:o.harSkred?'#b3261e':'#fff','stroke-width':o.harSkred?2.2:1.6},gg);el('circle',{cx:x,cy:y,r:2.4,fill:'#fff'},gg);
       info(gg,()=>roTekst(o))})}
+  if(PA.taarn)(D.taarn||[]).forEach(t=>{if(t.moh==null||t.s<X0-100||t.s>X1+100)return;const x=sx(t.s),y=sy(t.moh);if(t.moh<zmin)return;const gt=el('g',{},g);
+    el('path',{d:`M${x},${y-9} L${x+7},${y+4} L${x-7},${y+4} Z`,fill:t.plan?'#fff':'#6a3d9a',stroke:'#6a3d9a','stroke-width':1.8,'stroke-linejoin':'round'},gt);
+    if(X1-X0<6000)txt(gt,x,y-13,`${t.navn} · ${t.moh}`,{'text-anchor':'middle','font-size':10,'font-weight':600,fill:'#4a2a78',stroke:'#fff','stroke-width':3,'paint-order':'stroke'});
+    info(gt,()=>`<b>Skredtårn ${esc(t.navn)}</b>${t.plan?' (planlagt)':''}<br>ca. ${t.moh} moh. (terrenghøyde i posisjonen, DTM 1 m; tårnhøyde ikke inkludert)<br>km ${km(t.s)}, ${r0(Math.abs(t.d))} m ${t.d>=0?'venstre':'høyre'} for vegen<br>Plassering projisert på vegen, omtrentlig.`)});
   /* vindpiler i lufta over delområdene: vind ved toppen av løsneområdet, retning vinden blåser mot (nord opp) */
   if(PA.vind)vd.forEach(d=>{const v=vv(d);if(v.FF==null)return;const a=sx(d.s[0]-150),b=sx(d.s[1]+150),w=Math.max(6,b-a);
     const tx=()=>`<b>Vind ${esc(d.navn)}</b> (${st.type==='obs'?'ved veg, døgn':'topp, '+d.topp+' moh.'})<br>${r1(v.FF)} m/s${v.FG!=null?', kast '+r1(v.FG)+' m/s':''}${v.DD!=null?' fra '+dirTxt(v.DD)+' ('+Math.round(v.DD)+'°)<br>Pila viser hvor vinden blåser mot, nord opp som på kart.':'<br>Retning er ikke tilgjengelig for observert døgn.'}`;
@@ -423,7 +427,8 @@ function tegnKart(){kart.innerHTML='';const W3=kart.clientWidth||500,H3=kart.cli
   D.delomr.forEach(d=>{d.polys.forEach(p=>{const q=el('path',{d:p.xy.map((c,i)=>(i?'L':'M')+X(c[0])+','+Y(c[1])).join(' ')+'Z',fill:'#d0342c','fill-opacity':.5,stroke:'#a3332b'},kart);info(q,()=>delTekst(d))});
     const c=D.vegxy[Math.min(D.vegxy.length-1,Math.round(((d.s[0]+d.s[1])/2)/(STEG*4)))];txt(kart,X(c[0])+10,Y(c[1])+4,d.navn,{'font-size':11,fill:'#33424a','font-weight':600,stroke:'#fff','stroke-width':3,'paint-order':'stroke'})});
   D.stasjoner.forEach(s=>{const c=el('circle',{cx:X(s.xy[0]),cy:Y(s.xy[1]),r:4.5,fill:Math.abs(s.d)>1000?'#fff':'#0b5f8a',stroke:'#0b5f8a','stroke-width':1.6},kart);info(c,()=>stTekst(s))});
-  D.regobs.forEach(o=>{const x=X(o.xy[0]),y=Y(o.xy[1]);const p=el('path',{d:`M${x},${y-5} L${x+4},${y} L${x},${y+5} L${x-4},${y} Z`,fill:o.harSkred?'#d0342c':'#6a3fa0'},kart);o.zEst=o.moh??terrZ(o.s,o.d);info(p,()=>roTekst(o))});
+  (D.taarn||[]).forEach(t=>{const x=X(t.xy[0]),y=Y(t.xy[1]);const p=el('path',{d:`M${x},${y-5} L${x+4},${y+3} L${x-4},${y+3} Z`,fill:'#6a3d9a',stroke:'#fff','stroke-width':.8},kart);info(p,()=>`<b>Skredtårn ${esc(t.navn)}</b><br>ca. ${t.moh} moh. (DTM)`)});
+  D.regobs.forEach(o=>{const x=X(o.xy[0]),y=Y(o.xy[1]);const p=el('circle',{cx:x,cy:y,r:4.5,fill:'#f28c00',stroke:o.harSkred?'#b3261e':'#fff','stroke-width':o.harSkred?1.8:1.2},kart);o.zEst=o.moh??terrZ(o.s,o.d);info(p,()=>roTekst(o))});
   if(D.ende[0])txt(kart,X(D.vegxy[0][0])+8,Y(D.vegxy[0][1])+12,D.ende[0],{'font-size':11,fill:'#5d6b73'});
   if(D.ende[1])txt(kart,X(D.vegxy[D.vegxy.length-1][0])+8,Y(D.vegxy[D.vegxy.length-1][1]),D.ende[1],{'font-size':11,fill:'#5d6b73'});
   const nb=el('g',{transform:`translate(${W3-20},22)`},kart);el('path',{d:'M0,-12 L5,4 L0,0 L-5,4 Z',fill:'#1f2a30'},nb);txt(nb,0,16,'N',{'text-anchor':'middle','font-size':11});
