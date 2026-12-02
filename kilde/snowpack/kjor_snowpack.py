@@ -135,7 +135,7 @@ PSUM_PH::arg1 = MIXED 273.35 274.35
 """
     open(os.path.join(d, 'io.ini'), 'w').write(ini)
     end = SL.strftime('%Y-%m-%dT%H:%M')
-    p = subprocess.run(['snowpack', '-c', os.path.join(d, 'io.ini'), '-b', f'{START}T00:00', '-e', end, '-m', 'SNOWPACK'], capture_output=True, text=True, cwd=d)
+    p = subprocess.run(['snowpack', '-c', os.path.join(d, 'io.ini'), '-b', f'{START}T00:00', '-e', end, '-m', 'research'], capture_output=True, text=True, cwd=d)
     open(os.path.join(d, 'snowpack.log'), 'w').write(p.stdout + '\n' + p.stderr)
     print(navn, 'returkode', p.returncode); print((p.stdout + p.stderr)[-1500:])
     pro = [f for f in os.listdir(os.path.join(d, 'out')) if f.endswith('.pro')]

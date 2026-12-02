@@ -85,7 +85,8 @@ logg('mepslatest-kjøringer:', len(LATEST))
 def les_kjoring(arg):
     """Leser punktserier for et utsnitt av tidsaksen fra én MEPS-kjøring (kjøres i egen prosess)."""
     k, url, n0, n1 = arg
-    try:
+    for forsok in range(4):
+      try:
         d = netCDF4.Dataset(url)
         x = d['x'][:]; y = d['y'][:]
         j, i = int(np.abs(y - Y0).argmin()), int(np.abs(x - X0).argmin())
@@ -97,8 +98,10 @@ def les_kjoring(arg):
             ser[n] = np.ma.filled(np.ma.asarray(r, dtype=float), nan)
         d.close()
         return k, tid, ser, None
-    except Exception as e:
-        return k, None, None, f'{type(e).__name__}: {str(e)[:100]}'
+      except Exception as e:
+        feil = f'{type(e).__name__}: {str(e)[:100]}'
+        time.sleep(4 * (forsok + 1))
+    return k, None, None, feil
 
 from concurrent.futures import ProcessPoolExecutor
 def sett(k, tid, ser, tider):
@@ -133,11 +136,13 @@ for lo, hi in ((3, 9), (10, 40)):
     for c, ts in plan.items():
         leads = [int((t - c).total_seconds() // 3600) for t in ts]
         jobb.append((cyc[c], alle[cyc[c]], max(0, min(leads) - 1), max(leads)))
+    feillist = []
     logg(f'MEPS-pass lead {lo}-{hi}: {len(mangler)} timer fra {len(jobb)} kjøringer')
-    with ProcessPoolExecutor(max_workers=8) as ex:
+    with ProcessPoolExecutor(max_workers=3) as ex:
         for (k, tid, ser, feil), (c, ts) in zip(ex.map(les_kjoring, jobb), plan.items()):
-            if feil: logg('MEPS-feil', k, feil); continue
+            if feil: feillist.append((k, feil)); continue
             sett(k, tid, ser, ts)
+    logg(f'  MEPS-feil: {len(feillist)} av {len(jobb)} kjøringer', feillist[:2])
 for k, v in M.items(): logg(f'MEPS {k}: {int(np.isfinite(v).sum())}/{N} timer')
 if np.isnan(M['SW']).all():
     logg('FEIL: ingen MEPS-stråling funnet'); open(os.path.join(UT, 'forcing_logg.txt'), 'w').write('\n'.join(LOGG)); sys.exit(2)
@@ -189,7 +194,7 @@ CE = wolff(TA, FF); RRw = RR / CE
 # Frost-nedbør (obs) korrigeres, MEPS-nedbør er modellert (ikke målefeil) og skaleres ikke
 RRw = np.where(fRR == 0, RR / CE, RR)
 
-HSo = obs['HS'].copy()
+HSo = np.where(obs['HS'] < 0, 0.0, obs['HS'])   # Frost: -1 = ingen snø
 def smet(fil, rr):
     with open(fil, 'w') as f:
         f.write('SMET 1.1 ASCII\n[HEADER]\nstation_id = SN94680\nstation_name = Honningsvag lufthavn\n'
