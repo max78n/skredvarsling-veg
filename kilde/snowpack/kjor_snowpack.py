@@ -108,22 +108,8 @@ WINDOW_SIZE = 7200
 [InputEditing]
 
 [Filters]
-TA::filter1 = min_max
-TA::arg1 = 230 330
-RH::filter1 = min_max
-RH::arg1 = 0.01 1.2
-VW::filter1 = min_max
-VW::arg1 = 0 70
-ISWR::filter1 = min_max
-ISWR::arg1 = -10 1500
-ILWR::filter1 = min_max
-ILWR::arg1 = 80 500
-PSUM::filter1 = min_max
-PSUM::arg1 = -3 100
 
 [Generators]
-PSUM_PH::generator1 = PRECSPLITTING
-PSUM_PH::arg1 = MIXED 273.35 274.35
 """
     open(os.path.join(d, 'io.ini'), 'w').write(ini)
     end = SL.strftime('%Y-%m-%dT%H:%M')
