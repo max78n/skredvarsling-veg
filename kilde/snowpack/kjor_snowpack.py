@@ -28,7 +28,15 @@ ut = {'stasjon': forcing['stasjon'], 'start': START, 'slutt': forcing['slutt'], 
       'forcing': {k: forcing[k] for k in ('t0', 'TA', 'RH', 'FF', 'DD', 'RR', 'RRw', 'CE', 'HSobs', 'SW', 'LW', 'kilde_TA', 'kilde_RR', 'sammenligning')}, 'kjoringer': {}}
 for navn, tittel in VAR.items():
     d = os.path.join(ARB, navn); shutil.rmtree(d, ignore_errors=True); os.makedirs(os.path.join(d, 'in')); os.makedirs(os.path.join(d, 'out'))
-    shutil.copy(os.path.join(FOR, f'honningsvag_{navn}.smet'), os.path.join(d, 'in', 'honningsvag.smet'))
+    # legg til TSG (bakketemperatur 0 °C), som SNOWPACK krever selv uten jordlag
+    with open(os.path.join(FOR, f'honningsvag_{navn}.smet')) as fi, open(os.path.join(d, 'in', 'honningsvag.smet'), 'w') as fo:
+        data = False
+        for ln in fi:
+            ln = ln.rstrip('\n')
+            if ln.startswith('fields'): ln += ' TSG'
+            elif data and ln.strip(): ln += ' 273.15'
+            if ln.strip() == '[DATA]': data = True
+            fo.write(ln + '\n')
     sno(os.path.join(d, 'in', 'SN94680.sno'), hs_start)
     ini = f"""[General]
 BUFFER_SIZE = 4000
