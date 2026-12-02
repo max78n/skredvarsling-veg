@@ -58,6 +58,11 @@ jobs:
 
       - run: pip install -q numpy netCDF4 pyproj
 
+      - name: Diagnose MEPS-tilgang
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 kilde/snowpack/diag_meps.py && mkdir -p /tmp/forcing && cp diag.txt /tmp/forcing/meps_diag.txt
+
       - name: Forcing (Frost + MEPS)
         timeout-minutes: 25
         env:
@@ -74,6 +79,7 @@ jobs:
         run: |
           mkdir -p data/snowpack/diag
           cp /tmp/forcing/forcing_logg.txt data/snowpack/diag/ 2>/dev/null || true
+          cp diag.txt data/snowpack/diag/meps_diag.txt 2>/dev/null || true
           for v in ukorr wolff; do cp /tmp/sp_arb/$v/snowpack.log data/snowpack/diag/snowpack_$v.log 2>/dev/null || true; cp /tmp/sp_arb/$v/io.ini data/snowpack/diag/io_$v.ini 2>/dev/null || true; done
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
