@@ -1,0 +1,271 @@
+Frost TA: 427/427 timer
+Frost RH: 427/427 timer
+Frost FF: 427/427 timer
+Frost DD: 427/427 timer
+Frost RR: 427/427 timer
+Frost HS: 423/427 timer
+mepslatest-kjøringer: 8
+MEPS-kjøringer tilgjengelig: 150 fra 2026-11-14 00:00:00+00:00 til 2026-12-02 15:00:00+00:00
+MEPS-pass lead 3-9: 427 timer fra 143 kjøringer
+MEPS-feil 20261115T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261116T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261116T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261116T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261116T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261116T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261116T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261117T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261117T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261117T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261118T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261118T06Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261118T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261118T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261118T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261118T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261119T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261119T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261119T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261119T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261119T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261119T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261119T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261119T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261120T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261120T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261120T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261120T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261120T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261120T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261120T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261120T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261121T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261121T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261121T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261121T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261121T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261121T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261121T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261121T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261122T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T06Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261122T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261123T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261123T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261123T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261123T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261123T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261123T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261123T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261123T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261124T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261124T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261124T06Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261124T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261124T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261124T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261124T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261124T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261125T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261125T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261126T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261126T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261126T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261126T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261126T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261126T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261126T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261126T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261127T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261127T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261127T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261127T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261127T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261127T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261127T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261127T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261128T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261128T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261128T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261128T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261128T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261128T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261128T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261128T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261129T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261129T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261129T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261129T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261129T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261129T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261129T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261129T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261130T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261130T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261130T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261130T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261130T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261130T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261130T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261130T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261201T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261201T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261201T06Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261201T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261201T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261201T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261201T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261201T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261202T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261202T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261202T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261202T12Z RuntimeError: NetCDF: Access failure
+MEPS-pass lead 10-40: 369 timer fra 131 kjøringer
+MEPS-feil 20261115T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261115T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261115T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261116T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261116T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261116T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261116T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261116T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261116T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261117T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261117T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261117T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261117T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261117T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261118T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261118T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261118T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261118T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261118T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261118T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261118T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261118T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261119T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261119T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261119T06Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261119T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261119T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261119T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261119T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/1
+MEPS-feil 20261119T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261120T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261120T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261120T06Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261120T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261120T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261120T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261120T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261120T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261121T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261121T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261121T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261121T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261121T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261121T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261121T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261121T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261122T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261122T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261122T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261122T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261123T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261123T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261123T06Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261123T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261123T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261123T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261123T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261123T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261124T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261124T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261124T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261124T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261124T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261124T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261124T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261125T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261125T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261126T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261126T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261126T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261126T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261126T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261126T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261126T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261126T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261127T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261127T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261127T06Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261127T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261127T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261127T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261127T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261127T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261128T00Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261128T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261128T06Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261128T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261128T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261128T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261128T18Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261128T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261129T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261129T03Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261129T06Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261129T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261129T12Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261129T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261129T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/2
+MEPS-feil 20261130T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261130T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261130T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261130T09Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261130T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261130T15Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261130T18Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/11/3
+MEPS-feil 20261130T21Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261201T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261201T03Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261201T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261201T09Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261201T12Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261201T15Z RuntimeError: NetCDF: Access failure
+MEPS-feil 20261201T21Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261202T00Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS-feil 20261202T06Z OSError: [Errno -77] NetCDF: Access failure: 'https://thredds.met.no/thredds/dodsC/meps25epsarchive/2026/12/0
+MEPS TA: 77/427 timer
+MEPS RH: 77/427 timer
+MEPS FF: 77/427 timer
+MEPS DD: 77/427 timer
+MEPS RR: 77/427 timer
+MEPS SW: 77/427 timer
+MEPS LW: 77/427 timer
+Obs mot MEPS: {"TA": {"n": 77, "bias_meps_minus_obs": 0.016, "rmse": 0.779, "sum_obs": 175.9, "sum_meps": 177.2}, "RH": {"n": 77, "bias_meps_minus_obs": -0.019, "rmse": 0.087, "sum_obs": 62.0, "sum_meps": 60.5}, "FF": {"n": 77, "bias_meps_minus_obs": 0.011, "rmse": 1.727, "sum_obs": 578.1, "sum_meps": 578.9}, "RR": {"n": 77, "bias_meps_minus_obs": 0.122, "rmse": 0.89, "sum_obs": 10.8, "sum_meps": 20.2}}
+Fyllrate TA: Frost 427, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 427, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 427, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 427, interpolert 0, MEPS 0, mangler 0
+ILWR reserve brukt for 350 timer
+Skrev forcing 2026-11-15 00:00:00+00:00 – 2026-12-02 18:00:00+00:00 (427 timer); sum RR ukorr 50 mm, Wolff 54 mm

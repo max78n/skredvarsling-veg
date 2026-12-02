@@ -1,0 +1,19 @@
+Snowpack version 20261202.ceed028 compiled on Dec  2 2026 19:00:36
+	Libsnowpack 20261202.ceed028 compiled on Dec  2 2026 19:00:13
+	MeteoIO 20261202.544321c compiled on Dec  2 2026 18:58:47
+Usage: snowpack
+	[-b, --begindate=YYYY-MM-DDTHH:MM] (e.g.:2007-08-11T09:00)
+	[-e, --enddate=YYYY-MM-DDTHH:MM] (e.g.:2008-08-11T09:00 or NOW)
+	[-c, --config=<ini file>] (e.g. io.ini)
+	[-m, --mode=<operational or research>] (default: research)
+	[-r, --restart (skip first time step, only in research mode)
+	[-s, --stations=<comma delimited stationnames>] (e.g. DAV2,WFJ2)
+	[-v, --version] Print the version number
+	[-h, --help] Print help message and version information
+
+	Please note that the operational mode should only be used within SLF
+Example: snowpack -c io.ini -e 1996-06-17T00:00
+
+
+
+[E] Command line option '-m' requires 'research' or 'operational' as operand
