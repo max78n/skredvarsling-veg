@@ -1,0 +1,6549 @@
+{
+ "SN94643": {
+  "meta": {
+   "name": "E69 SKARSVÅGKRYSSET",
+   "shortName": "E69 Skarsvågkrysset",
+   "masl": 44,
+   "geometry": {
+    "@type": "Point",
+    "coordinates": [
+     25.781485,
+     71.091344
+    ],
+    "nearest": false
+   },
+   "validFrom": "2026-10-05T00:00:00.000Z",
+   "validTo": null,
+   "stationHolders": [
+    "STATENS VEGVESEN"
+   ],
+   "wmoId": null,
+   "county": "FINNMARK",
+   "municipality": "NORDKAPP",
+   "externalIds": [
+    "3001137",
+    "3508256"
+   ]
+  },
+  "tidsserier": [
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "min(air_temperature PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "wind_speed",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "relative_humidity",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "mean(dew_point_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "wind_from_direction",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "integral_of_deficit(mean(air_temperature P1D) P1D 17.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "mean(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "integral_of_excess(mean(air_temperature P1D) P1D 5.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "mean(road_surface_temperature PT1M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "dew_point_temperature",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "min(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "mean(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "max(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "max(wind_speed PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "max(wind_speed_of_gust PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "min(relative_humidity PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "max(relative_humidity PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "air_temperature",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "integral_of_excess(mean(air_temperature P1D) P1D 0.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94643:0",
+    "elementId": "max(air_temperature PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   }
+  ],
+  "dekning": {
+   "2025-26": {
+    "timer_mulig": 6168,
+    "elementer": {}
+   },
+   "2026-27": {
+    "timer_mulig": 1488,
+    "elementer": {
+     "air_temperature": {
+      "n": 1379,
+      "andel": 0.927,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 635,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 14,
+       "0": 1046,
+       "1": 2,
+       "6": 317
+      },
+      "min": -9.6,
+      "max": 11.4,
+      "snitt": 3.16
+     },
+     "dew_point_temperature": {
+      "n": 1062,
+      "andel": 0.714,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 1,
+      "storste_hull": [
+       [
+        314,
+        "2026-10-20T09"
+       ]
+      ],
+      "per_mnd": {
+       "2026-10": 356,
+       "2026-11": 682,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 14,
+       "0": 1046,
+       "1": 2
+      },
+      "min": -11.1,
+      "max": 7.7,
+      "snitt": -1.3
+     },
+     "max(air_temperature PT10M)": {
+      "n": 1060,
+      "andel": 0.712,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 1,
+      "storste_hull": [
+       [
+        314,
+        "2026-10-20T09"
+       ]
+      ],
+      "per_mnd": {
+       "2026-10": 354,
+       "2026-11": 682,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 17,
+       "0": 1043
+      },
+      "min": -9.4,
+      "max": 11.4,
+      "snitt": 2.53
+     },
+     "max(relative_humidity PT10M)": {
+      "n": 1060,
+      "andel": 0.712,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 1,
+      "storste_hull": [
+       [
+        314,
+        "2026-10-20T09"
+       ]
+      ],
+      "per_mnd": {
+       "2026-10": 354,
+       "2026-11": 682,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 1060
+      },
+      "min": 57,
+      "max": 98,
+      "snitt": 78.88
+     },
+     "max(wind_speed PT1H)": {
+      "n": 1060,
+      "andel": 0.712,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 1,
+      "storste_hull": [
+       [
+        314,
+        "2026-10-20T09"
+       ]
+      ],
+      "per_mnd": {
+       "2026-10": 354,
+       "2026-11": 682,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 14,
+       "0": 1046
+      },
+      "min": 0.4,
+      "max": 22,
+      "snitt": 6.55
+     },
+     "max(wind_speed_of_gust PT10M)": {
+      "n": 1060,
+      "andel": 0.712,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 1,
+      "storste_hull": [
+       [
+        314,
+        "2026-10-20T09"
+       ]
+      ],
+      "per_mnd": {
+       "2026-10": 354,
+       "2026-11": 682,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 14,
+       "0": 1046
+      },
+      "min": 0.5,
+      "max": 27.6,
+      "snitt": 8.74
+     },
+     "mean(road_surface_temperature PT1M)": {
+      "n": 1060,
+      "andel": 0.712,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 1,
+      "storste_hull": [
+       [
+        314,
+        "2026-10-20T09"
+       ]
+      ],
+      "per_mnd": {
+       "2026-10": 354,
+       "2026-11": 682,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 14,
+       "0": 1046
+      },
+      "min": -10.4,
+      "max": 9.6,
+      "snitt": 0.87
+     },
+     "min(air_temperature PT10M)": {
+      "n": 1060,
+      "andel": 0.712,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 1,
+      "storste_hull": [
+       [
+        314,
+        "2026-10-20T09"
+       ]
+      ],
+      "per_mnd": {
+       "2026-10": 354,
+       "2026-11": 682,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 17,
+       "0": 1043
+      },
+      "min": -9.9,
+      "max": 11.1,
+      "snitt": 2.18
+     },
+     "min(relative_humidity PT10M)": {
+      "n": 1060,
+      "andel": 0.712,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 1,
+      "storste_hull": [
+       [
+        314,
+        "2026-10-20T09"
+       ]
+      ],
+      "per_mnd": {
+       "2026-10": 354,
+       "2026-11": 682,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 1060
+      },
+      "min": 54,
+      "max": 97,
+      "snitt": 75.91
+     },
+     "relative_humidity": {
+      "n": 1379,
+      "andel": 0.927,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 635,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 14,
+       "0": 1046,
+       "1": 2,
+       "6": 317
+      },
+      "min": 54,
+      "max": 99,
+      "snitt": 79.83
+     },
+     "wind_from_direction": {
+      "n": 1060,
+      "andel": 0.712,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 1,
+      "storste_hull": [
+       [
+        314,
+        "2026-10-20T09"
+       ]
+      ],
+      "per_mnd": {
+       "2026-10": 354,
+       "2026-11": 682,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 17,
+       "0": 1043
+      },
+      "min": 2,
+      "max": 360,
+      "snitt": 200.91
+     },
+     "wind_speed": {
+      "n": 1379,
+      "andel": 0.927,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 635,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 14,
+       "0": 1046,
+       "6": 319
+      },
+      "min": 0.2,
+      "max": 20.3,
+      "snitt": 6.25
+     }
+    }
+   }
+  }
+ },
+ "SN94655": {
+  "meta": {
+   "name": "E69 KAMØYVÆRKRYSSET",
+   "shortName": "E69 Kamøyværkrysset",
+   "masl": 66,
+   "geometry": {
+    "@type": "Point",
+    "coordinates": [
+     25.885488,
+     71.032252
+    ],
+    "nearest": false
+   },
+   "validFrom": "2026-10-05T00:00:00.000Z",
+   "validTo": null,
+   "stationHolders": [
+    "STATENS VEGVESEN"
+   ],
+   "wmoId": null,
+   "county": "FINNMARK",
+   "municipality": "NORDKAPP",
+   "externalIds": [
+    "3001136",
+    "3508257"
+   ]
+  },
+  "tidsserier": [
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "integral_of_deficit(mean(air_temperature P1D) P1D 17.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "integral_of_excess(mean(air_temperature P1D) P1D 0.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "dew_point_temperature",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "air_temperature",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "max(relative_humidity PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "mean(road_surface_temperature PT1M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "max(air_temperature PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "wind_from_direction",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "integral_of_excess(mean(air_temperature P1D) P1D 5.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "min(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "relative_humidity",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "over_time(gauge_content_difference PT1H)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "max(rainfall_rate PT1M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "max(wind_speed_of_gust PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "mean(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "over_time(precipitation_type_road PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "visibility_in_air_mor",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "mean(dew_point_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "min(air_temperature PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "mean(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": "2026-10-31T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "wind_speed",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "max(wind_speed PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "sum(duration_of_precipitation_as_snow PT1H)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "max(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2026-10-06T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "sum(precipitation_amount PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "min(relative_humidity PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94655:0",
+    "elementId": "sum(precipitation_amount PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-10-05T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   }
+  ],
+  "dekning": {
+   "2025-26": {
+    "timer_mulig": 6168,
+    "elementer": {}
+   },
+   "2026-27": {
+    "timer_mulig": 1488,
+    "elementer": {
+     "air_temperature": {
+      "n": 1379,
+      "andel": 0.927,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 635,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359,
+       "1": 3,
+       "6": 4
+      },
+      "min": -5.5,
+      "max": 11.3,
+      "snitt": 3.41
+     },
+     "dew_point_temperature": {
+      "n": 1375,
+      "andel": 0.924,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 634,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359,
+       "1": 3
+      },
+      "min": -8.8,
+      "max": 7.4,
+      "snitt": -0.26
+     },
+     "max(air_temperature PT10M)": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359
+      },
+      "min": -5.3,
+      "max": 11.3,
+      "snitt": 3.55
+     },
+     "max(rainfall_rate PT1M)": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359
+      },
+      "min": 0,
+      "max": 9.5,
+      "snitt": 0.2
+     },
+     "max(relative_humidity PT10M)": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 1372
+      },
+      "min": 52,
+      "max": 98,
+      "snitt": 78.87
+     },
+     "max(wind_speed PT1H)": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359
+      },
+      "min": 0.6,
+      "max": 24.9,
+      "snitt": 7.69
+     },
+     "max(wind_speed_of_gust PT10M)": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359
+      },
+      "min": 0.8,
+      "max": 34.6,
+      "snitt": 11.76
+     },
+     "mean(road_surface_temperature PT1M)": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359
+      },
+      "min": -7.7,
+      "max": 9.2,
+      "snitt": 1.3
+     },
+     "min(air_temperature PT10M)": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359
+      },
+      "min": -5.6,
+      "max": 10.9,
+      "snitt": 3.24
+     },
+     "min(relative_humidity PT10M)": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 1372
+      },
+      "min": 50,
+      "max": 98,
+      "snitt": 76.25
+     },
+     "over_time(gauge_content_difference PT1H)": {
+      "n": 1366,
+      "andel": 0.918,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 628,
+       "2026-11": 714,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1353
+      },
+      "min": 0,
+      "max": 4.5,
+      "snitt": 0.22
+     },
+     "over_time(precipitation_type_road PT10M)": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 1372
+      },
+      "min": 0,
+      "max": 2048,
+      "snitt": 259.73
+     },
+     "relative_humidity": {
+      "n": 1379,
+      "andel": 0.927,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 635,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359,
+       "1": 3,
+       "6": 4
+      },
+      "min": 52,
+      "max": 98,
+      "snitt": 77.47
+     },
+     "sum(duration_of_precipitation_as_snow PT1H)": {
+      "n": 1366,
+      "andel": 0.918,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 628,
+       "2026-11": 714,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1353
+      },
+      "min": 0,
+      "max": 60,
+      "snitt": 5.58
+     },
+     "sum(precipitation_amount PT10M)": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359
+      },
+      "min": 0,
+      "max": 1.5,
+      "snitt": 0.04,
+      "sum": 49.0
+     },
+     "sum(precipitation_amount PT1H)": {
+      "n": 1361,
+      "andel": 0.915,
+      "forste": "2026-10-05T14",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 620,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1361
+      },
+      "min": 0,
+      "max": 4.5,
+      "snitt": 0.22,
+      "sum": 294.4
+     },
+     "visibility_in_air_mor": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359
+      },
+      "min": 188,
+      "max": 20000,
+      "snitt": 17824.94
+     },
+     "wind_from_direction": {
+      "n": 1372,
+      "andel": 0.922,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 631,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359
+      },
+      "min": 3,
+      "max": 360,
+      "snitt": 236.62
+     },
+     "wind_speed": {
+      "n": 1379,
+      "andel": 0.927,
+      "forste": "2026-10-05T13",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 635,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "2": 13,
+       "0": 1359,
+       "6": 7
+      },
+      "min": 0.4,
+      "max": 23.4,
+      "snitt": 7.14
+     }
+    },
+    "fast_nedbor": {
+     "sum_mm_TA<=0.5": 35.8,
+     "timer_med_fast_nedbor": 61,
+     "nedborsvektet_vind_ms": 6.23,
+     "mm_per_vindklasse": {
+      ">=10": 5.8,
+      "6-10": 12.8,
+      "<3": 8.9,
+      "3-6": 8.3
+     }
+    }
+   }
+  }
+ },
+ "SN94645": {
+  "meta": {
+   "name": "E69 SKARSVÅGREVVA",
+   "shortName": "E69 Skarsvågrevva",
+   "masl": 257,
+   "geometry": {
+    "@type": "Point",
+    "coordinates": [
+     25.83249,
+     71.035052
+    ],
+    "nearest": false
+   },
+   "validFrom": "2026-02-23T00:00:00.000Z",
+   "validTo": null,
+   "stationHolders": [
+    "STATENS VEGVESEN"
+   ],
+   "wmoId": null,
+   "county": "FINNMARK",
+   "municipality": "NORDKAPP",
+   "externalIds": [
+    "3001034",
+    "3508171"
+   ]
+  },
+  "tidsserier": [
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "integral_of_excess(mean(air_temperature P1D) P1D 0.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-25T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "max(air_temperature PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-06-24T00:00:00.000Z",
+    "validTo": "2026-07-31T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "min(air_temperature PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-06-24T00:00:00.000Z",
+    "validTo": "2026-07-31T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "max(relative_humidity PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-06-24T00:00:00.000Z",
+    "validTo": "2026-07-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "mean(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-23T00:00:00.000Z",
+    "validTo": "2026-10-31T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "dew_point_temperature",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-23T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "wind_from_direction",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-23T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "max(wind_speed PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-06-24T00:00:00.000Z",
+    "validTo": "2026-08-31T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "max(wind_speed_of_gust PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-23T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "relative_humidity",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-23T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "air_temperature",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-23T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "mean(dew_point_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-25T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "mean(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-25T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "wind_speed",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-23T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "min(relative_humidity PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-06-24T00:00:00.000Z",
+    "validTo": "2026-07-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "integral_of_deficit(mean(air_temperature P1D) P1D 17.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-25T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94645:0",
+    "elementId": "integral_of_excess(mean(air_temperature P1D) P1D 5.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2026-02-25T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "4",
+    "status": "Authoritative"
+   }
+  ],
+  "dekning": {
+   "2025-26": {
+    "timer_mulig": 6168,
+    "elementer": {
+     "air_temperature": {
+      "n": 2669,
+      "andel": 0.433,
+      "forste": "2026-02-23T15",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-02": 125,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "2": 19,
+       "0": 2649,
+       "6": 1
+      },
+      "min": -10.9,
+      "max": 18.6,
+      "snitt": 1.55
+     },
+     "dew_point_temperature": {
+      "n": 2668,
+      "andel": 0.433,
+      "forste": "2026-02-23T15",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-02": 125,
+       "2026-03": 743,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "2": 19,
+       "0": 2649
+      },
+      "min": -12.7,
+      "max": 11,
+      "snitt": -1.4
+     },
+     "max(wind_speed_of_gust PT10M)": {
+      "n": 2668,
+      "andel": 0.433,
+      "forste": "2026-02-23T15",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-02": 125,
+       "2026-03": 743,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "2": 19,
+       "0": 2649
+      },
+      "min": 0,
+      "max": 35.7,
+      "snitt": 8.98
+     },
+     "relative_humidity": {
+      "n": 2669,
+      "andel": 0.433,
+      "forste": "2026-02-23T15",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-02": 125,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "2": 19,
+       "0": 2649,
+       "6": 1
+      },
+      "min": 35,
+      "max": 99,
+      "snitt": 81.79
+     },
+     "wind_from_direction": {
+      "n": 2668,
+      "andel": 0.433,
+      "forste": "2026-02-23T15",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-02": 125,
+       "2026-03": 743,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "2": 19,
+       "0": 2649
+      },
+      "min": 0,
+      "max": 360,
+      "snitt": 206.2
+     },
+     "wind_speed": {
+      "n": 2669,
+      "andel": 0.433,
+      "forste": "2026-02-23T15",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-02": 125,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "2": 19,
+       "0": 2649,
+       "6": 1
+      },
+      "min": 0,
+      "max": 31.3,
+      "snitt": 7.11
+     }
+    }
+   },
+   "2026-27": {
+    "timer_mulig": 1488,
+    "elementer": {
+     "air_temperature": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "6": 283,
+       "0": 1204,
+       "1": 1
+      },
+      "min": -7.1,
+      "max": 10.7,
+      "snitt": 1.91
+     },
+     "dew_point_temperature": {
+      "n": 1205,
+      "andel": 0.81,
+      "forste": "2026-10-12T16",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 464,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1204,
+       "1": 1
+      },
+      "min": -9.6,
+      "max": 6.8,
+      "snitt": -0.85
+     },
+     "max(wind_speed_of_gust PT10M)": {
+      "n": 1204,
+      "andel": 0.809,
+      "forste": "2026-10-12T16",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 463,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1204
+      },
+      "min": 0,
+      "max": 42.4,
+      "snitt": 12.49
+     },
+     "relative_humidity": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "6": 283,
+       "0": 1204,
+       "1": 1
+      },
+      "min": 57,
+      "max": 100,
+      "snitt": 85.88
+     },
+     "wind_from_direction": {
+      "n": 1204,
+      "andel": 0.809,
+      "forste": "2026-10-12T16",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 463,
+       "2026-11": 717,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1204
+      },
+      "min": 0,
+      "max": 360,
+      "snitt": 237.14
+     },
+     "wind_speed": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "6": 284,
+       "0": 1204
+      },
+      "min": 0,
+      "max": 33,
+      "snitt": 9.2
+     }
+    }
+   }
+  }
+ },
+ "SN94680": {
+  "meta": {
+   "name": "HONNINGSVÅG LUFTHAVN",
+   "shortName": "Honningsvåg",
+   "masl": 14,
+   "geometry": {
+    "@type": "Point",
+    "coordinates": [
+     25.9782,
+     71.0105
+    ],
+    "nearest": false
+   },
+   "validFrom": "1977-07-01T00:00:00.000Z",
+   "validTo": null,
+   "stationHolders": [
+    "MET.NO",
+    "AVINOR"
+   ],
+   "wmoId": 1068,
+   "county": "FINNMARK",
+   "municipality": "NORDKAPP",
+   "externalIds": [
+    "0-20000-0-01068",
+    "10.249.1.153",
+    "10.249.1.186",
+    "10.249.1.207",
+    "ENHV"
+   ]
+  },
+  "tidsserier": [
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-08-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-10-26T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "direction_of_visibility_in_air_predominant",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-02-03T00:00:00.000Z",
+    "validTo": "2021-11-30T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_sum(precipitation_amount P3M)",
+    "timeResolution": "P3M",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "relative_humidity",
+    "timeResolution": "PT6H",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-02-11T00:00:00.000Z",
+    "validTo": "2004-11-02T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "relative_humidity",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": "2007-05-15T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "relative_humidity",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2007-05-15T00:00:00.000Z",
+    "validTo": "2008-06-13T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "A",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "relative_humidity",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2008-06-13T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:1",
+    "elementId": "visibility_in_air_rvr_tendency_x1r",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "2022-03-24T00:00:00.000Z",
+    "validTo": "2026-09-30T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(duration_of_precipitation PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-10-25T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-08-01T00:00:00.000Z",
+    "validTo": "2007-05-15T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2007-05-15T00:00:00.000Z",
+    "validTo": "2008-06-13T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "A",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2008-06-13T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(wind_speed P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "integral_of_deficit(mean(air_temperature P1D) P1M 17.0)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "air_pressure_at_sea_level",
+    "timeResolution": "PT6H",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-02-11T00:00:00.000Z",
+    "validTo": "2004-11-02T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "air_pressure_at_sea_level",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "air_pressure_at_sea_level",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(wind_speed P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "tendency_of_surface_air_pressure_type",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "tendency_of_surface_air_pressure_type",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "tendency_of_surface_air_pressure_type",
+    "timeResolution": "PT6H",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-02-11T00:00:00.000Z",
+    "validTo": "2004-11-02T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(dew_point_temperature P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2006-09-01T00:00:00.000Z",
+    "validTo": "2017-01-02T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(dew_point_temperature P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2017-01-02T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_base_height4",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1996-04-21T00:00:00.000Z",
+    "validTo": "2012-05-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(water_vapor_partial_pressure_in_air P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(weather_type_primary_significance_metar)",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-10T00:00:00.000Z",
+    "validTo": "2024-10-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(max(wind_speed PT1H) P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_temperature P6M)",
+    "timeResolution": "P6M",
+    "timeOffset": "PT18H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(surface_air_pressure P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(surface_air_pressure PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(wind_from_direction_of_gust PT10M)",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-03T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature P1Y)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(wind_speed_of_gust P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2006-05-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "ceiling_and_visibility_ok",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(time_of_maximum_wind_speed_of_gust PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2015-09-18T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(surface_air_pressure P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_area_fraction1",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(wind_speed_of_gust P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2004-11-03T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-10-25T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(wind_speed_of_gust P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2004-11-03T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean_k(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-10-26T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature_anomaly P6M 1961_1990)",
+    "timeResolution": "P6M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(time_of_maximum_air_temperature P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2006-02-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "integral_of_deficit(mean(air_temperature P1D) P1D 17.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-10-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_base_height2",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-04T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "visibility_in_air_operationally_significant",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-04-20T00:00:00.000Z",
+    "validTo": "2026-05-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_mean(air_temperature_anomaly P6M 1961_1990)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT0H",
+    "validFrom": "2010-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(duration_of_precipitation PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-10-25T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(surface_air_pressure P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-10-25T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(relative_humidity P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-09-01T00:00:00.000Z",
+    "validTo": "2007-05-15T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(relative_humidity P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2007-05-15T00:00:00.000Z",
+    "validTo": "2008-06-13T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "A",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(relative_humidity P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2008-06-13T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean_k(air_temperature P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2006-05-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(wind_from_direction_of_gust PT10M)",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-03T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_temperature P1Y)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT18H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "integral_of_excess(mean(air_temperature P1D) P1M 0.0)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(surface_air_pressure P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT6H",
+    "validFrom": "2004-12-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_pressure_at_sea_level P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "specific_humidity",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-10-26T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(max(wind_speed PT1H) P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_base_height3",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-02-07T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_mean(air_temperature_anomaly P1M 1961_1990)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2010-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_type_icao1",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-15T00:00:00.000Z",
+    "validTo": "2025-08-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_area_fraction3",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-02-07T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature_anomaly P1Y 1991_2020)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "battery_voltage",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-10-25T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_sum(precipitation_amount P1Y)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(min(air_temperature P1D) P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-10-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(surface_air_pressure P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_temperature P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-10-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_pressure_at_sea_level P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_temperature P3M)",
+    "timeResolution": "P3M",
+    "timeOffset": "PT18H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "wind_shear_at_runway_id",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1996-03-11T00:00:00.000Z",
+    "validTo": "1996-11-30T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "direction_of_visibility_in_air_operationally_significant",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1997-07-15T00:00:00.000Z",
+    "validTo": "2026-05-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_area_fraction4",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1996-04-21T00:00:00.000Z",
+    "validTo": "2012-05-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "integral_of_excess(mean(air_temperature P1D) P1D 0.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-10-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "runway_id1",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "2022-03-24T00:00:00.000Z",
+    "validTo": "2026-09-30T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(humidity_mixing_ratio P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2006-09-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "weather_type_secondary_significance_metar",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-04T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "integral_of_excess(mean(air_temperature P1D) P1D 5.0)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-10-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_temperature PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "air_pressure_at_sea_level_qnh",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "air_pressure_at_sea_level_qnh",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-01-11T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "dew_point_temperature",
+    "timeResolution": "PT6H",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-08-01T00:00:00.000Z",
+    "validTo": "2003-11-30T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "dew_point_temperature",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-07-01T00:00:00.000Z",
+    "validTo": "2017-01-02T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "dew_point_temperature",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2017-01-02T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "dew_point_temperature",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-07-01T00:00:00.000Z",
+    "validTo": "2017-01-02T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "dew_point_temperature",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2017-01-02T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "dew_point_temperature",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-01T00:00:00.000Z",
+    "validTo": "2017-01-02T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "dew_point_temperature",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "2017-01-02T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature P3M)",
+    "timeResolution": "P3M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(wind_speed_of_gust PT10M)",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-04T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(wind_speed_of_gust PT10M)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-01-11T00:00:00.000Z",
+    "validTo": "2006-06-30T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(wind_speed_of_gust PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "soil_temperature",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-10-25T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "depth_below_surface",
+     "unit": "cm",
+     "value": 5
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature_anomaly P1Y 1961_1990)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(water_vapor_partial_pressure_in_air P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_temperature P6M)",
+    "timeResolution": "P6M",
+    "timeOffset": "PT18H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(sum(precipitation_amount P1D) P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-10-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "weather_type_tertiary_significance_metar",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1997-01-15T00:00:00.000Z",
+    "validTo": "2024-02-29T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_mean(air_temperature P3M)",
+    "timeResolution": "P3M",
+    "timeOffset": "PT0H",
+    "validFrom": "2010-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_type_icao2",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-02-02T00:00:00.000Z",
+    "validTo": "2026-07-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_pressure_at_sea_level P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-10-28T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2019-10-27T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(time_of_maximum_wind_speed PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2015-09-18T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_base_height1",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": "2007-05-15T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2007-05-15T00:00:00.000Z",
+    "validTo": "2008-06-13T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "A",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2008-06-13T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(surface_air_pressure P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(surface_snow_thickness P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max_wind_speed(wind_from_direction_of_gust PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2017-01-19T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(time_of_minimum_air_temperature P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2006-02-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_mean(air_temperature P1Y)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT0H",
+    "validFrom": "2010-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_temperature PT12H)",
+    "timeResolution": "PT12H",
+    "timeOffset": "PT6H",
+    "validFrom": "2005-01-03T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_temperature PT12H)",
+    "timeResolution": "PT12H",
+    "timeOffset": "PT6H",
+    "validFrom": "2005-01-01T00:00:00.000Z",
+    "validTo": "2005-01-03T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "air_temperature",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "air_temperature",
+    "timeResolution": "PT6H",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-02-11T00:00:00.000Z",
+    "validTo": "2004-11-02T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "air_temperature",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-01T00:00:00.000Z",
+    "validTo": "2002-02-11T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "air_temperature",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "2002-02-11T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(tendency_of_surface_air_pressure PT3H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-01-11T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(tendency_of_surface_air_pressure PT3H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-01-11T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(tendency_of_surface_air_pressure PT3H)",
+    "timeResolution": "PT6H",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-02-11T00:00:00.000Z",
+    "validTo": "2005-01-11T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_temperature P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-10-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-10-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT6H",
+    "validFrom": "2004-11-04T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount P6M)",
+    "timeResolution": "P6M",
+    "timeOffset": "PT6H",
+    "validFrom": "2020-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(max(wind_speed P1D) P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(specific_humidity P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2006-09-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-08-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-10-26T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature_anomaly P1M 1991_2020)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "weather_type_primary_significance_metar",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "integral_of_excess(mean(air_temperature P1D) P1M 5.0)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(surface_snow_thickness P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "integral_of_deficit(mean(air_temperature P1D) P6M 17.0)",
+    "timeResolution": "P6M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(max(wind_speed P1D) P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(soil_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-10-25T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "depth_below_surface",
+     "unit": "cm",
+     "value": 5
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_pressure_at_sea_level P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount PT12H)",
+    "timeResolution": "PT12H",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-10-27T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(wind_speed_of_gust P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2006-05-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "runway_temperature",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2024-08-09T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:2",
+    "elementId": "runway_temperature",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2023-03-20T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(gauge_content_difference PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2025-08-07T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount P1Y)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT6H",
+    "validFrom": "2020-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_temperature PT12H)",
+    "timeResolution": "PT12H",
+    "timeOffset": "PT6H",
+    "validFrom": "2005-01-03T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_temperature PT12H)",
+    "timeResolution": "PT12H",
+    "timeOffset": "PT6H",
+    "validFrom": "2005-01-01T00:00:00.000Z",
+    "validTo": "2005-01-03T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(max(wind_speed P1D) P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "integral_of_deficit(mean(air_temperature P1D) P1Y 17.0)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(wind_speed P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_sum(precipitation_amount P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "visibility_in_air_vertical_direction",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1997-04-22T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount P30D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT6H",
+    "validFrom": "2024-09-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_temperature PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "accumulated(precipitation_amount)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-10-25T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "accumulated(precipitation_amount)",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-10-25T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "sum(precipitation_amount P3M)",
+    "timeResolution": "P3M",
+    "timeOffset": "PT6H",
+    "validFrom": "2020-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature_anomaly P6M 1991_2020)",
+    "timeResolution": "P6M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "visibility_in_air_predominant",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(wind_speed P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "surface_snow_thickness",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-10-25T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "surface_snow_thickness",
+    "timeResolution": "P1D",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-10-26T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "wind_from_direction",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "wind_from_direction",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2022-08-26T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "wind_from_direction",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "wind_from_direction",
+    "timeResolution": "PT6H",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-02-11T00:00:00.000Z",
+    "validTo": "2004-11-02T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(wind_speed P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max_wind_speed(wind_from_direction PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_pressure_at_sea_level P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_area_fraction2",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-04T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:1",
+    "elementId": "visibility_in_air_rvr_validation_x1r",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "2022-03-24T00:00:00.000Z",
+    "validTo": "2026-09-30T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(wind_speed P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_type_icao3",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-02-10T00:00:00.000Z",
+    "validTo": "2023-03-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "number_of_days_gte(sum(precipitation_amount P1D) P1M 1.0)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(humidity_mixing_ratio P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2005-10-26T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature_anomaly P1M 1961_1990)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(relative_humidity P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-09-01T00:00:00.000Z",
+    "validTo": "2007-05-15T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(relative_humidity P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2007-05-15T00:00:00.000Z",
+    "validTo": "2008-06-13T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "A",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(relative_humidity P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2008-06-13T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_mean(air_temperature_anomaly P1Y 1961_1990)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT0H",
+    "validFrom": "2010-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "surface_air_pressure",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "surface_air_pressure",
+    "timeResolution": "PT6H",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-02-11T00:00:00.000Z",
+    "validTo": "2004-11-02T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(sum(time_of_maximum_precipitation_amount P1D) P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "integral_of_deficit(mean(air_temperature P1D) P3M 17.0)",
+    "timeResolution": "P3M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(max(wind_speed PT1H) P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(dew_point_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2006-03-03T00:00:00.000Z",
+    "validTo": "2017-01-02T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(dew_point_temperature P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2017-01-02T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_mean(air_temperature_anomaly P3M 1961_1990)",
+    "timeResolution": "P3M",
+    "timeOffset": "PT0H",
+    "validFrom": "2010-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature P6M)",
+    "timeResolution": "P6M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(relative_humidity P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2003-09-01T00:00:00.000Z",
+    "validTo": "2007-05-15T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(relative_humidity P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2007-05-15T00:00:00.000Z",
+    "validTo": "2008-06-13T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "A",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(relative_humidity P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2008-06-13T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(wind_speed PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(wind_speed_of_gust P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2006-05-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "over_time(time_of_maximum_wind_speed P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2006-02-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(wind_speed_of_gust P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT18H",
+    "validFrom": "2004-11-03T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(air_temperature P3M)",
+    "timeResolution": "P3M",
+    "timeOffset": "PT18H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "wind_speed",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1995-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "wind_speed",
+    "timeResolution": "PT6H",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-02-11T00:00:00.000Z",
+    "validTo": "2004-11-02T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "wind_speed",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "wind_speed",
+    "timeResolution": "PT10M",
+    "timeOffset": "PT0H",
+    "validFrom": "2022-08-26T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 10
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_sum(precipitation_amount P6M)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(wind_speed)",
+    "timeResolution": "PT6H",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-02-11T00:00:00.000Z",
+    "validTo": "2005-05-31T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:1",
+    "elementId": "visibility_in_air_rvr_x1r",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "2022-03-24T00:00:00.000Z",
+    "validTo": "2026-09-30T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(surface_air_pressure PT1H)",
+    "timeResolution": "PT1H",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-11-02T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature_anomaly P3M 1961_1990)",
+    "timeResolution": "P3M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": "2007-05-15T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2007-05-15T00:00:00.000Z",
+    "validTo": "2008-06-13T00:00:00.000Z",
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "A",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "max(relative_humidity P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2008-06-13T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "cloud_type_icao4",
+    "timeResolution": "PT30M",
+    "timeOffset": "PT20M",
+    "validFrom": "1996-04-21T00:00:00.000Z",
+    "validTo": "1996-11-30T00:00:00.000Z",
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_pressure_at_sea_level P1D)",
+    "timeResolution": "P1D",
+    "timeOffset": "PT0H",
+    "validFrom": "2002-08-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(max(air_temperature P1D) P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT18H",
+    "validFrom": "2002-10-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(surface_snow_thickness P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT6H",
+    "validFrom": "2019-11-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "mean(air_temperature_anomaly P3M 1991_2020)",
+    "timeResolution": "P3M",
+    "timeOffset": "PT0H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": null,
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "min(air_temperature P1Y)",
+    "timeResolution": "P1Y",
+    "timeOffset": "PT18H",
+    "validFrom": "2004-03-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   },
+   {
+    "sourceId": "SN94680:0",
+    "elementId": "best_estimate_mean(air_temperature P1M)",
+    "timeResolution": "P1M",
+    "timeOffset": "PT0H",
+    "validFrom": "2010-01-01T00:00:00.000Z",
+    "validTo": null,
+    "level": {
+     "levelType": "height_above_ground",
+     "unit": "m",
+     "value": 2
+    },
+    "performanceCategory": "C",
+    "exposureCategory": "2",
+    "status": "Authoritative"
+   }
+  ],
+  "dekning": {
+   "2025-26": {
+    "timer_mulig": 6168,
+    "elementer": {
+     "accumulated(precipitation_amount)": {
+      "n": 6167,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 743,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 5512,
+       "4": 654,
+       "1": 1
+      },
+      "min": 140.35,
+      "max": 593.64,
+      "snitt": 339.32
+     },
+     "air_pressure_at_sea_level": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6150,
+       "1": 9,
+       "6": 9
+      },
+      "min": 975.1,
+      "max": 1038.1,
+      "snitt": 1007.66
+     },
+     "air_pressure_at_sea_level_qnh": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6143,
+       "5": 24,
+       "7": 1
+      },
+      "min": 974.9,
+      "max": 1038.1,
+      "snitt": 1007.57
+     },
+     "air_temperature": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6150,
+       "1": 9,
+       "6": 9
+      },
+      "min": -10.4,
+      "max": 19.8,
+      "snitt": 1.75
+     },
+     "battery_voltage": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6168
+      },
+      "min": 12.2,
+      "max": 12.3,
+      "snitt": 12.3
+     },
+     "dew_point_temperature": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6140,
+       "1": 9,
+       "6": 9,
+       "4": 10
+      },
+      "min": -15.3,
+      "max": 12.1,
+      "snitt": -1.96
+     },
+     "max(air_temperature PT1H)": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6143,
+       "6": 25
+      },
+      "min": -9.6,
+      "max": 21.7,
+      "snitt": 2.12
+     },
+     "max(surface_air_pressure PT1H)": {
+      "n": 6149,
+      "andel": 0.997,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 742,
+       "2025-11": 715,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 671,
+       "2026-03": 743,
+       "2026-04": 710,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6149
+      },
+      "min": 973.6,
+      "max": 1036.3,
+      "snitt": 1006.13
+     },
+     "max(wind_speed PT1H)": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6154,
+       "1": 14
+      },
+      "min": 0,
+      "max": 24.1,
+      "snitt": 8.01
+     },
+     "max(wind_speed_of_gust PT1H)": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6154,
+       "1": 14
+      },
+      "min": 0,
+      "max": 34.3,
+      "snitt": 10.49
+     },
+     "max_wind_speed(wind_from_direction PT1H)": {
+      "n": 6154,
+      "andel": 0.998,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 718,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 671,
+       "2026-03": 743,
+       "2026-04": 710,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6154
+      },
+      "min": 0,
+      "max": 360,
+      "snitt": 198.13
+     },
+     "max_wind_speed(wind_from_direction_of_gust PT1H)": {
+      "n": 6155,
+      "andel": 0.998,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 718,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 671,
+       "2026-03": 743,
+       "2026-04": 711,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6155
+      },
+      "min": 0,
+      "max": 360,
+      "snitt": 200.28
+     },
+     "min(air_temperature PT1H)": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6142,
+       "6": 25,
+       "5": 1
+      },
+      "min": -11.3,
+      "max": 19,
+      "snitt": 1.37
+     },
+     "min(surface_air_pressure PT1H)": {
+      "n": 6149,
+      "andel": 0.997,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 742,
+       "2025-11": 715,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 671,
+       "2026-03": 743,
+       "2026-04": 710,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6149
+      },
+      "min": 973.4,
+      "max": 1036.1,
+      "snitt": 1005.69
+     },
+     "over_time(gauge_content_difference PT1H)": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6167,
+       "5": 1
+      },
+      "min": -0.1,
+      "max": 5.1,
+      "snitt": 0.1
+     },
+     "over_time(tendency_of_surface_air_pressure PT3H)": {
+      "n": 6150,
+      "andel": 0.997,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 742,
+       "2025-11": 716,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 671,
+       "2026-03": 743,
+       "2026-04": 710,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6130,
+       "4": 14,
+       "5": 6
+      },
+      "min": 0,
+      "max": 10.7,
+      "snitt": 1.02
+     },
+     "over_time(time_of_maximum_wind_speed PT1H)": {
+      "n": 6154,
+      "andel": 0.998,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 718,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 671,
+       "2026-03": 743,
+       "2026-04": 710,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6154
+      },
+      "min": 0,
+      "max": 2359,
+      "snitt": 1185.68
+     },
+     "over_time(time_of_maximum_wind_speed_of_gust PT1H)": {
+      "n": 6155,
+      "andel": 0.998,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 718,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 671,
+       "2026-03": 743,
+       "2026-04": 711,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6155
+      },
+      "min": 0,
+      "max": 2359,
+      "snitt": 1181.04
+     },
+     "relative_humidity": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6150,
+       "1": 9,
+       "6": 9
+      },
+      "min": 30,
+      "max": 100,
+      "snitt": 77.1
+     },
+     "runway_temperature": {
+      "n": 6150,
+      "andel": 0.997,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 742,
+       "2025-11": 716,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 671,
+       "2026-03": 743,
+       "2026-04": 710,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6150
+      },
+      "min": -14.4,
+      "max": 36.8,
+      "snitt": 1.24
+     },
+     "soil_temperature": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6168
+      },
+      "min": -3.8,
+      "max": 16.9,
+      "snitt": 1.89
+     },
+     "sum(duration_of_precipitation PT10M)": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6168
+      },
+      "min": 0,
+      "max": 10,
+      "snitt": 2.23
+     },
+     "sum(duration_of_precipitation PT1H)": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 5666,
+       "5": 502
+      },
+      "min": 0,
+      "max": 60,
+      "snitt": 13.31
+     },
+     "sum(precipitation_amount PT10M)": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6168
+      },
+      "min": 0,
+      "max": 0.9,
+      "snitt": 0.02,
+      "sum": 96.6
+     },
+     "sum(precipitation_amount PT1H)": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6168
+      },
+      "min": 0,
+      "max": 5.1,
+      "snitt": 0.1,
+      "sum": 626.0
+     },
+     "surface_air_pressure": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6150,
+       "1": 18
+      },
+      "min": 973.4,
+      "max": 1036.3,
+      "snitt": 1005.91
+     },
+     "surface_snow_thickness": {
+      "n": 5567,
+      "andel": 0.903,
+      "forste": "2025-10-01T06",
+      "siste": "2026-06-09T08",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 278,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 201
+      },
+      "qc": {
+       "1": 2883,
+       "0": 2683,
+       "5": 1
+      },
+      "min": -1,
+      "max": 58.02,
+      "snitt": 8.71,
+      "dager_med_HS>0": 114
+     },
+     "tendency_of_surface_air_pressure_type": {
+      "n": 6141,
+      "andel": 0.996,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 742,
+       "2025-11": 715,
+       "2025-12": 743,
+       "2026-01": 744,
+       "2026-02": 668,
+       "2026-03": 743,
+       "2026-04": 707,
+       "2026-05": 744,
+       "2026-06": 335
+      },
+      "qc": {
+       "0": 6141
+      },
+      "min": 0,
+      "max": 8,
+      "snitt": 4.46
+     },
+     "wind_from_direction": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6146,
+       "1": 20,
+       "2": 2
+      },
+      "min": 0,
+      "max": 360,
+      "snitt": 196.93
+     },
+     "wind_speed": {
+      "n": 6168,
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2025-10": 744,
+       "2025-11": 720,
+       "2025-12": 744,
+       "2026-01": 744,
+       "2026-02": 672,
+       "2026-03": 744,
+       "2026-04": 720,
+       "2026-05": 744,
+       "2026-06": 336
+      },
+      "qc": {
+       "0": 6148,
+       "1": 20
+      },
+      "min": 0,
+      "max": 22.5,
+      "snitt": 6.65
+     }
+    },
+    "fast_nedbor": {
+     "sum_mm_TA<=0.5": 254.9,
+     "timer_med_fast_nedbor": 706,
+     "nedborsvektet_vind_ms": 7.32,
+     "mm_per_vindklasse": {
+      "<3": 33.4,
+      "6-10": 77.6,
+      ">=10": 68.4,
+      "3-6": 75.5
+     }
+    }
+   },
+   "2026-27": {
+    "timer_mulig": 1488,
+    "elementer": {
+     "accumulated(precipitation_amount)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "4": 372,
+       "0": 1116
+      },
+      "min": 184.34,
+      "max": 591.44,
+      "snitt": 358.67
+     },
+     "air_pressure_at_sea_level": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 969.5,
+      "max": 1030.5,
+      "snitt": 1007.42
+     },
+     "air_pressure_at_sea_level_qnh": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 969.4,
+      "max": 1030.4,
+      "snitt": 1007.34
+     },
+     "air_temperature": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": -4.7,
+      "max": 11.7,
+      "snitt": 4.45
+     },
+     "battery_voltage": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 12.3,
+      "max": 12.3,
+      "snitt": 12.3
+     },
+     "dew_point_temperature": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": -8.2,
+      "max": 8.5,
+      "snitt": 0.84
+     },
+     "max(air_temperature PT1H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": -4.6,
+      "max": 11.9,
+      "snitt": 4.8
+     },
+     "max(surface_air_pressure PT1H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 967.9,
+      "max": 1029.6,
+      "snitt": 1005.98
+     },
+     "max(wind_speed PT1H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1487,
+       "1": 1
+      },
+      "min": 0,
+      "max": 25.6,
+      "snitt": 9.56
+     },
+     "max(wind_speed_of_gust PT1H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 0,
+      "max": 36.2,
+      "snitt": 12.93
+     },
+     "max_wind_speed(wind_from_direction PT1H)": {
+      "n": 1487,
+      "andel": 0.999,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 743,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1487
+      },
+      "min": 0,
+      "max": 360,
+      "snitt": 222.6
+     },
+     "max_wind_speed(wind_from_direction_of_gust PT1H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 0,
+      "max": 360,
+      "snitt": 223.96
+     },
+     "min(air_temperature PT1H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": -5.4,
+      "max": 11.2,
+      "snitt": 4.07
+     },
+     "min(surface_air_pressure PT1H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 967.8,
+      "max": 1028.7,
+      "snitt": 1005.43
+     },
+     "over_time(gauge_content_difference PT1H)": {
+      "n": 1487,
+      "andel": 0.999,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 743,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1487
+      },
+      "min": -0.2,
+      "max": 3.8,
+      "snitt": 0.15
+     },
+     "over_time(tendency_of_surface_air_pressure PT3H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1487,
+       "4": 1
+      },
+      "min": 0,
+      "max": 6.8,
+      "snitt": 1.28
+     },
+     "over_time(time_of_maximum_wind_speed PT1H)": {
+      "n": 1487,
+      "andel": 0.999,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 743,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1487
+      },
+      "min": 0,
+      "max": 2359,
+      "snitt": 1188.95
+     },
+     "over_time(time_of_maximum_wind_speed_of_gust PT1H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 0,
+      "max": 2359,
+      "snitt": 1181.45
+     },
+     "relative_humidity": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 54,
+      "max": 98,
+      "snitt": 77.8
+     },
+     "runway_temperature": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": -10,
+      "max": 11.6,
+      "snitt": 1.61
+     },
+     "soil_temperature": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": -0.6,
+      "max": 7.6,
+      "snitt": 2.49
+     },
+     "sum(duration_of_precipitation PT10M)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 0,
+      "max": 10,
+      "snitt": 2.35
+     },
+     "sum(duration_of_precipitation PT1H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1396,
+       "5": 92
+      },
+      "min": 0,
+      "max": 60,
+      "snitt": 14.02
+     },
+     "sum(precipitation_amount PT10M)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 0,
+      "max": 1.6,
+      "snitt": 0.02,
+      "sum": 34.4
+     },
+     "sum(precipitation_amount PT1H)": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 0,
+      "max": 3.8,
+      "snitt": 0.15,
+      "sum": 217.7
+     },
+     "surface_air_pressure": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 967.9,
+      "max": 1028.7,
+      "snitt": 1005.69
+     },
+     "surface_snow_thickness": {
+      "n": 494,
+      "andel": 0.332,
+      "forste": "2026-11-11T06",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-11": 470,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 120,
+       "1": 374
+      },
+      "min": -1,
+      "max": 13.06,
+      "snitt": 0.95,
+      "dager_med_HS>0": 9
+     },
+     "tendency_of_surface_air_pressure_type": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1488
+      },
+      "min": 0,
+      "max": 8,
+      "snitt": 4.38
+     },
+     "wind_from_direction": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1487,
+       "1": 1
+      },
+      "min": 0,
+      "max": 360,
+      "snitt": 220.35
+     },
+     "wind_speed": {
+      "n": 1488,
+      "andel": 1.0,
+      "forste": "2026-10-01T00",
+      "siste": "2026-12-01T23",
+      "hull_ge24t": 0,
+      "storste_hull": [],
+      "per_mnd": {
+       "2026-10": 744,
+       "2026-11": 720,
+       "2026-12": 24
+      },
+      "qc": {
+       "0": 1487,
+       "1": 1
+      },
+      "min": 0,
+      "max": 24.6,
+      "snitt": 8.04
+     }
+    },
+    "fast_nedbor": {
+     "sum_mm_TA<=0.5": 14.3,
+     "timer_med_fast_nedbor": 33,
+     "nedborsvektet_vind_ms": 4.91,
+     "mm_per_vindklasse": {
+      "<3": 3.3,
+      "3-6": 5.6,
+      "6-10": 5.4,
+      ">=10": 0.0
+     }
+    }
+   }
+  }
+ }
+}
