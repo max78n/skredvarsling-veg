@@ -24,6 +24,13 @@ hs_start = None
 for t, v in zip(range(10 ** 6), forcing['HSobs'][:24]):
     if v is not None: hs_start = v / 100; break
 
+def median5(v):      # fjerner enkeltstående målefeil i snødybdesensoren (visning, ikke forcing)
+    ut = []
+    for i in range(len(v)):
+        w = sorted(x for x in v[max(0, i - 2):i + 3] if x is not None)
+        ut.append(None if not w else w[len(w) // 2])
+    return ut
+forcing['HSobs'] = median5(forcing['HSobs'])
 ut = {'stasjon': forcing['stasjon'], 'start': START, 'slutt': forcing['slutt'], 'laget': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
       'forcing': {k: forcing[k] for k in ('t0', 'TA', 'RH', 'FF', 'DD', 'RR', 'RRw', 'CE', 'HSobs', 'SW', 'LW', 'kilde_TA', 'kilde_RR', 'sammenligning')}, 'kjoringer': {}}
 for navn, tittel in VAR.items():
