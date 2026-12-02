@@ -59,6 +59,7 @@ jobs:
       - run: pip install -q numpy netCDF4 pyproj
 
       - name: Forcing (Frost + MEPS)
+        timeout-minutes: 25
         env:
           FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
         run: python3 kilde/snowpack/lag_forcing.py "$START" /tmp/forcing

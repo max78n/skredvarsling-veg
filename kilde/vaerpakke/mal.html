@@ -803,6 +803,7 @@ details.fold[open]>summary::before{transform:rotate(90deg)}details.fold>summary:
   <button data-tab="kart">Prognosekart</button>
   <button data-tab="skygge">Skyggevarsel</button>
   <button data-tab="kamera">Webkamera</button>
+  <button data-tab="snodekke">Snødekke</button>
   <button data-tab="kilder">Datakilder</button>
 </nav>
 <main>
@@ -887,6 +888,16 @@ details.fold[open]>summary::before{transform:rotate(90deg)}details.fold>summary:
   <div id="kamInt" style="margin:8px 0"></div>
   <div id="kamBody" class="kamgrid"></div>
   <p class="note">Kilde: svvcam.synology.me og Statens vegvesens webkameraer.</p>
+</section>
+<section id="snodekke">
+  <div class="ctrl"><b>Honningsvåg lufthavn (SN94680, 14 moh.) – SNOWPACK flat field</b>
+    <label>Fargelegg <select id="sdFarge"><option value="type">Korntype</option><option value="rho">Tetthet</option><option value="T">Temperatur</option><option value="lwc">Væskevann</option><option value="gs">Kornstørrelse</option></select></label>
+    <label>Nedbør <select id="sdVar"></select></label>
+    <span class="note" id="sdMeta"></span></div>
+  <div class="card" style="padding:8px"><canvas id="sdCv" style="width:100%;height:340px;display:block;cursor:crosshair"></canvas><div id="sdLeg" class="note" style="margin-top:4px"></div></div>
+  <div class="card" style="padding:8px"><canvas id="sdFo" style="width:100%;height:170px;display:block"></canvas></div>
+  <div class="card" id="sdProf"><span class="note">Klikk i figuren for å se snøprofilen på det tidspunktet.</span></div>
+  <p class="note" id="sdNote"></p>
 </section>
 <section id="kilder">
   <div class="card" style="line-height:1.6">
@@ -1070,11 +1081,69 @@ function renderStatus(){
    (mangler.length?`<p class="note" style="margin:6px 0 2px"><b>Mangler (${mangler.length}):</b></p><ul class="note" style="margin:0;columns:2">${mangler.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'');
 }
 
+
+/* ---------- Snødekke (SNOWPACK flat field) ---------- */
+const SD_TYPE={1:['PP','#2ecc40','Nysnø'],2:['DF','#1b7a2b','Nedbrutt nysnø'],3:['RG','#f4a6c0','Runde korn'],4:['FC','#a9d8f5','Kantede korn'],5:['DH','#2f5fbf','Begerkrystaller'],6:['SH','#d63ad6','Overflaterim'],7:['MF','#e8453c','Smeltformer'],8:['IF','#27c4d6','Isskorpe'],9:['PPgp','#8e8e8e','Graupel']};
+const sdFargeEl=document.getElementById('sdFarge'),SD=BAKED.snowpack||null;let sdSel=null,sdG=null;
+function sdCol(mode,l){
+  if(mode==='type'){const k=Math.floor((l[5]||0)/100);return(SD_TYPE[k]||['','#ccc'])[1]}
+  const lerp=(v,a,b,c0,c1)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return'rgb('+c0.map((x,i)=>Math.round(x+(c1[i]-x)*f)).join(',')+')'};
+  if(mode==='rho')return l[1]==null?'#ccc':lerp(l[1],50,500,[235,245,255],[20,50,140]);
+  if(mode==='T')return l[2]==null?'#ccc':lerp(l[2],-15,0,[40,70,200],[245,245,250]);
+  if(mode==='lwc')return l[3]==null?'#ccc':lerp(l[3],0,8,[240,240,240],[200,30,30]);
+  return l[4]==null?'#ccc':lerp(l[4],0.2,3,[240,240,255],[90,40,160])}
+function renderSnodekke(){
+  if(!SD){sdMeta.textContent='Ingen SNOWPACK-data er lagt inn ennå.';return}
+  if(!sdVar.options.length)Object.entries(SD.kjoringer).forEach(([k,v])=>sdVar.add(new Option(v.tittel,k)));
+  if(sdVar.dataset.init!=='1'){sdVar.dataset.init='1';sdVar.value='wolff';sdVar.onchange=sdFargeEl.onchange=()=>renderSnodekke();
+    [sdCv,sdFo].forEach(c=>c.onclick=e=>{const r=c.getBoundingClientRect();if(sdG)sdSel=sdG.t0+(e.clientX-r.left-sdG.l)/(r.width-sdG.l-sdG.r)*(sdG.t1-sdG.t0);renderSnodekke()});
+    addEventListener('resize',()=>{if(document.getElementById('snodekke').classList.contains('active'))renderSnodekke()})}
+  const K=SD.kjoringer[sdVar.value];const F=SD.forcing,t0=Date.parse(F.t0),H=3600e3;
+  sdMeta.textContent=`Init ${SD.start} · forcing til ${SD.slutt} UTC · kjørt ${SD.laget}`;
+  if(!K||K.feil){sdProf.innerHTML='<p class="warn">SNOWPACK-kjøringen feilet: '+esc((K&&K.feil)||'')+'</p>';return}
+  const P=K.profiler,tp=P.map(p=>Date.parse(p.t+'Z'));const T0=t0,T1=Date.parse(SD.slutt+':00Z');
+  const hsObs=F.HSobs.map((v,i)=>v==null?null:[t0+i*H,v]).filter(Boolean);
+  const maxH=Math.max(10,...P.map(p=>p.hs),...hsObs.map(x=>x[1]))*1.1;
+  const fit=(c,h)=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);return[g,r.width]};
+  const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--ink')||'#222',mut=css.getPropertyValue('--muted')||'#666';
+  const L=46,R=10,Tp=8,B=24;
+  let [g,W]=fit(sdCv,340);const h=340,x=t=>L+(t-T0)/(T1-T0)*(W-L-R),y=v=>h-B-v/maxH*(h-B-Tp);
+  sdG={l:L,r:R,t0:T0,t1:T1};
+  g.fillStyle='#fff';g.fillRect(0,0,W,h);g.font='11px sans-serif';g.textBaseline='middle';
+  const step=Math.max(1,Math.ceil(maxH/6/10))*10;
+  for(let v=0;v<=maxH;v+=step){g.strokeStyle='#e3e6e8';g.beginPath();g.moveTo(L,y(v));g.lineTo(W-R,y(v));g.stroke();g.fillStyle=mut;g.textAlign='right';g.fillText(v+' cm',L-4,y(v))}
+  const bw=Math.max(1,x(T0+3*H)-x(T0));
+  P.forEach((p,i)=>{let lo=0;const xx=x(tp[i])-bw/2;p.l.forEach(l=>{g.fillStyle=sdCol(sdFargeEl.value,l);g.fillRect(xx,y(l[0]),bw+0.6,y(lo)-y(l[0])+0.6);lo=l[0]})});
+  g.strokeStyle=ink;g.lineWidth=1.6;g.beginPath();hsObs.forEach((o,i)=>{i?g.lineTo(x(o[0]),y(o[1])):g.moveTo(x(o[0]),y(o[1]))});g.stroke();
+  g.fillStyle=mut;g.textAlign='center';g.textBaseline='top';
+  const dg=Math.max(1,Math.round((T1-T0)/864e5/10));
+  for(let d=0;T0+d*864e5<=T1;d+=dg){const tt=T0+d*864e5;g.fillText(new Date(tt).toLocaleDateString('no-NO',{day:'2-digit',month:'2-digit',timeZone:'UTC'}),x(tt),h-B+6)}
+  if(sdSel){g.strokeStyle='#ed9300';g.lineWidth=1.5;g.beginPath();g.moveTo(x(sdSel),Tp);g.lineTo(x(sdSel),h-B);g.stroke()}
+  sdLeg.innerHTML=sdFargeEl.value==='type'?Object.values(SD_TYPE).map(v=>`<span style="display:inline-block;width:11px;height:11px;background:${v[1]};vertical-align:-1px;margin:0 3px 0 8px"></span>${v[0]} ${v[2]}`).join('')+' <span style="margin-left:10px">Svart linje: målt snødybde (Frost)</span>':'Svart linje: målt snødybde (Frost). Skala: '+({rho:'50–500 kg/m³',T:'−15–0 °C',lwc:'0–8 vol-%',gs:'0,2–3 mm'})[sdFargeEl.value];
+  // forcing
+  let [f,W2]=fit(sdFo,170);const h2=170,x2=x,B2=20,Tp2=8;
+  f.fillStyle='#fff';f.fillRect(0,0,W2,h2);f.font='11px sans-serif';
+  const dagRR={};F.RR.forEach((v,i)=>{const d=Math.floor((t0+i*H)/864e5)*864e5;(dagRR[d]=dagRR[d]||[0,0])[0]+=v||0;dagRR[d][1]+=(F.RRw[i]||0)});
+  const mx=Math.max(5,...Object.values(dagRR).map(a=>Math.max(a[0],a[1])))*1.1,yr=v=>h2-B2-v/mx*(h2-B2-Tp2);
+  Object.entries(dagRR).forEach(([d,a])=>{const xx=x2(+d),w=Math.max(1,x2(+d+864e5)-xx-1);f.fillStyle='#9ec5e8';f.fillRect(xx,yr(a[0]),w/2,yr(0)-yr(a[0]));f.fillStyle='#2f6fbf';f.fillRect(xx+w/2,yr(a[1]),w/2,yr(0)-yr(a[1]))});
+  const tmin=Math.min(-5,...F.TA.filter(v=>v!=null)),tmax=Math.max(5,...F.TA.filter(v=>v!=null)),yt=v=>h2-B2-(v-tmin)/(tmax-tmin)*(h2-B2-Tp2);
+  f.strokeStyle='#d9534f';f.lineWidth=1.2;f.beginPath();let st=false;F.TA.forEach((v,i)=>{if(v==null){st=false;return}const X=x2(t0+i*H);st?f.lineTo(X,yt(v)):f.moveTo(X,yt(v));st=true});f.stroke();
+  f.strokeStyle='#bbb';f.lineWidth=1;f.beginPath();f.moveTo(L,yt(0));f.lineTo(W2-R,yt(0));f.stroke();
+  f.fillStyle=mut;f.textAlign='left';f.fillText(`Rød linje: temperatur (${tmin.toFixed(0)} til ${tmax.toFixed(0)} °C, nullinje grå) · Søyler: nedbør per døgn, lyseblå = målt, blå = Wolff-korrigert (maks ${mx.toFixed(0)} mm)`,L,h2-6);
+  if(sdSel){f.strokeStyle='#ed9300';f.lineWidth=1.5;f.beginPath();f.moveTo(x2(sdSel),Tp2);f.lineTo(x2(sdSel),h2-B2);f.stroke()}
+  // profil
+  if(sdSel){let bi=0;tp.forEach((t,i)=>{if(Math.abs(t-sdSel)<Math.abs(tp[bi]-sdSel))bi=i});const p=P[bi];
+    sdProf.innerHTML=`<b>Snøprofil ${p.t.replace('T',' ')} UTC</b> · HS ${p.hs} cm<div class="tblwrap"><table style="max-width:640px"><tr><th>Topp (cm)</th><th>Tetthet (kg/m³)</th><th>T (°C)</th><th>Væskevann (%)</th><th>Korn (mm)</th><th class="l">Korntype</th></tr>`+
+      p.l.slice().reverse().map(l=>{const k=SD_TYPE[Math.floor((l[5]||0)/100)];return`<tr><td>${l[0]}</td><td>${l[1]??''}</td><td>${l[2]??''}</td><td>${l[3]??''}</td><td>${l[4]??''}</td><td class="l"><span style="display:inline-block;width:10px;height:10px;background:${k?k[1]:'#ccc'}"></span> ${k?k[0]+' '+k[2]:''} (${l[5]??''})</td></tr>`}).join('')+'</table></div>'}
+  const fo=F.sammenligning||{},ko=[];if(fo.TA)ko.push(`TA MEPS−Frost: bias ${fo.TA.bias_meps_minus_obs} °C`);if(fo.FF)ko.push(`vind ${fo.FF.bias_meps_minus_obs} m/s`);if(fo.RR)ko.push(`nedbør Frost ${fo.RR.sum_obs} mm mot MEPS ${fo.RR.sum_meps} mm`);
+  const nf=F.kilde_TA.filter(v=>v!==0).length,nr=F.kilde_RR.filter(v=>v===1).length;
+  sdNote.innerHTML=`Forcing: Frost SN94680 (TA, RH, vind, nedbør), manglende timer fylt med MEPS 2,5 km (${nf} t temperatur, ${nr} t nedbør); stråling (ISWR, ILWR) fra MEPS. ${ko.join(' · ')}. Wolff et al. (2015) uskjermet måler gir nedbørskorreksjon for snø (faktor ${Math.min(...F.CE.filter(v=>v!=null))}–1). SNOWPACK flat field, snøfri start ${SD.start}, ingen jordlag, snøfall/regn skilt ved 0,2–1,2 °C. Modellen er ikke validert mot lokal snødybde ut over linja i figuren; stasjonen ligger på 14 moh. og er vindutsatt.`}
+
 /* ---------- faner ---------- */
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));
-  ({prog:renderProg,obs:renderObs,terskel:renderTer,kart:renderKart,skygge:renderSkygge,kamera:renderKamera,mgram:renderMgram})[b.dataset.tab]?.();
+  ({prog:renderProg,obs:renderObs,terskel:renderTer,kart:renderKart,skygge:renderSkygge,kamera:renderKamera,mgram:renderMgram,snodekke:renderSnodekke})[b.dataset.tab]?.();
 });
 function gotoTab(tab,id){if(SKRED.laas)id=SKRED.id;if(id){[obsRoad,progRoad,terRoad,skRoad,kamRoad,mgRoad].forEach(s=>{if([...s.options].some(o=>o.value===id))s.value=id});selDel=0}document.querySelector(`nav button[data-tab="${tab}"]`).click()}
 DATA.forEach(d=>[obsRoad,progRoad,terRoad].forEach(s=>s.add(new Option(d.navn,d.id))));

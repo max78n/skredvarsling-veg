@@ -13,6 +13,7 @@ SLUTT = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)).replace(minut
 LOGG = []
 def logg(*a):
     s = ' '.join(str(x) for x in a); print(s, flush=True); LOGG.append(s)
+    open(os.path.join(UT, 'forcing_logg.txt'), 'w').write('\n'.join(LOGG))
 
 def get(url, auth=None, raw=False, timeout=120, forsok=4):
     h = {'User-Agent': 'skredvarsling-veg/snowpack'}
@@ -81,41 +82,27 @@ try:
 except Exception as e: logg('mepslatest', type(e).__name__, str(e)[:80])
 logg('mepslatest-kjøringer:', len(LATEST))
 
-def apne(k, url):
-    if k in cache: return cache[k]
+def les_kjoring(arg):
+    """Leser punktserier for et utsnitt av tidsaksen fra én MEPS-kjøring (kjøres i egen prosess)."""
+    k, url, n0, n1 = arg
     try:
         d = netCDF4.Dataset(url)
-        if k not in ij:
-            x = d['x'][:]; y = d['y'][:]
-            ij[k] = (int(np.abs(y - Y0).argmin()), int(np.abs(x - X0).argmin()))
-        cache[k] = d
+        x = d['x'][:]; y = d['y'][:]
+        j, i = int(np.abs(y - Y0).argmin()), int(np.abs(x - X0).argmin())
+        tid = [float(t) for t in d['time'][n0:n1 + 1]]
+        ser = {}
+        for n, v in VAR.items():
+            q = d[v]
+            r = q[n0:n1 + 1, 0, j, i] if q.ndim == 4 else q[n0:n1 + 1, j, i]
+            ser[n] = np.ma.filled(np.ma.asarray(r, dtype=float), nan)
+        d.close()
+        return k, tid, ser, None
     except Exception as e:
-        logg('åpne', k, type(e).__name__, str(e)[:80]); cache[k] = None
-    return cache[k]
+        return k, None, None, f'{type(e).__name__}: {str(e)[:100]}'
 
-def punkt(d, k, navn):
-    j, i = ij[k]; v = d[navn]
-    s = v[:, 0, j, i] if v.ndim == 4 else v[:, j, i]
-    return np.ma.filled(np.ma.asarray(s, dtype=float), nan)
-
-# velg kjøring per time: nyeste kjøring c med lead >= 3 og <= 9 (spin-up unngås), ellers lengre lead
-alle = {}
-for dag in sorted({(t - dt.timedelta(hours=1)).date() for t in timer} | {START.date() - dt.timedelta(days=1)}):
-    for k, url in kjoringer(dt.datetime.combine(dag, dt.time(), dt.timezone.utc)): alle[k] = url
-for k, url in LATEST.items(): alle.setdefault(k, url)
-cyc = {dt.datetime.strptime(k, '%Y%m%dT%HZ').replace(tzinfo=dt.timezone.utc): k for k in alle}
-logg('MEPS-kjøringer tilgjengelig:', len(cyc), 'fra', min(cyc) if cyc else None, 'til', max(cyc) if cyc else None)
-M = {k: tom() for k in ('TA', 'RH', 'FF', 'DD', 'RR', 'SW', 'LW')}
-kilde_k = [''] * N
-def fyll(c, tider):
-    k = cyc[c]; d = apne(k, alle[k])
-    if d is None: return False
-    try:
-        tid = [dt.datetime.fromtimestamp(float(t), dt.timezone.utc) for t in d['time'][:]]
-        ser = {n: punkt(d, k, v) for n, v in VAR.items()}
-    except Exception as e:
-        logg('lese', k, type(e).__name__, str(e)[:80]); return False
-    ti = {t: n for n, t in enumerate(tid)}
+from concurrent.futures import ProcessPoolExecutor
+def sett(k, tid, ser, tider):
+    ti = {dt.datetime.fromtimestamp(t, dt.timezone.utc): n for n, t in enumerate(tid)}
     for t in tider:
         n = ti.get(t); m = ti.get(t - dt.timedelta(hours=1))
         if n is None or m is None: continue
@@ -126,13 +113,31 @@ def fyll(c, tider):
         M['RR'][r] = max(0, ser['P'][n] - ser['P'][m])
         M['SW'][r] = max(0, (ser['SW'][n] - ser['SW'][m]) / 3600); M['LW'][r] = (ser['LW'][n] - ser['LW'][m]) / 3600
         kilde_k[r] = k
-    return True
+
+alle = {}
+for dag in sorted({(t - dt.timedelta(hours=1)).date() for t in timer} | {START.date() - dt.timedelta(days=1)}):
+    for k, url in kjoringer(dt.datetime.combine(dag, dt.time(), dt.timezone.utc)): alle[k] = url
+for k, url in LATEST.items(): alle.setdefault(k, url)
+cyc = {dt.datetime.strptime(k, '%Y%m%dT%HZ').replace(tzinfo=dt.timezone.utc): k for k in alle}
+logg('MEPS-kjøringer tilgjengelig:', len(cyc), 'fra', min(cyc) if cyc else None, 'til', max(cyc) if cyc else None)
+M = {k: tom() for k in ('TA', 'RH', 'FF', 'DD', 'RR', 'SW', 'LW')}
+kilde_k = [''] * N
 for lo, hi in ((3, 9), (10, 40)):
     mangler = [t for t in timer if np.isnan(M['SW'][idx[t]])]
     if not mangler: break
-    for c in sorted(cyc, reverse=True):
-        mt = [t for t in mangler if lo <= (t - c).total_seconds() / 3600 <= hi and np.isnan(M['SW'][idx[t]])]
-        if mt: fyll(c, mt)
+    plan = {}
+    for t in mangler:                       # nyeste kjøring med lead i [lo, hi]
+        kand = [c for c in cyc if lo <= (t - c).total_seconds() / 3600 <= hi]
+        if kand: plan.setdefault(max(kand), []).append(t)
+    jobb = []
+    for c, ts in plan.items():
+        leads = [int((t - c).total_seconds() // 3600) for t in ts]
+        jobb.append((cyc[c], alle[cyc[c]], max(0, min(leads) - 1), max(leads)))
+    logg(f'MEPS-pass lead {lo}-{hi}: {len(mangler)} timer fra {len(jobb)} kjøringer')
+    with ProcessPoolExecutor(max_workers=8) as ex:
+        for (k, tid, ser, feil), (c, ts) in zip(ex.map(les_kjoring, jobb), plan.items()):
+            if feil: logg('MEPS-feil', k, feil); continue
+            sett(k, tid, ser, ts)
 for k, v in M.items(): logg(f'MEPS {k}: {int(np.isfinite(v).sum())}/{N} timer')
 if np.isnan(M['SW']).all():
     logg('FEIL: ingen MEPS-stråling funnet'); open(os.path.join(UT, 'forcing_logg.txt'), 'w').write('\n'.join(LOGG)); sys.exit(2)
