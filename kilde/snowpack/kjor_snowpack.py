@@ -16,7 +16,7 @@ def sno(fil, hs0):
         f'ProfileDate = {START}T00:00\nHS_Last = 0.000\nSlopeAngle = 0.0\nSlopeAzi = 0.0\nnSoilLayerData = 0\nnSnowLayerData = 0\n'
         'SoilAlbedo = 0.20\nBareSoil_z0 = 0.020\nCanopyHeight = 0.00\nCanopyLeafAreaIndex = 0.00\nCanopyDirectThroughfall = 1.00\n'
         'WindScalingFactor = 1.00\nErosionLevel = 0\nTimeCountDeltaHS = 0.000000\n'
-        'fields = timestamp Layer_Thick T Vol_Frac_I Vol_Frac_W Vol_Frac_V Vol_Frac_S Rho_S Conc_Of_Sulphur Cdefect Dendricity Sphericity Bond_Size Grain_Size Mk\n'
+        'fields = timestamp Layer_Thick  T  Vol_Frac_I  Vol_Frac_W  Vol_Frac_V  Vol_Frac_S Rho_S Conduc_S HeatCapac_S  rg  rb  dd  sp  mk mass_hoar ne CDot metamo\n'
         '[DATA]\n')
 
 # målt HS ved start
