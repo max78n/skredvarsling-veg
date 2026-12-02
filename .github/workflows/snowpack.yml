@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '40 5 * * *'
   workflow_dispatch:
+    inputs:
+      diag_sno:
+        description: 'true = bare hent eksempelfiler fra SNOWPACK-kildekoden til diagnose'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -55,18 +60,30 @@ jobs:
 
       - run: pip install -q numpy netCDF4 pyproj
 
+      - name: Eksempelfiler fra SNOWPACK-kilden (diagnose)
+        if: github.event.inputs.diag_sno == 'true'
+        run: |
+          git clone -q --depth 1 https://gitlabext.wsl.ch/snow-models/snowpack.git /tmp/snowpack
+          mkdir -p data/snowpack/diag; find /tmp/snowpack -name '*.sno' | head -5 | tee data/snowpack/diag/sno_funn.txt
+          f=$(find /tmp/snowpack -name '*.sno' | head -1); [ -n "$f" ] && head -c 3000 "$f" > data/snowpack/diag/eksempel.sno
+          grep -n "number_of_solutes\|nr_solutes\|fields" /tmp/snowpack/snowpack/plugins/SmetIO.cc | head -60 > data/snowpack/diag/smetio_grep.txt || true
+          find /tmp/snowpack -name '*.ini' | head -5 >> data/snowpack/diag/sno_funn.txt
+
       - name: Diagnose MEPS-tilgang
+        if: github.event.inputs.diag_sno != 'true'
         continue-on-error: true
         timeout-minutes: 5
         run: python3 kilde/snowpack/diag_meps.py && mkdir -p /tmp/forcing && cp diag.txt /tmp/forcing/meps_diag.txt
 
       - name: Forcing (Frost + MEPS)
+        if: github.event.inputs.diag_sno != 'true'
         timeout-minutes: 25
         env:
           FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
         run: python3 kilde/snowpack/lag_forcing.py "$START" /tmp/forcing
 
       - name: Kjør SNOWPACK
+        if: github.event.inputs.diag_sno != 'true'
         run: |
           export PATH=$HOME/sp/bin:$PATH LD_LIBRARY_PATH=$HOME/sp/lib:$HOME/sp/lib64:$LD_LIBRARY_PATH
           python3 kilde/snowpack/kjor_snowpack.py /tmp/forcing /tmp/sp_arb data/snowpack/honningsvag.json "$START"
