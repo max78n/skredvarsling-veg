@@ -20,6 +20,7 @@ def get(url):
         time.sleep(3 * (i + 1))
 
 res = {}
+RAW = {}
 src = get('https://frost.met.no/sources/v0.jsonld?' + urllib.parse.urlencode({'ids': ','.join(SNS)}))
 for s in src.get('data', []):
     res[s['id']] = {'meta': {k: s.get(k) for k in ('name', 'shortName', 'masl', 'geometry', 'validFrom', 'validTo', 'stationHolders', 'wmoId', 'county', 'municipality', 'externalIds')}}
@@ -69,7 +70,25 @@ for sn in SNS:
             if el == 'surface_snow_thickness':
                 st['dager_med_HS>0'] = len({x[:10] for x in ts if obs[x] > 0})
             dek[el] = st
+            RAW[(sn, navn, el)] = obs
         r['dekning'][navn] = {'timer_mulig': timer_tot, 'elementer': dek}
     print(sn, r.get('meta', {}).get('name'), len(rader), 'tidsserier')
+
+# nedbør fordelt på vind og temperatur (for undermåling)
+for sn in SNS:
+    for navn, *_ in SESONGER:
+        rr = RAW.get((sn, navn, 'sum(precipitation_amount PT1H)')); ff = RAW.get((sn, navn, 'wind_speed')); ta = RAW.get((sn, navn, 'air_temperature'))
+        if not (rr and ff and ta): continue
+        kl = collections.defaultdict(float); fs = []; n_fast = 0; sum_fast = 0
+        for t, v in rr.items():
+            if t not in ff or t not in ta: continue
+            if ta[t] <= 0.5:
+                n_fast += 1; sum_fast += v
+                if v > 0: fs.append((ff[t], v))
+                k = '<3' if ff[t] < 3 else '3-6' if ff[t] < 6 else '6-10' if ff[t] < 10 else '>=10'
+                kl[k] += v
+        vv = sum(v for _, v in fs)
+        res[sn]['dekning'][navn]['fast_nedbor'] = {'sum_mm_TA<=0.5': round(sum_fast, 1), 'timer_med_fast_nedbor': len(fs),
+            'nedborsvektet_vind_ms': round(sum(f*v for f, v in fs)/vv, 2) if vv else None, 'mm_per_vindklasse': {k: round(v, 1) for k, v in kl.items()}}
 
 json.dump(res, open(os.path.join(UT, 'stasjonsvurdering.json'), 'w'), ensure_ascii=False, indent=1)
