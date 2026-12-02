@@ -29,7 +29,7 @@ ut = {'stasjon': forcing['stasjon'], 'start': START, 'slutt': forcing['slutt'], 
 for navn, tittel in VAR.items():
     d = os.path.join(ARB, navn); shutil.rmtree(d, ignore_errors=True); os.makedirs(os.path.join(d, 'in')); os.makedirs(os.path.join(d, 'out'))
     shutil.copy(os.path.join(FOR, f'honningsvag_{navn}.smet'), os.path.join(d, 'in', 'honningsvag.smet'))
-    sno(os.path.join(d, 'in', 'honningsvag.sno'), hs_start)
+    sno(os.path.join(d, 'in', 'SN94680.sno'), hs_start)
     ini = f"""[General]
 BUFFER_SIZE = 4000
 BUFF_BEFORE = 1.5
@@ -39,7 +39,7 @@ COORDSYS = CH1903
 TIME_ZONE = 0
 METEO = SMET
 METEOPATH = {d}/in
-STATION1 = honningsvag.smet
+METEOFILE1 = honningsvag.smet
 SNOWPATH = {d}/in
 SNOW = SMET
 ISWR_IS_INCOMING = true
@@ -60,7 +60,7 @@ AGGREGATE_PRO = false
 HARDNESS_IN_NEWTON = false
 
 [Snowpack]
-CALCULATION_STEP_LENGTH = 15
+CALCULATION_STEP_LENGTH = 60
 ROUGHNESS_LENGTH = 0.002
 HEIGHT_OF_METEO_VALUES = 10.0
 HEIGHT_OF_WIND_VALUE = 10.0
@@ -92,7 +92,7 @@ HOAR_THRESH_VW = 3.5
 HOAR_DENSITY_BURIED = 125.0
 HOAR_DENSITY_SURF = 100.0
 HOAR_MIN_SIZE_BURIED = 2.0
-SNOW_EROSION = false
+SNOW_EROSION = NONE
 NEW_SNOW_GRAIN_SIZE = 0.3
 DETECT_GRASS = false
 WATERTRANSPORTMODEL_SNOW = BUCKET
