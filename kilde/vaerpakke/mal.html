@@ -1288,6 +1288,7 @@ function renderVarsom(d){
   if(!win.length){varsomBox.innerHTML=`<h3>Varsom</h3><p class="note">Ingen data fra Varsom for ${fmtD(SEL)}.</p>`;return}
   const RET=["N","NØ","Ø","SØ","S","SV","V","NV"],D8=e=>[...String(e||'')].map((c,i)=>c==='1'?RET[i]:null).filter(Boolean).join(', ')||'–';
   varsomBox.innerHTML=`<h3>Varsom – skredproblem (${esc(d.region)})</h3><div class="vsgrid">`+win.map(x=>{const v=d.varsom[x];return`<div class="vsd${x===SEL?' sel':''}"><h4>${fmtD(x)}${v.problemer.length?'':' <span class="note" style="font-weight:400">– '+(v.utstedt?'ingen skredproblem':'ingen varsel utstedt')+'</span>'}</h4>
+   ${v.utstedt&&v.hovedtekst?`<p class="note" style="margin:2px 0 6px">${esc(v.hovedtekst)}</p>`:''}
    ${v.problemer.map(p=>`<div class="vp2">${eaws(p.type)||'<span></span>'}<span class="dia" title="Utsatt høyde: ${esc(hoyde(p).replace(/<[^>]+>/g,''))} · Himmelretning: ${D8(p.eksp)}">${fjell(p)}${rose(p)}</span><div class="t"><b>${esc(p.type)}</b>${p.arsak?` <span class="note">${esc(p.arsak)}</span>`:''}<br><span class="note">${[p.storrelse,p.utlosning,p.sannsynlighet,p.utbredelse].filter(Boolean).map(esc).join(' · ')}</span></div></div>`).join('')}</div>`}).join('')+`</div>
    <p class="note" style="margin-top:6px">Kilde: varsom.no (NVE). Ikoner © EAWS. Røde sektorer = utsatte himmelretninger, rødt i fjellet = utsatt høyde (skjematisk).</p>`;
 }
