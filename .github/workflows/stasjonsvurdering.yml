@@ -1,0 +1,23 @@
+# Engangsuttak fra Frost for stasjonsvurdering (SNOWPACK E69). Kjører bare ved push til denne grenen.
+name: Stasjonsvurdering (engangs)
+on:
+  push:
+    branches: [stasjonsvurdering-e69]
+permissions:
+  contents: read
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Hent fra Frost
+        env:
+          FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
+        run: python3 kilde/engangs/stasjonsvurdering.py SN94645,SN94655,SN94680,SN94643 ut
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stasjonsvurdering
+          path: ut/
