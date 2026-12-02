@@ -1,23 +1,18 @@
-[W] Using deprecated key: WINDOW_SIZE in section Interpolations1D.
- Please use MAX_GAP_SIZE instead.
 
-[W] The precipitation should be re-accumulated over CALCULATION_STEP_LENGTH, not doing it is most probably an error!
-[WARNING]  SNOW_EROSION=FALSE is deprecated and is now called 'NONE'. Please update .ini settings.  [at /tmp/snowpack/snowpack/Utils.cc:496]
 
 [01;30m**** backtrace ****
 	(1) in  from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
 	(2) in  from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
-	(3) in [4mmio::FilterMinMax::FilterMinMax[0m[01;30m(std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, mio::Config const&) from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
-	(4) in [4mmio::BlockFactory::getBlock[0m[01;30m(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, mio::Config const&) from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
-	(5) in [4mmio::ProcessingStack::ProcessingStack[0m[01;30m(mio::Config const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
-	(6) in [4mmio::MeteoProcessor::MeteoProcessor[0m[01;30m(mio::Config const&, char const&, mio::IOUtils::OperationMode const&) from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
-	(7) in [4mmio::TimeSeriesManager::TimeSeriesManager[0m[01;30m(mio::IOHandler&, mio::Config const&, char const&, mio::IOUtils::OperationMode const&) from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
-	(8) in [4mmio::IOManager::IOManager[0m[01;30m(mio::Config const&) from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
+	(3) in [4mmio::ConfigParser::parseFile[0m[01;30m(mio::ConfigParser::FILE_PPT const&) from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
+	(4) in [4mmio::ConfigParser::ConfigParser[0m[01;30m(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >&, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
+	(5) in [4mmio::Config::addFile[0m[01;30m(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
+	(6) in [4mmio::Config::Config[0m[01;30m(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) from [3m/home/runner/sp/lib/libmeteoio.so.2[23m
+	(7) in [4mSnowpackConfig::SnowpackConfig[0m[01;30m(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) from [3m/home/runner/sp/lib/libsnowpack.so.3[23m
+	(8) in  from [3msnowpack[23m
 	(9) in  from [3msnowpack[23m
-	(10) in  from [3msnowpack[23m
-	(11) in  from [3m/usr/lib/x86_64-linux-gnu/libc.so.6[23m
-	(12) in __libc_start_main from [3m/usr/lib/x86_64-linux-gnu/libc.so.6[23m
-	(13) in  from [3msnowpack[23m
+	(10) in  from [3m/usr/lib/x86_64-linux-gnu/libc.so.6[23m
+	(11) in __libc_start_main from [3m/usr/lib/x86_64-linux-gnu/libc.so.6[23m
+	(12) in  from [3msnowpack[23m
 
-[0m[FilterMinMax.cc:81] [31;1mInvalidArgument: Please provide a MAX value for Filters::MIN_MAX[0m
+[0m[Config.cc:817] [31;1mInvalidFormat: Error reading line 80 in "/tmp/sp_arb/ukorr/io.ini"[0m
 
