@@ -11,6 +11,8 @@ Skriver:
   <ut>/varsler_data.js   window.VARSLER = {...} for fanen (lastes med <script>)
   <ut>/v/<id>.html       originalvarselet slik det ble sendt
 Bare e-post fra VARSEL_AVSENDER (kommaseparert liste) tas med.
+Varsel som allerede ligger i arkivet flyttes ved neste kjøring fra INBOX til Gmail-etiketten GMAIL_FLYTT_TIL
+(standard «Skredvarsel»; tom verdi = ikke flytt, og innboksen åpnes skrivebeskyttet). Ingenting slettes.
 """
 import argparse, datetime as dt, email, email.policy, hashlib, html, imaplib, json, os, re, sys
 from email.utils import parsedate_to_datetime
@@ -302,23 +304,39 @@ def hent_imap(arkiv, ut, tillatt):
     bruker, pw = os.environ['GMAIL_BRUKER'], os.environ['GMAIL_APP_PASSORD']
     mappe = os.environ.get('GMAIL_MAPPE', 'INBOX')
     kjent = {x.get('kilde') for x in arkiv['varsler']}
-    nye = 0
+    flytt = os.environ.get('GMAIL_FLYTT_TIL', 'Skredvarsel').strip()  # tom = ikke flytt
+    nye, ferdige = 0, []
     with imaplib.IMAP4_SSL('imap.gmail.com') as im:
-        im.login(bruker, pw); im.select('"' + mappe + '"', readonly=True)
+        im.login(bruker, pw); im.select('"' + mappe + '"', readonly=not flytt)
         krit = ['ALL'] if not tillatt else (['FROM', '"' + tillatt[0] + '"'] if len(tillatt) == 1 else ['ALL'])
         _, ids = im.uid('SEARCH', None, *krit)
         for uid in ids[0].split():
             _, h = im.uid('FETCH', uid, '(BODY.PEEK[HEADER.FIELDS (MESSAGE-ID)])')
             mid = email.message_from_bytes(h[0][1]).get('Message-ID', '').strip() or ('uid:' + uid.decode())
-            if mid in kjent: continue
-            _, d = im.uid('FETCH', uid, '(RFC822)')
+            if mid in kjent: ferdige.append(uid); continue  # allerede i arkivet (fra siste commit)
+            _, d = im.uid('FETCH', uid, '(BODY.PEEK[])')
             msg, src = html_fra_epost(d[0][1])
             if not src or not avsender_ok(msg, tillatt) or 'skredvarsel' not in src.lower(): continue
             try: mott = parsedate_to_datetime(msg['Date']).astimezone(OSLO).isoformat(timespec='minutes')
             except Exception: mott = None
             v = tolk(src, mott, mid)
             if legg_til(arkiv, ut, v, src, mid): nye += 1
+        if flytt and ferdige and mappe.upper() == 'INBOX': flytt_til_etikett(im, ferdige, flytt)
     return nye
+
+
+def flytt_til_etikett(im, uids, etikett):
+    """Legger etiketten på og tar bort INBOX for varsel som allerede ligger i arkivet (dvs. i en commit).
+    Nye varsel i denne kjøringen flyttes først neste kjøring, så ingenting forsvinner fra innboksen før det er lagret."""
+    try:
+        im.create('"' + etikett + '"')  # finnes den fra før, svarer Gmail NO, og det er greit
+        sett = b','.join(uids).decode()
+        for fl in ('+X-GM-LABELS ("' + etikett + '")', '-X-GM-LABELS (\\Inbox)'):
+            typ, svar = im.uid('STORE', sett, fl)
+            if typ != 'OK': raise RuntimeError(f'STORE {fl}: {svar}')
+        print(f'{len(uids)} varsel flyttet fra innboksen til «{etikett}»')
+    except Exception as e:
+        print(f'::warning::Kunne ikke flytte varsel til «{etikett}»: {e}')
 
 
 def main():
