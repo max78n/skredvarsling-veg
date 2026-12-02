@@ -1,0 +1,83 @@
+# SNOWPACK flat field for Honningsvåg lufthavn (SN94680), init 15.11.2026.
+# Forcing: Frost + MEPS (kilde/snowpack/lag_forcing.py). Resultat: data/snowpack/honningsvag.json (leses av Værpakke, fanen Snødekke).
+# Kjører daglig 05:40 UTC (etter MEPS-kjøring 00 UTC) fra standardgrenen, og manuelt via workflow_dispatch.
+name: SNOWPACK Honningsvåg
+
+on:
+  schedule:
+    - cron: '40 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [snowpack-honningsvag]
+    paths: ['kilde/snowpack/**', '.github/workflows/snowpack.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snowpack
+  cancel-in-progress: false
+
+env:
+  SP_VERSJON: v1
+  START: '2026-11-15'
+
+jobs:
+  kjor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        id: sp
+        with:
+          path: ~/sp
+          key: snowpack-${{ env.SP_VERSJON }}
+
+      - name: Bygg MeteoIO og SNOWPACK
+        if: steps.sp.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq cmake g++ make
+          git clone --depth 1 https://gitlabext.wsl.ch/snow-models/meteoio.git /tmp/meteoio
+          git clone --depth 1 https://gitlabext.wsl.ch/snow-models/snowpack.git /tmp/snowpack
+          cmake -S /tmp/meteoio -B /tmp/mbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/sp
+          cmake --build /tmp/mbuild -j4 && cmake --install /tmp/mbuild
+          cmake -S /tmp/snowpack -B /tmp/sbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/sp -DMETEOIO_ROOT=$HOME/sp
+          cmake --build /tmp/sbuild -j4 && cmake --install /tmp/sbuild
+          (cd /tmp/meteoio && git rev-parse HEAD) > $HOME/sp/VERSJON.txt; (cd /tmp/snowpack && git rev-parse HEAD) >> $HOME/sp/VERSJON.txt
+
+      - name: Sjekk SNOWPACK
+        run: |
+          export PATH=$HOME/sp/bin:$PATH LD_LIBRARY_PATH=$HOME/sp/lib:$HOME/sp/lib64:$LD_LIBRARY_PATH
+          ls $HOME/sp/bin; cat $HOME/sp/VERSJON.txt || true
+          snowpack --version 2>&1 | head -5 || true
+
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+
+      - run: pip install -q numpy netCDF4 pyproj
+
+      - name: Forcing (Frost + MEPS)
+        env:
+          FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
+        run: python3 kilde/snowpack/lag_forcing.py "$START" /tmp/forcing
+
+      - name: Kjør SNOWPACK
+        run: |
+          export PATH=$HOME/sp/bin:$PATH LD_LIBRARY_PATH=$HOME/sp/lib:$HOME/sp/lib64:$LD_LIBRARY_PATH
+          python3 kilde/snowpack/kjor_snowpack.py /tmp/forcing /tmp/sp_arb data/snowpack/honningsvag.json "$START"
+
+      - name: Lagre resultat og logger i repoet
+        if: always()
+        run: |
+          mkdir -p data/snowpack/diag
+          cp /tmp/forcing/forcing_logg.txt data/snowpack/diag/ 2>/dev/null || true
+          for v in ukorr wolff; do cp /tmp/sp_arb/$v/snowpack.log data/snowpack/diag/snowpack_$v.log 2>/dev/null || true; cp /tmp/sp_arb/$v/io.ini data/snowpack/diag/io_$v.ini 2>/dev/null || true; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/snowpack
+          git diff --cached --quiet && exit 0
+          git commit -qm "SNOWPACK Honningsvåg: oppdatert resultat"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" || true
+          git push || true
