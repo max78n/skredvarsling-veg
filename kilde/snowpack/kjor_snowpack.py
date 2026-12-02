@@ -109,25 +109,17 @@ WINDOW_SIZE = 7200
 
 [Filters]
 TA::filter1 = min_max
-TA::arg1 = 230 330
+TA::arg1 = min=230 max=330
 RH::filter1 = min_max
-RH::arg1 = 0.05 1.2
-RH::filter2 = min_max
-RH::arg2 = soft 0.05 1.0
+RH::arg1 = min=0.01 max=1.2
 VW::filter1 = min_max
-VW::arg1 = -2 70
-VW::filter2 = min_max
-VW::arg2 = soft 0.2 50.0
+VW::arg1 = min=0 max=70
 ISWR::filter1 = min_max
-ISWR::arg1 = -10 1500
-ISWR::filter2 = min_max
-ISWR::arg2 = soft 0 1500
+ISWR::arg1 = min=-10 max=1500
 ILWR::filter1 = min_max
-ILWR::arg1 = 80 500
+ILWR::arg1 = min=80 max=500
 PSUM::filter1 = min_max
-PSUM::arg1 = -3 100
-PSUM::filter2 = min_max
-PSUM::arg2 = soft 0 100
+PSUM::arg1 = min=-3 max=100
 
 [Generators]
 PSUM_PH::generator1 = PRECSPLITTING
