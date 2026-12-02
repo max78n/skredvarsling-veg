@@ -2,16 +2,38 @@
  Please use MAX_GAP_SIZE instead.
 [W] Using deprecated key: WINDOW_SIZE in section Interpolations1D.
  Please use MAX_GAP_SIZE instead.
-[i] [2026-12-02T19:22:42] ---> Start SNOWPACK in RESEARCH mode
+[i] [2026-12-02T19:26:28] ---> Start SNOWPACK in RESEARCH mode
 [i] []                 snowpack compiled on Dec  2 2026 at 19:00:36
 [i] []                 Experiment : wolff
 [i] []                 Output dir : /tmp/sp_arb/wolff/out
 
 [i] []                 Run on meteo station SN94680
-/tmp/meteoio/meteoio/plugins/libsmet.cc:900: File '/tmp/sp_arb/wolff/in/SN94680.sno' does not exists
+
+[01;30m**** backtrace ****
+	(1) in  from [3m/home/runner/sp/lib/libsnowpack.so.3[23m
+	(2) in  from [3m/home/runner/sp/lib/libsnowpack.so.3[23m
+	(3) in [4mSmetIO::readSnowCover[0m[01;30m(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, SN_SNOWSOIL_DATA&, ZwischenData&, bool const&) from [3m/home/runner/sp/lib/libsnowpack.so.3[23m
+	(4) in  from [3msnowpack[23m
+	(5) in  from [3msnowpack[23m
+	(6) in  from [3msnowpack[23m
+	(7) in  from [3m/usr/lib/x86_64-linux-gnu/libc.so.6[23m
+	(8) in __libc_start_main from [3m/usr/lib/x86_64-linux-gnu/libc.so.6[23m
+	(9) in  from [3msnowpack[23m
+
+[0m[SmetIO.cc:392] [31;1mInvalidFormat: Mismatch in number_of_solutes and fields in /tmp/sp_arb/wolff/in/SN94680.sno[0m
 
 [W] The precipitation should be re-accumulated over CALCULATION_STEP_LENGTH, not doing it is most probably an error!
-[WARNING]  SNOW_EROSION=FALSE is deprecated and is now called 'NONE'. Please update .ini settings.  [at /tmp/snowpack/snowpack/Utils.cc:496]
-[W] The STATION# syntax has been deprecated for the SMET input plugin, please rename these keys as METEOFILE#!
-/tmp/meteoio/meteoio/plugins/libsmet.cc:900: File '/tmp/sp_arb/wolff/in/SN94680.sno' does not exists
+
+[01;30m**** backtrace ****
+	(1) in  from [3m/home/runner/sp/lib/libsnowpack.so.3[23m
+	(2) in  from [3m/home/runner/sp/lib/libsnowpack.so.3[23m
+	(3) in [4mSmetIO::readSnowCover[0m[01;30m(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, SN_SNOWSOIL_DATA&, ZwischenData&, bool const&) from [3m/home/runner/sp/lib/libsnowpack.so.3[23m
+	(4) in  from [3msnowpack[23m
+	(5) in  from [3msnowpack[23m
+	(6) in  from [3msnowpack[23m
+	(7) in  from [3m/usr/lib/x86_64-linux-gnu/libc.so.6[23m
+	(8) in __libc_start_main from [3m/usr/lib/x86_64-linux-gnu/libc.so.6[23m
+	(9) in  from [3msnowpack[23m
+
+[0m[SmetIO.cc:392] [31;1mInvalidFormat: Mismatch in number_of_solutes and fields in /tmp/sp_arb/wolff/in/SN94680.sno[0m
 
