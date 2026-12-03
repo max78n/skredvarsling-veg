@@ -24788,14 +24788,20 @@
    },
    {
     "id": "3001043_1",
-    "n": "Haukelifjell intern 1",
+    "n": "Austmannalia intern",
     "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001043_1",
     "intern": true
    },
    {
     "id": "3001043_2",
-    "n": "Haukelifjell intern 2",
+    "n": "Austmannalia skred intern",
     "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001043_2",
+    "intern": true
+   },
+   {
+    "id": "1229026_2",
+    "n": "Pepparstein intern",
+    "u": "https://kameraintern.atlas.vegvesen.no/api/images/1229026_2",
     "intern": true
    },
    {
@@ -24831,9 +24837,26 @@
     "u": "https://kamera.atlas.vegvesen.no/api/images/3000163_1"
    },
    {
+    "id": "drone_vikafjellet",
+    "n": "Dronestasjon Vikafjellet",
+    "u": "https://svvcam.synology.me/Dronestasjon/Dronestasjon%20Vikafjellet.jpg"
+   },
+   {
     "id": "3001080_1",
-    "n": "Vikafjellet intern",
+    "n": "Skjelingavatnet intern",
     "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001080_1",
+    "intern": true
+   },
+   {
+    "id": "3001082_1",
+    "n": "Skredene intern",
+    "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001082_1",
+    "intern": true
+   },
+   {
+    "id": "1229049_1",
+    "n": "Kvassdalen intern",
+    "u": "https://kameraintern.atlas.vegvesen.no/api/images/1229049_1",
     "intern": true
    },
    {
@@ -24852,22 +24875,27 @@
   "rv15": [
    {
     "id": "stryn_oversikt",
-    "n": "Strynefjellet – oversikt",
+    "n": "Napefonna fra Ospelifjellet",
     "u": "https://svvcam.synology.me/Strynefjellet/Oversikt_latest.jpg"
    },
    {
     "id": "stryn_vestover",
-    "n": "Strynefjellet – vestover",
+    "n": "Ospelifjellet – vestover",
     "u": "https://svvcam.synology.me/Strynefjellet/Vestover_latest.jpg"
    },
    {
+    "id": "drone_grasdalen",
+    "n": "Dronestasjon Grasdalen",
+    "u": "https://svvcam.synology.me/Dronestasjon/dronestasjon%20Grasdalen.jpg"
+   },
+   {
     "id": "1429008_1",
-    "n": "Strynefjellet",
+    "n": "Kvitenova",
     "u": "https://kamera.atlas.vegvesen.no/api/images/1429008_1"
    },
    {
     "id": "3000590_3",
-    "n": "Strynefjellet intern",
+    "n": "Breidalen intern",
     "u": "https://kameraintern.atlas.vegvesen.no/api/images/3000590_3",
     "intern": true
    },
@@ -24990,6 +25018,18 @@
     "id": "3001036_1",
     "n": "Skipsfjorden",
     "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001036_1",
+    "intern": true
+   },
+   {
+    "id": "3001035_1",
+    "n": "Ytre Sortvik intern",
+    "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001035_1",
+    "intern": true
+   },
+   {
+    "id": "3001150_1",
+    "n": "Vesterpollen intern",
+    "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001150_1",
     "intern": true
    },
    {
