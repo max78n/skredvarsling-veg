@@ -1,0 +1,105 @@
+{
+"strekning": "Rv13 Vikafjellet",
+"kilde": "Posisjon: site/varsler/kart_data.js. Høyde: Kartverket høydedata, DTM 1 m (terrenghøyde i posisjonen)",
+"hentet": "2026-12-01",
+"taarn": [
+{
+"navn": "K1",
+"lat": 60.89216,
+"lon": 6.50393,
+"plan": false,
+"moh": 864
+},
+{
+"navn": "K2",
+"lat": 60.89328,
+"lon": 6.50415,
+"plan": false,
+"moh": 930
+},
+{
+"navn": "K3",
+"lat": 60.89505,
+"lon": 6.50248,
+"plan": false,
+"moh": 903
+},
+{
+"navn": "K4",
+"lat": 60.8993,
+"lon": 6.49497,
+"plan": false,
+"moh": 826
+},
+{
+"navn": "K5",
+"lat": 60.89995,
+"lon": 6.49357,
+"plan": false,
+"moh": 803
+},
+{
+"navn": "K6",
+"lat": 60.9033,
+"lon": 6.48153,
+"plan": false,
+"moh": 694
+},
+{
+"navn": "SKJ1",
+"lat": 60.9451,
+"lon": 6.45155,
+"plan": false,
+"moh": 1015
+},
+{
+"navn": "SKJ2",
+"lat": 60.94683,
+"lon": 6.4539,
+"plan": false,
+"moh": 1010
+},
+{
+"navn": "SKJ3",
+"lat": 60.95002,
+"lon": 6.45619,
+"plan": false,
+"moh": 1001
+},
+{
+"navn": "SKJ4",
+"lat": 60.95291,
+"lon": 6.46041,
+"plan": false,
+"moh": 1020
+},
+{
+"navn": "Y1",
+"lat": 60.9643,
+"lon": 6.48493,
+"plan": false,
+"moh": 945
+},
+{
+"navn": "Y2",
+"lat": 60.9662,
+"lon": 6.48828,
+"plan": false,
+"moh": 929
+},
+{
+"navn": "S1",
+"lat": 61.0331,
+"lon": 6.54407,
+"plan": false,
+"moh": 898
+},
+{
+"navn": "S2",
+"lat": 61.03446,
+"lon": 6.54651,
+"plan": false,
+"moh": 910
+}
+]
+}
