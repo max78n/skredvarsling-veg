@@ -685,6 +685,12 @@ B['status'] = {
     'meps': {'kjoring': B['meps']['kjoring'], 'filer': B['meps']['filer']} if B.get('meps') else None,
     'sekunder': round(time.time() - start)}
 
+try:
+    _sp = os.path.join(os.path.dirname(os.path.abspath(JSON_UT or '.')), 'data', 'snowpack', 'honningsvag.json')
+    for _p in (os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), '..', '..', 'data', 'snowpack', 'honningsvag.json'), _sp):
+        if os.path.exists(_p): B['snowpack'] = json.load(open(_p, encoding='utf-8')); break
+    else: B['snowpack'] = None
+except Exception as e: B['snowpack'] = None; B['feil'].append(f'SNOWPACK-data: {type(e).__name__}: {e}')
 cfg_pub = {k: v for k, v in cfg.items() if k not in ('frost_client_id', 'skredas', 'wyssen', 'skygge')}
 cfg_pub['skygge'] = {'parametre': (cfg.get('skygge') or {}).get('parametre'), 'enheter': {k: {e: {'navn': x['navn'], 'del': x['del'], 'merk': x['merk']} for e, x in v['enheter'].items()} for k, v in (cfg.get('skygge') or {}).get('strekninger', {}).items()}}
 html = open(MAL, encoding='utf-8').read()

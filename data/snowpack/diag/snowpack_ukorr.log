@@ -1,0 +1,31 @@
+[W] Using deprecated key: WINDOW_SIZE in section Interpolations1D.
+ Please use MAX_GAP_SIZE instead.
+[W] Using deprecated key: WINDOW_SIZE in section Interpolations1D.
+ Please use MAX_GAP_SIZE instead.
+[i] [2026-12-02T19:40:21] ---> Start SNOWPACK in RESEARCH mode
+[i] []                 snowpack compiled on Dec  2 2026 at 19:00:36
+[i] []                 Experiment : ukorr
+[i] []                 Output dir : /tmp/sp_arb/ukorr/out
+
+[i] []                 Run on meteo station SN94680
+[i] []                 Reading snow cover data for station SN94680
+[i] []                 Finished initializing station SN94680
+[i] []                 No *.haz file(s) to erase
+[i] []                 No *.sno file(s) to erase
+[i] []                 No file /tmp/sp_arb/ukorr/out/SN94680_ukorr.ini to erase
+[i] [2026-12-02T19:40:21] ---> Start simulation for SN94680 on 2026-11-14T23:00:00+00:00
+[i] []                 End date specified by user: 2026-12-02T18:00:00+00:00
+[i] []                 Integration step length: 60.000000 min
+[i] [2026-11-15T15:00:00] : using adaptive timestepping
+                            --> time step temporarily reduced to: 1800
+[i] [2026-11-30T00:00:00] ---> Station SN94680 (1 slope(s)): advanced to 30.11.2026 00:00:00 station time
+[i] [2026-12-02T19:40:21] ---> Writing data to sno file(s) for Honningsvag (station SN94680) on 2026-12-02T18:00:00
+[i] []                 Total time to read meteo data : 0.002717 s
+[i] []                 Runtime for station SN94680: 0.067380 s
+
+[i] []                 STARTED  running SLF RESEARCH Snowpack Model on Wed Dec  2 19:40:21 2026
+                       ========================================================================
+                       FINISHED running SLF RESEARCH Snowpack Model on Wed Dec  2 19:40:21 2026
+
+
+[W] The precipitation should be re-accumulated over CALCULATION_STEP_LENGTH, not doing it is most probably an error!
