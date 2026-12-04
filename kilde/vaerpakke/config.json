@@ -19897,8 +19897,8 @@
  "skygge": {
   "parametre": {
    "hoyde_buffer_m": 0,
-   "retning_toleranse_grader": 45,
-   "begrunnelse": "Testet mot Rv13 Vikafjellet 2025/26 (6 skredløp, 169 dager): retning +1 nabosektor ga POD 56→64 % og vektet kappa 0,45→0,50 uten flere falske; høydebuffer ga bare flere overvarsler."
+   "retning_toleranse_grader": 27.5,
+   "begrunnelse": "Toleransen måles fra sektorsenter (sektor = ±22,5°). 27,5 = 5° utover sektorgrensen (Max 04.12.2026, valgt innen 0–10°). Tidligere 45 (22,5° utover) ga høyere POD på Rv13 2025/26, men også flere falske; test på Rv13, Rv15 og E134 2025/26 (1500 varsel × skredløp) viste at FAR ligger flatt på 71–73 % uansett toleranse, så overvarsling kommer fra Varsom-S, ikke geometri. Høydebuffer ga bare flere overvarsler."
   },
   "strekninger": {
    "e134": {
