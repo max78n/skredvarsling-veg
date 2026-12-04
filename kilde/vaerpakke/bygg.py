@@ -507,7 +507,7 @@ for r in cfg['strekninger']:
 SK_STAB = {'Naturlig': 'Svært dårlig', 'Svært lett å løse ut': 'Dårlig', 'Lett å løse ut': 'Dårlig',
            'Vanskelig å løse ut': 'Moderat', 'Svært vanskelig å løse ut': 'God'}   # som i Varsom-normaliseringen 2025/26
 SK_UTB = {'Få bratte heng': 0, 'Noen bratte heng': 1, 'Mange bratte heng': 2}
-SK_SMAT = {'Svært dårlig': [3, 4, 5], 'Dårlig': [2, 3, 4], 'Moderat': [1, 2, 2], 'God': [1, 1, 2]}
+SK_SMAT = {'Svært dårlig': [3, 4, 5], 'Dårlig': [2, 3, 4], 'Moderat': [1, 2, 2], 'God': [1, 1, 1]}   # God × Mange = S1 (V2-matrisen, bekreftet av Max 04.12.2026)
 SK_RMAT = {2: {5: [0, 2, 3, 3], 4: [0, 1, 2, 3], 3: [0, 0, 1, 2], 2: [0, 0, 0, 1], 1: [0, 0, 0, 0]},
            1: {5: [0, 3, 3, 3], 4: [0, 1, 3, 3], 3: [0, 1, 1, 3], 2: [0, 0, 0, 3], 1: [0, 0, 0, 0]}}
 SK_DIR = ['N', 'NØ', 'Ø', 'SØ', 'S', 'SV', 'V', 'NV']
@@ -520,22 +520,23 @@ def skyggevarsel(sk, dager):
         for p in w.get('problemer', []):
             eksp = [i for i, c in enumerate(str(p.get('eksp') or '')) if c == '1']
             h1, h2, fill = p.get('h1'), p.get('h2'), p.get('fill')
-            lo, hi = -1e4, 1e4
+            band = [(-1e4, 1e4)]   # høydebånd som er utsatt
             if h1 is not None:
-                if fill == 1: lo = h1
-                elif fill == 2: hi = h1
-                elif fill in (3, 4): lo, hi = min(h1, h2 or h1), max(h1, h2 or h1)
+                if fill == 1: band = [(h1, 1e4)]
+                elif fill == 2: band = [(-1e4, h1)]
+                elif fill == 4: band = [(min(h1, h2 or h1), max(h1, h2 or h1))]    # mellom H2 og H1 (H1 øvre, H2 nedre)
+                elif fill == 3: band = [(max(h1, h2 or h1), 1e4), (-1e4, min(h1, h2 or h1))]   # ytterbåndene: over H1 og under H2
             stab = SK_STAB.get(p.get('sens')); ub = SK_UTB.get(p.get('utbredelse'))
             try: D = int(str(p.get('storrelse') or '')[0])
             except ValueError: D = None
             if stab is None or ub is None or not D: continue
             S = SK_SMAT[stab][ub]
             rel = 'K' if str(p.get('ptype') or p.get('type') or '').startswith('Våt snø') else 'M'
-            htxt = '' if h1 is None else (f'over {h1}' if fill == 1 else f'under {h1}' if fill == 2 else f'{min(h1, h2 or h1)}–{max(h1, h2 or h1)}')
+            htxt = '' if h1 is None else (f'over {h1}' if fill == 1 else f'under {h1}' if fill == 2 else f'over {max(h1, h2 or h1)} og under {min(h1, h2 or h1)}' if fill == 3 else f'{min(h1, h2 or h1)}–{max(h1, h2 or h1)}')
             vin = {'h': htxt, 'eksp': ', '.join(SK_DIR[i] for i in eksp), 'sens': p.get('sens'), 'utb': p.get('utbredelse'), 'str': p.get('storrelse')}
             treff = {}
             for z0, z1, a, en, nr in sk['rader']:
-                if z1 + bz < lo or z0 - bz > hi: continue
+                if not any(z1 + bz >= b0 and z0 - bz <= b1 for b0, b1 in band): continue
                 if any(adiff(a, i * 45) <= tol for i in eksp): treff.setdefault(en, []).append(nr)
             for en, nrs in treff.items():
                 e = sk['enheter'][en]
