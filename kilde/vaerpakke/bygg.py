@@ -2,7 +2,8 @@
 """Bygger vaerpakke_veg.html med innebygde data (v0.8, med arkiv og datovelger).
 Kilder: MET Frost, Skred AS (InfluxDB), NVE seNorge/GTS, MET Locationforecast, Varsom.
 Arkiv: døgnsammendrag (06–06 UTC) fra sesongstart, lagret som gzip+base64-JSON. Uten arkiv hentes hele sesongen.
-Bruk: python3 bygg.py config.json mal.html ut.html [--arkiv-inn arkiv.b64] [--arkiv-ut arkiv.b64] [--json data.json]
+Bruk: python3 bygg.py config.json mal.html ut.html [--arkiv-inn arkiv.b64] [--arkiv-ut arkiv.b64] [--json data.json] [--forrige vaerpakke.html]
+--forrige: forrige publiserte side. Punkt der seNorge/GTS feiler får lagrede døgnverdier derfra.
 --json skriver de innebygde dataene (offentlig config + BAKED) til en JSON-fil, brukt av morgenbrief/lag_brief.py.
 Hemmeligheter leses fra miljøvariablene FROST_CLIENT_ID, SKREDAS_TOKEN og WYSSEN_KEY (GitHub Secrets),
 og bare hvis de mangler, fra config.json. De bygges aldri inn i HTML eller data.json."""
@@ -10,12 +11,13 @@ import json, sys, os, re, time, math, base64, gzip, csv, io, datetime as dt
 import urllib.request, urllib.parse, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
-pos = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and not sys.argv[i - 1].startswith(('--arkiv', '--json'))]
+pos = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and not sys.argv[i - 1].startswith(('--arkiv', '--json', '--forrige'))]
 opt = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
 CFG = pos[0] if len(pos) > 0 else 'config.json'
 MAL = pos[1] if len(pos) > 1 else 'mal.html'
 UT = pos[2] if len(pos) > 2 else 'vaerpakke_veg.html'
 ARK_INN, ARK_UT, JSON_UT = opt('--arkiv-inn'), opt('--arkiv-ut'), opt('--json')
+FORRIGE = opt('--forrige')   # forrige publiserte vaerpakke.html: reserve for seNorge-verdier når GTS feiler
 UA = 'SVV-vaerpakke-veg/0.9 (stedsspesifikk skredvarsling)'
 cfg = json.load(open(CFG, encoding='utf-8'))
 # hemmeligheter fra miljøet (GitHub Secrets)
@@ -224,6 +226,21 @@ def gts(lat, lon, temaer, fra, til):
             if dato > D0: break
             serie.setdefault(dato.isoformat(), {})[th] = None if v == nod else v
     return {'E': E, 'N': N, 'flyttet_m': [dE, dN], 'moh': moh, 'serie': serie}
+
+def gts_sjekk():
+    """Ett prøvekall før alle punkt hentes. Returnerer feiltekst hvis seNorge/GTS svarer 5xx eller ikke svarer
+    etter fire forsøk over ca. 3 min, ellers None. 4xx (f.eks. 400 = celle utenfor land) regnes som at tjenesten svarer."""
+    d = cfg['strekninger'][0]['delomr'][0]; E, N = utm33(d['lat'], d['lon'])
+    url = f'https://gts.nve.no/api/GridTimeSeries/{E}/{N}/{(D0 - dt.timedelta(days=1)).isoformat()}/{D0.isoformat()}/tm.json'
+    sist = None
+    for vent in (0, 20, 60, 120):
+        time.sleep(vent)
+        try: get(url, forsok=1, timeout=60); return None
+        except urllib.error.HTTPError as e:
+            if e.code < 500: return None
+            sist = f'HTTP {e.code} {e.reason}'
+        except Exception as e: sist = f'{type(e).__name__}: {e}'
+    return sist
 
 # ---------------- Locationforecast ----------------
 def lf(lat, lon, alt):
@@ -453,14 +470,17 @@ if not FID: B['feil'].append('Frost: mangler FROST_CLIENT_ID (GitHub Secret)')
 try: B['frostmeta'] = frost_meta(sns)
 except Exception as e: B['feil'].append(f'frost-meta: {e}')
 
+GTS_NEDE = gts_sjekk()
+if GTS_NEDE:
+    print(f'seNorge/GTS svarer ikke ({GTS_NEDE}) – hopper over GTS-henting, beholder arkivet')
 jobs = [('stasjon', s.get('sn') or s['id'], s) for s in stasjoner]
 for r in cfg['strekninger']:
     d0 = r['delomr'][0]
     jobs.append(('varsom', r['id'], (d0['lat'], d0['lon'])))
     for d in r['delomr']:
         k = r['id'] + '|' + d['navn']
-        jobs += [('gts', k, d), ('prog', k, d)]
-        if d.get('veg'): jobs += [('gtsveg', k, d['veg']), ('progveg', k, d['veg'])]
+        jobs += ([] if GTS_NEDE else [('gts', k, d)]) + [('prog', k, d)]
+        if d.get('veg'): jobs += ([] if GTS_NEDE else [('gtsveg', k, d['veg'])]) + [('progveg', k, d['veg'])]
 
 def run(job):
     typ, key, a = job
@@ -476,6 +496,7 @@ def run(job):
         return typ, key, None, f'{typ} {key}: {e}'
 
 ok = {'stasjon': set(), 'gts': set(), 'gtsveg': set(), 'prog': set(), 'progveg': set(), 'varsom': set()}
+ndel_tot = sum(len(r['delomr']) for r in cfg['strekninger']); nveg_tot = sum(1 for r in cfg['strekninger'] for d in r['delomr'] if d.get('veg'))
 with ThreadPoolExecutor(4) as ex:
     for typ, key, val, err in ex.map(run, jobs):
         if err: B['feil'].append(err); continue
@@ -489,6 +510,39 @@ with ThreadPoolExecutor(4) as ex:
         elif typ == 'prog': B['prog'][key] = val
         elif typ == 'progveg': progveg[key] = val
         elif typ == 'varsom': ARK['varsom'].setdefault(key, {}).update(val)
+
+# seNorge/GTS: punkt som feilet får verdiene fra forrige publiserte side
+def les_forrige(p):
+    try:
+        h = open(p, encoding='utf-8').read(); i = h.index('const BAKED=') + len('const BAKED=')
+        return (json.JSONDecoder().raw_decode(h, i)[0] or {}).get('arkiv') or {}
+    except Exception as e:
+        B['feil'].append(f'forrige side ({p}): {type(e).__name__}: {e}'); return {}
+gts_reserve = 0
+if FORRIGE and os.path.exists(FORRIGE) and (GTS_NEDE or len(ok['gts']) < ndel_tot or len(ok['gtsveg']) < nveg_tot):
+    fa = les_forrige(FORRIGE)
+    for grp in ('gts', 'gtsveg'):
+        for k, v in (fa.get(grp) or {}).items():
+            if k in ok[grp] or not v: continue
+            ARK[grp].setdefault(k, {}).update({d: x for d, x in v.items() if d not in ARK[grp][k]}); gts_reserve += 1
+            m = (fa.get('meta') or {}).get(grp + ':' + k)
+            if m: ARK['meta'].setdefault(grp + ':' + k, m)
+    if gts_reserve: print(f'seNorge/GTS: {gts_reserve} punkt fylt fra forrige publiserte side')
+
+# seNorge/GTS: samme feil på mange punkt slås sammen til én linje
+def gts_siste_i_arkiv():
+    ds = [d for grp in ('gts', 'gtsveg') for v in ARK[grp].values() for d, x in v.items() if any(y is not None for y in x.values())]
+    return max(ds) if ds else None
+gfeil = [f for f in B['feil'] if f.startswith(('gts ', 'gtsveg '))]
+if GTS_NEDE or len(gfeil) >= 5:
+    sist_ark = gts_siste_i_arkiv()
+    if GTS_NEDE: grunn = f'NVE svarte {GTS_NEDE} på prøvekall (4 forsøk over ca. 3 min)'
+    else:
+        tekst = {f.split(': ', 1)[-1] for f in gfeil}
+        grunn = (tekst.pop() if len(tekst) == 1 else 'ulike feil') + f' for {len(gfeil)} kall'
+    B['feil'] = [f for f in B['feil'] if f not in gfeil]
+    B['feil'].insert(0, f'seNorge (GTS): {grunn}. ' + (f'Viser lagrede døgnverdier fra forrige oppdatering ({gts_reserve} punkt) t.o.m. døgnet som slutter {sist_ark} kl. 06 UTC.'
+                                                        if gts_reserve and sist_ark else 'Ingen lagrede døgnverdier tilgjengelig.'))
 
 # rydd arkiv: bare datoer fra sesongstart
 for grp in ('gts', 'gtsveg', 'frostdag', 'varsom'):
@@ -675,7 +729,8 @@ tomme = [k for k, v in B['frost'].items() if not v['siste']]
 B['status'] = {
     'frost': {'ok': len(ok['stasjon']), 'tot': len(stasjoner), 'tomme': tomme,
               'siste': max((v['siste'] for v in B['frost'].values() if v['siste']), default=None)},
-    'gts': {'ok': len(ok['gts']) + len(ok['gtsveg']), 'tot': ndel + nveg, 'siste_dogn': D0.isoformat()},
+    'gts': {'ok': len(ok['gts']) + len(ok['gtsveg']), 'tot': ndel + nveg, 'siste_dogn': D0.isoformat(),
+            'nede': GTS_NEDE, 'reserve': gts_reserve, 'arkiv_til': gts_siste_i_arkiv() if gts_reserve else None},
     'prog': {'ok': len(ok['prog']) + len(ok['progveg']), 'tot': ndel + nveg,
              'modell': max((v['upd'] for v in list(B['prog'].values()) + list(progveg.values())), default=None)},
     'varsom': {'ok': len(ok['varsom']), 'tot': len(cfg['strekninger']),
