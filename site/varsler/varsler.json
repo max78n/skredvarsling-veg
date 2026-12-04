@@ -1,6 +1,420 @@
 {
  "varsler": [
   {
+   "prosjekt": "e69",
+   "strekning": "E69 Nordkapp",
+   "tittel": "Skredvarsel for E69 Nordkapp",
+   "gyldig_fra": "2026-12-04T13:39:00+01:00",
+   "neste": "2026-12-07T14:00:00+01:00",
+   "mottatt": "2026-12-04T13:39+01:00",
+   "utarbeidet": "Dag Theodor Røsvik Andreassen",
+   "kontrollert": "Eivind Schnell Juvik",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Lite snø og nedbør hovedsakelig som regn gir lav snøskredfare. Noe nysnø kan komme mot slutten av perioden, men sannsynligheten for skred mot veg vurderes som svært liten.",
+    "Kommentar til værprognose": "Det ventes mildvær og nedbør gjennom helgen, med temperaturer på ca. +1 til +7 °C ved fjordnivå. Nedbøren ventes hovedsakelig som regn også i løsneområdene, med samlet nedbør på ca. 25–30 mm. Sørvestlig til vestlig vind, periodevis opp mot liten kuling. Temperaturen synker gradvis søndag og mandag, med mulighet for overgang til sludd eller snø i de høyeste løsneområdene mot slutten av perioden.",
+    "Snødekke": "Det er observert nysnø over ca. kote 600 (Regobs 472046) og ut ifra kamerabilder er det er lite til ingen snø i løsneområdene.",
+    "Skredaktivitet": "Ingen skredaktivitet observert",
+    "Været fram til nå": "Ikke registrert nedbør av betydning siste 24 timer, og temperaturen har flere steder vært over null grader. Nattefrost i sørlige deler av området. Det har blåst opptil liten kuling fra rundt vestlig sektor."
+   },
+   "kilde": "<EK9Y6KZYZUU4.KV5CG9UCKDTF3@svvpsn3kartgc01>",
+   "soner": [
+    "Skipsfjorden-Seibukta",
+    "Vesterpollen",
+    "Nova",
+    "Bibelberget"
+   ],
+   "slots": [
+    [
+     "Fredag 4.12",
+     "13"
+    ],
+    [
+     "Lørdag 5.12",
+     "00"
+    ],
+    [
+     "Søndag 6.12",
+     "00"
+    ],
+    [
+     "Mandag 7.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-04T13:00:00+01:00",
+    "2026-12-05T00:00:00+01:00",
+    "2026-12-06T00:00:00+01:00",
+    "2026-12-07T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-326091/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-326091"
+   },
+   "id": "377c6143e250"
+  },
+  {
+   "prosjekt": "rv13",
+   "strekning": "Rv13 Vikafjellet",
+   "tittel": "Skredvarsel for rv. 13 Vikafjellet",
+   "gyldig_fra": "2026-12-04T13:38:00+01:00",
+   "neste": "2026-12-08T14:00:00+01:00",
+   "mottatt": "2026-12-04T13:40+01:00",
+   "utarbeidet": "Eivind Schnell Juvik",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Det er ikke venta naturlig utløste skred. De neste dagene kan det bli noe pålagring av nysnø langs Skjelingavatnet og Ygnisdalen, men nedbøren kan også komme som regn. Følg med på om nedbøren legger seg som snø i løsneområdene. I Skredene og Kvassdalen er det svært lite snø.",
+    "Kommentar til værprognose": "Til og med mandag er det ventet 20-25 mm nedbør på strekningen. Snøgrensa varierer mellom 800 og 1100 moh. Vinden kommer hovedsakelig fra sør og vest, med frisk bris og opptil sterk kuling i kastene.",
+    "Snødekke": "Langs Skjelingavatnet og Ygnishamrane er det tynt og usammenhengende snødekke (Regobs 472373). Kantkorn og annen lagdeling er antakeligvis ødelagt av regnet. I Skredene og Kvassdalen er det svært lite snø i løsneområdene (Regobs 472380).",
+    "Skredaktivitet": "1. og 2. desember gikk det 3 sørpeskred og 1 vått skred på veg ved Skjelingavatnet og Ygnisdalen. (Regobs 472080, 472044, 472087, 472076)",
+    "Været fram til nå": "De siste tre dagene har det kommet rundt 20 mm nedbør, der det meste har kommet som regn i løsneområdene. Nedbørsintensiteten var høy i en kort periode natt til onsdag. Det har vært relativt rolig vind fra sørvest og vest."
+   },
+   "kilde": "<9HEA9SZYZUU4.MBY0Q7R05CIY1@svvpsn3kartgc01>",
+   "soner": [
+    "Kvassdalen",
+    "Skjelingavatnet-Ygnisdal",
+    "Skredene"
+   ],
+   "slots": [
+    [
+     "Fredag 4.12",
+     "13"
+    ],
+    [
+     "Lørdag 5.12",
+     "00"
+    ],
+    [
+     "Søndag 6.12",
+     "00"
+    ],
+    [
+     "Mandag 7.12",
+     "00"
+    ],
+    [
+     "Tirsdag 8.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-04T13:00:00+01:00",
+    "2026-12-05T00:00:00+01:00",
+    "2026-12-06T00:00:00+01:00",
+    "2026-12-07T00:00:00+01:00",
+    "2026-12-08T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
+   },
+   "id": "483bb8cef3ac"
+  },
+  {
+   "prosjekt": "rv94",
+   "strekning": "Rv94 Hammerfest",
+   "tittel": "Skredvarsel for rv. 94 Hammerfest",
+   "gyldig_fra": "2026-12-04T13:38:00+01:00",
+   "neste": "2026-12-07T14:00:00+01:00",
+   "mottatt": "2026-12-04T13:38+01:00",
+   "utarbeidet": "Dag Theodor Røsvik Andreassen",
+   "kontrollert": "Eivind Schnell Juvik",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Det er lite snø i løsneområdene, og skredfaren er lav.",
+    "Kommentar til værprognose": "Det ventes opp mot 40 mm nedbør fredag til mandag, mest fredag til søndag. Temperaturen synker gjennom helgen, og søndag og mandag kan nedbøren etter hvert komme som sludd og snø. Fredag og søndag opptil stiv kuling fra vestlig sektor, mindre vind lørdag og mandag.",
+    "Snødekke": "Ingen nye observasjoner, men kamera viser at det er usammenhengende og minkende snødekke ved Stallogargo, og bart ved Klinkastupet.",
+    "Skredaktivitet": "Ingen skred observert.",
+    "Været fram til nå": "Registrert opptil 5 mm nedbør siste 24 timer, trolig som regn i løsneområdene. Frisk bris fra sørlig sektor."
+   },
+   "kilde": "<DX5GRBZYZUU4.MI634HPK7QHA1@svvpsn3kartgc01>",
+   "soner": [
+    "Stallogargo",
+    "Leirvikfloget",
+    "Klinkastupet"
+   ],
+   "slots": [
+    [
+     "Fredag 4.12",
+     "13"
+    ],
+    [
+     "Lørdag 5.12",
+     "00"
+    ],
+    [
+     "Søndag 6.12",
+     "00"
+    ],
+    [
+     "Mandag 7.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-04T13:00:00+01:00",
+    "2026-12-05T00:00:00+01:00",
+    "2026-12-06T00:00:00+01:00",
+    "2026-12-07T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/5-94280/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/5-94280"
+   },
+   "id": "b132ac76236b"
+  },
+  {
+   "prosjekt": "e134",
+   "strekning": "E134 Haukelifjell",
+   "tittel": "Skredvarsel for E134 Haukelifjell",
+   "gyldig_fra": "2026-12-04T13:35:00+01:00",
+   "neste": "2026-12-08T14:00:00+01:00",
+   "mottatt": "2026-12-04T13:38+01:00",
+   "utarbeidet": "Eivind Schnell Juvik",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Tynt og usammenhengende snødekke i løsneområdene gjør at det trengs mer snø for at det skal bli fare for snøskred på veg.",
+    "Kommentar til værprognose": "Fram til mandag ventes 15-20 mm nedbør på strekningen. Over 1200 moh. kommer alt som snø. I Austmannalia vil alt komme som regn. Vinden kommer hovedsakelig fra vest, med frisk bris og opptil sterk kuling i kastene.",
+    "Snødekke": "Snødekket i skredløpene er tynt og lite sammenhengende. Stein og vegetasjon stikker fram. Det er gode bindinger i det gamle snødekket. (Regobs 472177)",
+    "Skredaktivitet": "Det er ikke observert skredaktivitet i området.",
+    "Været fram til nå": "Siste tre dager har det kommet 10-15 mm nedbør på strekningen, fra både østlig og vestlig retning. Nedbøren har kommet som snø over 1100 moh.\nSterk vind på torsdag med liten storm i kastene."
+   },
+   "kilde": "<JZN718ZYZUU4.W9HTX2NUY49G@svvpsn3kartgc01>",
+   "soner": [
+    "Austmannalia",
+    "Bergsstølen-Midtlæger",
+    "Pepparstein"
+   ],
+   "slots": [
+    [
+     "Fredag 4.12",
+     "13"
+    ],
+    [
+     "Lørdag 5.12",
+     "00"
+    ],
+    [
+     "Søndag 6.12",
+     "00"
+    ],
+    [
+     "Mandag 7.12",
+     "00"
+    ],
+    [
+     "Tirsdag 8.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-04T13:00:00+01:00",
+    "2026-12-05T00:00:00+01:00",
+    "2026-12-06T00:00:00+01:00",
+    "2026-12-07T00:00:00+01:00",
+    "2026-12-08T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-66480/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-66480"
+   },
+   "id": "b9569addec28"
+  },
+  {
+   "prosjekt": "rv15",
+   "strekning": "Rv15 Strynefjellet",
+   "tittel": "Skredvarsel for rv. 15 Strynefjellet",
+   "gyldig_fra": "2026-12-04T13:25:00+01:00",
+   "neste": "2026-12-08T14:00:00+01:00",
+   "mottatt": "2026-12-04T13:32+01:00",
+   "utarbeidet": "Eivind Schnell Juvik",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Nedbør og vindtransport av snø kan gi naturlig utløste skred i høyden de neste dagene. Det forventes ikke at eventuelle skred blir store nok til å gi konsekvenser for veg.",
+    "Kommentar til værprognose": "Det ventes ca. 30 mm nedbør fra lørdag til mandag. Det meste vil komme som snø over 1100 moh. Vind mellom frisk bris og liten kuling. Kraftigst vind på lørdag med sterk kuling i kastene.",
+    "Snødekke": "Det er generelt lite snø i terrenget. Det ligger noe snø i forsenkninger, og steiner og vegetasjon stikker frem. (Regobs 472379) I høyden er det kommet noe nysnø de siste 3 dagene. Lavere er nedbøren først kommet som snø og deretter som regn.",
+    "Skredaktivitet": "Det er ikke observert skredaktivitet i området.",
+    "Været fram til nå": "Siste tre dager har det kommet ca. 25 mm nedbør. Snøgrensa lå først rundt 600 moh., før den steg til rundt 1100 moh. torsdag. Vind hovedsakelig fra vest med tidvis sterke vindkast."
+   },
+   "kilde": "<PM2B7NXYZUU4.85Z3XV8RND8H1@svvpsn3kartgc01>",
+   "soner": [
+    "Breiddalen",
+    "Grasdalen",
+    "Skjerdingsdalen",
+    "Skoresvingane"
+   ],
+   "slots": [
+    [
+     "Fredag 4.12",
+     "13"
+    ],
+    [
+     "Lørdag 5.12",
+     "00"
+    ],
+    [
+     "Søndag 6.12",
+     "00"
+    ],
+    [
+     "Mandag 7.12",
+     "00"
+    ],
+    [
+     "Tirsdag 8.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-04T13:00:00+01:00",
+    "2026-12-05T00:00:00+01:00",
+    "2026-12-06T00:00:00+01:00",
+    "2026-12-07T00:00:00+01:00",
+    "2026-12-08T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
+   },
+   "id": "e809463e1b63"
+  },
+  {
    "prosjekt": "e134",
    "strekning": "E134 Haukelifjell",
    "tittel": "Skredvarsel for E134 Haukelifjell",
@@ -45356,5 +45770,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-02T09:14+01:00"
+ "hentet": "2026-12-04T13:45+01:00"
 }
