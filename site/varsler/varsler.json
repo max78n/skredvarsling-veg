@@ -1,6 +1,180 @@
 {
  "varsler": [
   {
+   "prosjekt": "e69",
+   "strekning": "E69 Nordkapp",
+   "tittel": "Skredvarsel for E69 Nordkapp",
+   "gyldig_fra": "2026-12-07T13:55:00+01:00",
+   "neste": "2026-12-11T14:00:00+01:00",
+   "mottatt": "2026-12-07T13:56+01:00",
+   "utarbeidet": "Dag Theodor Røsvik Andreassen",
+   "kontrollert": "Eivind Schnell Juvik",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Lite eksisterende snø i løsneområdene og begrenset nysnø gir lav skredfare. Det ventes ikke snøskred på veg.",
+    "Kommentar til værprognose": "Det ventes under 5mm nedbør totalt mandag til onsdag, etterfulgt av kaldere og hovedsakelig oppholdsvær torsdag og fredag. Temperaturen ved fjordnivå synker fra omkring +2 °C til mellom -5 og -10 °C. Nedbøren kan falle som snø i løsneområdene, særlig fra tirsdag. Vinden ventes hovedsakelig svak til frisk bris, unntatt en kortvarig periode med opptil liten kuling fra SØ onsdag kveld.",
+    "Snødekke": "Ut fra kamerabilder vurderes det å være lite eller ingen snø i løsneområdene. Det kan forekomme noe nysnø i de høyeste områdene, men ikke et sammenhengende snødekke.",
+    "Skredaktivitet": "Ingen skredaktivitet observert",
+    "Været fram til nå": "Registrert opptil 30mm nedbør siste 3 døgn, og dette har hovedsakelig kommet som regn eller sludd. Stort sett plussgrader siste døgn, med vind opptil stiv kuling fra vestlig sektor."
+   },
+   "kilde": "<OM3G507W0VU4.2NVHMUTXWGNJ3@svvpsn3kartgc01>",
+   "soner": [
+    "Skipsfjorden-Seibukta",
+    "Vesterpollen",
+    "Nova",
+    "Bibelberget"
+   ],
+   "slots": [
+    [
+     "Mandag 7.12",
+     "13"
+    ],
+    [
+     "Tirsdag 8.12",
+     "00"
+    ],
+    [
+     "Onsdag 9.12",
+     "00"
+    ],
+    [
+     "Torsdag 10.12",
+     "00"
+    ],
+    [
+     "Fredag 11.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-07T13:00:00+01:00",
+    "2026-12-08T00:00:00+01:00",
+    "2026-12-09T00:00:00+01:00",
+    "2026-12-10T00:00:00+01:00",
+    "2026-12-11T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-326091/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-326091"
+   },
+   "id": "d9237d2c8704"
+  },
+  {
+   "prosjekt": "rv94",
+   "strekning": "Rv94 Hammerfest",
+   "tittel": "Skredvarsel for rv. 94 Hammerfest",
+   "gyldig_fra": "2026-12-07T13:47:00+01:00",
+   "neste": "2026-12-11T14:00:00+01:00",
+   "mottatt": "2026-12-07T13:48+01:00",
+   "utarbeidet": "Dag Theodor Røsvik Andreassen",
+   "kontrollert": "Eivind Schnell Juvik",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Det er bart i skredområdene, og ventes lite nedbør i kommende periode. Det forventes ikke skred på veg.",
+    "Kommentar til værprognose": "Fram til og med tirsdag ventes det til sammen 5-15 mm nedbør. Hovedsakelig som regn og sludd, men noe kan også komme som snø, spesielt i høyden. Vind opptil liten kuling fra nordlig retning. Onsdag synker temperaturen, og det blir minusgrader, oppholdsvær og roligere vindforhold resten av perioden.",
+    "Snødekke": "Ingen nye observasjoner, men kamera viser at det er stort sett snøfritt i løsneområdene.",
+    "Skredaktivitet": "Ingen skredaktivitet observert.",
+    "Været fram til nå": "Det er registrert omtrent 20mm nedbør siste tre døgn, stort sett som regn. Tynt lag nysnø i øvre løsneområde ved Stallogargo mandag morgen."
+   },
+   "kilde": "<JFYSSS4W0VU4.1I2KCNBPKNSV3@svvpsn3kartgc01>",
+   "soner": [
+    "Stallogargo",
+    "Leirvikfloget",
+    "Klinkastupet"
+   ],
+   "slots": [
+    [
+     "Mandag 7.12",
+     "13"
+    ],
+    [
+     "Tirsdag 8.12",
+     "00"
+    ],
+    [
+     "Onsdag 9.12",
+     "00"
+    ],
+    [
+     "Torsdag 10.12",
+     "00"
+    ],
+    [
+     "Fredag 11.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-07T13:00:00+01:00",
+    "2026-12-08T00:00:00+01:00",
+    "2026-12-09T00:00:00+01:00",
+    "2026-12-10T00:00:00+01:00",
+    "2026-12-11T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/5-94280/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/5-94280"
+   },
+   "id": "e4ce39107931"
+  },
+  {
    "prosjekt": "beisfjord",
    "strekning": "Fv7570 Beisfjorden",
    "tittel": "Skredvarsel for fv. 7570 Beisfjord",
@@ -45952,5 +46126,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-07T10:02+01:00"
+ "hentet": "2026-12-07T16:20+01:00"
 }
