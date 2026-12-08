@@ -1,23 +1,23 @@
-Frost TA: 545/545 timer
-Frost RH: 545/545 timer
-Frost FF: 545/545 timer
-Frost DD: 545/545 timer
-Frost RR: 545/545 timer
-Frost HS: 533/545 timer
+Frost TA: 569/569 timer
+Frost RH: 569/569 timer
+Frost FF: 569/569 timer
+Frost DD: 569/569 timer
+Frost RR: 569/569 timer
+Frost HS: 564/569 timer
 mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 189 fra 2026-11-14 00:00:00+00:00 til 2026-12-07 12:00:00+00:00
-MEPS-pass lead 3-9: 545 timer fra 182 kjøringer
-  MEPS-feil: 0 av 182 kjøringer []
-MEPS TA: 545/545 timer
-MEPS RH: 545/545 timer
-MEPS FF: 545/545 timer
-MEPS DD: 545/545 timer
-MEPS RR: 545/545 timer
-MEPS SW: 545/545 timer
-MEPS LW: 545/545 timer
-Obs mot MEPS: {"TA": {"n": 545, "bias_meps_minus_obs": -0.047, "rmse": 0.731, "sum_obs": 1424.5, "sum_meps": 1398.8}, "RH": {"n": 545, "bias_meps_minus_obs": 0.024, "rmse": 0.081, "sum_obs": 424.3, "sum_meps": 437.5}, "FF": {"n": 545, "bias_meps_minus_obs": 0.018, "rmse": 1.944, "sum_obs": 3976.6, "sum_meps": 3986.5}, "RR": {"n": 545, "bias_meps_minus_obs": 0.032, "rmse": 0.513, "sum_obs": 79.6, "sum_meps": 96.9}}
-Fyllrate TA: Frost 545, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 545, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 545, interpolert 0, MEPS 0, mangler 0
-Fyllrate RR: Frost 545, interpolert 0, MEPS 0, mangler 0
-Skrev forcing 2026-11-15 00:00:00+00:00 – 2026-12-07 16:00:00+00:00 (545 timer); sum RR ukorr 80 mm, Wolff 84 mm
+MEPS-kjøringer tilgjengelig: 197 fra 2026-11-14 00:00:00+00:00 til 2026-12-08 12:00:00+00:00
+MEPS-pass lead 3-9: 569 timer fra 190 kjøringer
+  MEPS-feil: 0 av 190 kjøringer []
+MEPS TA: 569/569 timer
+MEPS RH: 569/569 timer
+MEPS FF: 569/569 timer
+MEPS DD: 569/569 timer
+MEPS RR: 569/569 timer
+MEPS SW: 569/569 timer
+MEPS LW: 569/569 timer
+Obs mot MEPS: {"TA": {"n": 569, "bias_meps_minus_obs": -0.068, "rmse": 0.741, "sum_obs": 1501.4, "sum_meps": 1462.7}, "RH": {"n": 569, "bias_meps_minus_obs": 0.025, "rmse": 0.081, "sum_obs": 444.4, "sum_meps": 458.8}, "FF": {"n": 569, "bias_meps_minus_obs": -0.051, "rmse": 1.952, "sum_obs": 4083.7, "sum_meps": 4054.5}, "RR": {"n": 569, "bias_meps_minus_obs": 0.036, "rmse": 0.518, "sum_obs": 82.7, "sum_meps": 103.2}}
+Fyllrate TA: Frost 569, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 569, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 569, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 569, interpolert 0, MEPS 0, mangler 0
+Skrev forcing 2026-11-15 00:00:00+00:00 – 2026-12-08 16:00:00+00:00 (569 timer); sum RR ukorr 83 mm, Wolff 87 mm
