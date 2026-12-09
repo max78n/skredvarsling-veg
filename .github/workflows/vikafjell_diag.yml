@@ -1,0 +1,24 @@
+name: Vikafjell diagnose (engangs)
+on:
+  push:
+    branches: [snowpack-vikafjell]
+    paths: ['kilde/snowpack/diag/**', '.github/workflows/vikafjell_diag.yml']
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - env:
+          FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
+          SKREDAS_TOKEN: ${{ secrets.SKREDAS_TOKEN }}
+        run: python3 kilde/snowpack/diag/vikafjell_diag.py
+      - if: always()
+        run: |
+          mkdir -p data/snowpack/diag && cp ut/vikafjell_diag.json data/snowpack/diag/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/snowpack/diag; git commit -qm "Vikafjell-diagnose" || exit 0; git pull --rebase -q origin "${GITHUB_REF_NAME}" || true; git push || true
