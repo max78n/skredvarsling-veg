@@ -70,9 +70,9 @@ MEPS-arkiv 2026-11-20 HTTPError HTTP Error 404: Not Found
 MEPS-arkiv 2026-11-21 HTTPError HTTP Error 404: Not Found
 MEPS-arkiv 2026-11-22 HTTPError HTTP Error 404: Not Found
 MEPS-kjøringer tilgjengelig: 104 fra 2026-11-26 09:00:00+00:00 til 2026-12-09 06:00:00+00:00
-MEPS-cache: 0/1665 timer fra repoet
-MEPS-pass lead 3-9: 1665 timer fra 103 kjøringer
-  MEPS-feil: 0 av 103 kjøringer []
+MEPS-cache: 309/1665 timer fra repoet
+MEPS-pass lead 3-9: 1356 timer fra 0 kjøringer
+  MEPS-feil: 0 av 0 kjøringer []
 MEPS-pass lead 10-40: 1356 timer fra 0 kjøringer
   MEPS-feil: 0 av 0 kjøringer []
 MEPS TA: 309/1665 timer
