@@ -1,0 +1,17 @@
+{
+  "honningsvag": {
+    "navn": "Honningsvåg lufthavn (SN94680)", "lat": 71.0105, "lon": 25.9782, "moh": 14, "start": "2026-11-15",
+    "obs": [{"type": "frost", "sn": "SN94680", "vars": ["TA", "RH", "FF", "DD", "RR", "HS"]}],
+    "rr_vindkilde": "SN94680",
+    "beskrivelse": "Frost SN94680 (temperatur, fuktighet, vind, nedbør, snødybde)"
+  },
+  "vikafjell": {
+    "navn": "Vikafjell cs001 (snøfokk), Skred AS", "lat": 60.9462, "lon": 6.4489, "moh": 971, "start": "2026-10-01",
+    "obs": [
+      {"type": "skredas", "stasjon": "skredas_vikafjell", "vars": ["TA", "RH", "FF", "DD"]},
+      {"type": "frost", "sn": "SN53010", "vars": ["TA", "RH", "FF", "DD", "RR"]}
+    ],
+    "rr_vindkilde": "SN53010",
+    "beskrivelse": "Skred AS cs001 (temperatur, fuktighet, vind) med Frost SN53010 Rv13 Vikafjell (892 moh., 3 km unna) som reserve og som nedbørskilde"
+  }
+}

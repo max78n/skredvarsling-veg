@@ -1,9 +1,9 @@
-"""Kjører SNOWPACK flat field for to forcing-varianter og skriver data/snowpack/honningsvag.json.
+"""Kjører SNOWPACK flat field for to forcing-varianter og skriver data/snowpack/ID.json.
 Bruk: kjor_snowpack.py FORCINGMAPPE ARBEIDSMAPPE UT.json START   (snowpack i PATH)"""
 import os, sys, json, subprocess, re, shutil, datetime as dt
 
 FOR, ARB, UTJSON, START = sys.argv[1:5]
-forcing = json.load(open(os.path.join(FOR, 'forcing.json')))
+forcing = json.load(open(os.path.join(FOR, 'forcing.json'))); ID = forcing['id']
 SL = dt.datetime.fromisoformat(forcing['slutt'])
 LAT, LON, MOH = forcing['stasjon']['lat'], forcing['stasjon']['lon'], forcing['stasjon']['moh']
 VAR = {'ukorr': 'Uten nedbørskorreksjon', 'wolff': 'Wolff et al. (2015), uskjermet måler'}
@@ -11,7 +11,7 @@ VAR = {'ukorr': 'Uten nedbørskorreksjon', 'wolff': 'Wolff et al. (2015), uskjer
 def sno(fil, hs0):
     """Snøfri start (ingen jordlag, SNP_SOIL=false). Målt HS ved start skrives bare til logg."""
     open(fil, 'w').write(
-        'SMET 1.1 ASCII\n[HEADER]\nstation_id = SN94680\nstation_name = Honningsvag\n'
+        f'SMET 1.1 ASCII\n[HEADER]\nstation_id = {ID}\nstation_name = {ID}\n'
         f'latitude = {LAT}\nlongitude = {LON}\naltitude = {MOH}\nnodata = -999\ntz = 0\n'
         f'ProfileDate = {START}T00:00\nHS_Last = 0.000\nSlopeAngle = 0.0\nSlopeAzi = 0.0\nnSoilLayerData = 0\nnSnowLayerData = 0\n'
         'SoilAlbedo = 0.20\nBareSoil_z0 = 0.020\nCanopyHeight = 0.00\nCanopyLeafAreaIndex = 0.00\nCanopyDirectThroughfall = 1.00\n'
@@ -32,11 +32,12 @@ def median5(v):      # fjerner enkeltstående målefeil i snødybdesensoren (vis
     return ut
 forcing['HSobs'] = median5(forcing['HSobs'])
 ut = {'stasjon': forcing['stasjon'], 'start': START, 'slutt': forcing['slutt'], 'laget': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
-      'forcing': {k: forcing[k] for k in ('t0', 'TA', 'RH', 'FF', 'DD', 'RR', 'RRw', 'CE', 'HSobs', 'SW', 'LW', 'kilde_TA', 'kilde_RR', 'sammenligning')}, 'kjoringer': {}}
+      'id': ID, 'beskrivelse': forcing['beskrivelse'],
+      'forcing': {k: forcing[k] for k in ('HSref', 'har_HS', 't0', 'TA', 'RH', 'FF', 'DD', 'RR', 'RRw', 'CE', 'HSobs', 'SW', 'LW', 'kilde_TA', 'kilde_RR', 'sammenligning')}, 'kjoringer': {}}
 for navn, tittel in VAR.items():
     d = os.path.join(ARB, navn); shutil.rmtree(d, ignore_errors=True); os.makedirs(os.path.join(d, 'in')); os.makedirs(os.path.join(d, 'out'))
     # legg til TSG (bakketemperatur 0 °C), som SNOWPACK krever selv uten jordlag
-    with open(os.path.join(FOR, f'honningsvag_{navn}.smet')) as fi, open(os.path.join(d, 'in', 'honningsvag.smet'), 'w') as fo:
+    with open(os.path.join(FOR, f'{ID}_{navn}.smet')) as fi, open(os.path.join(d, 'in', f'{ID}.smet'), 'w') as fo:
         data = False
         for ln in fi:
             ln = ln.rstrip('\n')
@@ -44,7 +45,7 @@ for navn, tittel in VAR.items():
             elif data and ln.strip(): ln += ' 273.15'
             if ln.strip() == '[DATA]': data = True
             fo.write(ln + '\n')
-    sno(os.path.join(d, 'in', 'SN94680.sno'), hs_start)
+    sno(os.path.join(d, 'in', f'{ID}.sno'), hs_start)
     ini = f"""[General]
 BUFFER_SIZE = 4000
 BUFF_BEFORE = 1.5
@@ -54,7 +55,7 @@ COORDSYS = CH1903
 TIME_ZONE = 0
 METEO = SMET
 METEOPATH = {d}/in
-METEOFILE1 = honningsvag.smet
+METEOFILE1 = {ID}.smet
 SNOWPATH = {d}/in
 SNOW = SMET
 ISWR_IS_INCOMING = true
