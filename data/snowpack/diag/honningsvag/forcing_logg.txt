@@ -1,0 +1,42 @@
+SN94680 TA: 585/585 timer
+SN94680 RH: 585/585 timer
+SN94680 FF: 585/585 timer
+SN94680 DD: 585/585 timer
+SN94680 RR: 585/585 timer
+SN94680 HS: 579/585 timer
+Sammenslått obs TA: 585/585 timer
+Sammenslått obs RH: 585/585 timer
+Sammenslått obs FF: 585/585 timer
+Sammenslått obs DD: 585/585 timer
+Sammenslått obs RR: 585/585 timer
+Sammenslått obs HS: 579/585 timer
+seNorge sd: 25 døgn, rute 5 moh.
+mepslatest-kjøringer: 8
+MEPS-arkiv 2026-11-14 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-15 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-16 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-17 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-18 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-19 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-20 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-21 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-22 HTTPError HTTP Error 404: Not Found
+MEPS-kjøringer tilgjengelig: 105 fra 2026-11-26 06:00:00+00:00 til 2026-12-09 06:00:00+00:00
+MEPS-pass lead 3-9: 585 timer fra 104 kjøringer
+  MEPS-feil: 0 av 104 kjøringer []
+MEPS-pass lead 10-40: 273 timer fra 0 kjøringer
+  MEPS-feil: 0 av 0 kjøringer []
+MEPS TA: 312/585 timer
+MEPS RH: 312/585 timer
+MEPS FF: 312/585 timer
+MEPS DD: 312/585 timer
+MEPS RR: 312/585 timer
+MEPS SW: 312/585 timer
+MEPS LW: 312/585 timer
+Obs mot MEPS: {"TA": {"n": 312, "bias_meps_minus_obs": 0.015, "rmse": 0.755, "sum_obs": 818.7, "sum_meps": 823.5}, "RH": {"n": 312, "bias_meps_minus_obs": 0.05, "rmse": 0.077, "sum_obs": 243.8, "sum_meps": 259.4}, "FF": {"n": 312, "bias_meps_minus_obs": 0.042, "rmse": 2.129, "sum_obs": 2064.7, "sum_meps": 2077.8}, "RR": {"n": 312, "bias_meps_minus_obs": 0.077, "rmse": 0.494, "sum_obs": 41.7, "sum_meps": 65.8}}
+Fyllrate TA: Frost 585, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 585, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 585, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 585, interpolert 0, MEPS 0, mangler 0
+ILWR reserve brukt for 273 timer
+Skrev forcing 2026-11-15 00:00:00+00:00 – 2026-12-09 08:00:00+00:00 (585 timer); sum RR ukorr 84 mm, Wolff 88 mm
