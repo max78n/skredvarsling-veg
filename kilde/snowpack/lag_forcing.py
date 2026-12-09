@@ -1,13 +1,15 @@
-"""Forcing til SNOWPACK flat field, Honningsvåg lufthavn (SN94680).
-Frost (timesverdier) fylt med MEPS 2,5 km (arkiv, deretter mepslatest) der Frost mangler, og MEPS for stråling.
-Bruk: lag_forcing.py START(YYYY-MM-DD) UTMAPPE   (FROST_CLIENT_ID fra miljøet)
-Skriver honningsvag_ukorr.smet, honningsvag_wolff.smet, forcing.json og forcing_logg.txt."""
+"""Forcing til SNOWPACK flat field for én stasjon (kilde/snowpack/stasjoner.json).
+Observasjoner (Frost og/eller Skred AS) fylt med MEPS 2,5 km (arkiv, deretter mepslatest) der de mangler; stråling fra MEPS.
+Bruk: lag_forcing.py ID UTMAPPE   (FROST_CLIENT_ID og ved behov SKREDAS_TOKEN fra miljøet)
+Skriver ID_ukorr.smet, ID_wolff.smet, forcing.json og forcing_logg.txt."""
 import os, sys, re, json, math, base64, time, datetime as dt, urllib.request, urllib.parse, urllib.error
 import numpy as np, netCDF4
 from pyproj import Transformer
 
-SN, NAVN, LAT, LON, MOH = 'SN94680', 'Honningsvåg lufthavn', 71.0105, 25.9782, 14
-START = dt.datetime.fromisoformat(sys.argv[1]).replace(tzinfo=dt.timezone.utc)
+ID = sys.argv[1]
+SPEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stasjoner.json')))[ID]
+NAVN, LAT, LON, MOH = SPEC['navn'], SPEC['lat'], SPEC['lon'], SPEC['moh']
+START = dt.datetime.fromisoformat(SPEC['start']).replace(tzinfo=dt.timezone.utc)
 UT = sys.argv[2]; os.makedirs(UT, exist_ok=True)
 SLUTT = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
 LOGG = []
@@ -35,26 +37,97 @@ N = len(timer); idx = {t: i for i, t in enumerate(timer)}
 nan = float('nan')
 def tom(): return np.full(N, nan)
 
-# ---------------- Frost ----------------
-FID = os.environ['FROST_CLIENT_ID']
+# ---------------- observasjoner ----------------
+FID = os.environ.get('FROST_CLIENT_ID', '')
 FEL = {'air_temperature': 'TA', 'relative_humidity': 'RH', 'wind_speed': 'FF', 'wind_from_direction': 'DD',
        'sum(precipitation_amount PT1H)': 'RR', 'surface_snow_thickness': 'HS'}
-obs = {k: tom() for k in FEL.values()}
-a = START
-while a < SLUTT + dt.timedelta(hours=1):
-    b = min(SLUTT + dt.timedelta(hours=1), a + dt.timedelta(days=20))
-    q = urllib.parse.urlencode({'sources': SN, 'elements': ','.join(FEL), 'referencetime': f'{iso(a)}/{iso(b)}'})
-    try: data = get('https://frost.met.no/observations/v0.jsonld?' + q, FID, timeout=180).get('data', [])
-    except urllib.error.HTTPError as e:
-        logg('Frost HTTP', e.code); data = []
-    for d in data:
-        tt = dt.datetime.fromisoformat(d['referenceTime'].replace('Z', '+00:00'))
-        if tt.minute or tt not in idx: continue
-        for o in d['observations']:
-            k = FEL.get(o['elementId'])
-            if k and o.get('timeResolution') in ('PT1H', None) and np.isnan(obs[k][idx[tt]]): obs[k][idx[tt]] = o['value']
-    a = b
-for k, v in obs.items(): logg(f'Frost {k}: {int(np.isfinite(v).sum())}/{N} timer')
+END = SLUTT + dt.timedelta(hours=1)
+
+def frost_obs(sn, vars_):
+    out = {k: tom() for k in vars_}
+    els = [e for e, k in FEL.items() if k in vars_]
+    a = START
+    while a < END:
+        b = min(END, a + dt.timedelta(days=20))
+        q = urllib.parse.urlencode({'sources': sn, 'elements': ','.join(els), 'referencetime': f'{iso(a)}/{iso(b)}'})
+        try: data = get('https://frost.met.no/observations/v0.jsonld?' + q, FID, timeout=180).get('data', [])
+        except urllib.error.HTTPError as e:
+            logg('Frost HTTP', sn, e.code); data = []
+        for d in data:
+            tt = dt.datetime.fromisoformat(d['referenceTime'].replace('Z', '+00:00'))
+            if tt.minute or tt not in idx: continue          # bare hele timer (10-min-serier: verdien på hel time)
+            for o in d['observations']:
+                k = FEL.get(o['elementId'])
+                if k in out and o.get('timeResolution') in ('PT1H', 'PT10M', None) and np.isnan(out[k][idx[tt]]): out[k][idx[tt]] = o['value']
+        a = b
+    return out
+
+def skredas_obs(stn, vars_):
+    import csv, io
+    cfgv = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vaerpakke', 'config.json')))
+    st = [s_ for r in cfgv['strekninger'] for s_ in r['stasjoner'] if s_.get('id') == stn][0]
+    tok = os.environ['SKREDAS_TOKEN'].strip(); url = cfgv['skredas']['url']
+    felt = {'TA': 'air_temperature', 'RH': 'relative_humidity', 'FF': 'wind_speed', 'DD': 'wind_from_direction'}
+    flt = ' or '.join(f'r._field == "{felt[k]}"' for k in vars_)
+    q = (f'from(bucket: "{st["bucket"]}") |> range(start: {iso(START - dt.timedelta(hours=1))}:00Z, stop: {iso(END + dt.timedelta(hours=1))}:00Z) '
+         f'|> filter(fn: (r) => r._measurement == "{st["measurement"]}") |> filter(fn: (r) => {flt}) '
+         '|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")')
+    req = urllib.request.Request(url, data=q.encode(), headers={'Authorization': 'Token ' + tok, 'Accept': 'application/csv', 'Content-type': 'application/vnd.flux', 'User-Agent': 'skredvarsling-veg/snowpack'})
+    txt = urllib.request.urlopen(req, timeout=180).read().decode()
+    recs = []
+    for blokk in [b_ for b_ in txt.replace('\r\n', '\n').split('\n\n') if b_.strip()]: recs += list(csv.DictReader(io.StringIO(blokk)))
+    grp = {}
+    for rc in recs:
+        if not rc.get('_time'): continue
+        t = dt.datetime.fromisoformat(rc['_time'].replace('Z', '+00:00'))
+        k = (t - dt.timedelta(seconds=1)).replace(minute=0, second=0, microsecond=0) + dt.timedelta(hours=1)   # verdi ved t gjelder timen før t
+        if k in idx: grp.setdefault(k, []).append(rc)
+    out = {k: tom() for k in vars_}
+    f = lambda x: float(x) if x not in (None, '') else None
+    for k, xs in grp.items():
+        if len(xs) < 4: continue                                        # minst 4 av 6 10-minutters verdier
+        for v in vars_:
+            vals = [f(x.get(felt[v])) for x in xs if f(x.get(felt[v])) is not None]
+            if len(vals) < 4: continue
+            if v == 'DD':
+                out[v][idx[k]] = (math.degrees(math.atan2(sum(math.sin(math.radians(x)) for x in vals), sum(math.cos(math.radians(x)) for x in vals))) + 360) % 360
+            else: out[v][idx[k]] = sum(vals) / len(vals)
+    return out
+
+obs = {k: tom() for k in ('TA', 'RH', 'FF', 'DD', 'RR', 'HS')}
+obs_kilde = {k: [''] * N for k in obs}; vind_rr = tom()
+for src in SPEC['obs']:
+    try:
+        d = frost_obs(src['sn'], src['vars']) if src['type'] == 'frost' else skredas_obs(src['stasjon'], src['vars'])
+    except Exception as e:
+        logg('FEIL kilde', src.get('sn') or src.get('stasjon'), type(e).__name__, str(e)[:120]); continue
+    navn_k = src.get('sn') or src.get('stasjon')
+    for k, v in d.items():
+        logg(f'{navn_k} {k}: {int(np.isfinite(v).sum())}/{N} timer')
+        for r in range(N):
+            if np.isnan(obs[k][r]) and np.isfinite(v[r]): obs[k][r] = v[r]; obs_kilde[k][r] = navn_k
+    if src['type'] == 'frost' and src.get('sn') == SPEC.get('rr_vindkilde'):
+        vind_rr = d['FF'] if 'FF' in d else vind_rr
+for k, v in obs.items(): logg(f'Sammenslått obs {k}: {int(np.isfinite(v).sum())}/{N} timer')
+
+# seNorge snødybde (gridded modell, 1 km) som referanse der stasjonen ikke måler snødybde
+def senorge_sd():
+    from pyproj import Transformer
+    E0, N0 = Transformer.from_crs('EPSG:4326', 'EPSG:25833', always_xy=True).transform(LON, LAT)
+    s_, e_ = START.date().isoformat(), SLUTT.date().isoformat()
+    for dE, dN in [(0,0),(0,1000),(-1000,0),(1000,0),(0,-1000),(-1000,1000),(1000,1000),(-1000,-1000),(1000,-1000)]:
+        E, N_ = round(E0) + dE, round(N0) + dN
+        try:
+            j = get(f'https://gts.nve.no/api/GridTimeSeries/{E}/{N_}/{s_}/{e_}/sd.json', timeout=120)
+        except urllib.error.HTTPError as ex:
+            if ex.code == 400: continue
+            raise
+        nod = j.get('NoDataValue'); dd, mm, yy = j['StartDate'].split(' ')[0].split('.')
+        return {'t0': f'{yy}-{mm}-{dd}', 'v': [None if v == nod else round(float(v), 1) for v in j['Data']], 'moh': j.get('Altitude'), 'flyttet_m': [dE, dN]}
+    return None
+try: HSREF = senorge_sd()
+except Exception as e: HSREF = None; logg('seNorge sd feilet', type(e).__name__, str(e)[:100])
+logg('seNorge sd:', None if not HSREF else f"{len(HSREF['v'])} døgn, rute {HSREF['moh']} moh.")
 
 # ---------------- MEPS ----------------
 PROJ = '+proj=lcc +lat_0=63.3 +lon_0=15 +lat_1=63.3 +lat_2=63.3 +R=6371000 +units=m +no_defs'
@@ -125,6 +198,22 @@ cyc = {dt.datetime.strptime(k, '%Y%m%dT%HZ').replace(tzinfo=dt.timezone.utc): k 
 logg('MEPS-kjøringer tilgjengelig:', len(cyc), 'fra', min(cyc) if cyc else None, 'til', max(cyc) if cyc else None)
 M = {k: tom() for k in ('TA', 'RH', 'FF', 'DD', 'RR', 'SW', 'LW')}
 kilde_k = [''] * N
+# MEPS-arkivet på thredds er rullerende (ca. 14 døgn), så hentede MEPS-verdier lagres i repoet og gjenbrukes
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'snowpack', 'meps_cache', ID + '.json')
+n_cache = 0
+if os.path.exists(CACHE):
+    try:
+        cj = json.load(open(CACHE)); c0 = dt.datetime.fromisoformat(cj['t0'])
+        off = int(round((START - c0).total_seconds() / 3600))
+        for k in M:
+            arr = cj['v'].get(k, [])
+            for r in range(N):
+                j = r + off
+                if 0 <= j < len(arr) and arr[j] is not None and np.isfinite(arr[j]): M[k][r] = arr[j]
+        n_cache = int(np.isfinite(M['SW']).sum())
+    except Exception as e: logg('Cache feilet', type(e).__name__, str(e)[:100])
+logg(f'MEPS-cache: {n_cache}/{N} timer fra repoet')
+cache_forst = np.isfinite(M['SW']).copy()
 for lo, hi in ((3, 9), (10, 40)):
     mangler = [t for t in timer if np.isnan(M['SW'][idx[t]])]
     if not mangler: break
@@ -144,8 +233,9 @@ for lo, hi in ((3, 9), (10, 40)):
             sett(k, tid, ser, ts)
     logg(f'  MEPS-feil: {len(feillist)} av {len(jobb)} kjøringer', feillist[:2])
 for k, v in M.items(): logg(f'MEPS {k}: {int(np.isfinite(v).sum())}/{N} timer')
-if np.isnan(M['SW']).all():
-    logg('FEIL: ingen MEPS-stråling funnet'); open(os.path.join(UT, 'forcing_logg.txt'), 'w').write('\n'.join(LOGG)); sys.exit(2)
+os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+rr_ = lambda a: [None if not np.isfinite(x) else round(float(x), 3) for x in a]
+json.dump({'t0': START.isoformat(), 'v': {k: rr_(v) for k, v in M.items()}}, open(CACHE, 'w'), separators=(',', ':'))
 
 # ---------------- sammenligning obs mot MEPS (der begge finnes) ----------------
 sam = {}
@@ -172,15 +262,60 @@ def bland(k, mk=None, skala=1.0, maks_interp=3):
     for r in range(N):
         if np.isnan(ut[r]) and np.isfinite(m[r]): ut[r] = m[r]; fra[r] = 1
     return ut, fra
+def senorge_dag(tema):
+    from pyproj import Transformer
+    E0, N0 = Transformer.from_crs('EPSG:4326', 'EPSG:25833', always_xy=True).transform(LON, LAT)
+    s_, e_ = (START - dt.timedelta(days=1)).date().isoformat(), (SLUTT + dt.timedelta(days=1)).date().isoformat()
+    for dE, dN in [(0,0),(0,1000),(-1000,0),(1000,0),(0,-1000),(-1000,1000),(1000,1000),(-1000,-1000),(1000,-1000)]:
+        try: j = get(f'https://gts.nve.no/api/GridTimeSeries/{round(E0)+dE}/{round(N0)+dN}/{s_}/{e_}/{tema}.json', timeout=120)
+        except urllib.error.HTTPError as ex:
+            if ex.code == 400: continue
+            raise
+        nod = j.get('NoDataValue'); dd, mm, yy = j['StartDate'].split(' ')[0].split('.'); d0 = dt.date(int(yy), int(mm), int(dd))
+        return {d0 + dt.timedelta(days=i): (None if v == nod else float(v)) for i, v in enumerate(j['Data'])}
+    return {}
+def obsdag(t): return (t - dt.timedelta(hours=6, seconds=1)).date() + dt.timedelta(days=1)   # 06–06 UTC, datert med slutt
+
 TA, fTA = bland('TA', skala=1.0); RH, fRH = bland('RH', skala=0.01); FF, fFF = bland('FF'); DD, fDD = bland('DD'); RR, fRR = bland('RR')
 RH = np.clip(RH, 0.05, 1.0)
+# nedbørshull som verken obs eller MEPS dekker: seNorge døgnnedbør (1 km) fordelt på hullets timer
+nrr_sn = 0
+if np.isnan(RR).any():
+    try:
+        rrd = senorge_dag('rr')
+        for dag in sorted({obsdag(timer[r]) for r in range(N) if np.isnan(RR[r])}):
+            hull = [r for r in range(N) if np.isnan(RR[r]) and obsdag(timer[r]) == dag]
+            tot = rrd.get(dag)
+            if tot is None: continue
+            gitt = float(np.nansum([RR[r] for r in range(N) if obsdag(timer[r]) == dag]))
+            for r in hull: RR[r] = max(0.0, tot - gitt) / len(hull); fRR[r] = 3; nrr_sn += 1
+    except Exception as e: logg('seNorge rr feilet', type(e).__name__, str(e)[:100])
+logg(f'Nedbør fra seNorge døgnverdi (hull): {nrr_sn} timer; fortsatt uten verdi: {int(np.isnan(RR).sum())} (settes til 0)')
 for k, f in (('TA', fTA), ('RH', fRH), ('FF', fFF), ('RR', fRR)):
     logg(f'Fyllrate {k}: Frost {int((f == 0).sum())}, interpolert {int((f == 2).sum())}, MEPS {int((f == 1).sum())}, mangler {int(np.isnan({"TA": TA, "RH": RH, "FF": FF, "RR": RR}[k]).sum())}')
-SW = np.nan_to_num(M['SW'], nan=0.0); LW = M['LW'].copy()
-bad = ~np.isfinite(LW) | (LW < 100) | (LW > 450)
-if bad.any():                                   # Konzelmann-lignende reserve for ILWR
-    sb = 5.670374e-8; es = 6.11 * np.exp(17.62 * TA / (243.12 + TA)); ea = np.clip(1.24 * (RH * es / (TA + 273.15)) ** (1 / 7), 0.6, 1.0)
-    LW[bad] = (ea * sb * (TA + 273.15) ** 4)[bad]; logg('ILWR reserve brukt for', int(bad.sum()), 'timer')
+# Stråling: MEPS (cache + nye kjøringer) der den finnes, ellers parametrisert fra solgeometri og RH som skyindikator
+SW = M['SW'].copy(); LW = M['LW'].copy()
+mangler_sw = ~np.isfinite(SW) | ~np.isfinite(LW) | (LW < 100) | (LW > 450)
+if mangler_sw.any():
+    sb = 5.670374e-8
+    # sol: deklinasjon og timevinkel (UTC, middel for timen før tidsstempelet)
+    doy = np.array([(t - dt.timedelta(minutes=30)).timetuple().tm_yday for t in timer])
+    hr = np.array([(t - dt.timedelta(minutes=30)).hour + 0.5 for t in timer])
+    dec = np.radians(23.44) * np.sin(2 * np.pi * (doy - 81) / 365.0)
+    ha = np.radians((hr - 12) * 15 + LON)
+    cz = np.sin(np.radians(LAT)) * np.sin(dec) + np.cos(np.radians(LAT)) * np.cos(dec) * np.cos(ha)
+    cz = np.clip(cz, 0, None)
+    ecc = 1 + 0.033 * np.cos(2 * np.pi * doy / 365.0)
+    sw_cs = 1361 * ecc * cz * (0.75 + 2e-5 * MOH)   # klarvær på bakken: transmisjon 0,75 + 2e-5*h (Kasten/Czeplak-type enkel)
+    cf = np.clip((RH - 0.6) / 0.35, 0, 1)                                    # skydekke fra RH (grov indikator)
+    sw_p = sw_cs * (1 - 0.75 * cf ** 3.4)
+    es = 6.11 * np.exp(17.62 * TA / (243.12 + TA)); e_hpa = RH * es
+    ecs = 0.23 + 0.484 * (e_hpa / (TA + 273.15)) ** (1 / 8)                  # Konzelmann et al. (1994)
+    lw_p = (ecs * (1 - cf ** 4) + 0.952 * cf ** 4) * sb * (TA + 273.15) ** 4
+    SW = np.where(mangler_sw, sw_p, SW); LW = np.where(mangler_sw, lw_p, LW)
+    logg('Stråling parametrisert (ikke MEPS) for', int(mangler_sw.sum()), 'timer')
+stral_kilde = {'cache': int((cache_forst & ~mangler_sw).sum()), 'meps_ny': int((~cache_forst & ~mangler_sw).sum()), 'parametrisert': int(mangler_sw.sum())}
+SW = np.nan_to_num(SW, nan=0.0)
 FF = np.where(np.isfinite(FF), FF, 0.0); DD = np.where(np.isfinite(DD), DD, 0.0); RR = np.where(np.isfinite(RR), RR, 0.0)
 
 # Wolff et al. (2015), uskjermet måler: CE = exp(-a*U*(1 - atan(b*Ta) + c)); vind til målerhøyde (~2 m) fra 10 m med logaritmisk profil
@@ -190,24 +325,25 @@ def wolff(ta, ff):
     ce = np.exp(-a * u * (1 - np.arctan(b * ta) + c))
     ce = np.where(ta > 2.0, 1.0, np.where(ta > 0.5, 1 - (1 - ce) * (2.0 - ta) / 1.5, ce))   # mykt overgang mot regn
     return np.clip(ce, 0.25, 1.0)
-CE = wolff(TA, FF); RRw = RR / CE
+vce = np.where(np.isfinite(vind_rr), vind_rr, FF)     # vind ved nedbørsmåleren der den finnes
+CE = wolff(TA, vce); RRw = RR / CE
 # Frost-nedbør (obs) korrigeres, MEPS-nedbør er modellert (ikke målefeil) og skaleres ikke
 RRw = np.where(fRR == 0, RR / CE, RR)
 
-HSo = np.where(obs['HS'] < 0, 0.0, obs['HS'])   # Frost: -1 = ingen snø
+HSo = np.where(obs['HS'] < 0, 0.0, obs['HS'])   # Frost: -1 = ingen snø; NaN der stasjonen ikke måler
 def smet(fil, rr):
     with open(fil, 'w') as f:
-        f.write('SMET 1.1 ASCII\n[HEADER]\nstation_id = SN94680\nstation_name = Honningsvag lufthavn\n'
+        f.write(f'SMET 1.1 ASCII\n[HEADER]\nstation_id = {ID}\nstation_name = {ID}\n'
                 f'latitude = {LAT}\nlongitude = {LON}\naltitude = {MOH}\nnodata = -999\ntz = 0\n'
                 'fields = timestamp TA RH VW DW ISWR ILWR PSUM HS\n[DATA]\n')
         for n, t in enumerate(timer):
             hs = HSo[n] / 100 if np.isfinite(HSo[n]) and HSo[n] >= 0 else -999
             f.write(f'{t:%Y-%m-%dT%H:%M} {TA[n] + 273.15:.2f} {RH[n]:.3f} {FF[n]:.2f} {DD[n]:.0f} {SW[n]:.1f} {LW[n]:.1f} {rr[n]:.2f} {hs if hs == -999 else round(hs, 3)}\n')
-smet(os.path.join(UT, 'honningsvag_ukorr.smet'), RR); smet(os.path.join(UT, 'honningsvag_wolff.smet'), RRw)
+smet(os.path.join(UT, ID + '_ukorr.smet'), RR); smet(os.path.join(UT, ID + '_wolff.smet'), RRw)
 r1 = lambda a, d=1: [None if not np.isfinite(x) else round(float(x), d) for x in a]
-json.dump({'stasjon': {'sn': SN, 'navn': NAVN, 'lat': LAT, 'lon': LON, 'moh': MOH}, 'start': iso(START), 'slutt': iso(SLUTT),
+json.dump({'id': ID, 'beskrivelse': SPEC['beskrivelse'], 'stasjon': {'navn': NAVN, 'lat': LAT, 'lon': LON, 'moh': MOH}, 'start': iso(START), 'slutt': iso(SLUTT),
            't0': START.isoformat(), 'TA': r1(TA), 'RH': r1(RH * 100, 0), 'FF': r1(FF), 'DD': r1(DD, 0), 'RR': r1(RR, 2), 'RRw': r1(RRw, 2),
            'CE': r1(CE, 2), 'HSobs': r1(HSo, 1), 'SW': r1(SW, 0), 'LW': r1(LW, 0), 'kilde_TA': [int(x) for x in fTA], 'kilde_RR': [int(x) for x in fRR],
-           'sammenligning': sam}, open(os.path.join(UT, 'forcing.json'), 'w'), separators=(',', ':'))
+           'sammenligning': sam, 'HSref': HSREF, 'har_HS': bool(np.isfinite(obs['HS']).any()), 'stral_kilde': stral_kilde}, open(os.path.join(UT, 'forcing.json'), 'w'), separators=(',', ':'))
 logg(f'Skrev forcing {timer[0]} – {timer[-1]} ({N} timer); sum RR ukorr {RR.sum():.0f} mm, Wolff {RRw.sum():.0f} mm')
 open(os.path.join(UT, 'forcing_logg.txt'), 'w').write('\n'.join(LOGG))
