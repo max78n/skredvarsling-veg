@@ -21,22 +21,21 @@ MEPS-arkiv 2026-11-19 HTTPError HTTP Error 404: Not Found
 MEPS-arkiv 2026-11-20 HTTPError HTTP Error 404: Not Found
 MEPS-arkiv 2026-11-21 HTTPError HTTP Error 404: Not Found
 MEPS-arkiv 2026-11-22 HTTPError HTTP Error 404: Not Found
-MEPS-kjøringer tilgjengelig: 105 fra 2026-11-26 06:00:00+00:00 til 2026-12-09 06:00:00+00:00
-MEPS-pass lead 3-9: 585 timer fra 104 kjøringer
-  MEPS-feil: 0 av 104 kjøringer []
-MEPS-pass lead 10-40: 273 timer fra 0 kjøringer
-  MEPS-feil: 0 av 0 kjøringer []
-MEPS TA: 312/585 timer
-MEPS RH: 312/585 timer
-MEPS FF: 312/585 timer
-MEPS DD: 312/585 timer
-MEPS RR: 312/585 timer
-MEPS SW: 312/585 timer
-MEPS LW: 312/585 timer
-Obs mot MEPS: {"TA": {"n": 312, "bias_meps_minus_obs": 0.015, "rmse": 0.755, "sum_obs": 818.7, "sum_meps": 823.5}, "RH": {"n": 312, "bias_meps_minus_obs": 0.05, "rmse": 0.077, "sum_obs": 243.8, "sum_meps": 259.4}, "FF": {"n": 312, "bias_meps_minus_obs": 0.042, "rmse": 2.129, "sum_obs": 2064.7, "sum_meps": 2077.8}, "RR": {"n": 312, "bias_meps_minus_obs": 0.077, "rmse": 0.494, "sum_obs": 41.7, "sum_meps": 65.8}}
+MEPS-kjøringer tilgjengelig: 104 fra 2026-11-26 09:00:00+00:00 til 2026-12-09 06:00:00+00:00
+MEPS-cache: 427/585 timer fra repoet
+MEPS-pass lead 3-9: 158 timer fra 53 kjøringer
+  MEPS-feil: 0 av 53 kjøringer []
+MEPS TA: 158/585 timer
+MEPS RH: 158/585 timer
+MEPS FF: 158/585 timer
+MEPS DD: 158/585 timer
+MEPS RR: 158/585 timer
+MEPS SW: 585/585 timer
+MEPS LW: 585/585 timer
+Obs mot MEPS: {"TA": {"n": 158, "bias_meps_minus_obs": -0.15, "rmse": 0.64, "sum_obs": 634.4, "sum_meps": 610.7}, "RH": {"n": 158, "bias_meps_minus_obs": 0.068, "rmse": 0.084, "sum_obs": 126.5, "sum_meps": 137.3}, "FF": {"n": 158, "bias_meps_minus_obs": -0.507, "rmse": 1.939, "sum_obs": 1057.8, "sum_meps": 977.7}, "RR": {"n": 158, "bias_meps_minus_obs": 0.055, "rmse": 0.425, "sum_obs": 34.2, "sum_meps": 42.9}}
+Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
 Fyllrate TA: Frost 585, interpolert 0, MEPS 0, mangler 0
 Fyllrate RH: Frost 585, interpolert 0, MEPS 0, mangler 0
 Fyllrate FF: Frost 585, interpolert 0, MEPS 0, mangler 0
 Fyllrate RR: Frost 585, interpolert 0, MEPS 0, mangler 0
-ILWR reserve brukt for 273 timer
 Skrev forcing 2026-11-15 00:00:00+00:00 – 2026-12-09 08:00:00+00:00 (585 timer); sum RR ukorr 84 mm, Wolff 88 mm
