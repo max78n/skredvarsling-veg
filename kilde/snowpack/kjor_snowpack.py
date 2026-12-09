@@ -33,7 +33,7 @@ def median5(v):      # fjerner enkeltstående målefeil i snødybdesensoren (vis
 forcing['HSobs'] = median5(forcing['HSobs'])
 ut = {'stasjon': forcing['stasjon'], 'start': START, 'slutt': forcing['slutt'], 'laget': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
       'id': ID, 'beskrivelse': forcing['beskrivelse'],
-      'forcing': {k: forcing[k] for k in ('HSref', 'har_HS', 't0', 'TA', 'RH', 'FF', 'DD', 'RR', 'RRw', 'CE', 'HSobs', 'SW', 'LW', 'kilde_TA', 'kilde_RR', 'sammenligning')}, 'kjoringer': {}}
+      'forcing': {k: forcing[k] for k in ('HSref', 'har_HS', 't0', 'TA', 'RH', 'FF', 'DD', 'RR', 'RRw', 'CE', 'HSobs', 'SW', 'LW', 'kilde_TA', 'kilde_RR', 'sammenligning', 'stral_kilde') if k in forcing}, 'kjoringer': {}}
 for navn, tittel in VAR.items():
     d = os.path.join(ARB, navn); shutil.rmtree(d, ignore_errors=True); os.makedirs(os.path.join(d, 'in')); os.makedirs(os.path.join(d, 'out'))
     # legg til TSG (bakketemperatur 0 °C), som SNOWPACK krever selv uten jordlag
