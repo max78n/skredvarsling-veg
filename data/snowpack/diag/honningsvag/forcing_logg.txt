@@ -1,39 +1,16 @@
-SN94680 TA: 585/585 timer
-SN94680 RH: 585/585 timer
-SN94680 FF: 585/585 timer
-SN94680 DD: 585/585 timer
-SN94680 RR: 585/585 timer
-SN94680 HS: 579/585 timer
-Sammenslått obs TA: 585/585 timer
-Sammenslått obs RH: 585/585 timer
-Sammenslått obs FF: 585/585 timer
-Sammenslått obs DD: 585/585 timer
-Sammenslått obs RR: 585/585 timer
-Sammenslått obs HS: 579/585 timer
+SN94680 TA: 595/595 timer
+SN94680 RH: 595/595 timer
+SN94680 FF: 595/595 timer
+SN94680 DD: 595/595 timer
+SN94680 RR: 595/595 timer
+SN94680 HS: 589/595 timer
+Sammenslått obs TA: 595/595 timer
+Sammenslått obs RH: 595/595 timer
+Sammenslått obs FF: 595/595 timer
+Sammenslått obs DD: 595/595 timer
+Sammenslått obs RR: 595/595 timer
+Sammenslått obs HS: 589/595 timer
 seNorge sd: 25 døgn, rute 5 moh.
-mepslatest-kjøringer: 8
-MEPS-arkiv 2026-11-14 HTTPError HTTP Error 404: Not Found
-MEPS-arkiv 2026-11-15 HTTPError HTTP Error 404: Not Found
-MEPS-arkiv 2026-11-16 HTTPError HTTP Error 404: Not Found
-MEPS-arkiv 2026-11-17 HTTPError HTTP Error 404: Not Found
-MEPS-arkiv 2026-11-18 HTTPError HTTP Error 404: Not Found
-MEPS-arkiv 2026-11-19 HTTPError HTTP Error 404: Not Found
-MEPS-arkiv 2026-11-20 HTTPError HTTP Error 404: Not Found
-MEPS-arkiv 2026-11-21 HTTPError HTTP Error 404: Not Found
-MEPS-arkiv 2026-11-22 HTTPError HTTP Error 404: Not Found
-MEPS-kjøringer tilgjengelig: 104 fra 2026-11-26 09:00:00+00:00 til 2026-12-09 06:00:00+00:00
-MEPS-cache: 585/585 timer fra repoet
-MEPS TA: 158/585 timer
-MEPS RH: 158/585 timer
-MEPS FF: 158/585 timer
-MEPS DD: 158/585 timer
-MEPS RR: 158/585 timer
-MEPS SW: 585/585 timer
-MEPS LW: 585/585 timer
-Obs mot MEPS: {"TA": {"n": 158, "bias_meps_minus_obs": -0.15, "rmse": 0.64, "sum_obs": 634.4, "sum_meps": 610.7}, "RH": {"n": 158, "bias_meps_minus_obs": 0.068, "rmse": 0.084, "sum_obs": 126.5, "sum_meps": 137.3}, "FF": {"n": 158, "bias_meps_minus_obs": -0.507, "rmse": 1.939, "sum_obs": 1057.8, "sum_meps": 977.7}, "RR": {"n": 158, "bias_meps_minus_obs": 0.055, "rmse": 0.425, "sum_obs": 34.2, "sum_meps": 42.9}}
-Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 585, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 585, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 585, interpolert 0, MEPS 0, mangler 0
-Fyllrate RR: Frost 585, interpolert 0, MEPS 0, mangler 0
-Skrev forcing 2026-11-15 00:00:00+00:00 – 2026-12-09 08:00:00+00:00 (585 timer); sum RR ukorr 84 mm, Wolff 88 mm
+mepslatest TimeoutError The read operation timed out
+mepslatest-kjøringer: 0
+MEPS-arkiv 2026-11-23 TimeoutError The read operation timed out
