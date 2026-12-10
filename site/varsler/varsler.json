@@ -46482,7 +46482,126 @@
    "tiltak": {},
    "meteogram": null,
    "hist": true
+  },
+  {
+   "prosjekt": "rv13",
+   "strekning": "Rv13 Vikafjellet",
+   "tittel": "Skredvarsel for rv. 13 Vikafjellet",
+   "gyldig_fra": null,
+   "neste": null,
+   "mottatt": "2026-12-10T14:11+01:00",
+   "utarbeidet": "",
+   "kontrollert": "Jeanette Kvalvågnes",
+   "tekst": {
+    "Tilrådd aktsemd": "Torsdag 10.12\nFredag 11.12\nLaurdag 12.12\nSundag 13.12\nMåndag 14.12\nKvassdalen\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nSkjelingavatnet-Ygnisdal\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nSkredene\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt",
+    "Førebyggjande skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Nysnø kan torsdag føre til små snøskred i enkelte heng. Det er lite snø frå før i dei kjente skredløpa, noko som gir stor friksjon og lite medriving av snø. Det er difor lite sannsynleg at eventuelle skred vil nå veg. Frå fredag og gjennom helga er det venta mindre nedbør og vind, og dermed mindre sannsyn for naturleg utløyste skred.",
+    "Kommentar til vêrprognose": "Det er meldt rundt 10 mm nedbør i løpet av torsdag. Det vil blåse frisk bris frå nordvest. Deretter blir det kaldt, klårt og roleg vintervêr gjennom helga. Neste runde med nedbør er venta frå måndag ettermiddag.",
+    "Snødekke": "Snødekket er tynt og usamanhengande. Eldre snø er smelteomdanna og gjenfrose. Oppå denne ligg kombinasjonar av fokksnø, nysnø og skare (Regobs 472941, 472687, 473082). I Skredene og Kvassdalen er det svært lite snø.",
+    "Skredaktivitet": "Ingen ferske skred.",
+    "Vêret fram til no": "Dei siste tre dagane har det kome rundt 4 mm nedbør. Det siste døgnet har den kome med lett bris frå vest. Det er torsdag morgon minusgrader i alle skredløp."
+   },
+   "kilde": "<AHT9MODT1VU4.UD5ZP7OJ6CEO1@svvpsn3kartgc01>",
+   "soner": [
+    "Kvassdalen",
+    "Skjelingavatnet-Ygnisdal",
+    "Skredene"
+   ],
+   "slots": [
+    [
+     "Torsdag 10.12",
+     "00"
+    ],
+    [
+     "Fredag 11.12",
+     "00"
+    ]
+   ],
+   "tider": [],
+   "nivaa": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
+   },
+   "id": "b6e9af1b390e"
+  },
+  {
+   "prosjekt": "rv15",
+   "strekning": "Rv15 Strynefjellet",
+   "tittel": "Skredvarsel for rv. 15 Strynefjellet",
+   "gyldig_fra": null,
+   "neste": null,
+   "mottatt": "2026-12-10T14:09+01:00",
+   "utarbeidet": "",
+   "kontrollert": "Jeanette Kvalvågnes",
+   "tekst": {
+    "Tilrådd aktsemd": "Torsdag 10.12\nFredag 11.12\nLaurdag 12.12\nSundag 13.12\nMåndag 14.12\nBreiddalen\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrasdalen\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nSkjerdingsdalen\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nSkoresvingane\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt",
+    "Førebyggjande skredkontroll": "",
+    "Vurdering": "Nysnø og snøfokk torsdag kan føre til små og middels store snøskred. Det er likevel lite snø i terrenget frå før, noko som gir stor friksjon og lite medriving av snø langs skredløpa. Det er difor lite sannsynleg at eventuelle skred vil nå veg. Frå fredag og gjennom helga er det venta mindre nedbør og vind, og dermed mindre sannsyn for naturleg utløyste skred.",
+    "Kommentar til vêrprognose": "I løpet av torsdagen er det venta om lag 30 mm nedbør som snø i alle skredløp. Vinden kjem frøst frå sørvest, deretter frå nordvest. Vindstyrke frå frisk bris til stiv kuling. Frå natt til fredag blir det opphald, roleg vind og litt kaldare. Slik blir det gjennom helga.",
+    "Snødekke": "Det er kome 6-12 cm snø det siste døgnet. Men det er lite snø i terrenget. Stein og vegetasjon stikk fram. Under 1100 moh. er snøpakka smelteomdanna, bortsett fra nysnøen som ligg på toppen. Over 1500 moh. finst tørr fokksnø, men også mildvêrskare med innslag av kantkorn over (Regobs 472472, 473204).",
+    "Skredaktivitet": "Det er ikkje observert skred siste døgn (Regobs 473204).",
+    "Vêret fram til no": "6-8 mm nedbør siste døgn. Vind frå vest og nordvest, 9-16 m/s. Det har siste døgn vore minusgarder i alle skredløp. Det er tett skydekke og lite utstråling."
+   },
+   "kilde": "<KFWS4ADT1VU4.ZC1PWTWY7NL52@svvpsn3kartgc01>",
+   "soner": [
+    "Breiddalen",
+    "Grasdalen",
+    "Skjerdingsdalen",
+    "Skoresvingane"
+   ],
+   "slots": [
+    [
+     "Torsdag 10.12",
+     "00"
+    ],
+    [
+     "Fredag 11.12",
+     "00"
+    ]
+   ],
+   "tider": [],
+   "nivaa": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
+   },
+   "id": "dda284b28400"
   }
  ],
- "hentet": "2026-12-08T16:20+01:00"
+ "hentet": "2026-12-10T16:20+01:00"
 }
