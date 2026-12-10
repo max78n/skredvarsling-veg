@@ -476,19 +476,27 @@ def run(job):
         return typ, key, None, f'{typ} {key}: {e}'
 
 ok = {'stasjon': set(), 'gts': set(), 'gtsveg': set(), 'prog': set(), 'progveg': set(), 'varsom': set()}
-with ThreadPoolExecutor(4) as ex:
-    for typ, key, val, err in ex.map(run, jobs):
-        if err: B['feil'].append(err); continue
-        ok[typ].add(key)
-        if typ == 'stasjon':
-            B['frost'][key] = {k: val[k] for k in ('rows', 'siste', 'elementer')}
-            ARK['frostdag'].setdefault(key, {}).update(val['dag'])
-        elif typ in ('gts', 'gtsveg'):
-            ARK[typ].setdefault(key, {}).update(val['serie'])
-            ARK['meta'][typ + ':' + key] = {k: val[k] for k in ('E', 'N', 'flyttet_m', 'moh')}
-        elif typ == 'prog': B['prog'][key] = val
-        elif typ == 'progveg': progveg[key] = val
-        elif typ == 'varsom': ARK['varsom'].setdefault(key, {}).update(val)
+# Kjør jobbene; feilede jobber prøves på nytt etter pause (seNorge/GTS kan gi HTTP 500 i flere minutter,
+# f.eks. 10.12.2026 kl. 07:01–07:06, som ga 46 feil i morgenbriefen). Bare siste forsøk havner i B['feil'].
+resultater, igjen = [], jobs
+for pause in (0, 60, 180):
+    if pause: print(f'  {len(igjen)} jobber feilet, nytt forsøk om {pause} s', flush=True); time.sleep(pause)
+    with ThreadPoolExecutor(4) as ex: runde = list(ex.map(run, igjen))
+    igjen = [j for j, x in zip(igjen, runde) if x[3]]
+    resultater += [x for x in runde if not x[3] or pause == 180 or not igjen]
+    if not igjen: break
+for typ, key, val, err in resultater:
+    if err: B['feil'].append(err); continue
+    ok[typ].add(key)
+    if typ == 'stasjon':
+        B['frost'][key] = {k: val[k] for k in ('rows', 'siste', 'elementer')}
+        ARK['frostdag'].setdefault(key, {}).update(val['dag'])
+    elif typ in ('gts', 'gtsveg'):
+        ARK[typ].setdefault(key, {}).update(val['serie'])
+        ARK['meta'][typ + ':' + key] = {k: val[k] for k in ('E', 'N', 'flyttet_m', 'moh')}
+    elif typ == 'prog': B['prog'][key] = val
+    elif typ == 'progveg': progveg[key] = val
+    elif typ == 'varsom': ARK['varsom'].setdefault(key, {}).update(val)
 
 # rydd arkiv: bare datoer fra sesongstart
 for grp in ('gts', 'gtsveg', 'frostdag', 'varsom'):
