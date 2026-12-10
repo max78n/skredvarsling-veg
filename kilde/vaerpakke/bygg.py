@@ -553,7 +553,7 @@ def skyggevarsel(sk, dager):
                 if spes == 'UL': res[en][1].append([p.get('ptype'), S, D, rel, 'UL', None, None, nrs, vin]); continue
                 K = int(str(K)[1]); nv = SK_RMAT[sk['modell']][S][K]
                 res[en][1].append([p.get('ptype'), S, D, rel, spes, K, nv, nrs, vin]); res[en][0] = max(res[en][0], nv)
-        ut[dato] = {'region': w.get('region'), 'utstedt': w.get('utstedt'), 'enheter': res}
+        ut[dato] = {'region': w.get('region'), 'utstedt': w.get('utstedt'), 'publisert': w.get('publisert'), 'enheter': res}
     return ut
 # ---------------- regObs (snø, 7 døgn, buffer 3 km rundt veglinja) ----------------
 ROBS_BUFFER_M, ROBS_DAGER = 3000, 7
@@ -610,6 +610,146 @@ for r in cfg['strekninger']:
     if not sk: continue
     try: B['skygge'][r['id']] = skyggevarsel(sk, ARK['varsom'].get(r['id'], {}))
     except Exception as e: B['feil'].append(f'skyggevarsel {r["id"]}: {type(e).__name__}: {e}')
+
+# ---------------- skyggeflagg: skyggevarsel mot utsendt varsel, per skredbane (flagg, ikke nivåforslag) ----------------
+# Varsom-baseline 2025/26 (Rv13, Rv15, E134): nivå ≥ gult POD 61/106, FAR 153/214. Varsom-S er mer pessimistisk enn
+# varslerens. Derfor vises skyggevarselet som flagg mot det utsendte varselet, ikke som forslag til nivå (Max 04.12.2026).
+import difflib
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), '..', '..'))
+def _nrm(s): return re.sub(r'[^a-zæøå]', '', (s or '').lower())
+def _hode(s): return _nrm(re.split(r'\s*[–\-]\s*|\s+', (s or '').strip())[0])
+def finn_navn(navn, kandidater, grense=0.75):
+    """Delområde i skyggeconfig -> sone i varselet / delområde i Værpakke (skrivemåten varierer: Breidalen/Breiddalen osv.)."""
+    kandidater = list(kandidater or [])
+    if not kandidater: return None
+    r = lambda a, b: difflib.SequenceMatcher(None, a, b).ratio()
+    best = max(kandidater, key=lambda s: (r(_hode(navn), _hode(s)), r(_nrm(navn), _nrm(s))))
+    return best if r(_hode(navn), _hode(best)) >= grense else None
+
+def varsel_per_dag(varsler):
+    """dato (norsk) -> (varsel, {sone: høyeste nivå den datoen}) fra det siste varselet som dekker datoen."""
+    ut = {}
+    for v in sorted(varsler, key=lambda v: v.get('gyldig_fra') or ''):
+        per = {}
+        for i, t in enumerate(v.get('tider') or []):
+            for j, s in enumerate(v.get('soner') or []):
+                try: n = v['nivaa'][j][i]
+                except (IndexError, KeyError, TypeError): continue
+                if n is None: continue
+                per.setdefault(t[:10], {}); per[t[:10]][s] = max(per[t[:10]].get(s, 0), n)
+        for d, s in per.items(): ut[d] = (v, s)
+    return ut
+
+def flagg_kode(sv, vn):
+    """sv = [nivå fra Varsom-kjeden, treff]; vn = varslet nivå for delområdet (None = ikke varslet/ukjent sone)."""
+    nv, tr = sv[0], sv[1]
+    if not tr: return 'under' if vn else None
+    if all(b[6] is None for b in tr): return 'umat' if any(b[4] != 'UL' for b in tr) else None   # bare treff uten matrise / UL
+    if vn is None: return 'treff'
+    return 'over' if nv > vn else 'under' if nv < vn else 'treff'
+
+def skyggeflagg(rid, sk, varsler):
+    E = sk['enheter']; vd = varsel_per_dag(varsler)
+    siste = max(varsler, key=lambda v: v.get('gyldig_fra') or '', default={})
+    sone = {en: finn_navn(e['del'], siste.get('soner')) for en, e in E.items()}   # mot siste varsel (for visning)
+    dager, vinfo = {}, {}
+    for dato, x in (B['skygge'].get(rid) or {}).items():
+        if not x.get('utstedt') or dato not in vd: continue
+        v, niv = vd[dato]
+        sone_v = {en: finn_navn(e['del'], v.get('soner')) for en, e in E.items()}   # skrivemåten varierer mellom varsel
+        vinfo[v['id']] = {k: v.get(k) for k in ('gyldig_fra', 'neste', 'mottatt', 'utarbeidet', 'kontrollert')} | {'hist': bool(v.get('hist'))}
+        en_ut = {}
+        for en, sv in x['enheter'].items():
+            vn = niv.get(sone_v[en]) if sone_v[en] else None
+            k = flagg_kode(sv, vn)
+            en_ut[en] = [k, vn]
+        dager[dato] = {'v': v['id'], 'en': en_ut}
+    return {'sone': sone, 'varsler': vinfo, 'dager': dager}
+
+def _vaer_dag(rows, dato):
+    """Prognose (MET Locationforecast/MEPS) for norsk døgn i toppen av løsneområdet."""
+    xs = [x for x in rows or [] if (dt.datetime.fromisoformat(x['t'].replace('Z', '+00:00')) + dt.timedelta(hours=1)).date().isoformat() == dato]
+    if not xs: return None
+    v = lambda k: [x[k] for x in xs if x.get(k) is not None]
+    return {'timer': len(xs), 'rr_mm': round(sum(v('RR')), 1), 'sno_est_mm': round(sum(x['RR'] for x in xs if x.get('RR') is not None and x.get('T') is not None and x['T'] <= 0.5), 1),
+            't_topp_min': min(v('T'), default=None), 't_topp_maks': max(v('T'), default=None), 't_bunn_maks': max(v('Tb'), default=None),
+            'vind_maks_ms': max(v('FF'), default=None), 'kast_maks_ms': max(v('FG'), default=None)}
+
+def skyggelogg(r, sk, fl, varsler, sti):
+    """Avvikslogg 2026/27 (logging_skyggevarsel_2026-27.md, bekreftet av Max 04.12.2026): én linje per varsel × skredbane,
+    skrevet første gang varselet sees. Varslerens komponentvalg (problem, høyde, retning, S, D, utløp, K) står ikke i e-posten
+    og fylles fra varslingsverktøyet; feltene står som null."""
+    logget = set()
+    if os.path.exists(sti):
+        for l in open(sti, encoding='utf-8'):
+            try: logget.add(json.loads(l)['varsel_id'])
+            except Exception: pass
+    rid = r['id']; E = sk['enheter']; SK = B['skygge'].get(rid) or {}
+    ny = [v for v in sorted(varsler, key=lambda v: v.get('gyldig_fra') or '') if not v.get('hist') and v['id'] not in logget
+          and (v.get('gyldig_fra') or '')[:10] >= SESONG.isoformat() and v.get('tider')]
+    alle = sorted([v for v in varsler if not v.get('hist')], key=lambda v: v.get('gyldig_fra') or '')
+    delnavn = [d['navn'] for d in r['delomr']]
+    linjer = []
+    for v in ny:
+        sendt = (v.get('mottatt') or v.get('gyldig_fra') or '')[:16]
+        try: fersk = NOW - dt.datetime.fromisoformat(v.get('mottatt') or v['gyldig_fra']).astimezone(dt.timezone.utc) <= dt.timedelta(hours=6)
+        except Exception: fersk = False
+        forrige = [w['id'] for w in alle if (w.get('gyldig_fra') or '') < (v.get('gyldig_fra') or '')]
+        datoer = sorted({t[:10] for t in v['tider']})
+        regs = (B.get('regobs') or {}).get(rid) or []
+        for en, e in E.items():
+            s = finn_navn(e['del'], v.get('soner')); j = (v.get('soner') or []).index(s) if s in (v.get('soner') or []) else None
+            vniv = {}
+            if j is not None:
+                for i, t in enumerate(v['tider']):
+                    try: vniv[t[:10]] = max(vniv.get(t[:10], 0), v['nivaa'][j][i])
+                    except (IndexError, TypeError): pass
+            sky, flg = {}, {}
+            for d in datoer:
+                w = (ARK['varsom'].get(rid) or {}).get(d) or {}; x = SK.get(d)
+                pub = (w.get('publisert') or '')[:16]
+                if not x or not w: sky[d] = None; continue
+                if pub and pub > sendt: sky[d] = {'varsom_publisert': w.get('publisert'), 'ved_sending': False}; continue
+                sv = x['enheter'].get(en) or [0, []]
+                sky[d] = {'varsom_publisert': w.get('publisert'), 'ved_sending': True, 'region': x.get('region'), 'utstedt': x.get('utstedt'),
+                          'kjede_nivaa': sv[0] if x.get('utstedt') else None,
+                          'problemer': [{'type': b[0], 'hoyde': (b[8] or {}).get('h'), 'eksposisjon': (b[8] or {}).get('eksp'), 'utlosbarhet': (b[8] or {}).get('sens'),
+                                         'utbredelse': (b[8] or {}).get('utb'), 'storrelse': (b[8] or {}).get('str'), 'S': b[1], 'D': b[2], 'utlop_antatt': b[3],
+                                         'spesifikt_utlop': b[4], 'K': b[5], 'kjede_nivaa': b[6], 'losneomrader': b[7]} for b in sv[1]]}
+                flg[d] = flagg_kode(sv, vniv.get(d)) if x.get('utstedt') else None
+            dn = finn_navn(e['del'], delnavn)
+            prog = (B['prog'].get(f'{rid}|{dn}') or {}) if dn else {}
+            linjer.append({
+                'logget': iso(NOW), 'varsel_id': v['id'], 'prosjekt': rid, 'skredbane': en, 'delomrade': e['del'], 'sone_i_varsel': s,
+                'gyldighet': {'fra': v.get('gyldig_fra'), 'neste_innen': v.get('neste'), 'mottatt': v.get('mottatt'),
+                              'erstatter': forrige[-1] if forrige else None, 'skredproblem_gyldig_hele_perioden': None},
+                'varsler': {'utarbeidet': v.get('utarbeidet'), 'kontrollert': v.get('kontrollert'), 'nivaa_per_dag': vniv,
+                            'skredproblem': None, 'hoyde_min': None, 'hoyde_maks': None, 'retning': None, 'stabilitet': None,
+                            'utbredelse': None, 'S': None, 'D': None, 'utlop': None, 'K': None},
+                'skygge': sky, 'flagg': flg, 'avvikskode': None,
+                'vaer': ({'kilde': 'MET Locationforecast (MEPS), topp av løsneområdet', 'oppdatert': prog.get('upd'), 'delomr': dn,
+                          'dager': {d: _vaer_dag(prog.get('rows'), d) for d in datoer}} if fersk and prog else None),
+                'obs': {'regobs_7d_3km_veg': len(regs), 'regobs_skred_ids': [o['id'] for o in regs if o.get('harSkred')], 'nvdb445': None}})
+    return linjer
+
+B['skyggeflagg'] = {}
+try: _VARSLER = json.load(open(os.path.join(ROOT, 'site', 'varsler', 'varsler.json'), encoding='utf-8')).get('varsler', [])
+except Exception as e: _VARSLER = []; B['feil'].append(f'skyggeflagg: varsler.json: {type(e).__name__}: {e}')
+_LOGG = os.path.join(ROOT, 'data', 'skyggelogg', f'skyggelogg_{SESONG.year}-{(SESONG.year + 1) % 100:02d}.jsonl')
+_nye = []
+for r in cfg['strekninger']:
+    sk = (cfg.get('skygge') or {}).get('strekninger', {}).get(r['id'])
+    vs = [v for v in _VARSLER if v.get('prosjekt') == r['id']]
+    if not sk or r['id'] not in B['skygge']: continue
+    try:
+        B['skyggeflagg'][r['id']] = fl = skyggeflagg(r['id'], sk, vs)
+        if os.environ.get('SKYGGELOGG', '1') != '0': _nye += skyggelogg(r, sk, fl, vs, _LOGG)
+    except Exception as e: B['feil'].append(f'skyggeflagg {r["id"]}: {type(e).__name__}: {e}')
+if _nye:
+    os.makedirs(os.path.dirname(_LOGG), exist_ok=True)
+    with open(_LOGG, 'a', encoding='utf-8') as f:
+        for l in _nye: f.write(json.dumps(l, ensure_ascii=False, separators=(',', ':')) + '\n')
+    print(f'Skyggelogg: {len(_nye)} nye linjer (varsel × skredbane) i {_LOGG}')
 
 
 # ---------------- webkamera (offentlige bilder bakes inn som filer) ----------------

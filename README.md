@@ -67,6 +67,13 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 - **Vind (prøve)**: farger og vindrose etter snøtransport (5/8/15/20 m/s) i stedet for Beaufort, timer med middelvind ≥ 8 m/s, og ingen fargekoding av retning. Grensene står i `config.json` (`vind_transport`).
 - Tomme kolonner i stasjonstabellene skjules; stasjoner uten data listes under tabellen.
 
+## Skyggevarsel (fra 10.12.2026: flagg, ikke nivåforslag)
+- Varsom-varselet kjøres gjennom kjeden skredproblem (høyde, himmelretning) → løsneområde → S (utløsbarhet × utbredelse, God × Mange = S1) → D → relativt utløp (middels, kort ved våt snø) → K fra skredbanens matrise → nivå. Resultatet sammenlignes med nivået i det utsendte varselet for delområdet.
+- Fanen Skyggevarsel viser flagg per skredbane og døgn: ⚑ Varsom-kjeden høyere enn varslet, ◇ varslet høyere, ✓ treff med samme nivå, • treff uten konsekvensmatrise. Farget kant = varslet nivå. Bakgrunn: baseline 2025/26 (Rv13, Rv15, E134) ga POD 61/106 og FAR 153/214 for gult eller høyere.
+- Varsleren kan sette avvikskode per skredbane (lagres i nettleseren, eksporteres som CSV fra fanen). Morgenbriefen viser antall flagg (⚑ n).
+- **Avvikslogg** `data/skyggelogg/skyggelogg_<sesong>.jsonl`: én linje per utsendt varsel × skredbane, skrevet første gang varselet sees (arbeidsflyten committer fila). Inneholder varslet nivå per døgn, Varsom-problemene og kjeden for Varsom-varsel publisert før varselet ble mottatt (senere publiseringer merkes `ved_sending: false`), flagg, prognose fra Locationforecast/MEPS (bare når linja skrives innen 6 t etter mottak) og regObs-treff for strekningen. Varslerens komponentvalg (problem, høyde, retning, S, D, utløp, K), avvikskode, «skredproblem gyldig hele perioden» og NVDB 445 står som `null` og må fylles fra varslingsverktøyet eller i etterkant. Slå av med miljøvariabelen `SKYGGELOGG=0`.
+- Delområdenavn i varselet matches mot skyggeconfig med navnelikhet (Breidalen/Breiddalen osv.). Skredbaner uten treff vises med (?) i fanen.
+
 ## Merknader
 - Repoet er offentlig. Ikke legg inn nøkler, passord eller telefonnumre i filene. Nøkler hører bare hjemme i Secrets.
 - Lagrede notater, innstillinger og lærte setninger ligger i nettleseren (localStorage) for hver adresse. Det som er lagret på claude.ai-versjonen, følger ikke med automatisk.
