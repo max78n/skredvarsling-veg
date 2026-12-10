@@ -333,7 +333,7 @@ function visVarsel(){L_=V.filter(x=>x.prosjekt===P).sort((a,b)=>a.t0-b.t0||(a.mo
   $('t-sp').textContent=T['Skredproblem']||'';$('spBlokk').classList.toggle('skjul',!T['Skredproblem']);
   $('t-fare').classList.toggle('skjul',!!(v.hist&&!T['Vurdering']&&!T['Skredfare']));
   $('vaerKort').classList.toggle('skjul',!!v.hist);$('kontrollBlokk').classList.toggle('skjul',!!v.hist);
-  document.querySelectorAll('.tekst').forEach(e=>e.classList.toggle('skjul',v.hist&&!T['Skredproblem']));
+  document.querySelectorAll('.tekst').forEach(e=>e.classList.toggle('skjul',!!(v.hist&&!T['Skredproblem'])));
   $('obsKort').classList.toggle('skjul',!!v.hist);
   sett('t-sno',T['Snødekke']);sett('t-skred',T['Skredaktivitet']);sett('t-vaerna',T['Været fram til nå']);
   /* tidspunkt nå hvis det ligger i varselet, ellers første */

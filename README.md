@@ -15,11 +15,12 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 | `.github/workflows/oppdater.yml` | Kjøreplan |
 
 ## Kjøreplan
-- Værpakke: hver time kl. xx:23, 05:23–21:23 norsk vintertid (sommertid: én time senere).
-- Morgenbrief: første vellykkede forsøk etter kl. 07:00 (forsøk hvert 20. min til ca. 08:00). Briefen viser tall og merknader, men ikke skrevet tekst.
-- Utsendte skredvarsel: hentes fra Gmail ved hver kjøring, og i tillegg kl. xx:08, xx:38 og xx:53 i 10–13 UTC (11–14 vintertid). Sida publiseres bare når det har kommet nye varsel.
-- GitHub kan forsinke eller hoppe over planlagte kjøringer; derfor kjøres de ofte.
-- Manuell kjøring: **Actions → Oppdater data → Run workflow**. Den lager også en ny morgenbrief.
+- Hovedstyring: cron-job.org starter **Oppdater data** (workflow_dispatch) kl. 07:00, 10:00, 13:00 og 16:20 norsk tid (16:20 = etter regionale Varsom-varsel). Ingen kjøring om kvelden og natta.
+- Samme plan står i `kilde/vaerpakke/config.json` (`kjoreplan`). Endres planen i cron-job.org, endre også `tider` der. Sidehodet i Værpakke viser «neste oppdatering» fra denne lista, og varsler bare når en planlagt oppdatering mangler (gult for én, rødt for to eller flere), ikke om kvelden og natta.
+- Morgenbrief: lages én gang per dag, ved første kjøring kl. 07–09 (eller første kjøring med modus `brief`). Den **fryses**: senere kjøringer samme dag oppdaterer bare Værpakke. Hver utgave arkiveres i `site/morgenbrief/<dato>.html` og kan velges under Arkiv i Morgenbrief-fanen.
+- Utsendte skredvarsel: hentes fra Gmail ved hver kjøring, og i tillegg kl. xx:08, xx:38 og xx:53 i 10–14 UTC. Sida publiseres bare når det har kommet nye varsel.
+- GitHub-planlagte kjøringer (cron i `oppdater.yml`) er reserve. GitHub forsinker eller hopper over dem ofte.
+- Manuell kjøring: **Actions → Oppdater data → Run workflow**. Standard er `vaerpakke`. `brief` lager briefen bare hvis dagens mangler; `brief_ny` lager en ny brief selv om den finnes (arkivutgaven for dagen beholdes).
 
 ## Oppsett (én gang)
 1. Lag et offentlig repo, for eksempel `skredvarsling-veg`, og last opp innholdet i denne mappa.
@@ -55,6 +56,16 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 - Tidslinje (tidsriktig, kompakt kort over Tiltak ved siden av kartet): hvert varsel vises fra gyldig fra til neste varsel/«neste varsel innen», i 6-timers- eller døgnbolker farget etter høyeste nivå, og går derfor også framover i tid. Standard: siste 7 dager fram til slutten av siste varsel (utenfor sesong: siste 7 dager av forrige vinter). Valg: 30 dager, én vinter, alle vintre. Vinter = 1.8.–31.7., merket med start og slutt. Klikk i stripa velger varsel og tidspunkt; ◀ ▶ og piltaster blar mellom varsel. Rød stiplet linje = nå.
 - Eksempelet for rv. 15 (utkast 25.11.2026, merket «test») kan slettes når ekte varsel kommer.
 - Ny geometri: `python3 kilde/varslinger/lag_kartdata.py <prosjektinfo data.json> kilde/vaerpakke/config.json site/varsler/kart_data.js`.
+
+## Værpakke og morgenbrief – innhold (fra 01.12.2026)
+- **Oversikt**-fanen i Værpakke er fjernet (redundant), også rangeringen av værstasjoner. Værpakke åpner på Prognose og Varsom. Landskartet er fjernet (løsneområdene vises i Prognosekart).
+- **Morgenbrief** har ikke egen strekningstabell under «Det store bildet» og ingen automatiske merknader. Briefen beholder MET farevarsler og detaljtabellene per strekning, og fryses kl. 07.
+- **Faregrad** vises ikke noe sted (Værpakke, brief, tekstsammendrag).
+- **Tid**: alle døgn vises i norsk tid (06–06 UTC = kl. 07–07 vintertid, 08–08 sommertid).
+- **Punkt og høyde**: Prognose og Varsom bruker tyngdepunktet av løsneområdene (temperatur for topp og bunn). Meteogram bruker yr-punktene og viser høydeforskjellen til nærmeste delområde.
+- **Regn på snø (prøve)**: regn i bunnen av løsneområdet når T ≥ 1 °C og seNorge har ≥ 10 cm snø. Nivå 1/2/3 ved ≥ 5/15/30 mm per døgn (eller ≥ 5/15 mm helt til topps). Observert: RR − nysnø når seNorge Tm ≥ −1 °C. Grensene står i `config.json` (`regn_pa_sno`).
+- **Vind (prøve)**: farger og vindrose etter snøtransport (5/8/15/20 m/s) i stedet for Beaufort, timer med middelvind ≥ 8 m/s, og ingen fargekoding av retning. Grensene står i `config.json` (`vind_transport`).
+- Tomme kolonner i stasjonstabellene skjules; stasjoner uten data listes under tabellen.
 
 ## Merknader
 - Repoet er offentlig. Ikke legg inn nøkler, passord eller telefonnumre i filene. Nøkler hører bare hjemme i Secrets.

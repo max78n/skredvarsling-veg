@@ -1,0 +1,16 @@
+SN94680 TA: 595/595 timer
+SN94680 RH: 595/595 timer
+SN94680 FF: 595/595 timer
+SN94680 DD: 595/595 timer
+SN94680 RR: 595/595 timer
+SN94680 HS: 589/595 timer
+Sammenslått obs TA: 595/595 timer
+Sammenslått obs RH: 595/595 timer
+Sammenslått obs FF: 595/595 timer
+Sammenslått obs DD: 595/595 timer
+Sammenslått obs RR: 595/595 timer
+Sammenslått obs HS: 589/595 timer
+seNorge sd: 25 døgn, rute 5 moh.
+mepslatest TimeoutError The read operation timed out
+mepslatest-kjøringer: 0
+MEPS-arkiv 2026-11-23 TimeoutError The read operation timed out

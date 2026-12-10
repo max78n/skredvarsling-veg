@@ -168,10 +168,20 @@ def tolk_epost(src):
         for c in celler(rr[0]):
             kol += [tekst(c) if DAG.search(tekst(c)) else None] * int(c['a'].get('colspan') or 1)
         tid = celler(rr[1]); idx = []
-        for i, c in enumerate(tid):
-            x = tekst(c)
-            if re.fullmatch(r'\d{1,2}', x) and i < len(kol) and kol[i]: idx.append(i); ut['slots'].append([kol[i], x.zfill(2)])
-        for tr in rr[2:]:
+        if any(re.fullmatch(r'\d{1,2}', tekst(c)) for c in tid):  # tidsrad med timer under dagraden
+            for i, c in enumerate(tid):
+                x = tekst(c)
+                if re.fullmatch(r'\d{1,2}', x) and i < len(kol) and kol[i]: idx.append(i); ut['slots'].append([kol[i], x.zfill(2)])
+            forste = 2
+        else:  # ett nivå per døgn (format fra 01.12.2026): første døgn starter ved «Gyldig fra», resten kl. 00
+            g = re.search(r'(\d{1,2})\.(\d{1,2})\.\d{4}\s*(?:kl\.?\s*)?(\d{1,2})', ut['meta'].get('Gyldig fra', ''))
+            for i, dag in enumerate(kol):
+                if not dag: continue
+                m = re.search(r'(\d{1,2})\.(\d{1,2})', dag); kl = '00'
+                if g and m and (int(m.group(1)), int(m.group(2))) == (int(g.group(1)), int(g.group(2))): kl = g.group(3).zfill(2)
+                idx.append(i); ut['slots'].append([dag, kl])
+            forste = 1
+        for tr in rr[forste:]:
             c = celler(tr)
             if len(c) <= max(idx or [0]): continue
             navn = tekst(c[0])
@@ -243,7 +253,7 @@ def tolk(src, mottatt=None, kilde=''):
          'utarbeidet': (utarb or '').strip(), 'kontrollert': (kontr or '').strip(), 'tekst': felt, 'kilde': kilde,
          'soner': soner, 'slots': slots, 'tider': slot_tider({'slots': slots}, gyldig), 'nivaa': lev,
          'maks': max((x for r in lev for x in r), default=None), 'tiltak': tiltak, 'meteogram': meteo}
-    if not lev: v['feil'] = 'Fant ikke aktsomhetstabellen – bare originalen vises'
+    if not any(lev): v['feil'] = 'Fant ikke aktsomhetstabellen – bare originalen vises'
     return v
 
 

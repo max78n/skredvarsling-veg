@@ -19236,28 +19236,7 @@
   "Varsom høydekode: 1 = over, 2 = under, 3 og 4 = mellom to høyder (kontrollert mot varsler 2025/26: kode 4 i 406 problemer, kode 3 i 3).",
   "Navnerettinger: «Austmannali tunnel øvre I» (866–882 moh.) = Austmannalia tunnel øvre II; «Nova» = Nova_4."
  ],
- "kjoreplan": {
-  "tz": "Europe/Oslo",
-  "tider": [
-   "05:23",
-   "06:23",
-   "07:23",
-   "08:23",
-   "09:23",
-   "10:23",
-   "11:23",
-   "12:23",
-   "13:23",
-   "14:23",
-   "15:23",
-   "16:23",
-   "17:23",
-   "18:23",
-   "19:23",
-   "20:23",
-   "21:23"
-  ]
- },
+ "kjoreplan": {"tz": "Europe/Oslo", "tider": ["07:00", "10:00", "13:00", "16:20"], "slingring_min": 60, "merknad": "Startes av cron-job.org via workflow_dispatch. Ingen kjøring 16:20–07:00. GitHub-planlagte kjøringer er reserve og kan komme når som helst."},
  "skredas": {
   "url": "https://api.skredvarsling.no/api/v2/query?org=skred_as"
  },
@@ -19918,8 +19897,8 @@
  "skygge": {
   "parametre": {
    "hoyde_buffer_m": 0,
-   "retning_toleranse_grader": 45,
-   "begrunnelse": "Testet mot Rv13 Vikafjellet 2025/26 (6 skredløp, 169 dager): retning +1 nabosektor ga POD 56→64 % og vektet kappa 0,45→0,50 uten flere falske; høydebuffer ga bare flere overvarsler."
+   "retning_toleranse_grader": 27.5,
+   "begrunnelse": "Toleransen måles fra sektorsenter (sektor = ±22,5°). 27,5 = 5° utover sektorgrensen (Max 04.12.2026, valgt innen 0–10°). Tidligere 45 (22,5° utover) ga høyere POD på Rv13 2025/26, men også flere falske; test på Rv13, Rv15 og E134 2025/26 (1500 varsel × skredløp) viste at FAR ligger flatt på 71–73 % uansett toleranse, så overvarsling kommer fra Varsom-S, ikke geometri. Høydebuffer ga bare flere overvarsler."
   },
   "strekninger": {
    "e134": {
@@ -24809,14 +24788,20 @@
    },
    {
     "id": "3001043_1",
-    "n": "Haukelifjell intern 1",
+    "n": "Austmannalia intern",
     "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001043_1",
     "intern": true
    },
    {
     "id": "3001043_2",
-    "n": "Haukelifjell intern 2",
+    "n": "Austmannalia skred intern",
     "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001043_2",
+    "intern": true
+   },
+   {
+    "id": "1229026_2",
+    "n": "Pepparstein intern",
+    "u": "https://kameraintern.atlas.vegvesen.no/api/images/1229026_2",
     "intern": true
    },
    {
@@ -24852,9 +24837,26 @@
     "u": "https://kamera.atlas.vegvesen.no/api/images/3000163_1"
    },
    {
+    "id": "drone_vikafjellet",
+    "n": "Dronestasjon Vikafjellet",
+    "u": "https://svvcam.synology.me/Dronestasjon/Dronestasjon%20Vikafjellet.jpg"
+   },
+   {
     "id": "3001080_1",
-    "n": "Vikafjellet intern",
+    "n": "Skjelingavatnet intern",
     "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001080_1",
+    "intern": true
+   },
+   {
+    "id": "3001082_1",
+    "n": "Skredene intern",
+    "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001082_1",
+    "intern": true
+   },
+   {
+    "id": "1229049_1",
+    "n": "Kvassdalen intern",
+    "u": "https://kameraintern.atlas.vegvesen.no/api/images/1229049_1",
     "intern": true
    },
    {
@@ -24873,22 +24875,27 @@
   "rv15": [
    {
     "id": "stryn_oversikt",
-    "n": "Strynefjellet – oversikt",
+    "n": "Napefonna fra Ospelifjellet",
     "u": "https://svvcam.synology.me/Strynefjellet/Oversikt_latest.jpg"
    },
    {
     "id": "stryn_vestover",
-    "n": "Strynefjellet – vestover",
+    "n": "Ospelifjellet – vestover",
     "u": "https://svvcam.synology.me/Strynefjellet/Vestover_latest.jpg"
    },
    {
+    "id": "drone_grasdalen",
+    "n": "Dronestasjon Grasdalen",
+    "u": "https://svvcam.synology.me/Dronestasjon/dronestasjon%20Grasdalen.jpg"
+   },
+   {
     "id": "1429008_1",
-    "n": "Strynefjellet",
+    "n": "Kvitenova",
     "u": "https://kamera.atlas.vegvesen.no/api/images/1429008_1"
    },
    {
     "id": "3000590_3",
-    "n": "Strynefjellet intern",
+    "n": "Breidalen intern",
     "u": "https://kameraintern.atlas.vegvesen.no/api/images/3000590_3",
     "intern": true
    },
@@ -25011,6 +25018,18 @@
     "id": "3001036_1",
     "n": "Skipsfjorden",
     "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001036_1",
+    "intern": true
+   },
+   {
+    "id": "3001035_1",
+    "n": "Ytre Sortvik intern",
+    "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001035_1",
+    "intern": true
+   },
+   {
+    "id": "3001150_1",
+    "n": "Vesterpollen intern",
+    "u": "https://kameraintern.atlas.vegvesen.no/api/images/3001150_1",
     "intern": true
    },
    {
@@ -25216,5 +25235,7 @@
     "moh": 618
    }
   ]
- }
+ },
+ "regn_pa_sno": {"merknad": "PRØVE. Regn på snø: timenedbør er regn i en høyde når T i høyden ≥ T (°C). Nivå 1: regn i bunnen ≥ g[0] mm/døgn; 2: ≥ g[1] i bunnen eller ≥ gt[0] til topps; 3: ≥ g[2] i bunnen eller ≥ gt[1] til topps. Krever seNorge HS ≥ hs cm. Observert: RR − nysnø når seNorge Tm ≥ tmObs.", "T": 1.0, "tmObs": -1, "hs": 10, "g": [5, 15, 30], "gt": [5, 15]},
+ "vind_transport": {"merknad": "PRØVE. Vindgrenser for snøtransport (m/s) i stedet for Beaufort: lav = løs snø kan flyttes, transport = vanlig transport (timer over grensen telles), kraftig og sterk = fargetrinn.", "lav": 5, "transport": 8, "kraftig": 15, "sterk": 20}
 }

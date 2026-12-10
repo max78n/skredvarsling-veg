@@ -1,0 +1,20 @@
+skredas_vikafjell TA: 1485/1675 timer
+skredas_vikafjell RH: 1485/1675 timer
+skredas_vikafjell FF: 1485/1675 timer
+skredas_vikafjell DD: 1485/1675 timer
+SN53010 TA: 1675/1675 timer
+SN53010 RH: 1675/1675 timer
+SN53010 FF: 1675/1675 timer
+SN53010 DD: 1488/1675 timer
+SN53010 RR: 1469/1675 timer
+Sammenslått obs TA: 1675/1675 timer
+Sammenslått obs RH: 1675/1675 timer
+Sammenslått obs FF: 1675/1675 timer
+Sammenslått obs DD: 1675/1675 timer
+Sammenslått obs RR: 1469/1675 timer
+Sammenslått obs HS: 0/1675 timer
+seNorge sd: 70 døgn, rute 1073 moh.
+mepslatest-kjøringer: 8
+MEPS-kjøringer tilgjengelig: 565 fra 2026-09-30 00:00:00+00:00 til 2026-12-09 15:00:00+00:00
+MEPS-cache: 309/1675 timer fra repoet
+MEPS-pass lead 3-9: 1366 timer fra 456 kjøringer

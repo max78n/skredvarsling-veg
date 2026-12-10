@@ -1,10 +1,13 @@
 # Bygger Værpakke og morgenbrief og publiserer sida på GitHub Pages.
 # GitHub bruker UTC og kan forsinke eller hoppe over planlagte kjøringer. Derfor:
-# - Hovedstyring: planlagt Claude-oppgave starter kjøringen (workflow_dispatch) kl. 07, 10, 13
-#   og 16:20 (etter at regionale Varsom-varsel publiseres 15–16). Modus brief kl. 07, ellers vaerpakke. Ingen nattkjøring.
-# - Reserve i GitHub: Værpakke xx:23 kl. 07–16 norsk vintertid (06–15 UTC).
-# - Morgenbriefen prøves flere ganger (05:13–06:53 UTC). Første forsøk etter kl. 07:00 norsk tid
-#   lager briefen; senere forsøk samme dag hoppes over (sjekkes mot sist_kjort.txt).
+# - Hovedstyring: cron-job.org starter kjøringen (workflow_dispatch) kl. 07:00, 10:00, 13:00 og 16:20
+#   norsk tid (16:20 = etter at regionale Varsom-varsel publiseres 15–16). Ingen kjøring om kvelden/natta.
+#   Samme plan står i kilde/vaerpakke/config.json (kjoreplan) og vises i sidehodet i Værpakke.
+# - Reserve i GitHub: Værpakke xx:23 kl. 07–16 norsk vintertid (06–15 UTC). GitHub forsinker ofte disse kraftig.
+# - Morgenbriefen fryses: den lages én gang per dag (første kjøring kl. 07–09 norsk tid, eller første
+#   kjøring med modus brief), arkiveres i site/morgenbrief/<dato>.html og overskrives ikke av senere
+#   kjøringer samme dag (sjekkes mot sist_kjort.txt). Modus brief_ny lager en ny brief likevel,
+#   men arkivutgaven for dagen beholdes.
 # - Utsendte skredvarsel hentes fra Gmail ved hver kjøring. I sendevinduet (10–14 UTC = 11–15 vintertid)
 #   sjekkes det i tillegg hvert 15. min; sida bygges og publiseres bare hvis det har kommet nye varsel.
 name: Oppdater data
@@ -17,9 +20,10 @@ on:
   workflow_dispatch:
     inputs:
       modus:
-        description: 'brief (morgenbrief + Værpakke) eller vaerpakke'
+        description: 'vaerpakke (standard), brief (bare hvis dagens brief mangler) eller brief_ny (ny brief selv om den finnes)'
         required: false
-        default: 'brief'
+        default: 'vaerpakke'
+        # Fritekst (ikke choice), så et ukjent eller tomt modus fra cron-job.org ikke avvises av GitHub-API-et
   push:
     branches: [main]
 
@@ -48,12 +52,17 @@ jobs:
           H=$(TZ=Europe/Oslo date +%H); I_DAG=$(TZ=Europe/Oslo date +%F)
           SIST=$(cut -c1-10 sist_kjort.txt 2>/dev/null || true)
           M=vaerpakke
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ github.event.inputs.modus || 'brief' }}"
-            [ "$M" = "brief" ] || [ "$M" = "vaerpakke" ] || M=vaerpakke
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ github.event.inputs.modus || 'vaerpakke' }}"
+            case "$M" in brief|brief_ny|vaerpakke) ;; *) M=vaerpakke ;; esac
+            # Morgenbriefen er fryst: brief bare hvis dagens brief ikke finnes
+            if [ "$M" = "brief" ] && [ "$SIST" = "$I_DAG" ]; then echo "Dagens morgenbrief finnes allerede – lager bare Værpakke"; M=vaerpakke; fi
+            if [ "$M" = "brief_ny" ]; then M=brief; fi
           elif [ "${{ github.event.schedule }}" = "13,33,53 5,6 * * *" ]; then
             if [ "$H" -ge 7 ] && [ "$H" -le 9 ] && [ "$SIST" != "$I_DAG" ]; then M=brief; else M=hopp; fi
           elif [ "${{ github.event.schedule }}" = "8,38,53 10-14 * * *" ]; then M=varsler
           fi
+          # Første kjøring kl. 07–09 uten dagens brief lager briefen (gjelder også manuell kjøring og push)
+          if [ "$M" = "vaerpakke" ] && [ "$H" -ge 7 ] && [ "$H" -le 9 ] && [ "$SIST" != "$I_DAG" ]; then M=brief; fi
           echo "Oslo $H, sist brief $SIST, modus $M"
           echo "modus=$M" >> $GITHUB_OUTPUT
 
@@ -127,11 +136,16 @@ jobs:
       - name: Lagre morgenbriefen i repoet (holder også de planlagte kjøringene aktive)
         if: steps.tid.outputs.modus == 'brief'
         run: |
-          echo "$(TZ=Europe/Oslo date +%F) $(date -u +%H:%MZ) morgenbrief ok" > sist_kjort.txt
+          D=$(TZ=Europe/Oslo date +%F)
+          echo "$D $(date -u +%H:%MZ) morgenbrief ok" > sist_kjort.txt
+          # Arkiv: første utgave per dato fryses og overskrives aldri
+          mkdir -p site/morgenbrief
+          [ -f "site/morgenbrief/$D.html" ] || cp site/morgenbrief.html "site/morgenbrief/$D.html"
+          ls site/morgenbrief | sed -n 's/^\([0-9-]\{10\}\)\.html$/\1/p' | sort -r | python3 -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))" > site/morgenbrief/arkiv.json
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add sist_kjort.txt site/morgenbrief.html
-          git commit -m "Morgenbrief $(TZ=Europe/Oslo date +%F)" || true
+          git add sist_kjort.txt site/morgenbrief.html site/morgenbrief
+          git commit -m "Morgenbrief $D" || true
           git pull --rebase -q origin main || true
           git push || true
 
