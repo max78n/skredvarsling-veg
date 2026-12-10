@@ -1,0 +1,105 @@
+{
+"strekning": "Fv53 Tyin",
+"kilde": "Posisjon: site/varsler/kart_data.js. Høyde: Kartverket høydedata, DTM 1 m (terrenghøyde i posisjonen)",
+"hentet": "2026-12-10",
+"taarn": [
+{
+"navn": "Tørv 1",
+"lat": 61.21266,
+"lon": 8.23083,
+"plan": false,
+"moh": 1143
+},
+{
+"navn": "Tørv 2",
+"lat": 61.21467,
+"lon": 8.22898,
+"plan": false,
+"moh": 1201
+},
+{
+"navn": "Tørv 3",
+"lat": 61.21558,
+"lon": 8.22912,
+"plan": false,
+"moh": 1217
+},
+{
+"navn": "Tørv 4",
+"lat": 61.21713,
+"lon": 8.22993,
+"plan": false,
+"moh": 1160
+},
+{
+"navn": "Tørv 5",
+"lat": 61.21814,
+"lon": 8.23028,
+"plan": false,
+"moh": 1141
+},
+{
+"navn": "Skog 1",
+"lat": 61.22109,
+"lon": 8.23014,
+"plan": false,
+"moh": 1166
+},
+{
+"navn": "Skog 2",
+"lat": 61.22317,
+"lon": 8.22961,
+"plan": false,
+"moh": 1163
+},
+{
+"navn": "Skog 3",
+"lat": 61.22438,
+"lon": 8.23059,
+"plan": false,
+"moh": 1178
+},
+{
+"navn": "Langøddin",
+"lat": 61.23813,
+"lon": 8.21195,
+"plan": false,
+"moh": 1214
+},
+{
+"navn": "Støl 1",
+"lat": 61.24859,
+"lon": 8.20014,
+"plan": false,
+"moh": 1213
+},
+{
+"navn": "Støl 2",
+"lat": 61.24973,
+"lon": 8.19952,
+"plan": false,
+"moh": 1192
+},
+{
+"navn": "Melvike 1",
+"lat": 61.25836,
+"lon": 8.19588,
+"plan": false,
+"moh": 1229
+},
+{
+"navn": "Melvike 2",
+"lat": 61.25936,
+"lon": 8.1941,
+"plan": false,
+"moh": 1294
+},
+{
+"navn": "Gamle Varden",
+"lat": 61.27058,
+"lon": 8.20215,
+"plan": false,
+"moh": 1134
+}
+]
+}
