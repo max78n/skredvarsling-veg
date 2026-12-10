@@ -129,6 +129,11 @@ jobs:
           python3 ../kilde/vaerpakke/bygg.py ../kilde/vaerpakke/config.json ../kilde/vaerpakke/mal.html vaerpakke.html --json ../data.json
           rm -f kart_filer.txt
 
+      - name: Dashboard (prøve)
+        if: steps.videre.outputs.ok == '1'
+        continue-on-error: true
+        run: python3 kilde/dashboard/bygg_dashboard.py data.json site/varsler/varsler.json kilde/dashboard/mal_dashboard.html site/dashboard.html
+
       - name: Lengdeprofil (feiler en strekning beholdes forrige versjon av den)
         if: steps.videre.outputs.ok == '1'
         run: |
