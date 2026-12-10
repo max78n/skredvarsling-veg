@@ -141,6 +141,16 @@ jobs:
             git push || echo "::warning::Skyggelogg ble ikke pushet"
           fi
 
+      - name: Dashboard (prøve)
+        if: steps.videre.outputs.ok == '1'
+        continue-on-error: true
+        run: python3 kilde/dashboard/bygg_dashboard.py data.json site/varsler/varsler.json kilde/dashboard/mal_dashboard.html site/dashboard.html
+
+      - name: Lengdeprofil Rv13 (feiler dette steget beholdes forrige versjon av site/tverrprofil.html)
+        if: steps.videre.outputs.ok == '1'
+        run: |
+          python3 kilde/tverrprofil/lag_profil.py --fra-html site/vaerpakke.html --profil kilde/tverrprofil/profil_rv13.json --mal kilde/tverrprofil/mal.html --ut site/tverrprofil.html --hent-regobs || echo "::warning::Lengdeprofil kunne ikke bygges"
+
       - name: Morgenbrief
         if: steps.tid.outputs.modus == 'brief'
         run: python3 kilde/morgenbrief/lag_brief.py data.json kilde/morgenbrief/mal_brief.html site/morgenbrief.html

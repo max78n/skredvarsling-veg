@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Værpakka dashboard</title>
+<meta name="claude:search" content="Interaktivt dashboard for stedsspesifikk skredvarsling for veg med ekte data fra Værpakka. Velg strekning og modus (tilbakeblikk, nowcast, prognose), dra moduler fra biblioteket inn i faste plasser. Tidsserier og utsendte varsel deler én tidsakse med felles markør. Norsk tid, SVV-farger.">
+<style>
+/* VOICE nøktern driftsskjerm for varslere, samme uttrykk som Værpakka
+   IDEA vaktrommets skjermvegg med faste plasser: instrumentene har hver sin plass, du bestemmer hva som står hvor
+   PICTURE felles tidsakse: utsendt varsel (nivå per sone), observasjon (blå, heltrukket) og prognose (grønn, stiplet) over hverandre med én markør
+   COLOUR hvit/mørk grunn, SVV-oransje for nå og låste felt, blå = observasjon, grønn = prognose, brun = vurdering, grå = prosjekt
+   TYPE Segoe UI/system
+   LAYOUT topplinje, låst stripe, tidsakse, plassene A (tidsakse), B1, B2, C; bibliotek til høyre; stables under 1000 px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15191c);--ink:light-dark(#1d2327,#e6e9eb);--mut:light-dark(#5b666d,#9aa5ac);--line:light-dark(#d3d9dc,#3a444a);--panel:light-dark(#f4f6f7,#1d2328);--acc:#ed9300;--obs:light-dark(#2f6fa8,#6fa6d6);--prog:light-dark(#3a8550,#6cbf82);--vur:light-dark(#8a6430,#c9a46a);--pro:light-dark(#5b666d,#9aa5ac);--warn:light-dark(#fff4dc,#3a2e14);--bad:light-dark(#b3261e,#f08a80);--n0:light-dark(#e6eaec,#2b3237);--n1:light-dark(#b4bcc1,#5d6870);--n2:light-dark(#6d787f,#9aa5ac);--n3:light-dark(#2c353a,#e1e5e7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+button,select,textarea{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 11px;cursor:pointer;min-height:34px}
+button:hover{border-color:var(--mut)}button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:4px 6px;min-height:34px;font-size:15px;max-width:100%}
+header{border-bottom:4px solid var(--acc);padding:10px max(2vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font-size:21px;line-height:1.1;margin:0}
+h1 small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:3px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.grp>label{font-size:13px;color:var(--mut)}
+.sp{flex:1}.mut{color:var(--mut);font-size:13px}
+.snap{background:var(--warn);border-bottom:1px solid #d99a2b;padding:5px max(2vw,16px);font-size:13.5px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 290px}
+main{padding:12px max(2vw,16px) 40px}
+aside{border-left:1px solid var(--line);background:var(--panel);padding:12px 14px 40px}
+.fixed{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.box{border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.box.lock{border:1.5px solid var(--acc)}
+.bh{display:flex;gap:6px;align-items:center;padding:5px 9px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px;flex-wrap:wrap}
+.bh .t{flex:1;min-width:8em}.bh .ref{font-weight:400;font-size:12px;color:var(--mut)}
+.bh button,.bh select{min-height:28px;padding:1px 6px;font-size:13px}
+.bb{padding:8px 10px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 6px;border-radius:3px;color:#fff;white-space:nowrap}
+.tag.obs{background:var(--obs)}.tag.prog{background:var(--prog)}.tag.vur{background:var(--vur)}.tag.pro{background:var(--pro)}.tag.fast{background:var(--acc);color:#1d2327}
+.age{font-size:12px;font-weight:600;padding:0 6px;border-radius:10px;white-space:nowrap;border:1px solid}
+.age.ok{color:var(--prog);border-color:var(--prog)}.age.gml{color:#a86a00;border-color:#d99a2b}.age.ut{color:var(--bad);border-color:var(--bad)}
+.lvl{display:flex;flex-wrap:wrap;gap:6px}
+.lv{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:5px;padding:3px 8px;font-size:13.5px}
+.lv b,.nb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;font-size:13px}
+.n0{background:var(--n0)}.n1{background:var(--n1)}.n2{background:var(--n2);color:#fff}.n3{background:var(--n3);color:var(--bg)}
+.ds{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:13px}.ds span{white-space:nowrap}
+.tbar{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:30px}
+.mk{font-size:14px;font-weight:600;white-space:nowrap}
+.ph{font-weight:600;font-size:12px;padding:1px 6px;border-radius:3px;margin-left:6px;color:#fff}.ph.o{background:var(--obs)}.ph.p{background:var(--prog)}
+.slot{border:1.5px dashed var(--line);border-radius:7px;padding:6px;min-height:84px;transition:border-color .15s,background .15s}
+.slot.ok{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}.slot.no{border-color:var(--bad)}
+.sl-h{display:flex;gap:8px;align-items:baseline;margin:0 2px 6px}.sl-h b{font-size:14px}
+.empty{color:var(--mut);font-size:13.5px;padding:14px;text-align:center}
+#rows{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;margin-top:10px}
+#sB1,#sB2{grid-column:span 6}#sC{grid-column:span 12}
+.strip{display:grid;grid-template-columns:190px minmax(0,1fr);border:1px solid var(--line);border-radius:6px;margin-bottom:4px;background:var(--bg)}
+.sl{padding:5px 8px;border-right:1px solid var(--line);font-size:13px;display:flex;flex-direction:column;gap:3px}
+.sl .n{font-weight:600;font-size:13.5px;line-height:1.2}.sl .v{font-size:13.5px;font-weight:600}
+.sl select{min-height:26px;font-size:12.5px;padding:0 4px}
+.sl .ctl{display:flex;gap:4px;margin-top:auto}.sl .ctl button{min-height:26px;padding:0 7px;font-size:12px}
+.fig{position:relative;cursor:crosshair}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.axis .fig{height:26px;cursor:default}
+svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:11.5px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.mod{margin-bottom:8px}.mod .bh{cursor:grab}.mod.drag{opacity:.4}.mod .bb{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--mut);font-size:12px}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.hint{font-size:12.5px;color:var(--mut);margin-top:6px}
+.txt{font-size:13.5px;margin:0 0 8px;white-space:pre-line}.txt b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+aside h2{font-size:16px;margin:0 0 4px}
+aside h3{font-size:13px;margin:14px 0 6px}
+.li{border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:6px 8px;margin-bottom:6px;cursor:grab;font-size:13px}
+.li .r1{display:flex;gap:6px;align-items:center}.li .r1 b{flex:1;font-size:13.5px}
+.li .r2{color:var(--mut);font-size:12px;margin-top:2px}.li button{min-height:28px;padding:0 9px;font-size:12.5px}.li.used{opacity:.5;cursor:default}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:6px;font-size:14px}
+.map{width:100%;height:240px;display:block;background:var(--panel);border-radius:4px}
+[data-tip]{text-decoration:underline dotted var(--mut);text-underline-offset:2px;cursor:help}
+#tip{position:fixed;z-index:9;max-width:300px;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 8px;border-radius:4px;pointer-events:none;display:none}
+#msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:5px;font-size:14px;display:none;z-index:8}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}details summary{cursor:pointer;font-weight:600}details li{margin-bottom:4px;max-width:90ch}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line)}.fixed{grid-template-columns:minmax(0,1fr)}#sB1,#sB2{grid-column:span 12}}
+@media(max-width:700px){.strip{grid-template-columns:120px minmax(0,1fr)}.tbar{grid-template-columns:minmax(0,1fr)}.sl .ctl{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Værpakka – dashboard<small id="sub"></small></h1>
+  <div class="grp"><label for="selS">Strekning</label><select id="selS"></select></div>
+  <div class="grp" id="modes"><label>Modus</label></div><span class="mut" id="mq"></span>
+  <div class="sp"></div>
+  <div class="grp"><button id="bCopy" data-tip="Kopierer oppsettet (strekning, tidsvindu og plassering) som JSON">Kopier oppsett</button><button id="bReset">Tilbakestill</button></div>
+</header>
+<div class="snap" id="snap"></div>
+<div class="wrap">
+<main>
+  <section class="fixed">
+    <div class="box lock"><div class="bh"><span class="t">Gjeldende skredvarsel</span><span class="tag fast" data-tip="Låst plass. Kan ikke fjernes eller flyttes.">Låst</span><span class="ref" id="varRef"></span></div><div class="bb" id="lvl"></div></div>
+    <div class="box lock"><div class="bh"><span class="t">Datastatus</span><span class="tag fast" data-tip="Låst plass. Alder regnes mot klokka nå, ikke mot kjøringen.">Låst</span></div><div class="bb"><div class="ds" id="ds"></div></div></div>
+  </section>
+  <div class="tbar">
+    <div class="grp"><label for="selW">Tidsvindu</label><select id="selW"><option value="-12,6">−12 t / +6 t</option><option value="-24,24">−24 t / +24 t</option><option value="-168,0">−7 d / nå</option><option value="-72,0">−3 d / nå</option><option value="-72,52">−3 d / +52 t</option><option value="-24,52">−1 d / +52 t</option></select></div>
+    <div class="grp"><select id="selR" aria-label="Oppløsning"><option value="time">Time</option><option value="dogn">Døgn 06–06 UTC</option></select></div>
+    <input type="range" id="rng" aria-label="Tidsmarkør"><div class="mk" id="mk"></div>
+  </div>
+  <div class="slot" data-slot="A" id="sA"><div class="sl-h"><b>Plass A: tidsakse</b><span class="mut">Bare tidsserier. Klikk eller dra i en graf for å flytte markøren.</span></div><div id="axTop"></div><div id="strips"></div></div>
+  <div id="rows">
+    <div class="slot" data-slot="B1" id="sB1"><div class="sl-h"><b>Plass B1</b></div><div class="in"></div></div>
+    <div class="slot" data-slot="B2" id="sB2"><div class="sl-h"><b>Plass B2</b></div><div class="in"></div></div>
+    <div class="slot" data-slot="C" id="sC"><div class="sl-h"><b>Plass C: full bredde</b></div><div class="in"></div></div>
+  </div>
+  <details><summary>Prinsipper</summary><ul>
+    <li>Felles tilstand: strekning, tidsvindu, oppløsning og markør gjelder alle moduler.</li>
+    <li>Plassene er faste. Du velger hvilken modul som står hvor, ved å dra eller med plassvelgeren i modulen. Tidsserier kan bare stå i A.</li>
+    <li>Hver modul oppgir kilde, oppløsning og periode (hold over navnet) og viser alderen på dataene.</li>
+    <li>Alle tider er norsk tid. Døgn er 06–06 UTC (07–07 vintertid), som i Værpakke.</li>
+    <li>Notat lagres bare i denne nettleseren (egen nøkkel, påvirker ikke Notat-fanen).</li>
+  </ul></details>
+</main>
+<aside><h2>Modulbibliotek</h2><div class="mut">Dra inn i en plass, eller trykk Legg til. Hold over navnet for kontrakt.</div><div id="lib"></div></aside>
+</div>
+<div id="tip"></div><div id="msg"></div>
+<script>
+{
+const D=/*__DATA__*/null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const H=36e5;
+const NOW=Math.floor(Date.parse(D.created)/H)*H;
+const off=t=>(Date.parse(t)-NOW)/H;
+const FM=new Intl.DateTimeFormat("nb-NO",{timeZone:"Europe/Oslo",weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const pt=h=>Object.fromEntries(FM.formatToParts(new Date(NOW+h*H)).map(p=>[p.type,p.value]));
+const fT=h=>{const p=pt(h);return `${p.weekday.replace(".","")} ${p.day}.${p.month} kl. ${p.hour}:${p.minute}`};
+const fTs=ms=>{const p=Object.fromEntries(FM.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return `${p.weekday.replace(".","")} ${p.day}.${p.month} kl. ${p.hour}:${p.minute}`};
+const fA=m=>m<90?Math.round(m)+" min":m<2880?Math.round(m/60)+" t":Math.round(m/1440)+" d";
+const ageMin=iso=>iso?(Date.now()-Date.parse(iso))/6e4:null;
+const ageC=(m,iv)=>m==null?"ut":m<=iv*1.5?"ok":m<=iv*4?"gml":"ut";
+const SE=()=>D.strek.find(s=>s.id===st.s);
+const LS="vp.dash.proto.v1";
+
+// ---- kilder og moduler ----
+const SRC={frost:["MET Frost / Skred AS",60],senorge:["seNorge/GTS",1440],prog:["Locationforecast (punkt i løsneområdet)",360],varsler:["Utsendte skredvarsel (e-post)",1440]};
+const DN={time:"Time, norsk tid",dogn:"Døgn 06–06 UTC",gyld:"Varselets gyldighet",stat:"Siste observasjon",v7:"Siste 8 døgn, døgn 06–06 UTC"};
+const GN={obs:"Observasjon",prog:"Prognose",vur:"Vurdering",pro:"Prosjekt"},GA={obs:"Obs",prog:"Prog",vur:"Vurd",pro:"Pro"};
+const M=[
+ {id:"v_niv",g:"vur",z:"serie",n:"Utsendte varsel, nivå per sone",k:"varsler",res:"6 t / døgn",d:"gyld"},
+ {id:"o_rr",g:"obs",z:"serie",n:"Nedbør, stasjon",k:"frost",res:"time (døgn)",d:"time",el:"RR",u:"mm"},
+ {id:"o_ta",g:"obs",z:"serie",n:"Temperatur, stasjon",k:"frost",res:"time (døgn)",d:"time",el:"T",u:"°C"},
+ {id:"o_vi",g:"obs",z:"serie",n:"Vind, stasjon",k:"frost",res:"time (døgn)",d:"time",el:"FF",u:"m/s"},
+ {id:"o_hs",g:"obs",z:"serie",n:"Snødybde, stasjon",k:"frost",res:"time",d:"time",el:"HS",u:"cm"},
+ {id:"p_rr",g:"prog",z:"serie",n:"Nedbør, løsneområde",k:"prog",res:"time",d:"time",u:"mm/t"},
+ {id:"p_ta",g:"prog",z:"serie",n:"Temperatur topp/bunn, løsneområde",k:"prog",res:"time",d:"time",u:"°C"},
+ {id:"p_vi",g:"prog",z:"serie",n:"Vind og kast, løsneområde",k:"prog",res:"time",d:"time",u:"m/s"},
+ {id:"o_tab",g:"obs",z:"panel",n:"Stasjoner ved markør",k:"frost",res:"time",d:"time"},
+ {id:"o_sen",g:"obs",z:"panel",n:"seNorge per delområde",k:"senorge",res:"døgn",d:"v7"},
+ {id:"p_tab",g:"prog",z:"panel",n:"Prognose per løsneområde",k:"prog",res:"time → døgn",d:"dogn"},
+ {id:"v_tekst",g:"vur",z:"panel",n:"Varseltekst ved markør",k:"varsler",res:"varsel",d:"gyld"},
+ {id:"v_sky",g:"vur",z:"panel",n:"Skyggevarsel mot utsendt",k:"varsler",res:"døgn",d:"dogn"},
+ {id:"v_not",g:"vur",z:"panel",n:"Notat",k:"varsler",res:"manuell",d:"time"},
+ {id:"i_info",g:"pro",z:"panel",n:"Prosjektinfo og kart",k:"frost",res:"statisk",d:"stat"}];
+const MI=Object.fromEntries(M.map(m=>[m.id,m]));
+const MODER={
+ tilbake:{n:"Tilbakeblikk",q:"Hvordan er snødekket bygd opp?",w:"-168,0",res:"dogn",mk:0,A:["v_niv","o_rr","o_ta","o_vi","o_hs"],B1:["o_sen","v_tekst"],B2:["o_tab","v_not"],C:[]},
+ nowcast:{n:"Nowcast",q:"Skjer det som var varslet, og må vi gjøre noe nå?",w:"-12,6",res:"time",mk:0,A:["v_niv","o_rr","p_rr","o_ta","o_vi"],B1:["o_tab"],B2:["p_tab"],C:[]},
+ prognose:{n:"Prognose",q:"Hva skal varselet for neste periode bygge på?",w:"-24,52",res:"time",mk:21,A:["v_niv","p_rr","p_ta","p_vi"],B1:["p_tab","v_tekst"],B2:["v_sky","v_not"],C:["i_info"]}};
+let st={s:"rv13",mode:"tilbake",w:"-72,0",res:"dogn",mk:0,slots:{A:[],B1:[],B2:[],C:[]},cfg:{}};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+const win=()=>st.w.split(",").map(Number);
+const flash=t=>{const e=$("msg");e.textContent=t;e.style.display="block";clearTimeout(flash.t);flash.t=setTimeout(()=>e.style.display="none",2400)};
+
+// ---- dataoppslag ----
+const stas=s=>s.stasjoner.map(x=>({id:x.sn||x.id,navn:x.navn})).filter(x=>D.frost[x.id]);
+const withEl=(s,el)=>stas(s).filter(x=>(D.frost[x.id].el||[]).includes(el)&&D.frost[x.id].rows.some(r=>r[el]!=null));
+const cfgOf=(id,def)=>{const c=st.cfg[st.s+"|"+id];return c!=null?c:def};
+const setCfg=(id,v)=>{st.cfg[st.s+"|"+id]=v;save()};
+const prows=(s,dn)=>(D.prog[s.id+"|"+dn]||{}).rows||[];
+const lastRow=(rows,h)=>{let r=null;for(const x of rows){if(off(x.t)<=h+1e-6)r=x;else break}return r};
+const nearRow=(rows,h)=>{let b=null,bd=1e9;for(const x of rows){const d=Math.abs(off(x.t)-h);if(d<bd){bd=d;b=x}}return bd<=1.01?b:null};
+const dayEnd=h=>{const t=NOW+h*H,d=new Date(t);let e=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),6);if(e<t)e+=864e5;return (e-NOW)/H};
+
+// ---- varsel ----
+function varselVed(h){const vs=D.varsler[st.s]||[];const t=NOW+h*H;let best=null;
+ for(const v of vs){const a=Date.parse(v.tider[0]);if(a<=t&&Date.parse(v.mottatt)<=NOW+4*H&&(!best||v.mottatt>best.mottatt))best=v}return best}
+function slotNivaa(v,si,t){ // nivå for sone si ved tid t (ms), eller null
+ const T=v.tider.map(Date.parse),n=T.length;let i=-1;for(let j=0;j<n;j++)if(T[j]<=t)i=j;
+ if(i<0)return null;const step=n>1?(i<n-1?T[i+1]-T[i]:T[i]-T[i-1]):864e5;if(t>=T[i]+step)return null;return v.nivaa[si][i]}
+function nivaaTid(sone,t){const vs=D.varsler[st.s]||[];let best=null;
+ for(const v of vs){const si=v.soner.indexOf(sone);if(si<0)continue;const a=Date.parse(v.tider[0]);if(a>t)continue;const n=slotNivaa(v,si,t);if(n==null)continue;if(!best||v.mottatt>best.v.mottatt)best={v,n}}return best?best.n:null}
+const SYM=["✓","!","✕","✕"];
+const lvB=n=>n==null?`<b class="nb" style="border:1px dashed var(--line)">–</b>`:`<b class="nb n${n}">${SYM[n]}</b>`;
+function soner(){const vs=D.varsler[st.s]||[];return vs.length?vs[vs.length-1].soner:[]}
+
+// ---- toppfelt ----
+function renderTop(){
+ const s=SE();$("selS").value=st.s;$("selW").value=st.w;$("selR").value=st.res;
+ document.querySelectorAll("#modes button").forEach(b=>b.classList.toggle("on",b.dataset.m===st.mode));
+ $("mq").textContent=MODER[st.mode].q;
+ const vs=D.varsler[st.s]||[],v=varselVed(0);
+ if(!vs.length){$("lvl").innerHTML='<span class="mut">Ingen utsendte varsel for denne strekningen i sesongen.</span>';$("varRef").textContent=""}
+ else{const sone=v?v.soner:[];
+  $("lvl").innerHTML=`<div class="lvl">${sone.map(z=>`<span class="lv">${lvB(nivaaTid(z,NOW))}${esc(z)}</span>`).join("")}</div>`;
+  $("varRef").textContent=v?"sendt "+fTs(Date.parse(v.mottatt)):"siste varsel: "+fTs(Date.parse(vs[vs.length-1].mottatt))}
+ const S=D.status||{},items=[["Stasjoner",S.frost&&S.frost.siste,60],["seNorge",S.gts&&S.gts.siste_dogn&&S.gts.siste_dogn+"T06:00:00Z",1440],["Prognose",S.prog&&S.prog.modell,360],["Utsendte varsel",D.varslerHentet,1440]];
+ $("ds").innerHTML=items.map(([n,iso,iv])=>{const m=ageMin(iso);return `<span data-tip="Forventet oppdatering hver ${fA(iv)}">${n} <span class="age ${ageC(m,iv)}">${m==null?"mangler":fA(m)}</span></span>`}).join("");
+ const m=ageMin(D.created);
+ $("snap").innerHTML=`Data hentet ${fTs(Date.parse(D.created))} (${fA(m)} siden)${m>180?". <b>Øyeblikksbilde:</b> siden bygges bare når Værpakke kjører. Markøren og «nå» står på hentetidspunktet.":"."}`;
+ $("sub").textContent=`${s.navn} · norsk tid · kilde: ${D.kilde}`;
+}
+function renderMarker(){const [a,b]=win();const r=$("rng");r.min=a;r.max=b;st.mk=Math.max(a,Math.min(b,st.mk));r.value=st.mk;
+ $("mk").innerHTML=`Markør: ${fT(st.mk)}<span class="ph ${st.mk>0?"p":"o"}">${st.mk===0?"nå":st.mk>0?"prognose +"+st.mk+" t":"observert "+st.mk+" t"}</span>`}
+
+// ---- tidsakse ----
+const xS=W=>{const [a,b]=win();return h=>(h-a)/(b-a)*W};
+function axisSvg(W,Hh,top){const [a,b]=win(),x=xS(W);let o="";
+ for(let h=Math.ceil(a);h<=b;h++){const t=new Date(NOW+h*H);if(t.getUTCHours()===6){o+=`<line x1="${x(h)}" x2="${x(h)}" y1="0" y2="${Hh}" stroke="var(--line)"/>`;
+  if(top&&Math.abs(x(h)-x(0))>60){const p=pt(h);o+=`<text x="${x(h)+4}" y="16">${p.weekday.replace(".","")} ${p.day}.${p.month} ${p.hour}</text>`}}}
+ if(top&&b-a<=36)for(let h=Math.ceil(a);h<=b;h++){const p=pt(h);if(+p.hour%3===0&&Math.abs(x(h)-x(0))>26&&!(new Date(NOW+h*H).getUTCHours()===6))o+=`<text x="${x(h)}" y="16" text-anchor="middle">${p.hour}</text>`}
+ o+=`<line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${Hh}" stroke="var(--acc)" stroke-width="2"/>`;
+ if(top)o+=`<text x="${x(0)+4}" y="16" style="fill:var(--acc);font-weight:600">nå</text>`;
+ o+=`<line x1="${x(st.mk)}" x2="${x(st.mk)}" y1="0" y2="${Hh}" stroke="var(--ink)" stroke-width="1.2" ${st.mk>0?'stroke-dasharray="4 3"':""}/>`;return o}
+
+// serier: returnerer {sel, layers, unit, val, empty, h}
+function stDag(sn,el){const fd=(D.frostdag||{})[sn]||{};const map={RR:"RR",T:"Tm",FF:"FFmax"};return Object.entries(fd).map(([d,v])=>[(Date.parse(d+"T06:00:00Z")-NOW)/H,v[map[el]]]).filter(p=>p[1]!=null)}
+function serieObs(m){const s=SE(),op=withEl(s,m.el);if(!op.length)return {empty:"Ingen stasjoner med "+m.el+" på strekningen."};
+ const sn=cfgOf(m.id,op[0].id);const o=op.find(x=>x.id===sn)||op[0];
+ const rows=D.frost[o.id].rows.filter(r=>r[m.el]!=null).map(r=>[off(r.t),r[m.el]]);
+ const [wa,wb]=win(),dg=st.res==="dogn"&&m.el!=="HS"&&(m.el==="RR"||wb-wa>72);let layers;
+ if(dg){const days=stDag(o.id,m.el);layers=m.el==="RR"?[{k:"bar",pts:days.map(([e,v])=>[e-24,e,v]),op:.9}]:[{k:"line",pts:days}]}
+ else layers=m.el==="RR"?[{k:"bar",pts:rows.map(([h,v])=>[h-.5,h+.5,v]),op:.9}]:[{k:"line",pts:rows}];
+ const last=rows.length?rows[rows.length-1]:null;
+ return {sel:{opts:op.map(x=>[x.id,x.navn]),v:o.id},layers,unit:m.u+(dg&&m.el==="RR"?" /døgn":""),col:"var(--obs)",
+  val:h=>{if(!last)return "–";if(h>last[0]+.5)return `<span class="mut">siste obs: ${last[1]} ${m.u} (${fTs(NOW+last[0]*H).slice(-5)})</span>`;
+   if(dg&&m.el==="RR"){const P=layers[0].pts,d=P.find(p=>h>=p[0]&&h<=p[1])||P[P.length-1];return d?`døgn til ${fTs(NOW+d[1]*H).slice(0,-9)}: ${d[2].toFixed(1)} mm`:"–"}
+   const r=rows.reduce((b,p)=>Math.abs(p[0]-h)<Math.abs(b[0]-h)?p:b,rows[0]);return Math.abs(r[0]-h)<=1.5?`${r[1]} ${m.u}`:"–"}}}
+function serieProg(m){const s=SE(),dn=cfgOf(m.id,s.delomr[0].navn),rows=prows(s,dn);if(!rows.length)return {empty:"Ingen prognose for "+dn+"."};
+ const pts=k=>rows.filter(r=>r[k]!=null).map(r=>[off(r.t),r[k]]),sel={opts:s.delomr.map(d=>[d.navn,d.navn+" ("+d.bunn+"–"+d.topp+" moh.)"]),v:dn};
+ const at=(h,k)=>{const r=nearRow(rows,h);return r&&r[k]!=null?r[k]:null};
+ if(m.id==="p_rr")return {sel,layers:[{k:"bar",pts:pts("RR").map(([h,v])=>[h-.5,h+.5,v]),op:.6}],unit:"mm/t",col:"var(--prog)",val:h=>at(h,"RR")==null?"–":at(h,"RR")+" mm/t"};
+ if(m.id==="p_ta")return {sel,layers:[{k:"line",pts:pts("T"),dash:1},{k:"line",pts:pts("Tb"),dash:1,w:1.1,op:.6}],unit:"°C",zero:1,col:"var(--prog)",val:h=>at(h,"T")==null?"–":`topp ${at(h,"T")} / bunn ${at(h,"Tb")} °C`};
+ return {sel,layers:[{k:"line",pts:pts("FF"),dash:1},{k:"line",pts:pts("FG"),dash:1,w:1.1,op:.6}],unit:"m/s",col:"var(--prog)",val:h=>at(h,"FF")==null?"–":`${at(h,"FF")} / kast ${at(h,"FG")} m/s`}}
+function serieNiv(){const z=soner();if(!z.length)return {empty:"Ingen utsendte varsel for denne strekningen i sesongen."};
+ return {custom:1,h:z.length*22+10,val:h=>{const v=varselVed(h);return v?`sendt ${fTs(Date.parse(v.mottatt)).slice(0,-6)}`:"ingen gyldig varsel"}}}
+const SER=m=>m.id==="v_niv"?serieNiv():m.g==="obs"?serieObs(m):serieProg(m);
+
+function drawStrip(svg,m,sp,W,Hh){
+ const [a,b]=win(),x=xS(W);let o=axisSvg(W,Hh,false);
+ if(sp.custom){const z=soner(),rh=22,t0=NOW+a*H,steps=Math.round((b-a)*2);
+  z.forEach((zn,i)=>{const y=5+i*rh;o+=`<rect x="0" y="${y}" width="${W}" height="${rh-4}" fill="none" stroke="var(--line)" stroke-dasharray="2 3"/>`;
+   for(let k=0;k<steps;k++){const h=a+k/2,n=nivaaTid(zn,NOW+(h+.25)*H);if(n==null)continue;const x0=x(h),w=x(h+.5)-x0+.6;o+=`<rect x="${x0}" y="${y}" width="${w}" height="${rh-4}" fill="var(--n${n})"/>`}
+   o+=`<text x="4" y="${y+13}" style="font-size:11px;fill:var(--ink)">${esc(zn)}</text>`});
+  o+=`<text x="${W-4}" y="12" text-anchor="end">✓ normalt  ! forbehold  ✕ unngå · ingen farge = ingen varsel</text>`;
+  svg.innerHTML=o;return}
+ const vis=[];sp.layers.forEach(l=>l.pts.forEach(p=>{const h=l.k==="bar"?p[1]:p[0];if(h>=a&&(l.k==="bar"?p[0]:p[0])<=b)vis.push(l.k==="bar"?p[2]:p[1])}));
+ let lo=sp.zero?Math.min(0,...vis):Math.min(...vis),hi=Math.max(...vis);if(!vis.length){lo=0;hi=1}
+ if(sp.layers[0].k==="bar"){lo=0;hi*=1.18}if(sp.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}if(hi-lo<1)hi=lo+1;
+ const pad=6,y=v=>Hh-pad-(v-lo)/(hi-lo)*(Hh-2*pad);
+ if(sp.zero)o+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mut)" stroke-dasharray="1 3"/>`;
+ for(const l of sp.layers){
+  if(l.k==="bar")for(const[h0,h1,v]of l.pts){if(h1<a||h0>b||!(v>0))continue;const x0=Math.max(0,x(h0))+(h1-h0>2?2:0),x1=Math.min(W,x(h1))-(h1-h0>2?2:0);o+=`<rect x="${x0}" y="${y(v)}" width="${Math.max(1,x1-x0)}" height="${y(0)-y(v)}" fill="${sp.col}" opacity="${l.op||.9}"/>`;
+   if(h1-h0>2&&x1-x0>26)o+=`<text x="${(x0+x1)/2}" y="${y(v)-3}" text-anchor="middle" style="fill:var(--ink)">${v.toFixed(v<10?1:0)}</text>`}
+  else{let p="";for(const[h,v]of l.pts){if(h<a-.5||h>b+.5)continue;p+=(p?"L":"M")+x(h).toFixed(1)+","+y(v).toFixed(1)}if(p)o+=`<path d="${p}" fill="none" stroke="${sp.col}" stroke-width="${l.w||1.8}" opacity="${l.op||1}"${l.dash?' stroke-dasharray="5 3"':""}/>`}}
+ if(!vis.length)o+=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle">ingen data i vinduet</text>`;
+ else if(sp.layers[0].k==="bar"&&Math.max(...vis)<=0)o+=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle">ingen nedbør i vinduet</text>`;
+ o+=`<text x="${W-4}" y="12" text-anchor="end">${Math.round(hi*10)/10} ${esc(sp.unit)}</text>`;
+ svg.innerHTML=o}
+
+let SPEC={};
+function renderStrips(){
+ $("axTop").innerHTML=`<div class="strip axis"><div class="sl"><span class="mut">Døgngrense 06 UTC</span></div><div class="fig"><svg id="axs"></svg></div></div>`;
+ const ids=st.slots.A;SPEC={};
+ $("strips").innerHTML=ids.length?ids.map((id,i)=>{const m=MI[id],sp=SPEC[id]=SER(m);
+  const sel=sp.sel?`<select data-cfg="${id}" aria-label="Velg kilde">${sp.sel.opts.map(([v,l])=>`<option value="${esc(v)}"${v===sp.sel.v?" selected":""}>${esc(l)}</option>`).join("")}</select>`:"";
+  const am=m.k==="frost"?ageMin(D.frost[(sp.sel&&sp.sel.v)||""]&&D.frost[sp.sel.v].siste):m.k==="prog"?ageMin((D.status.prog||{}).modell):ageMin(D.varslerHentet);
+  return `<div class="strip" data-id="${id}"><div class="sl"><span class="n"><span class="tag ${m.g}">${GA[m.g]}</span> <span data-tip="${tip(m)}">${esc(m.n)}</span></span>${sel}<span class="v"></span><span class="age ${ageC(am,SRC[m.k][1])}" style="align-self:start">${am==null?"alder ?":fA(am)}</span><span class="ctl"><button data-up="${i}" aria-label="Opp">↑</button><button data-dn="${i}" aria-label="Ned">↓</button><button data-rm="A|${i}" aria-label="Fjern">×</button></span></div><div class="fig" style="height:${sp.h||96}px">${sp.empty?`<div class="empty">${esc(sp.empty)}</div>`:"<svg></svg>"}</div></div>`}).join(""):`<div class="empty">Ingen tidsserier. Dra en inn fra biblioteket.</div>`;
+ drawStrips()}
+function drawStrips(){const ax=$("axs");if(ax)ax.innerHTML=axisSvg(ax.clientWidth,26,true);
+ document.querySelectorAll("#strips .strip").forEach(e=>{const sp=SPEC[e.dataset.id],s=e.querySelector("svg");if(!sp||sp.empty||!s)return;drawStrip(s,MI[e.dataset.id],sp,s.clientWidth,s.clientHeight);e.querySelector(".v").innerHTML=sp.val(st.mk)})}
+const tip=m=>esc(`Kilde: ${SRC[m.k][0]}. Oppløsning: ${m.res}. Periode: ${DN[m.d]}. Forventet oppdatering: hver ${fA(SRC[m.k][1])}.`);
+
+// ---- paneler ----
+const sumR=(rows,k,h0,h1)=>{let s=0,n=0;for(const r of rows){const h=off(r.t);if(h>h0&&h<=h1&&r[k]!=null){s+=r[k];n++}}return [s,n]};
+const PAN={
+ o_tab(){const s=SE(),h=Math.min(st.mk,0);const rows=stas(s).map(x=>{const r=nearRow(D.frost[x.id].rows,h);return [x,r]});
+  return `<table><tr><th>Stasjon</th><th>T °C</th><th>RR mm/t</th><th>Vind m/s</th><th>HS cm</th></tr>${rows.map(([x,r])=>`<tr><td>${esc(x.navn)}</td>${["T","RR","FF","HS"].map(k=>`<td class="n">${r&&r[k]!=null?r[k]:"–"}</td>`).join("")}</tr>`).join("")}</table><div class="hint">${st.mk>0?"Markøren står i prognosetid. Viser siste observasjon.":"Verdier for "+fT(h)+"."} Tom celle: stasjonen måler ikke elementet.</div>`},
+ o_sen(){const s=SE(),days=[];for(let i=-4;i<=0;i++)days.push(i);const dd=Object.keys(D.gts[s.id+"|"+s.delomr[0].navn]||{}).sort().slice(-5);
+  if(!dd.length)return `<div class="empty">Ingen seNorge-data.</div>`;
+  return `<table><tr><th>Delområde</th>${dd.map(d=>`<th>${d.slice(8)}.${d.slice(5,7)} RR</th>`).join("")}<th>Siste døgn: nysnø cm</th></tr>${s.delomr.map(d=>{const g=D.gts[s.id+"|"+d.navn]||{};return `<tr><td>${esc(d.navn)}</td>${dd.map(x=>`<td class="n">${g[x]?Math.round(g[x].rr):"–"}</td>`).join("")}<td class="n">${g[dd[dd.length-1]]?Math.round(g[dd[dd.length-1]].sdfsw):"–"}</td></tr>`}).join("")}</table><div class="hint">Døgn 06–06 UTC, datert med slutt. RR i mm. Nysnø er seNorge sdfsw.</div>`},
+ p_tab(){const s=SE(),e0=dayEnd(0),e1=e0+24;
+  return `<table><tr><th>Delområde</th><th>Moh.</th><th>RR til ${fT(e0).slice(0,-9)}</th><th>RR neste døgn</th><th>T topp/bunn nå</th><th>Kast maks</th></tr>${s.delomr.map(d=>{const rows=prows(s,d.navn),[a,na]=sumR(rows,"RR",e0-24,e0),[b,nb]=sumR(rows,"RR",e0,e1),r=nearRow(rows,Math.max(0,st.mk)),kg=Math.max(0,...rows.filter(r=>off(r.t)>0&&off(r.t)<=e0+24).map(r=>r.FG||0));
+   return `<tr><td>${esc(d.navn)}</td><td class="n">${d.bunn}–${d.topp}</td><td class="n">${rows.length?a.toFixed(0)+(na<20?"*":""):"–"}</td><td class="n">${rows.length?b.toFixed(0)+(nb<24?"*":""):"–"}</td><td class="n">${r?r.T+" / "+r.Tb:"–"}</td><td class="n">${rows.length?kg.toFixed(0):"–"}</td></tr>`}).join("")}</table><div class="hint">Locationforecast i løsneområdet. Døgn 06–06 UTC. * = prognosen dekker ikke hele døgnet. RR mm, T °C, kast m/s.</div>`},
+ v_tekst(){const v=varselVed(st.mk);if(!v)return `<div class="empty">Ingen utsendt varsel gjelder ved markøren.</div>`;
+  const f=(l,t)=>t?`<p class="txt"><b>${l}</b>${esc(t)}</p>`:"";
+  return `<div class="hint" style="margin:0 0 6px">Varsel sendt ${fTs(Date.parse(v.mottatt))}${v.kontrollert?", kontrollert av "+esc(v.kontrollert):""}. Høyeste nivå: ${v.maks}.</div>${f("Vurdering",v.vurdering)}${f("Kommentar til værprognose",v.kommentar)}${f("Skredaktivitet",v.aktivitet)}`},
+ v_sky(){const s=SE(),sg=D.skygge[s.id]||{},dd=Object.keys(sg).sort();
+  if(!dd.length)return `<div class="empty">Skyggevarsel mangler i denne kjøringen (krever Varsom-data).</div>`;
+  const mx=e=>Math.max(0,...Object.values(e).map(x=>x[0]));
+  return `<table><tr><th>Dato</th><th>Skyggevarsel maks</th><th>Utsendt maks</th></tr>${dd.slice(-6).map(d=>{const u=nivaaTid(soner()[0]||"",Date.parse(d+"T12:00:00Z")),sk=mx(sg[d].enheter||{});return `<tr><td>${d.slice(8)}.${d.slice(5,7)}</td><td>${lvB(sk)}</td><td>${lvB(u)}</td></tr>`}).join("")}</table><div class="hint">Skyggevarsel er avledet fra Varsom og er ikke et varsel. Utsendt nivå gjelder første sone.</div>`},
+ v_not(){const s=st.s;let t="";try{t=localStorage.getItem("vp.dash.notat."+s)||""}catch(e){}return `<textarea id="nt" aria-label="Notat" placeholder="Kommentar til været fram til nå og prognosen …">${esc(t)}</textarea><div class="hint">Lagres bare i denne nettleseren (egen nøkkel).</div>`},
+ i_info(){const s=SE();return `<svg class="map" id="map" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet"></svg><table><tr><th>Delområde</th><th>Moh.</th><th>Løsneområder</th><th>Skredpunkt</th></tr>${s.delomr.map(d=>`<tr><td>${esc(d.navn)}</td><td class="n">${d.bunn}–${d.topp}</td><td class="n">${d.polys.length}</td><td style="white-space:normal">${esc(d.skredpunkt.slice(0,4).join(", "))}${d.skredpunkt.length>4?" +"+(d.skredpunkt.length-4):""}</td></tr>`).join("")}</table><div class="hint">Veg ${esc(s.vegref||"")}. ${s.stasjoner.length} stasjoner. Kart: veglinje og løsneområder (koordinater fra config.json), ingen kartfliser.</div>`}};
+function drawMap(){const el=$("map");if(!el)return;const s=SE();const pts=[];s.veg.forEach(l=>l.forEach(p=>pts.push(p)));s.delomr.forEach(d=>d.polys.forEach(p=>p.c.forEach(q=>pts.push(q))));
+ if(!pts.length)return;const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]),a0=Math.min(...la),a1=Math.max(...la),o0=Math.min(...lo),o1=Math.max(...lo);
+ const k=Math.cos((a0+a1)/2*Math.PI/180),w=(o1-o0)*k,h=a1-a0,sc=Math.min(380/w,220/h),ox=(400-w*sc)/2,oy=(240-h*sc)/2;
+ const X=p=>(ox+(p[1]-o0)*k*sc).toFixed(1),Y=p=>(oy+(a1-p[0])*sc).toFixed(1);const cols=["#2f6fa8","#3a8550","#8a6430","#b3261e","#7a4fa3"];
+ let o="";s.delomr.forEach((d,i)=>d.polys.forEach(p=>{o+=`<polygon points="${p.c.map(q=>X(q)+","+Y(q)).join(" ")}" fill="${cols[i%5]}" fill-opacity=".45" stroke="${cols[i%5]}" stroke-width=".8"/>`}));
+ s.veg.forEach(l=>{o+=`<polyline points="${l.map(q=>X(q)+","+Y(q)).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`});
+ s.delomr.forEach((d,i)=>{if(d.lat)o+=`<text x="${X([d.lat,d.lon])}" y="${Y([d.lat,d.lon])}" style="fill:${cols[i%5]};font-weight:600">${esc(d.navn.slice(0,18))}</text>`});
+ Object.entries(D.meta).forEach(([id,m])=>{if(!s.stasjoner.some(x=>(x.sn||x.id)===id)||!m.lat)return;o+=`<circle cx="${X([m.lat,m.lon])}" cy="${Y([m.lat,m.lon])}" r="3" fill="var(--acc)"/>`});
+ el.innerHTML=o}
+function renderSlots(){
+ for(const sl of ["B1","B2","C"]){const el=$("s"+sl).querySelector(".in"),ids=st.slots[sl];
+  el.innerHTML=ids.length?ids.map((id,i)=>{const m=MI[id];return `<div class="box mod" draggable="true" data-id="${id}" data-slot="${sl}"><div class="bh"><span class="tag ${m.g}">${GA[m.g]}</span><span class="t" data-tip="${tip(m)}">${esc(m.n)}</span><select data-move="${id}" aria-label="Flytt til plass">${["B1","B2","C"].map(p=>`<option${p===sl?" selected":""}>${p}</option>`).join("")}</select><button data-rm="${sl}|${i}" aria-label="Fjern">×</button></div><div class="bb">${PAN[id]()}</div></div>`}).join(""):`<div class="empty">Slipp en modul her</div>`}
+ const nt=$("nt");if(nt)nt.addEventListener("input",()=>{try{localStorage.setItem("vp.dash.notat."+st.s,nt.value)}catch(e){}});drawMap()}
+function renderLib(){const used=new Set(Object.values(st.slots).flat());
+ $("lib").innerHTML=Object.entries(GN).map(([g,gn])=>`<h3><span class="tag ${g}">${gn}</span></h3>`+M.filter(m=>m.g===g).map(m=>`<div class="li ${used.has(m.id)?"used":""}" draggable="${!used.has(m.id)}" data-m="${m.id}"><div class="r1"><b data-tip="${tip(m)}">${esc(m.n)}</b>${used.has(m.id)?'<span class="mut">i bruk</span>':`<button data-add="${m.id}">Legg til</button>`}</div><div class="r2">${m.z==="serie"?"Plass A":"Plass B1, B2, C"} · ${esc(SRC[m.k][0])} · ${esc(m.res)}</div></div>`).join("")).join("")}
+function renderAll(){renderTop();renderMarker();renderStrips();renderSlots();renderLib();save()}
+function applyMode(k){const p=MODER[k];st.mode=k;st.w=p.w;st.res=p.res;st.mk=p.mk;st.slots={A:p.A.slice(),B1:p.B1.slice(),B2:p.B2.slice(),C:p.C.slice()};renderAll()}
+
+// ---- handlinger ----
+function put(id,slot,idx){const m=MI[id];if(!slot)slot=m.z==="serie"?"A":["B1","B2","C"].map(s=>[s,st.slots[s].length]).sort((a,b)=>a[1]-b[1])[0][0];
+ if((m.z==="serie")!==(slot==="A")){flash(m.z==="serie"?"Tidsserier må stå i plass A, ellers mister de felles akse og markør":"Paneler hører ikke hjemme i tidsaksen (plass A)");return false}
+ for(const s in st.slots)st.slots[s]=st.slots[s].filter(x=>x!==id);
+ const arr=st.slots[slot];arr.splice(idx==null?arr.length:Math.min(idx,arr.length),0,id);save();renderStrips();renderSlots();renderLib();return true}
+$("selS").innerHTML=D.strek.map(s=>`<option value="${s.id}">${esc(s.navn)}</option>`).join("");
+$("modes").insertAdjacentHTML("beforeend",Object.entries(MODER).map(([k,p])=>`<button data-m="${k}">${p.n}</button>`).join(""));
+$("selS").addEventListener("change",e=>{st.s=e.target.value;renderAll()});
+$("selW").addEventListener("change",e=>{st.w=e.target.value;renderTop();renderMarker();renderStrips();renderSlots();save()});
+$("selR").addEventListener("change",e=>{st.res=e.target.value;renderStrips();save()});
+$("rng").addEventListener("input",e=>{st.mk=+e.target.value;renderMarker();drawStrips();renderSlots()});
+$("modes").addEventListener("click",e=>{if(e.target.dataset.m)applyMode(e.target.dataset.m)});
+$("bReset").addEventListener("click",()=>applyMode(st.mode));
+$("bCopy").addEventListener("click",()=>{navigator.clipboard?.writeText(JSON.stringify({strekning:st.s,tidsvindu:st.w,oppløsning:st.res,plasser:st.slots})).then(()=>flash("Oppsett kopiert"),()=>flash("Kopiering ikke tillatt her"))});
+document.addEventListener("change",e=>{const d=e.target.dataset;if(d.cfg){setCfg(d.cfg,e.target.value);renderStrips()}if(d.move)put(d.move,e.target.value)});
+document.addEventListener("click",e=>{const d=e.target.dataset||{};
+ if(d.add)put(d.add);
+ if(d.up!=null){const i=+d.up,a=st.slots.A;if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];save();renderStrips();renderLib()}}
+ if(d.dn!=null){const i=+d.dn,a=st.slots.A;if(i<a.length-1){[a[i+1],a[i]]=[a[i],a[i+1]];save();renderStrips();renderLib()}}
+ if(d.rm){const [s,i]=d.rm.split("|");st.slots[s].splice(+i,1);save();renderStrips();renderSlots();renderLib()}});
+let dm=false;const setMk=e=>{const f=e.target.closest&&e.target.closest("#strips .fig");if(!f)return;const r=f.getBoundingClientRect(),[a,b]=win();st.mk=Math.round(a+(e.clientX-r.left)/r.width*(b-a));renderMarker();drawStrips();renderSlots()};
+$("strips").addEventListener("pointerdown",e=>{if(e.target.closest(".fig")&&!e.target.closest("select")){dm=true;setMk(e)}});
+window.addEventListener("pointermove",e=>{if(dm)setMk(e)});window.addEventListener("pointerup",()=>{if(dm){dm=false;save()}});
+// dra og slipp i faste plasser
+let drag=null;
+document.addEventListener("dragstart",e=>{const li=e.target.closest&&e.target.closest(".li"),mo=e.target.closest&&e.target.closest(".mod");if(li)drag={id:li.dataset.m};else if(mo){drag={id:mo.dataset.id};mo.classList.add("drag")}if(drag)e.dataTransfer.setData("text/plain",drag.id)});
+document.addEventListener("dragend",()=>{drag=null;document.querySelectorAll(".drag,.ok,.no").forEach(x=>x.classList.remove("drag","ok","no"))});
+document.querySelectorAll(".slot").forEach(z=>{const sl=z.dataset.slot,okFor=()=>drag&&((MI[drag.id].z==="serie")===(sl==="A"));
+ z.addEventListener("dragover",e=>{if(!drag)return;e.preventDefault();const ok=okFor();z.classList.toggle("ok",ok);z.classList.toggle("no",!ok)});
+ z.addEventListener("dragleave",e=>{if(!z.contains(e.relatedTarget))z.classList.remove("ok","no")});
+ z.addEventListener("drop",e=>{e.preventDefault();z.classList.remove("ok","no");if(!drag)return;const t=e.target.closest&&e.target.closest(".mod"),idx=t?st.slots[sl].indexOf(t.dataset.id):null;put(drag.id,sl,idx);drag=null})});
+const tp=$("tip");document.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){tp.style.display="none";return}tp.textContent=t.dataset.tip;tp.style.display="block"});
+document.addEventListener("mousemove",e=>{if(tp.style.display==="block"){tp.style.left=Math.min(e.clientX+12,innerWidth-310)+"px";tp.style.top=(e.clientY+14)+"px"}});
+const ro=new ResizeObserver(()=>drawStrips());ro.observe($("strips"));
+
+// start
+try{const o=JSON.parse(localStorage.getItem(LS)||"null");if(o&&o.slots&&D.strek.some(s=>s.id===o.s)&&o.slots.A.every(i=>MI[i])&&Object.values(o.slots).flat().every(i=>MI[i]))st=Object.assign(st,o);else applyMode("tilbake")}catch(e){applyMode("tilbake")}
+renderAll();
+}
+</script>
+</body>
+</html>
