@@ -129,10 +129,12 @@ jobs:
           python3 ../kilde/vaerpakke/bygg.py ../kilde/vaerpakke/config.json ../kilde/vaerpakke/mal.html vaerpakke.html --json ../data.json
           rm -f kart_filer.txt
 
-      - name: Lengdeprofil Rv13 (feiler dette steget beholdes forrige versjon av site/tverrprofil.html)
+      - name: Lengdeprofil (feiler en strekning beholdes forrige versjon av den)
         if: steps.videre.outputs.ok == '1'
         run: |
-          python3 kilde/tverrprofil/lag_profil.py --fra-html site/vaerpakke.html --profil kilde/tverrprofil/profil_rv13.json --mal kilde/tverrprofil/mal.html --ut site/tverrprofil.html --hent-regobs || echo "::warning::Lengdeprofil kunne ikke bygges"
+          for id in rv13 rv15 tyin rv85 beisfjord rv94 e69; do
+            python3 kilde/tverrprofil/lag_profil.py --fra-html site/vaerpakke.html --profil kilde/tverrprofil/profil_$id.json --strekning $id --mal kilde/tverrprofil/mal.html --ut site/lengdeprofil/$id.html --hent-regobs || echo "::warning::Lengdeprofil $id kunne ikke bygges"
+          done
 
       - name: Morgenbrief
         if: steps.tid.outputs.modus == 'brief'

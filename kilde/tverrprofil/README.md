@@ -35,3 +35,9 @@ python3 kilde/tverrprofil/lag_profil.py --fra-html site/vaerpakke.html --profil 
 - Skredtårn (14 på Rv13) hentes av `hent_taarn.py` fra `site/varsler/kart_data.js` (posisjon) med terrenghøyde fra DTM 1 m. Høyden er terreng i posisjonen, ikke tårnhøyde; plassering er projisert på vegen og omtrentlig. Skredene 1 har 862 moh. i Værpakke-konfigurasjonen, men 898 moh. fra DTM i tårnposisjonen (S1).
 - regObs vises som oransje punkt med hvit midtprikk; rød ring betyr registrert skredaktivitet.
 - Vindfelt: når Vind er valgt vises piler over hele profilet (rutenett i lufta over terrengsilhuetten), interpolert langs vegen mellom delområdene (retning som vektor, styrke lineært). Samme verdi i hele luftsøyla: datagrunnlaget har ingen høydeprofil for vind. Observert døgn har ikke retning, så feltet vises ikke da.
+
+## Flere strekninger (10.12.2026)
+- Profil (`hent_profil.py`) og tårn (`hent_taarn.py`) finnes for rv13, rv15, tyin, rv85, beisfjord, rv94 og e69. Sidene bygges av oppdater.yml til `site/lengdeprofil/<id>.html`; `site/lengdeprofil.html` velger strekning (følger arbeidsprosjektet i menyen).
+- E134 er ikke med: veglinja har lange tunneler, og DTM gir terrenghøyde over tunnelen. Trenger tunnel-/brusegmenter fra NVDB.
+- Rv15 og E69 har også tunneler og bruer; veghøyden der er terrenghøyde (varsel står på siden).
+- Testet: Chromium, ingen JS-feil på noen av de sju. regObs i prototypen hentes bare for Rv13 (0 treff for de andre i bygget, ikke undersøkt nærmere).

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lengdeprofil</title>
+<style>
+html,body{margin:0;height:100%;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#eceff1;color:#1f2a30}
+body{display:flex;flex-direction:column}
+#rad{display:flex;align-items:center;gap:10px;padding:6px 14px;background:#e3e7e9;border-bottom:1px solid #cfd5d8;font-size:13px}
+#rad select{font:inherit;padding:3px 6px;border:1px solid #9aa4a9;border-radius:3px;background:#fff}
+#rad .lite{color:#66747c}
+iframe{flex:1;border:0;width:100%}
+#mangler{display:none;padding:24px;font-size:14px}
+</style></head><body>
+<div id="rad"><label>Strekning <select id="sel"></select></label><span class="lite" id="info"></span></div>
+<div id="mangler"></div>
+<iframe id="ram" title="Lengdeprofil"></iframe>
+<script>
+// Strekninger med ferdig profil (kilde/tverrprofil/profil_<id>.json). E134 mangler: tunnelene trenger veghøyde fra NVDB.
+const LISTE=[['rv13','Rv13 Vikafjellet'],['rv15','Rv15 Strynefjellet'],['tyin','Fv53 Tyin'],['rv85','Rv85 Gullesfjord'],['beisfjord','Fv7570 Beisfjorden'],['rv94','Rv94 Hammerfest'],['e69','E69 Nordkapp']];
+const sel=document.getElementById('sel'),ram=document.getElementById('ram'),mangler=document.getElementById('mangler'),info=document.getElementById('info');
+LISTE.forEach(([id,n])=>sel.add(new Option(n,id)));
+let laast='';try{sel.value=localStorage.getItem('skred.lengdeprofil')||'rv13'}catch(e){}if(!sel.value)sel.value='rv13';
+function vis(id){const ok=LISTE.some(x=>x[0]===id);ram.style.display=ok?'block':'none';mangler.style.display=ok?'none':'block';
+  if(ok){ram.src='lengdeprofil/'+id+'.html'}else mangler.textContent='Lengdeprofil finnes ikke for denne strekningen ennå (E134 trenger veghøyde i tunneler fra NVDB).'}
+sel.onchange=()=>{try{localStorage.setItem('skred.lengdeprofil',sel.value)}catch(e){}vis(sel.value)};
+addEventListener('message',e=>{const d=e.data||{};if(d.type!=='skred-prosjekt')return;laast=d.id||'';
+  document.getElementById('rad').style.display=laast?'none':'flex';if(laast){vis(laast)}else vis(sel.value)});
+try{parent.postMessage({type:'skred-klar'},'*')}catch(e){}
+vis(sel.value);
+</script></body></html>
