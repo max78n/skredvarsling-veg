@@ -10,6 +10,7 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 | `kilde/morgenbrief/` | `lag_brief.py` og `mal_brief.html` |
 | `kilde/skredbaner/` | `hent_bilder.py` (hendelsesbilder fra PowerPoint) |
 | `kilde/varslinger/` | `hent_varsler.py` (henter utsendte skredvarsel fra Gmail), `mal_varsler.html` + `bygg_side.py` (lager `site/varsler.html`), `lag_kartdata.py` (kartdata til fanen) |
+| `kilde/dashboard/` | `bygg_dashboard.py` + `mal_dashboard.html`: lager `site/dashboard.html` (prøve) av `data.json` fra Værpakke-bygget og `site/varsler/varsler.json` |
 | `kilde/engangs/` | `lag_kartbilder.py` (lager kartfliser og bakgrunnsbilder på nytt ved ny geometri) |
 | `data/` | Excel- og PowerPoint-filer som brukes av skriptene |
 | `.github/workflows/oppdater.yml` | Kjøreplan |
@@ -71,3 +72,11 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 - Repoet er offentlig. Ikke legg inn nøkler, passord eller telefonnumre i filene. Nøkler hører bare hjemme i Secrets.
 - Lagrede notater, innstillinger og lærte setninger ligger i nettleseren (localStorage) for hver adresse. Det som er lagret på claude.ai-versjonen, følger ikke med automatisk.
 - Bakgrunnskart: © Kartverket. MEPS: MET Norway (CC BY 4.0). Værsymboler: MET Norway (MIT-lisens).
+
+## Fanen Dashboard (prøve)
+- Lages i hver kjøring av `kilde/dashboard/bygg_dashboard.py` (steg «Dashboard (prøve)» i `oppdater.yml`, `continue-on-error`, stopper ikke publiseringen). Leser `data.json` (offentlig config + innebygde Værpakke-data) og `site/varsler/varsler.json`. Ingen nøkler leses eller bygges inn.
+- Faste plasser: A (tidsakse, bare tidsserier), B1, B2 og C (paneler). Moduler dras fra biblioteket til valgt plass. Låste felt: gjeldende skredvarsel og datastatus. Moduser: Tilbakeblikk, Nowcast, Prognose. Alle strekninger.
+- Utsendte varsel vises som tidsserie (nivå per sone) på samme akse som observasjon og prognose.
+- Notat lagres i nettleseren under `vp.dash.notat.<strekning>` og deles ikke med Notat-fanen. Oppsett lagres under `vp.dash.proto.v1`.
+- Lokalt: `python3 kilde/dashboard/bygg_dashboard.py <data.json eller vaerpakke.html> site/varsler/varsler.json kilde/dashboard/mal_dashboard.html site/dashboard.html`.
+- Kobling til prosjektlåsen i menyen (postMessage) er ikke gjort.
