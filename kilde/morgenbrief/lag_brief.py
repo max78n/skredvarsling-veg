@@ -157,7 +157,10 @@ def skygge_dag(rid, dato):
         dl = (E.get(en) or {}).get('del') or ''
         per[dl] = max(per.get(dl, 0), v[0])
     hoy = [E.get(en, {}).get('navn', en) for en, v in x['enheter'].items() if v[0] > 0]
-    return {'maks': max([v[0] for v in x['enheter'].values()], default=0), 'per_del': per, 'baner': hoy}
+    fl = (((B.get('skyggeflagg') or {}).get(rid) or {}).get('dager') or {}).get(dato)   # flagg mot utsendt varsel (ikke nivåforslag)
+    over = [E.get(en, {}).get('navn', en) for en, f in (fl or {}).get('en', {}).items() if f[0] == 'over']
+    return {'maks': max([v[0] for v in x['enheter'].values()], default=0), 'per_del': per, 'baner': hoy,
+            'varslet': fl is not None, 'n_over': len(over), 'flagget': over}
 
 def frost_rader24(sid):
     f = B.get('frost', {}).get(sid)
@@ -239,7 +242,8 @@ def kort():
             o.append(f"Varsom {v0.get('region', '–')}: skredproblem i dag: " +
                      ('; '.join(f"{p['type']} ({p['h']} moh., {p['eksp']}, {p['str']}, {p['sens']})" for p in v0.get('problemer', [])) or 'ingen'))
             s0, s1 = P['skygge']['i_dag'], P['skygge']['i_morgen']
-            o.append(f"Skyggevarsel maks (0 grønt–3 rødt): i dag {f(s0 and s0['maks'])}, i morgen {f(s1 and s1['maks'])}")
+            fs = lambda x: '–' if not x else ('ingen utsendt varsel' if not x['varslet'] else (f"{x['n_over']} flagget ({', '.join(x['flagget'])})" if x['n_over'] else 'ingen flagg'))
+            o.append(f"Skyggevarsel (flagg der Varsom-kjeden er høyere enn utsendt varsel, ikke nivåforslag): i dag {fs(s0)}, i morgen {fs(s1)}")
             for d in P['deler']:
                 ob, p1, p2 = d['obs'] or {}, d['p1'] or {}, d['p2'] or {}
                 o.append(f"- {d['navn']} ({d['bunn']}–{d['topp']} moh.): siste døgn RR {f(ob.get('rr'), ' mm')}, nysnø {f(ob.get('nysno'), ' cm')}, Tm {f(ob.get('tm'), ' °C')}, HS {f(ob.get('hs'), ' cm')} (Δ3d {f(ob.get('dhs3'))}). "

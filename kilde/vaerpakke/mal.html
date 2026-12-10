@@ -717,7 +717,7 @@ tr.sel td{background:#eef6ff}tr.click{cursor:pointer}
 .cv-ub0{background:#CC9900;color:#000}.cv-ub1{background:#996633;color:#fff}.cv-ub2{background:#663300;color:#fff}
 .cv-S1{background:#FF99FF;color:#000}.cv-S2{background:#FF66FF;color:#000}.cv-S3{background:#FF00FF;color:#000}.cv-S4{background:#CC00CC;color:#fff}.cv-S5{background:#7030A0;color:#fff}
 .sk0{background:#3a9b5c;color:#fff}.sk1{background:#f2d21a;color:#000}.sk2{background:#ed9300;color:#000}.sk3{background:#d0342c;color:#fff}.skx{background:#eef0f1;color:#8a979e}
-td.skc{text-align:center;cursor:pointer;font-weight:600;min-width:74px}td.skc.tsel{outline:3px solid #1f2a30;outline-offset:-3px}
+td.skc{text-align:center;cursor:pointer;font-weight:600;min-width:74px}td.skf{font-weight:500;font-size:12px;white-space:nowrap;background:#f7f8f9}td.skf-over{background:#fde3c0;font-weight:700}td.skf-under{background:#e3edf6}td.skf-treff{background:#eef3ee}td.skc.tsel{outline:3px solid #1f2a30;outline-offset:-3px}
 .c0{background:var(--g)}.c1{background:var(--y)}.c2{background:var(--o)}.c3{background:var(--r)}
 .bl1{border-left-color:#e6c200!important}.bl2{border-left-color:#ed9300!important}.bl3{border-left-color:#d0342c!important}
 .ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
@@ -826,7 +826,7 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
 
 <section id="skygge">
   <div class="ctrl"><label>Strekning <select id="skRoad"></select></label>
-    <span class="note">Automatisk aktsomhetsnivå per skredbane fra Varsom-varselet. Ikke en vurdering, men et sammenligningsgrunnlag for vakthavende.</span></div>
+    <span class="note">Flagg per skredbane: Varsom-varselet gjennom skredbanekjeden sammenlignet med det utsendte varselet. Ikke et forslag til nivå.</span></div>
   <div id="skBody"></div>
   <div class="card" id="skDet" style="margin-top:12px;display:none"></div>
   <p class="note" id="skNote"></p>
@@ -1216,35 +1216,57 @@ function renderTer(){
 terRoad.onchange=renderTer;
 
 
-/* ---------- skyggevarsel ---------- */
+/* ---------- skyggevarsel (flagg mot utsendt varsel, ikke nivåforslag) ---------- */
 const SKN=['Grønt','Gult','Oransje','Rødt'],RELN={K:'Kort',M:'Middels',L:'Lang'};
 const SKSTAB={'Naturlig':0,'Svært lett å løse ut':1,'Lett å løse ut':1,'Vanskelig å løse ut':2,'Svært vanskelig å løse ut':3},SKUB={'Få bratte heng':0,'Noen bratte heng':1,'Mange bratte heng':2},RELC={L:'L',M:'M',K:'Kort'};
 const SKS=['','S1 Høyst usannsynlig','S2 Lite sannsynlig','S3 Mulig','S4 Sannsynlig','S5 Veldig sannsynlig'];
+const SKF={over:['⚑','Varsom-kjeden høyere enn varslet','skf-over'],under:['◇','Varslet høyere enn Varsom-kjeden','skf-under'],treff:['✓','Varsom-problem treffer, samme nivå som varslet','skf-treff'],umat:['•','Varsom-problem treffer, skredbanen mangler konsekvensmatrise','skf-treff']};
+const SKAVVIK=['','Enig, flagget er riktig','Bort løsneområde','Ekstra løsneområde','S ned','S opp','D ned','D opp','Utløp','Varsom feil høyde/retning','Lokale observasjoner','Annet'];
+const skKort=t=>String(t||'').replace(/\s*\(.*\)$/,'');
 CONFIG.strekninger.forEach(r=>{if(BAKED?.skygge?.[r.id])skRoad.add(new Option(r.navn,r.id))});
 const skMaks=(rid,d)=>{const x=BAKED?.skygge?.[rid]?.[d];if(!x||!x.utstedt)return null;return Math.max(0,...Object.values(x.enheter).map(e=>e[0]))};
+const skFl=(rid,d,en)=>BAKED?.skyggeflagg?.[rid]?.dager?.[d]?.en?.[en]||null;
+const skAvKey=(vid,en)=>'skygge.avvik.'+vid+'.'+en;
+const skAvGet=(vid,en)=>{try{return JSON.parse(localStorage.getItem(skAvKey(vid,en))||'null')}catch(e){return null}};
+const skAvSet=(vid,en,o)=>{try{o&&(o.kode||o.merk)?localStorage.setItem(skAvKey(vid,en),JSON.stringify(o)):localStorage.removeItem(skAvKey(vid,en))}catch(e){}};
 let skSel=null;
+function skVarselTxt(rid,d){const F=BAKED?.skyggeflagg?.[rid],x=F?.dager?.[d];if(!x)return'ingen utsendt varsel for datoen';const v=F.varsler[x.v]||{};
+  return `varsel gyldig fra ${v.gyldig_fra?fmtT(new Date(v.gyldig_fra)):'–'}${v.neste?', neste innen '+fmtT(new Date(v.neste)):''}${v.utarbeidet?' · '+esc(v.utarbeidet):''}${v.hist?' · historisk (bare dagsnivå)':''}`}
 function renderSkygge(){
   const roads=CONFIG.strekninger.filter(r=>BAKED?.skygge?.[r.id]&&(!skRoad.value||skRoad.value===r.id));
   const win=[-2,-1,0,1,2].map(n=>addD(SEL,n));
-  skBody.innerHTML=roads.map(r=>{const SK=BAKED.skygge[r.id],E=CONFIG.skygge?.enheter?.[r.id]||{},x0=SK[SEL];
-    const rows=Object.keys(E);
-    return `<h2>${esc(r.navn)} <span class="note">Varsomregion ${esc(x0?.region||'–')}${x0&&!x0.utstedt?' · ingen varsel utstedt':''}</span></h2>
+  skBody.innerHTML=roads.map(r=>{const SK=BAKED.skygge[r.id],E=CONFIG.skygge?.enheter?.[r.id]||{},x0=SK[SEL],F=BAKED?.skyggeflagg?.[r.id];
+    const rows=Object.keys(E);const nOver=rows.filter(en=>skFl(r.id,SEL,en)?.[0]==='over').length;
+    return `<h2>${esc(r.navn)} <span class="note">Varsomregion ${esc(x0?.region||'–')}${x0&&!x0.utstedt?' · ingen Varsom-varsel utstedt':''} · ${skVarselTxt(r.id,SEL)}${nOver?` · <b>${nOver} skredbane${nOver>1?'r':''} flagget</b>`:''}</span></h2>
     <div class="tblwrap" style="max-height:none"><table><tr><th class="l">Skredbane</th><th class="l">Delområde</th>${win.map(d=>`<th style="text-align:center${d===SEL?';background:#dbe9f6':''}">${fmtD(d)}<br><span class="note">${erObs(d)?'':'varsel'}</span></th>`).join('')}</tr>`+
-    rows.map(en=>`<tr><td class="l">${esc(E[en].navn)}${E[en].merk?` <span class="note" title="${esc(E[en].merk)}">⚠</span>`:''}</td><td class="l note">${esc(E[en].del||'')}</td>`+win.map(d=>{const v=SK[d]?.utstedt?SK[d].enheter?.[en]:null;
-      if(!v)return`<td class="skc skx" title="${SK[d]&&!SK[d].utstedt?'Ingen varsel utstedt':'Ingen data'}">–</td>`;const l=v[0],n=v[1].length;
-      return`<td class="skc sk${l} ${d===SEL?'tsel':''}" onclick="skVis('${r.id}','${d}','${esc(en).replace(/'/g,"\\'")}')" title="${n?n+' skredproblem treffer':'ingen skredproblem treffer'}">${SKN[l]}${(q=>q==null||q===l?'':`<span style="margin-left:4px" title="${l>q?'øker':'avtar'} fra dagen før">${l>q?'▲':'▼'}</span>`)(SK[addD(d,-1)]?.utstedt?SK[addD(d,-1)].enheter?.[en]?.[0]:null)}</td>`}).join('')+'</tr>').join('')+'</table></div>'}).join('')||'<p class="note">Ingen data.</p>';
+    rows.map(en=>`<tr><td class="l">${esc(E[en].navn)}${E[en].merk?` <span class="note" title="${esc(E[en].merk)}">⚠</span>`:''}</td><td class="l note">${esc(E[en].del||'')}${F&&!F.sone?.[en]?' <span title="Fant ikke delområdet i det utsendte varselet">(?)</span>':''}</td>`+win.map(d=>{const v=SK[d]?.utstedt?SK[d].enheter?.[en]:null;
+      if(!v)return`<td class="skc skx" title="${SK[d]&&!SK[d].utstedt?'Ingen Varsom-varsel utstedt':'Ingen data'}">–</td>`;
+      const fl=skFl(r.id,d,en),k=fl?.[0],vn=fl?.[1],f=SKF[k],b=v[1][0],av=fl&&skAvGet(BAKED.skyggeflagg[r.id].dager[d].v,en);
+      const txt=f?`${f[0]} ${b?esc(skKort(b[0]))+(b[1]?` S${b[1]}·D${b[2]}`:''):'ingen treff'}`:(v[1].length?esc(skKort(b[0])):'<span class="note">·</span>');
+      const tit=(f?f[1]:v[1].length?'Varsom-problem treffer':'Ingen Varsom-problem treffer')+(vn!=null?` · varslet ${SKN[vn]}`:fl?'':' · ingen utsendt varsel')+(av?.kode?` · avvik: ${av.kode}`:'');
+      return`<td class="skc skf ${f?f[2]:''} ${d===SEL?'tsel':''}" style="border-left:6px solid ${vn==null?'#eef0f1':['#3a9b5c','#f2d21a','#ed9300','#d0342c'][vn]}" onclick="skVis('${r.id}','${d}','${esc(en).replace(/'/g,"\\'")}')" title="${esc(tit)}">${txt}${av?.kode?' <span title="avvikskode registrert">✎</span>':''}</td>`}).join('')+'</tr>').join('')+'</table></div>'}).join('')||'<p class="note">Ingen data.</p>';
   const P=CONFIG.skygge?.parametre||{};
-  skNote.innerHTML=`▲/▼ = nivået øker/avtar fra dagen før. Metode: hvert skredproblem fra Varsom treffer et løsneområde når høydeintervallet overlapper utsatt høyde${P.hoyde_buffer_m?` (±${P.hoyde_buffer_m} m)`:''} og løsneområdets aspekt ligger innenfor ±${P.retning_toleranse_grader??45}° av en utsatt himmelretning (dvs. nabosektor teller). Snødekkestabilitet fra utløsbarhet (naturlig = svært dårlig; svært lett og lett = dårlig; vanskelig = moderat; svært vanskelig = god) × utbredelse gir S1–S5. Relativt utløp antas middels, kort ved våt snø. D-størrelse fra varselet gir K fra skredbanens konsekvensmatrise; UL gir ingen bidrag. Aktsomhet = risikomatrisen (modell 2; Rv85 modell 1), høyeste nivå av problemene. ${esc(P.begrunnelse||'')} Klikk en celle for detaljer.`;
+  skNote.innerHTML=`<b>Flagg, ikke forslag.</b> Varsom-varselet kjøres gjennom kjeden skredproblem → skredbane → S × K → nivå og sammenlignes med nivået i det utsendte varselet for delområdet (farget kant til venstre i cellen). <b>⚑</b> = Varsom-kjeden gir høyere nivå enn varslet (sjekk om noe er oversett). <b>◇</b> = varslet høyere enn Varsom-kjeden. <b>✓</b> = treff med samme nivå. <b>•</b> = treff, men skredbanen mangler konsekvensmatrise. Mot fasit 2025/26 (Rv13, Rv15, E134, 1500 varsel × skredbane) traff kjeden 61 av 106 gule eller høyere, men 153 av 214 gule eller høyere fra kjeden var for høye (FAR 71 %); Varsom-S er mer pessimistisk enn varslerens. Bruk flagget som en påminnelse, ikke som fasit.<br>Metode: et skredproblem treffer et løsneområde når høydeintervallet overlapper utsatt høyde${P.hoyde_buffer_m?` (±${P.hoyde_buffer_m} m)`:''} og løsneområdets aspekt ligger innenfor ±${P.retning_toleranse_grader??45}° av senteret i en utsatt himmelretning. Utløsbarhet (naturlig = svært dårlig; svært lett og lett = dårlig; vanskelig = moderat; svært vanskelig = god) × utbredelse gir S1–S5. Relativt utløp antas middels, kort ved våt snø. D fra varselet gir K fra skredbanens konsekvensmatrise; UL gir ingen bidrag. ${esc(P.begrunnelse||'')} Klikk en celle for detaljer og avvikskode. Avvikskoder lagres i nettleseren og lastes ned som CSV: <button class="b" onclick="skEksport()">Last ned avvikskoder (CSV)</button>`;
   if(skSel)skVis(...skSel,true);
 }
 function skVis(rid,d,en,stille){skSel=[rid,d,en];const v=BAKED.skygge[rid]?.[d]?.enheter?.[en],E=CONFIG.skygge.enheter[rid][en];skDet.style.display='';
   if(!v){skDet.innerHTML='<p class="note">Ingen data.</p>';return}
-  const reg=BAKED.skygge[rid][d].region||'';
-  skDet.innerHTML=`<h3>${esc(E.navn)} – ${fmtD(d)}: <span class="badge sk${v[0]}">${SKN[v[0]]}</span> <span class="note">Varsomregion ${esc(reg)} · delområde ${esc(E.del||'')}</span></h3>`+(v[1].length?
-   `<table style="max-width:1300px"><tr><th class="l" colspan="5" style="background:#e3edf6">Fra Varsom</th><th class="l" colspan="6" style="background:#f4ece0">Beregnet for skredbanen</th></tr>
-   <tr><th class="l">Skredproblem</th><th class="l">Utsatt høyde (moh.)</th><th class="l">Himmelretning</th><th class="l">Utløsbarhet / utbredelse</th><th>Størrelse</th><th class="l">Sannsynlighet</th><th>Utløp</th><th>Spesifikt utløp</th><th>K</th><th>Nivå</th><th class="l">Løsneområder (nr)</th></tr>`+
-    v[1].map(b=>{const x=b[8]||{};const si=SKSTAB[x.sens],ui=SKUB[x.utb];return`<tr><td class="l">${esc(b[0])}</td><td class="l">${esc(x.h||'–')}</td><td class="l">${esc(x.eksp||'–')}</td><td class="l"><span class="cv ${si==null?'':'cv-st'+si}" style="padding:0 6px;border-radius:3px">${esc(x.sens||'–')}</span> / <span class="cv ${ui==null?'':'cv-ub'+ui}" style="padding:0 6px;border-radius:3px">${esc(x.utb||'–')}</span></td><td class="cv cv-D${b[2]}">D${b[2]}</td><td class="cv cv-S${b[1]}" style="text-align:left">${SKS[b[1]]}</td><td class="cv cv-${RELC[b[3]]}">${RELN[b[3]]}${b[3]==='K'?' <span style="font-weight:400">(våt snø)</span>':''}</td><td class="cv${b[4]?' cv-'+b[4]:''}">${b[4]??'–'}</td><td class="cv${b[5]==null?'':' cv-K'+b[5]}">${b[5]==null?'–':'K'+b[5]}</td><td>${b[6]==null?'<span class="note">'+(b[4]==='UL'?'utelukket':'ingen matrise')+'</span>':`<span class="badge sk${b[6]}">${SKN[b[6]]}</span>`}</td><td class="l">${b[7].join(', ')}</td></tr>`}).join('')+'</table><p class="note">Skredbanens nivå er det høyeste av skredproblemene som treffer løsneområdene.</p>':'<p class="note">Ingen skredproblem i varselet treffer løsneområdene (høyde og himmelretning).</p>');
+  const reg=BAKED.skygge[rid][d].region||'',pub=BAKED.skygge[rid][d].publisert,fl=skFl(rid,d,en),f=SKF[fl?.[0]],vid=BAKED?.skyggeflagg?.[rid]?.dager?.[d]?.v,av=vid?skAvGet(vid,en)||{}:null;
+  const vb=n=>n==null?'–':`<span class="badge sk${n}">${SKN[n]}</span>`,kb=n=>`<span class="badge" style="border:2px solid ${['#3a9b5c','#e0b800','#ed9300','#d0342c'][n]};background:#fff;color:#1f2a30">${SKN[n]}</span>`;
+  skDet.innerHTML=`<h3>${esc(E.navn)} – ${fmtD(d)} <span class="note">delområde ${esc(E.del||'')} · Varsomregion ${esc(reg)}${pub?' · Varsom publisert '+fmtT(new Date(pub)):''}</span></h3>
+   <p>Varslet for delområdet: ${vb(fl?.[1])} <span class="note">(${skVarselTxt(rid,d)})</span> · Varsom-kjeden: ${kb(v[0])} · ${f?`<b>${f[0]} ${f[1]}</b>`:v[1].length?'treff':'ingen Varsom-problem treffer'}</p>`+(v[1].length?
+   `<table style="max-width:1300px"><tr><th class="l" colspan="5" style="background:#e3edf6">Fra Varsom</th><th class="l" colspan="6" style="background:#f4ece0">Kjeden for skredbanen (ikke forslag)</th></tr>
+   <tr><th class="l">Skredproblem</th><th class="l">Utsatt høyde (moh.)</th><th class="l">Himmelretning</th><th class="l">Utløsbarhet / utbredelse</th><th>Størrelse</th><th class="l">Sannsynlighet</th><th>Utløp</th><th>Spesifikt utløp</th><th>K</th><th>Kjeden gir</th><th class="l">Løsneområder (nr)</th></tr>`+
+    v[1].map(b=>{const x=b[8]||{};const si=SKSTAB[x.sens],ui=SKUB[x.utb];return`<tr><td class="l">${esc(b[0])}</td><td class="l">${esc(x.h||'–')}</td><td class="l">${esc(x.eksp||'–')}</td><td class="l"><span class="cv ${si==null?'':'cv-st'+si}" style="padding:0 6px;border-radius:3px">${esc(x.sens||'–')}</span> / <span class="cv ${ui==null?'':'cv-ub'+ui}" style="padding:0 6px;border-radius:3px">${esc(x.utb||'–')}</span></td><td class="cv cv-D${b[2]}">D${b[2]}</td><td class="cv cv-S${b[1]}" style="text-align:left">${SKS[b[1]]}</td><td class="cv cv-${RELC[b[3]]}">${RELN[b[3]]}${b[3]==='K'?' <span style="font-weight:400">(våt snø)</span>':''}</td><td class="cv${b[4]?' cv-'+b[4]:''}">${b[4]??'–'}</td><td class="cv${b[5]==null?'':' cv-K'+b[5]}">${b[5]==null?'–':'K'+b[5]}</td><td>${b[6]==null?'<span class="note">'+(b[4]==='UL'?'utelukket':'ingen matrise')+'</span>':kb(b[6])}</td><td class="l">${b[7].join(', ')}</td></tr>`}).join('')+'</table>':'<p class="note">Ingen skredproblem i Varsom-varselet treffer løsneområdene (høyde og himmelretning).</p>')+
+   (vid?`<div class="nrad" style="margin-top:8px"><b>Avvikskode</b> <select id="skAvKode">${SKAVVIK.map(k=>`<option${k===(av.kode||'')?' selected':''}>${esc(k)}</option>`).join('')}</select>
+     <input id="skAvMerk" style="min-width:320px" placeholder="Kort begrunnelse (valgfritt)" value="${esc(av.merk||'')}"> <span class="note">Lagres i nettleseren for dette varselet og denne skredbanen.</span></div>`:'');
+  if(vid){const lagre=()=>{skAvSet(vid,en,{kode:skAvKode.value,merk:skAvMerk.value,dato:d,prosjekt:rid,flagg:fl?.[0]||'',varslet:fl?.[1],kjede:v[0],lagret:new Date().toISOString()});renderSkygge()};skAvKode.onchange=lagre;skAvMerk.onchange=lagre}
   if(!stille)skDet.scrollIntoView({block:'nearest'})}
+function skEksport(){const L=[['varsel_id','prosjekt','skredbane','dato','flagg','varslet_nivaa','kjede_nivaa','avvikskode','begrunnelse','lagret']];
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('skygge.avvik.'))continue;const[vid,...en]=k.slice(13).split('.');let o={};try{o=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
+    L.push([vid,o.prosjekt||'',en.join('.'),o.dato||'',o.flagg||'',o.varslet??'',o.kjede??'',o.kode||'',o.merk||'',o.lagret||''])}
+  const csv='﻿'+L.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='skyggevarsel_avvik_'+new Date().toISOString().slice(0,10)+'.csv';a.click()}
 skRoad.onchange=renderSkygge;
 /* ---------- webkamera ---------- */
 const KAM=CONFIG.kamera||{};
