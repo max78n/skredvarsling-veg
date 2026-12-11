@@ -1,0 +1,22 @@
+SN54815 TA: 1712/1712 timer
+SN54815 RH: 1712/1712 timer
+SN54815 FF: 1712/1712 timer
+SN54815 DD: 1707/1712 timer
+SN54815 RR: 1698/1712 timer
+SN54815 HS: 967/1712 timer
+SN54710 TA: 1712/1712 timer
+SN54710 RH: 1712/1712 timer
+SN54710 FF: 1712/1712 timer
+SN54710 DD: 1710/1712 timer
+SN54710 RR: 1712/1712 timer
+Sammenslått obs TA: 1712/1712 timer
+Sammenslått obs RH: 1712/1712 timer
+Sammenslått obs FF: 1712/1712 timer
+Sammenslått obs DD: 1712/1712 timer
+Sammenslått obs RR: 1712/1712 timer
+Sammenslått obs HS: 967/1712 timer
+seNorge sd: 72 døgn, rute 1083 moh.
+mepslatest-kjøringer: 8
+MEPS-kjøringer tilgjengelig: 577 fra 2026-09-30 00:00:00+00:00 til 2026-12-11 03:00:00+00:00
+MEPS-cache: 0/1712 timer fra repoet
+MEPS-pass lead 3-9: 1712 timer fra 571 kjøringer
