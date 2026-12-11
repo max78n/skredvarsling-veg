@@ -104,4 +104,9 @@ jobs:
           git add data/snowpack
           git diff --cached --quiet && exit 0
           git commit -qm "SNOWPACK ${{ matrix.stasjon }}: oppdatert resultat"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && break; sleep $((RANDOM % 8 + 3)); done
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 8 + 3))
+          done
+          [ "$ok" = 1 ] || { echo "Push feilet"; exit 1; }
