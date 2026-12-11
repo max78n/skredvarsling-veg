@@ -1,14 +1,32 @@
-SN84500 TA: 1712/1712 timer
-SN84500 RH: 1712/1712 timer
-SN84500 FF: 1712/1712 timer
-SN84500 DD: 1387/1712 timer
-SN84500 RR: 1389/1712 timer
-SN84500 HS: 645/1712 timer
-Sammenslått obs TA: 1712/1712 timer
-Sammenslått obs RH: 1712/1712 timer
-Sammenslått obs FF: 1712/1712 timer
-Sammenslått obs DD: 1387/1712 timer
-Sammenslått obs RR: 1389/1712 timer
-Sammenslått obs HS: 645/1712 timer
+SN84500 TA: 1713/1713 timer
+SN84500 RH: 1713/1713 timer
+SN84500 FF: 1713/1713 timer
+SN84500 DD: 1387/1713 timer
+SN84500 RR: 1389/1713 timer
+SN84500 HS: 645/1713 timer
+Sammenslått obs TA: 1713/1713 timer
+Sammenslått obs RH: 1713/1713 timer
+Sammenslått obs FF: 1713/1713 timer
+Sammenslått obs DD: 1387/1713 timer
+Sammenslått obs RR: 1389/1713 timer
+Sammenslått obs HS: 645/1713 timer
 seNorge sd: 72 døgn, rute 119 moh.
 mepslatest-kjøringer: 8
+MEPS-kjøringer tilgjengelig: 578 fra 2026-09-30 00:00:00+00:00 til 2026-12-11 06:00:00+00:00
+MEPS-cache: 0/1713 timer fra repoet
+MEPS-pass lead 3-9: 1713 timer fra 571 kjøringer
+  MEPS-feil: 0 av 571 kjøringer []
+MEPS TA: 1713/1713 timer
+MEPS RH: 1713/1713 timer
+MEPS FF: 1713/1713 timer
+MEPS DD: 1713/1713 timer
+MEPS RR: 1713/1713 timer
+MEPS SW: 1713/1713 timer
+MEPS LW: 1713/1713 timer
+Obs mot MEPS: {"TA": {"n": 1713, "bias_meps_minus_obs": -2.518, "rmse": 3.116, "sum_obs": 5034.0, "sum_meps": 720.6}, "RH": {"n": 1713, "bias_meps_minus_obs": 0.113, "rmse": 0.16, "sum_obs": 1244.6, "sum_meps": 1438.2}, "FF": {"n": 1713, "bias_meps_minus_obs": 1.995, "rmse": 2.985, "sum_obs": 5187.0, "sum_meps": 8605.2}, "RR": {"n": 1389, "bias_meps_minus_obs": 0.096, "rmse": 0.713, "sum_obs": 260.8, "sum_meps": 394.0}}
+Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
+Fyllrate TA: Frost 1713, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 1713, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 1713, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 1389, interpolert 0, MEPS 324, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-11 08:00:00+00:00 (1713 timer); sum RR ukorr 452 mm, Wolff 455 mm
