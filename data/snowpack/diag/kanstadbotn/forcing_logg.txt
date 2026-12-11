@@ -1,0 +1,17 @@
+SN85080 TA: 1712/1712 timer
+SN85080 RH: 1712/1712 timer
+SN85080 FF: 0/1712 timer
+SN85080 DD: 0/1712 timer
+SN85080 RR: 1712/1712 timer
+SN85080 HS: 1710/1712 timer
+Sammenslått obs TA: 1712/1712 timer
+Sammenslått obs RH: 1712/1712 timer
+Sammenslått obs FF: 0/1712 timer
+Sammenslått obs DD: 0/1712 timer
+Sammenslått obs RR: 1712/1712 timer
+Sammenslått obs HS: 1710/1712 timer
+seNorge sd: 72 døgn, rute 6 moh.
+mepslatest-kjøringer: 8
+MEPS-kjøringer tilgjengelig: 577 fra 2026-09-30 00:00:00+00:00 til 2026-12-11 03:00:00+00:00
+MEPS-cache: 0/1712 timer fra repoet
+MEPS-pass lead 3-9: 1712 timer fra 571 kjøringer
