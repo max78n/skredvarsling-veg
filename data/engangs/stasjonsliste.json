@@ -1,0 +1,2726 @@
+{
+ "e134": {
+  "navn": "E134 Haukelifjell",
+  "losneomr_moh": [
+   801,
+   1337
+  ],
+  "stasjoner": [
+   {
+    "sn": "SN33990",
+    "navn": "E134 HAUKELIFJELL",
+    "moh": 990,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 0.1,
+    "gyldig_fra": "2013-07-24",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-09-01",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2013-09-01",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2023-07-10",
+      "serie_til": "",
+      "andel": 0.96,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2014-09-10",
+      "serie_til": "2017-01-31"
+     }
+    },
+    "andre": [
+     "relative_humidity",
+     "surface_temperature"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN46510",
+    "navn": "E134 MIDTLÆGER",
+    "moh": 1079,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 0.2,
+    "gyldig_fra": "1967-02-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2018-06-05",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "1994-11-08",
+      "serie_til": "2015-05-31"
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "",
+      "andel": 0.97,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN46460",
+    "navn": "RØLDAL KRAFTVERK",
+    "moh": 390,
+    "eier": "LYSE PRODUKSJON AS",
+    "avstand_km": 2.7,
+    "gyldig_fra": "1967-07-18",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2021-06-17",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN33950",
+    "navn": "HAUKELISETER TESTFELT",
+    "moh": 990,
+    "eier": "MET.NO",
+    "avstand_km": 4.8,
+    "gyldig_fra": "2011-05-09",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2015-03-16",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2015-03-16",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2017-06-26",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2015-03-16",
+      "serie_til": "",
+      "andel": 0.92,
+      "forste": "2025-10-01T06",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "mean(surface_downwelling_shortwave_flux_in_air PT10M)",
+     "mean(surface_downwelling_shortwave_flux_in_air PT1H)",
+     "relative_humidity",
+     "surface_temperature"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN46425",
+    "navn": "E134 RØLDALSTUNNELEN AUST",
+    "moh": 789,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 6.6,
+    "gyldig_fra": "2015-11-03",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2015-11-17",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2015-11-17",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "2026-10-31",
+      "andel": 0.89,
+      "forste": "2025-10-01T00",
+      "siste": "2026-05-28T08"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN46430",
+    "navn": "RØLDALSFJELLET",
+    "moh": 1010,
+    "eier": "MET.NO",
+    "avstand_km": 6.7,
+    "gyldig_fra": "2013-11-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-11-01",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2013-11-01",
+      "serie_til": "2013-11-30"
+     },
+     "RR": {
+      "serie_fra": "2013-11-01",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2013-11-01",
+      "serie_til": "",
+      "andel": 0.88,
+      "forste": "2025-11-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN46432",
+    "navn": "RØLDALSFJELLET - ELVERSHEI",
+    "moh": 1370,
+    "eier": "MET.NO",
+    "avstand_km": 7.9,
+    "gyldig_fra": "2014-03-05",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2014-03-20",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2018-05-23",
+      "serie_til": ""
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN46530",
+    "navn": "VIVASSDALEN ",
+    "moh": 823,
+    "eier": "LYSE PRODUKSJON AS",
+    "avstand_km": 11.1,
+    "gyldig_fra": "2019-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2020-11-15",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "mean(surface_downwelling_shortwave_flux_in_air PT1H)",
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN33890",
+    "navn": "VÅGSLI",
+    "moh": 821,
+    "eier": "STATKRAFT REGION ØST-NORGE,MET.NO",
+    "avstand_km": 14.5,
+    "gyldig_fra": "1994-09-27",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2025-06-03",
+      "serie_til": "",
+      "andel": 0.87,
+      "forste": "2025-10-01T00",
+      "siste": "2026-05-16T00"
+     },
+     "FF": {
+      "serie_fra": "1994-11-01",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "1994-11-01",
+      "serie_til": "2006-05-31"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN46380",
+    "navn": "KVANNDALEN ",
+    "moh": 636,
+    "eier": "LYSE PRODUKSJON AS",
+    "avstand_km": 17.0,
+    "gyldig_fra": "2019-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2020-11-15",
+      "serie_til": ""
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN49245",
+    "navn": "SKARE",
+    "moh": 255,
+    "eier": "ULLENSVANG KOMMUNE",
+    "avstand_km": 17.9,
+    "gyldig_fra": "2018-03-20",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2018-09-20",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-09-20",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN49240",
+    "navn": "RV13 LÅTEFOSS",
+    "moh": 205,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 19.0,
+    "gyldig_fra": "2011-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-09-01",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2013-09-01",
+      "serie_til": "2018-03-31"
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   }
+  ],
+  "andre_kilder": [
+   {
+    "navn": "Austmannalia 3 (tårn)",
+    "eier": "Wyssen",
+    "moh": 886,
+    "lat": 59.8592,
+    "lon": 6.8791
+   },
+   {
+    "navn": "Svandalsflona 1 (tårn)",
+    "eier": "Wyssen",
+    "moh": 1200,
+    "lat": 59.8527,
+    "lon": 6.9477
+   },
+   {
+    "navn": "Peparstein 1 (tårn)",
+    "eier": "Wyssen",
+    "moh": 1309,
+    "lat": 59.8444,
+    "lon": 7.0897
+   }
+  ]
+ },
+ "rv13": {
+  "navn": "Rv13 Vikafjellet",
+  "losneomr_moh": [
+   625,
+   1027
+  ],
+  "stasjoner": [
+   {
+    "sn": "SN53010",
+    "navn": "RV13 VIKAFJELL",
+    "moh": 892,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 0.0,
+    "gyldig_fra": "2013-06-11",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-09-16",
+      "serie_til": "",
+      "andel": 0.96,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2013-09-01",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "",
+      "andel": 0.95,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2014-09-19",
+      "serie_til": "2023-11-30"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN51990",
+    "navn": "MYRKDALEN-VETLEBOTN",
+    "moh": 700,
+    "eier": "MET.NO",
+    "avstand_km": 1.2,
+    "gyldig_fra": "2013-11-15",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-11-15",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "RR": {
+      "serie_fra": "2013-11-15",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2013-11-15",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN51991",
+    "navn": "MYRKDALEN - VETLEBOTN II",
+    "moh": 707,
+    "eier": "NVE",
+    "avstand_km": 1.3,
+    "gyldig_fra": "2019-10-23",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2023-12-05",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2023-11-28",
+      "serie_til": ""
+     },
+     "HS": {
+      "serie_fra": "2019-10-23",
+      "serie_til": "",
+      "andel": 0.89,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity",
+     "surface_temperature"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN51980",
+    "navn": "MYRKDALEN-ONDRAHAUGEN",
+    "moh": 853,
+    "eier": "MET.NO",
+    "avstand_km": 1.6,
+    "gyldig_fra": "2013-11-15",
+    "gyldig_til": "",
+    "dek": {
+     "FF": {
+      "serie_fra": "2020-09-16",
+      "serie_til": ""
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN53070",
+    "navn": "VIK I SOGN III",
+    "moh": 65,
+    "eier": "MET.NO",
+    "avstand_km": 1.8,
+    "gyldig_fra": "1963-06-20",
+    "gyldig_til": "",
+    "dek": {},
+    "andre": [],
+    "rh": false,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN51940",
+    "navn": "E16 VINJE VEST",
+    "moh": 215,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 8.6,
+    "gyldig_fra": "2012-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-10-09",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "",
+      "andel": 0.98,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN53160",
+    "navn": "JORDALEN - NÅSEN",
+    "moh": 614,
+    "eier": "MET.NO",
+    "avstand_km": 11.9,
+    "gyldig_fra": "1977-10-01",
+    "gyldig_til": "",
+    "dek": {},
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN53101",
+    "navn": "VANGSNES",
+    "moh": 49,
+    "eier": "MET.NO",
+    "avstand_km": 13.4,
+    "gyldig_fra": "1993-12-17",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "1993-12-12",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "1993-12-12",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "1993-12-12",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN55928",
+    "navn": "BALESTRAND - BALE",
+    "moh": 15,
+    "eier": "NIBIO",
+    "avstand_km": 16.3,
+    "gyldig_fra": "2005-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2020-06-14",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2020-08-10",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2013-02-06",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "mean(surface_downwelling_shortwave_flux_in_air PT1H)",
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN55930",
+    "navn": "BALESTRAND BRANNSTASJON",
+    "moh": 14,
+    "eier": "BALESTRAND KOMMUNE",
+    "avstand_km": 16.3,
+    "gyldig_fra": "1994-12-01",
+    "gyldig_til": "",
+    "dek": {},
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN53130",
+    "navn": "FRESVIK",
+    "moh": 32,
+    "eier": "MET.NO",
+    "avstand_km": 19.8,
+    "gyldig_fra": "1978-10-01",
+    "gyldig_til": "",
+    "dek": {},
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN52170",
+    "navn": "EKSINGEDAL",
+    "moh": 450,
+    "eier": "MET.NO",
+    "avstand_km": 20.1,
+    "gyldig_fra": "1895-07-01",
+    "gyldig_til": "",
+    "dek": {},
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN55770",
+    "navn": "NJØS",
+    "moh": 45,
+    "eier": "NIBIO",
+    "avstand_km": 20.7,
+    "gyldig_fra": "2005-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-02-06",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2013-06-15",
+      "serie_til": "2020-02-29"
+     },
+     "RR": {
+      "serie_fra": "2013-02-06",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "mean(surface_downwelling_shortwave_flux_in_air PT1H)",
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN55775",
+    "navn": "HERMANSVERK",
+    "moh": 22,
+    "eier": "SOGNDAL KOMMUNE",
+    "avstand_km": 20.7,
+    "gyldig_fra": "2024-10-22",
+    "gyldig_til": "",
+    "dek": {
+     "RR": {
+      "serie_fra": "2024-10-22",
+      "serie_til": ""
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN55970",
+    "navn": "FV55 KONGSNES",
+    "moh": 20,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 21.7,
+    "gyldig_fra": "2014-12-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2014-12-24",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2014-12-23",
+      "serie_til": "2018-03-31"
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN52990",
+    "navn": "ORTNEVIK",
+    "moh": 4,
+    "eier": "MET.NO",
+    "avstand_km": 22.8,
+    "gyldig_fra": "1972-01-01",
+    "gyldig_til": "",
+    "dek": {},
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN51610",
+    "navn": "E16 VOSS NORD",
+    "moh": 81,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 24.6,
+    "gyldig_fra": "2014-09-11",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2015-03-27",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2015-03-26",
+      "serie_til": "2018-03-31"
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   }
+  ],
+  "andre_kilder": [
+   {
+    "navn": "Vikafjell cs001 (snøfokk)",
+    "eier": "Skred AS",
+    "moh": 971,
+    "lat": 60.9462,
+    "lon": 6.4489
+   },
+   {
+    "navn": "Skredene 1 (tårn)",
+    "eier": "Wyssen",
+    "moh": 862,
+    "lat": 61.0331,
+    "lon": 6.5441
+   }
+  ]
+ },
+ "rv15": {
+  "navn": "Rv15 Strynefjellet",
+  "losneomr_moh": [
+   541,
+   1688
+  ],
+  "stasjoner": [
+   {
+    "sn": "SN58703",
+    "navn": "RV15 SKJERDINGSDALEN",
+    "moh": 582,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 0.1,
+    "gyldig_fra": "2022-01-11",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2022-01-11",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2022-01-11",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2022-01-11",
+      "serie_til": "",
+      "andel": 0.96,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2022-02-04",
+      "serie_til": "",
+      "andel": 0.99,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN15951",
+    "navn": "RV15 BREIDALEN II",
+    "moh": 929,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 0.2,
+    "gyldig_fra": "2021-10-18",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2021-12-22",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2021-12-22",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2021-12-22",
+      "serie_til": "",
+      "andel": 0.98,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2023-06-07",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity",
+     "surface_temperature"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN58705",
+    "navn": "RV15 STRYNEFJELL-KVITENOVA",
+    "moh": 1400,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 1.0,
+    "gyldig_fra": "2011-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2018-03-19",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2013-10-09",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2025-10-07",
+      "serie_til": "",
+      "andel": 0.89,
+      "forste": "2025-10-07T12",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity",
+     "surface_temperature"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN58670",
+    "navn": "RV15 FOSNES",
+    "moh": 32,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 6.2,
+    "gyldig_fra": "2017-11-27",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2017-11-30",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "",
+      "andel": 0.0,
+      "forste": null,
+      "siste": null
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN15905",
+    "navn": "RV15 GROTLI",
+    "moh": 914,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 8.2,
+    "gyldig_fra": "2024-09-12",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2024-09-23",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2024-09-23",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2025-09-25",
+      "serie_til": "",
+      "andel": 0.97,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN15890",
+    "navn": "GROTLI III",
+    "moh": 872,
+    "eier": "MET.NO",
+    "avstand_km": 10.4,
+    "gyldig_fra": "2008-10-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2025-09-02",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2020-02-13",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2008-10-08",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2008-10-03",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN15885",
+    "navn": "RV15 STRYNEFJELLET - GROTÅA",
+    "moh": 875,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 10.5,
+    "gyldig_fra": "2026-10-12",
+    "gyldig_til": "",
+    "dek": {
+     "FF": {
+      "serie_fra": "2026-10-12",
+      "serie_til": ""
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN60310",
+    "navn": "FV63 KORSMYRA",
+    "moh": 620,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 16.8,
+    "gyldig_fra": "2015-11-04",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2015-11-17",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2015-12-06",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-10",
+      "serie_til": ""
+     },
+     "HS": {
+      "serie_fra": "2015-11-19",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN58533",
+    "navn": "LOEN - RAKE",
+    "moh": 60,
+    "eier": "NIBIO",
+    "avstand_km": 21.0,
+    "gyldig_fra": "2006-04-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2026-07-08",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2024-04-12",
+      "serie_til": "2024-04-30"
+     },
+     "RR": {
+      "serie_fra": "2024-04-09",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "mean(surface_downwelling_shortwave_flux_in_air PT1H)",
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN60500",
+    "navn": "TAFJORD",
+    "moh": 11,
+    "eier": "MET.NO",
+    "avstand_km": 23.2,
+    "gyldig_fra": "1925-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2010-05-10",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2010-05-10",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2010-05-10",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN58560",
+    "navn": "STRYN",
+    "moh": 8,
+    "eier": "STRYN KOMMUNE",
+    "avstand_km": 24.0,
+    "gyldig_fra": "1918-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "RR": {
+      "serie_fra": "2021-06-01",
+      "serie_til": "2026-09-30"
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   }
+  ],
+  "andre_kilder": []
+ },
+ "tyin": {
+  "navn": "Fv53 Tyin",
+  "losneomr_moh": [
+   1105,
+   1324
+  ],
+  "stasjoner": [
+   {
+    "sn": "SN54815",
+    "navn": "FV53 TYINOSEN",
+    "moh": 1080,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 3.3,
+    "gyldig_fra": "2012-01-30",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-09-01",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2013-09-01",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "",
+      "andel": 0.79,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2014-09-01",
+      "serie_til": "",
+      "andel": 0.97,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN54731",
+    "navn": "FV2515 FILEFJELL-VARDEN",
+    "moh": 1010,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 5.1,
+    "gyldig_fra": "2012-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-09-01",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2013-09-01",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "",
+      "andel": 0.8,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN54710",
+    "navn": "FILEFJELL - KYRKJESTØLANE",
+    "moh": 956,
+    "eier": "MET.NO",
+    "avstand_km": 7.0,
+    "gyldig_fra": "1967-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2010-10-05",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2015-06-10",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2010-10-05",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2010-10-05",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "mean(surface_downwelling_shortwave_flux_in_air PT1H)",
+     "mean(surface_upwelling_shortwave_flux_in_air PT1H)",
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN54645",
+    "navn": "E16 FILEFJELL-SMEDDALEN",
+    "moh": 934,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 10.9,
+    "gyldig_fra": "2017-11-27",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2017-11-29",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2017-11-29",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2019-01-08",
+      "serie_til": "",
+      "andel": 0.79,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN54600",
+    "navn": "MARISTOVA",
+    "moh": 806,
+    "eier": "MET.NO",
+    "avstand_km": 14.7,
+    "gyldig_fra": "1895-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2021-10-07",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "RR": {
+      "serie_fra": "2021-10-07",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2021-10-06",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN54590",
+    "navn": "E16 HONING BRU",
+    "moh": 742,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 16.1,
+    "gyldig_fra": "2014-12-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2014-12-24",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2014-12-23",
+      "serie_til": "2025-03-31"
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN23720",
+    "navn": "VANG I VALDRES",
+    "moh": 489,
+    "eier": "MET.NO",
+    "avstand_km": 19.9,
+    "gyldig_fra": "1886-02-15",
+    "gyldig_til": "",
+    "dek": {},
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN54780",
+    "navn": "ØVRE ÅRDAL",
+    "moh": 28,
+    "eier": "HYDRO ALUMINIUM",
+    "avstand_km": 20.7,
+    "gyldig_fra": "1966-07-01",
+    "gyldig_til": "",
+    "dek": {},
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN54770",
+    "navn": "FV53 BRENNBORG",
+    "moh": 50,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 23.2,
+    "gyldig_fra": "2013-10-07",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-12-01",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "2026-10-31"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN54420",
+    "navn": "ØLJUSJØ PUMPEKRAFTVERK",
+    "moh": 1138,
+    "eier": "ØSTFOLD ENERGI",
+    "avstand_km": 23.5,
+    "gyldig_fra": "1974-10-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2026-07-06",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2026-01-14",
+      "serie_til": ""
+     },
+     "HS": {
+      "serie_fra": "2026-01-14",
+      "serie_til": ""
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN23680",
+    "navn": "E16 HUGAVIKA",
+    "moh": 469,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 24.3,
+    "gyldig_fra": "2023-09-14",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2023-11-15",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2023-11-15",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2025-02-12",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN54330",
+    "navn": "E16 BORGUND",
+    "moh": 410,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 24.8,
+    "gyldig_fra": "2011-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2014-04-25",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   }
+  ],
+  "andre_kilder": []
+ },
+ "rv85": {
+  "navn": "Rv85 Gullesfjord",
+  "losneomr_moh": [
+   215,
+   545
+  ],
+  "stasjoner": [
+   {
+    "sn": "SN87315",
+    "navn": "RV85 LANGVASSBUKT",
+    "moh": 30,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 2.5,
+    "gyldig_fra": "2012-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2024-11-26",
+      "serie_til": "2026-02-28",
+      "andel": 0.5,
+      "forste": "2025-10-01T00",
+      "siste": "2026-02-05T06"
+     },
+     "FF": {
+      "serie_fra": "2013-09-01",
+      "serie_til": "2026-02-28"
+     },
+     "RR": {
+      "serie_fra": "2018-10-26",
+      "serie_til": "2024-11-30"
+     },
+     "HS": {
+      "serie_fra": "2014-09-01",
+      "serie_til": "2024-11-30"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN85080",
+    "navn": "KANSTADBOTN",
+    "moh": 6,
+    "eier": "MET.NO",
+    "avstand_km": 4.7,
+    "gyldig_fra": "1907-04-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2024-06-28",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "RR": {
+      "serie_fra": "2018-01-01",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2017-12-31",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity",
+     "surface_temperature"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN85040",
+    "navn": "ROTVÆR",
+    "moh": 8,
+    "eier": "MET.NO",
+    "avstand_km": 19.3,
+    "gyldig_fra": "1938-06-03",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2008-05-04",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2022-10-21",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN86520",
+    "navn": "SORTLAND - KLEIVA",
+    "moh": 14,
+    "eier": "NIBIO",
+    "avstand_km": 21.2,
+    "gyldig_fra": "1956-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2024-06-28",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2013-06-17",
+      "serie_til": "2020-02-29"
+     },
+     "RR": {
+      "serie_fra": "2013-02-06",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "mean(surface_downwelling_shortwave_flux_in_air PT1H)",
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN87772",
+    "navn": "SÆTERTINDEN VED TJELDSUNDET",
+    "moh": 1095,
+    "eier": "MET.NO",
+    "avstand_km": 22.8,
+    "gyldig_fra": "2015-09-08",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2015-09-08",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2016-09-01",
+      "serie_til": ""
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN87000",
+    "navn": "ÅNSTADBLÅHEIA",
+    "moh": 500,
+    "eier": "MET.NO",
+    "avstand_km": 23.5,
+    "gyldig_fra": "2014-10-24",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2014-10-28",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2014-10-28",
+      "serie_til": ""
+     },
+     "HS": {
+      "serie_fra": "2014-10-28",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "mean(surface_downwelling_shortwave_flux_in_air PT1H)",
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   }
+  ],
+  "andre_kilder": []
+ },
+ "beisfjord": {
+  "navn": "Fv7570 Beisfjorden",
+  "losneomr_moh": [
+   278,
+   1097
+  ],
+  "stasjoner": [
+   {
+    "sn": "SN84630",
+    "navn": "NARVIK - FAGERNESFJELLET",
+    "moh": 1000,
+    "eier": "MET.NO",
+    "avstand_km": 1.9,
+    "gyldig_fra": "1979-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2014-10-09",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2022-11-16",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN84701",
+    "navn": "NARVIK SENTRUM",
+    "moh": 31,
+    "eier": "NARVIK HAVN KF",
+    "avstand_km": 3.7,
+    "gyldig_fra": "2018-12-13",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2020-06-11",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2018-12-13",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-12-13",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN84710",
+    "navn": "NARVIK - STASJONSVN.",
+    "moh": 50,
+    "eier": "",
+    "avstand_km": 4.9,
+    "gyldig_fra": "1983-06-21",
+    "gyldig_til": "",
+    "dek": {
+     "RR": {
+      "serie_fra": "1983-06-23",
+      "serie_til": "1996-10-31"
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN84500",
+    "navn": "STRAUMSNES",
+    "moh": 200,
+    "eier": "BANE NOR",
+    "avstand_km": 6.5,
+    "gyldig_fra": "2011-01-25",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2011-01-26",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2011-01-26",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2011-01-27",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2011-01-27",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN84770",
+    "navn": "E6 HÅLOGALANDSBRUA",
+    "moh": 44,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 7.0,
+    "gyldig_fra": "2019-04-12",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2019-04-12",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2019-04-09",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2020-11-10",
+      "serie_til": "",
+      "andel": 0.99,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN84380",
+    "navn": "E6 SKJOMENBRUA",
+    "moh": 30,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 9.4,
+    "gyldig_fra": "2012-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-09-01",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2013-09-01",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN84880",
+    "navn": "KATTERAT",
+    "moh": 365,
+    "eier": "BANE NOR",
+    "avstand_km": 16.6,
+    "gyldig_fra": "2016-10-13",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2016-10-13",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2016-10-13",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2016-10-13",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2016-10-13",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN84925",
+    "navn": "E10 GROVFJORD VEGKRYSS",
+    "moh": 143,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 17.4,
+    "gyldig_fra": "2023-07-14",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2023-07-14",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2023-07-14",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2023-07-14",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN84910",
+    "navn": "E10 SKITDALSHØGDA",
+    "moh": 400,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 19.2,
+    "gyldig_fra": "2011-05-04",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-09-01",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2013-09-01",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": ""
+     },
+     "HS": {
+      "serie_fra": "2014-11-07",
+      "serie_til": "2015-11-30"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN84900",
+    "navn": "BJØRNFJELL",
+    "moh": 512,
+    "eier": "BANE NOR",
+    "avstand_km": 21.7,
+    "gyldig_fra": "1922-12-08",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2016-10-21",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2016-10-21",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2016-10-21",
+      "serie_til": ""
+     },
+     "HS": {
+      "serie_fra": "2016-10-21",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN84905",
+    "navn": "E10 BJØRNFJELL",
+    "moh": 499,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 22.8,
+    "gyldig_fra": "2014-12-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2014-12-20",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2014-12-19",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN84210",
+    "navn": "LOSISTUA",
+    "moh": 740,
+    "eier": "MET.NO",
+    "avstand_km": 23.7,
+    "gyldig_fra": "2014-10-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2014-10-01",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2024-06-26",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2014-10-01",
+      "serie_til": ""
+     },
+     "HS": {
+      "serie_fra": "2014-10-01",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "mean(surface_downwelling_shortwave_flux_in_air PT10M)",
+     "mean(surface_downwelling_shortwave_flux_in_air PT1H)",
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   }
+  ],
+  "andre_kilder": []
+ },
+ "rv94": {
+  "navn": "Rv94 Hammerfest",
+  "losneomr_moh": [
+   47,
+   171
+  ],
+  "stasjoner": [
+   {
+    "sn": "SN94237",
+    "navn": "RV94 LEIRVIK",
+    "moh": 36,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 0.0,
+    "gyldig_fra": "2026-10-12",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2026-10-12",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2026-10-12",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2026-10-12",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN94235",
+    "navn": "RV94 SKJÅHOLMEN",
+    "moh": 25,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 0.1,
+    "gyldig_fra": "2015-11-05",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2015-11-17",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2015-11-17",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "",
+      "andel": 0.99,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN94242",
+    "navn": "HAMMERFEST HAVN",
+    "moh": 8,
+    "eier": "BOREAL SJØ A/S",
+    "avstand_km": 0.2,
+    "gyldig_fra": "2024-12-12",
+    "gyldig_til": "",
+    "dek": {
+     "FF": {
+      "serie_fra": "2024-12-13",
+      "serie_til": ""
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94238",
+    "navn": "KIRKEGÅRDSØYA",
+    "moh": 18,
+    "eier": "SEACLOUD",
+    "avstand_km": 0.6,
+    "gyldig_fra": "2024-12-12",
+    "gyldig_til": "",
+    "dek": {
+     "FF": {
+      "serie_fra": "2024-12-13",
+      "serie_til": ""
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94280",
+    "navn": "HAMMERFEST LUFTHAVN",
+    "moh": 81,
+    "eier": "AVINOR,MET.NO",
+    "avstand_km": 1.0,
+    "gyldig_fra": "1974-08-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2004-11-02",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2013-01-30",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2008-06-11",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN94281",
+    "navn": "HAMMERFEST LH - BOAZOVARRI",
+    "moh": 328,
+    "eier": "AVINOR",
+    "avstand_km": 3.3,
+    "gyldig_fra": "1998-01-01",
+    "gyldig_til": "",
+    "dek": {
+     "FF": {
+      "serie_fra": "2026-03-12",
+      "serie_til": ""
+     }
+    },
+    "andre": [],
+    "rh": false,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN94232",
+    "navn": "SØRE VEGGENES",
+    "moh": 140,
+    "eier": "GRIEG SEAFOOD FINNMARK",
+    "avstand_km": 15.8,
+    "gyldig_fra": "2025-11-18",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2025-11-18",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2025-11-18",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94220",
+    "navn": "KÅRHAMNFJELLET",
+    "moh": 290,
+    "eier": "GRIEG SEAFOOD FINNMARK",
+    "avstand_km": 18.8,
+    "gyldig_fra": "2025-11-18",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2025-11-18",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2025-11-18",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94190",
+    "navn": "REVSBOTN - DANIELSVIKA",
+    "moh": 12,
+    "eier": "SALMAR ASA",
+    "avstand_km": 23.9,
+    "gyldig_fra": "2025-11-18",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2025-11-18",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2025-11-18",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   }
+  ],
+  "andre_kilder": []
+ },
+ "e69": {
+  "navn": "E69 Nordkapp",
+  "losneomr_moh": [
+   19,
+   229
+  ],
+  "stasjoner": [
+   {
+    "sn": "SN94645",
+    "navn": "E69 SKARSVÅGREVVA",
+    "moh": 257,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 0.0,
+    "gyldig_fra": "2026-02-23",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2026-02-23",
+      "serie_til": "",
+      "andel": 0.43,
+      "forste": "2026-02-23T15",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2026-02-23",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN94800",
+    "navn": "REPVÅG",
+    "moh": 3,
+    "eier": "AREA NETT AS",
+    "avstand_km": 0.0,
+    "gyldig_fra": "1957-01-01",
+    "gyldig_til": "",
+    "dek": {},
+    "andre": [],
+    "rh": false,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94805",
+    "navn": "E69 VEDBOTN",
+    "moh": 10,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 0.1,
+    "gyldig_fra": "2013-07-22",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2013-09-01",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2013-09-01",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "",
+      "andel": 0.99,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN94655",
+    "navn": "E69 KAMØYVÆRKRYSSET",
+    "moh": 66,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 0.1,
+    "gyldig_fra": "2026-10-05",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2026-10-05",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2026-10-05",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2026-10-05",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN94720",
+    "navn": "HONNINGSVÅG SKOLE",
+    "moh": 45,
+    "eier": "SEACLOUD",
+    "avstand_km": 0.3,
+    "gyldig_fra": "2024-12-12",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2025-06-16",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2025-06-16",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94630",
+    "navn": "SARNES",
+    "moh": 12,
+    "eier": "GRIEG SEAFOOD FINNMARK",
+    "avstand_km": 0.4,
+    "gyldig_fra": "2025-11-18",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2025-11-18",
+      "serie_til": "",
+      "andel": 0.53,
+      "forste": "2025-11-18T18",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2025-11-18",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94680",
+    "navn": "HONNINGSVÅG LUFTHAVN",
+    "moh": 14,
+    "eier": "MET.NO,AVINOR",
+    "avstand_km": 0.8,
+    "gyldig_fra": "1977-07-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2004-11-02",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2022-08-26",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2019-10-25",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "HS": {
+      "serie_fra": "2019-10-25",
+      "serie_til": "",
+      "andel": 0.9,
+      "forste": "2025-10-01T06",
+      "siste": "2026-06-09T08"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN94643",
+    "navn": "E69 SKARSVÅGKRYSSET",
+    "moh": 44,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 3.4,
+    "gyldig_fra": "2026-10-05",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2026-10-05",
+      "serie_til": ""
+     },
+     "FF": {
+      "serie_fra": "2026-10-05",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "config"
+   },
+   {
+    "sn": "SN94810",
+    "navn": "NORDKAPP - LAFJORDEN",
+    "moh": 16,
+    "eier": "GRIEG SEAFOOD FINNMARK",
+    "avstand_km": 4.3,
+    "gyldig_fra": "2025-11-18",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2025-11-18",
+      "serie_til": "",
+      "andel": 0.72,
+      "forste": "2025-11-18T18",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2025-11-18",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94620",
+    "navn": "AKSONJARGA",
+    "moh": 296,
+    "eier": "GRIEG SEAFOOD FINNMARK",
+    "avstand_km": 10.4,
+    "gyldig_fra": "2025-11-18",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2025-11-18",
+      "serie_til": "2026-03-31",
+      "andel": 0.2,
+      "forste": "2025-11-18T18",
+      "siste": "2026-03-13T21"
+     },
+     "FF": {
+      "serie_fra": "2025-11-18",
+      "serie_til": "2026-03-31"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94640",
+    "navn": "E69 NORDKAPP",
+    "moh": 282,
+    "eier": "STATENS VEGVESEN",
+    "avstand_km": 10.6,
+    "gyldig_fra": "2014-12-01",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2018-03-07",
+      "serie_til": "",
+      "andel": 1.0,
+      "forste": "2025-10-01T00",
+      "siste": "2026-06-14T23"
+     },
+     "FF": {
+      "serie_fra": "2014-12-19",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2018-10-09",
+      "serie_til": "",
+      "andel": 0.75,
+      "forste": "2025-11-28T16",
+      "siste": "2026-06-14T23"
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94635",
+    "navn": "VANNFJORDEN",
+    "moh": 10,
+    "eier": "GRIEG SEAFOOD FINNMARK",
+    "avstand_km": 12.4,
+    "gyldig_fra": "2025-11-18",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2025-11-18",
+      "serie_til": "",
+      "andel": 0.67,
+      "forste": "2025-11-18T18",
+      "siste": "2026-06-09T06"
+     },
+     "FF": {
+      "serie_fra": "2025-11-18",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity"
+    ],
+    "rh": true,
+    "kilde": "omegn"
+   },
+   {
+    "sn": "SN94870",
+    "navn": "OLDERFJORD",
+    "moh": 50,
+    "eier": "MET.NO",
+    "avstand_km": 21.5,
+    "gyldig_fra": "2009-09-15",
+    "gyldig_til": "",
+    "dek": {
+     "TA": {
+      "serie_fra": "2026-09-23",
+      "serie_til": ""
+     },
+     "RR": {
+      "serie_fra": "2026-09-23",
+      "serie_til": ""
+     },
+     "HS": {
+      "serie_fra": "2026-09-23",
+      "serie_til": ""
+     }
+    },
+    "andre": [
+     "relative_humidity",
+     "surface_temperature"
+    ],
+    "rh": true,
+    "kilde": "config"
+   }
+  ],
+  "andre_kilder": []
+ }
+}
