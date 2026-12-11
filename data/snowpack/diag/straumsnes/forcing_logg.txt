@@ -1,0 +1,14 @@
+SN84500 TA: 1712/1712 timer
+SN84500 RH: 1712/1712 timer
+SN84500 FF: 1712/1712 timer
+SN84500 DD: 1387/1712 timer
+SN84500 RR: 1389/1712 timer
+SN84500 HS: 645/1712 timer
+Sammenslått obs TA: 1712/1712 timer
+Sammenslått obs RH: 1712/1712 timer
+Sammenslått obs FF: 1712/1712 timer
+Sammenslått obs DD: 1387/1712 timer
+Sammenslått obs RR: 1389/1712 timer
+Sammenslått obs HS: 645/1712 timer
+seNorge sd: 72 døgn, rute 119 moh.
+mepslatest-kjøringer: 8
