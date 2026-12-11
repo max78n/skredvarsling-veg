@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '40 5 * * *'
   workflow_dispatch:
+    inputs:
+      stasjoner:
+        description: 'Kommaseparert liste (tom = alle i stasjoner.json)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -20,14 +25,29 @@ env:
   START: '2026-11-15'
 
 jobs:
-  kjor:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    outputs:
+      liste: ${{ steps.p.outputs.liste }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          alle = list(json.load(open('kilde/snowpack/stasjoner.json')))
+          valgt = [x.strip() for x in '${{ github.event.inputs.stasjoner }}'.split(',') if x.strip()] or alle
+          print('liste=' + json.dumps([x for x in alle if x in valgt]))
+          PY
+  kjor:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
-        stasjon: [honningsvag, vikafjell, haukeliseter, vetlebotn, breidalen, tyinosen, kanstadbotn, straumsnes, hammerfest]
+        stasjon: ${{ fromJson(needs.plan.outputs.liste) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -61,7 +81,7 @@ jobs:
       - run: pip install -q numpy netCDF4 pyproj
 
       - name: Forcing (Frost + MEPS)
-        timeout-minutes: 25
+        timeout-minutes: 55
         env:
           FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
           SKREDAS_TOKEN: ${{ secrets.SKREDAS_TOKEN }}
