@@ -6,18 +6,19 @@ from concurrent.futures import ThreadPoolExecutor
 FID = os.environ['FROST_CLIENT_ID']
 CFG = json.load(open(sys.argv[1], encoding='utf-8')); UT = sys.argv[2]
 FRA, TIL = '2025-10-01', '2026-06-15'      # sesong 2025-26
-RADIUS_KM = 30
+RADIUS_KM = 25
 
 def get(url):
     h = {'Authorization': 'Basic ' + base64.b64encode((FID + ':').encode()).decode(), 'User-Agent': 'skredvarsling-veg/stasjonsliste'}
-    for i in range(4):
+    for i in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=120) as r: return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code in (404, 412): return {'data': []}
-            if e.code < 500 or i == 3: raise
+            if e.code == 429: time.sleep(30 * (i + 1)); continue
+            if e.code < 500 or i == 5: raise
         except Exception:
-            if i == 3: raise
+            if i == 5: raise
         time.sleep(3 * (i + 1))
 
 def hav(a, b, c, d):
@@ -33,7 +34,7 @@ def dekning(sn, el):
     n = 0; ts = []
     a = dt.datetime.fromisoformat(FRA); b1 = dt.datetime.fromisoformat(TIL)
     while a < b1:
-        b = min(b1, a + dt.timedelta(days=90))
+        b = min(b1, a + dt.timedelta(days=150))
         q = urllib.parse.urlencode({'sources': sn, 'elements': el, 'referencetime': f'{a:%Y-%m-%dT%H:%M}/{b:%Y-%m-%dT%H:%M}', 'fields': 'referenceTime,value,timeResolution'})
         seen = set()
         for d in get('https://frost.met.no/observations/v0.jsonld?' + q).get('data', []):
@@ -43,7 +44,7 @@ def dekning(sn, el):
     tot = int((b1 - dt.datetime.fromisoformat(FRA)).total_seconds() // 3600)
     return {'andel': round(len(set(ts)) / tot, 2), 'forste': min(ts) if ts else None, 'siste': max(ts) if ts else None}
 
-def stasjon(sn, meta, avst):
+def stasjon(sn, meta, avst, kilde):
     ats = get('https://frost.met.no/observations/availableTimeSeries/v0.jsonld?' + urllib.parse.urlencode({'sources': sn + ':all'}))
     rader = [d for d in ats.get('data', []) if d.get('timeResolution') in ('PT1H', 'PT10M')]
     els = {d['elementId']: d for d in rader}
@@ -52,7 +53,7 @@ def stasjon(sn, meta, avst):
     for k, el in ELEM.items():
         if el in els:
             ut['dek'][k] = {'serie_fra': els[el].get('validFrom', '')[:10], 'serie_til': (els[el].get('validTo') or '')[:10]}
-            if k in ('TA', 'RR', 'HS', 'FF') and (els[el].get('validTo') is None or els[el]['validTo'][:4] >= '2025') and els[el].get('validFrom', '9999')[:10] <= TIL:
+            if (kilde == 'config' or avst <= 15) and k in ('TA', 'RR', 'HS') and (els[el].get('validTo') is None or els[el]['validTo'][:4] >= '2025') and els[el].get('validFrom', '9999')[:10] <= TIL:
                 ut['dek'][k].update(dekning(sn, el))
     # annet av interesse
     ut['andre'] = sorted({e for e in els if e in ('surface_temperature', 'mean(surface_downwelling_shortwave_flux_in_air PT1H)', 'surface_downwelling_shortwave_flux_in_air', 'relative_humidity', 'snow_temperature') or 'radiation' in e or 'shortwave' in e})
@@ -79,10 +80,11 @@ for s in CFG['strekninger']:
     if miss:
         for d in get('https://frost.met.no/sources/v0.jsonld?' + urllib.parse.urlencode({'ids': ','.join(miss)})).get('data', []):
             g = d['geometry']['coordinates']; meta[d['id']] = (d, avstand_veg(g[1], g[0], pts))
-    with ThreadPoolExecutor(4) as ex:
-        lst = list(ex.map(lambda k: stasjon(k, meta[k][0], meta[k][1]) | {'kilde': kand[k]}, [k for k in kand if k in meta]))
+    with ThreadPoolExecutor(2) as ex:
+        lst = list(ex.map(lambda k: stasjon(k, meta[k][0], meta[k][1], kand[k]) | {'kilde': kand[k]}, [k for k in kand if k in meta]))
     res[s['id']] = {'navn': s['navn'], 'losneomr_moh': [bunnz, toppz], 'stasjoner': sorted(lst, key=lambda x: x['avstand_km']),
                     'andre_kilder': [{k: st[k] for k in ('navn', 'eier', 'moh', 'lat', 'lon') if k in st} for st in s['stasjoner'] if not st.get('sn')]}
     print(s['id'], len(lst), 'stasjoner', flush=True)
+    os.makedirs(os.path.dirname(UT) or '.', exist_ok=True); json.dump(res, open(UT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 os.makedirs(os.path.dirname(UT) or '.', exist_ok=True)
 json.dump(res, open(UT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
