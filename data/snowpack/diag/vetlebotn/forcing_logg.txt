@@ -1,22 +1,37 @@
-SN51990 TA: 1711/1711 timer
-SN51990 RH: 1711/1711 timer
-SN51990 FF: 0/1711 timer
-SN51990 DD: 0/1711 timer
-SN51990 RR: 1711/1711 timer
-SN51990 HS: 967/1711 timer
-SN51991 TA: 1711/1711 timer
-SN51991 RH: 1711/1711 timer
-SN51991 FF: 1443/1711 timer
-SN51991 DD: 1443/1711 timer
-SN51991 RR: 0/1711 timer
-Sammenslått obs TA: 1711/1711 timer
-Sammenslått obs RH: 1711/1711 timer
-Sammenslått obs FF: 1443/1711 timer
-Sammenslått obs DD: 1443/1711 timer
-Sammenslått obs RR: 1711/1711 timer
-Sammenslått obs HS: 967/1711 timer
+SN51990 TA: 1712/1712 timer
+SN51990 RH: 1712/1712 timer
+SN51990 FF: 0/1712 timer
+SN51990 DD: 0/1712 timer
+SN51990 RR: 1712/1712 timer
+SN51990 HS: 968/1712 timer
+SN51991 TA: 1712/1712 timer
+SN51991 RH: 1712/1712 timer
+SN51991 FF: 1444/1712 timer
+SN51991 DD: 1444/1712 timer
+SN51991 RR: 0/1712 timer
+Sammenslått obs TA: 1712/1712 timer
+Sammenslått obs RH: 1712/1712 timer
+Sammenslått obs FF: 1444/1712 timer
+Sammenslått obs DD: 1444/1712 timer
+Sammenslått obs RR: 1712/1712 timer
+Sammenslått obs HS: 968/1712 timer
 seNorge sd: 72 døgn, rute 793 moh.
 mepslatest-kjøringer: 8
 MEPS-kjøringer tilgjengelig: 577 fra 2026-09-30 00:00:00+00:00 til 2026-12-11 03:00:00+00:00
-MEPS-cache: 0/1711 timer fra repoet
-MEPS-pass lead 3-9: 1711 timer fra 571 kjøringer
+MEPS-cache: 0/1712 timer fra repoet
+MEPS-pass lead 3-9: 1712 timer fra 571 kjøringer
+  MEPS-feil: 0 av 571 kjøringer []
+MEPS TA: 1712/1712 timer
+MEPS RH: 1712/1712 timer
+MEPS FF: 1712/1712 timer
+MEPS DD: 1712/1712 timer
+MEPS RR: 1712/1712 timer
+MEPS SW: 1712/1712 timer
+MEPS LW: 1712/1712 timer
+Obs mot MEPS: {"TA": {"n": 1712, "bias_meps_minus_obs": -0.715, "rmse": 1.678, "sum_obs": 2553.8, "sum_meps": 1330.3}, "RH": {"n": 1712, "bias_meps_minus_obs": 0.023, "rmse": 0.094, "sum_obs": 1393.5, "sum_meps": 1433.7}, "FF": {"n": 1444, "bias_meps_minus_obs": 0.312, "rmse": 1.564, "sum_obs": 3146.4, "sum_meps": 3597.6}, "RR": {"n": 1712, "bias_meps_minus_obs": -0.171, "rmse": 0.742, "sum_obs": 719.7, "sum_meps": 426.8}}
+Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
+Fyllrate TA: Frost 1712, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 1712, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 1444, interpolert 58, MEPS 210, mangler 0
+Fyllrate RR: Frost 1712, interpolert 0, MEPS 0, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-11 07:00:00+00:00 (1712 timer); sum RR ukorr 720 mm, Wolff 737 mm
