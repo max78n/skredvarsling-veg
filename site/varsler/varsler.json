@@ -1,6 +1,231 @@
 {
  "varsler": [
   {
+   "prosjekt": "rv94",
+   "strekning": "Rv94 Hammerfest",
+   "tittel": "Skredvarsel for rv. 94 Hammerfest",
+   "gyldig_fra": "2026-12-11T11:21:00+01:00",
+   "neste": "2026-12-18T14:00:00+01:00",
+   "mottatt": "2026-12-11T11:22+01:00",
+   "utarbeidet": "Jeanette Kvalvågnes",
+   "kontrollert": "Tore Humstad",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Det er bart i skredområdene, og det ventes ingen nedbør i kommende periode. Vinden øker men det er ikke nok snø i terrenget til snøtransport av betydning. Det forventes ikke skred på veg.",
+    "Kommentar til værprognose": "Det er ikke forventet nedbør den kommende uka. Vind opptil stiv kuling fra sørlig retning. Minusgrader.",
+    "Snødekke": "Ingen nye observasjoner, men kamera viser at det er stort sett snøfritt i løsneområdene.",
+    "Skredaktivitet": "Ingen skredaktivitet observert.",
+    "Været fram til nå": "Det er registrert omtrent 5 mm nedbør som snø siste tre døgn. Tynt lag snø i øvre løsneområde ved Stallogargo."
+   },
+   "kilde": "<XPRHQ3432VU4.RQKW4TR8PRZY@svvpsn3kartgc01>",
+   "soner": [
+    "Stallogargo",
+    "Leirvikfloget",
+    "Klinkastupet"
+   ],
+   "slots": [
+    [
+     "Fredag 11.12",
+     "11"
+    ],
+    [
+     "Lørdag 12.12",
+     "00"
+    ],
+    [
+     "Søndag 13.12",
+     "00"
+    ],
+    [
+     "Mandag 14.12",
+     "00"
+    ],
+    [
+     "Tirsdag 15.12",
+     "00"
+    ],
+    [
+     "Onsdag 16.12",
+     "00"
+    ],
+    [
+     "Torsdag 17.12",
+     "00"
+    ],
+    [
+     "Fredag 18.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-11T11:00:00+01:00",
+    "2026-12-12T00:00:00+01:00",
+    "2026-12-13T00:00:00+01:00",
+    "2026-12-14T00:00:00+01:00",
+    "2026-12-15T00:00:00+01:00",
+    "2026-12-16T00:00:00+01:00",
+    "2026-12-17T00:00:00+01:00",
+    "2026-12-18T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/5-94280/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/5-94280"
+   },
+   "id": "b68fd4e79703"
+  },
+  {
+   "prosjekt": "e69",
+   "strekning": "E69 Nordkapp",
+   "tittel": "Skredvarsel for E69 Nordkapp",
+   "gyldig_fra": "2026-12-11T11:18:00+01:00",
+   "neste": "2026-12-18T14:00:00+01:00",
+   "mottatt": "2026-12-11T11:21+01:00",
+   "utarbeidet": "Jeanette Kvalvågnes",
+   "kontrollert": "Tore Humstad",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Lite snø i løsneområdene og usammenhengende snødekke gir liten skredfare. Det er for lite snø i terrenget til snøtransport av betydning. Det ventes ikke snøskred på veg.",
+    "Kommentar til værprognose": "Det ventes ingen nedbør den kommende uka. Vind inntil stiv kuling fra sør. Minusgrader.",
+    "Snødekke": "Det er lite snø i Bibelberget og Cielkavarri. Snødekke er tynt og usammenhengende i Vesterpollen, Skipsfjorden og Seibukta.",
+    "Skredaktivitet": "Ingen skredaktivitet observert",
+    "Været fram til nå": "Registrert rundt 5 mm nedbør som snø siste 3 døgn, med vind opptil liten kuling fra østlig retning."
+   },
+   "kilde": "<VOPNDS332VU4.1H9RY90VGSIU2@svvpsn3kartgc01>",
+   "soner": [
+    "Skipsfjorden-Seibukta",
+    "Vesterpollen",
+    "Nova",
+    "Bibelberget"
+   ],
+   "slots": [
+    [
+     "Fredag 11.12",
+     "11"
+    ],
+    [
+     "Lørdag 12.12",
+     "00"
+    ],
+    [
+     "Søndag 13.12",
+     "00"
+    ],
+    [
+     "Mandag 14.12",
+     "00"
+    ],
+    [
+     "Tirsdag 15.12",
+     "00"
+    ],
+    [
+     "Onsdag 16.12",
+     "00"
+    ],
+    [
+     "Torsdag 17.12",
+     "00"
+    ],
+    [
+     "Fredag 18.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-11T11:00:00+01:00",
+    "2026-12-12T00:00:00+01:00",
+    "2026-12-13T00:00:00+01:00",
+    "2026-12-14T00:00:00+01:00",
+    "2026-12-15T00:00:00+01:00",
+    "2026-12-16T00:00:00+01:00",
+    "2026-12-17T00:00:00+01:00",
+    "2026-12-18T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-326091/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-326091"
+   },
+   "id": "e19f7db38c30"
+  },
+  {
    "prosjekt": "rv13",
    "strekning": "Rv13 Vikafjellet",
    "tittel": "Skredvarsel for rv. 13 Vikafjellet",
@@ -46603,5 +46828,5 @@
    "id": "dda284b28400"
   }
  ],
- "hentet": "2026-12-10T16:20+01:00"
+ "hentet": "2026-12-11T13:01+01:00"
 }
