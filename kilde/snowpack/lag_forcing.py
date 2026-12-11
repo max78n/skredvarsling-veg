@@ -8,6 +8,12 @@ from pyproj import Transformer
 
 ID = sys.argv[1]
 SPEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stasjoner.json')))[ID]
+if SPEC.get('lat') is None:      # koordinater og høyde fra Frost-metadata (sn i første frost-kilde)
+    _sn = [o['sn'] for o in SPEC['obs'] if o['type'] == 'frost'][0] if SPEC.get('stasjon_sn') is None else SPEC['stasjon_sn']
+    _h = {'Authorization': 'Basic ' + base64.b64encode((os.environ['FROST_CLIENT_ID'] + ':').encode()).decode()}
+    with urllib.request.urlopen(urllib.request.Request('https://frost.met.no/sources/v0.jsonld?ids=' + _sn, headers=_h), timeout=60) as _r:
+        _d = json.load(_r)['data'][0]
+    SPEC['lon'], SPEC['lat'] = _d['geometry']['coordinates'][:2]; SPEC['moh'] = _d['masl']
 NAVN, LAT, LON, MOH = SPEC['navn'], SPEC['lat'], SPEC['lon'], SPEC['moh']
 START = dt.datetime.fromisoformat(SPEC['start']).replace(tzinfo=dt.timezone.utc)
 UT = sys.argv[2]; os.makedirs(UT, exist_ok=True)
