@@ -1,0 +1,17 @@
+SN15951 TA: 1711/1711 timer
+SN15951 RH: 1711/1711 timer
+SN15951 FF: 1711/1711 timer
+SN15951 DD: 1705/1711 timer
+SN15951 RR: 1701/1711 timer
+SN15951 HS: 967/1711 timer
+Sammenslått obs TA: 1711/1711 timer
+Sammenslått obs RH: 1711/1711 timer
+Sammenslått obs FF: 1711/1711 timer
+Sammenslått obs DD: 1705/1711 timer
+Sammenslått obs RR: 1701/1711 timer
+Sammenslått obs HS: 967/1711 timer
+seNorge sd: 72 døgn, rute 936 moh.
+mepslatest-kjøringer: 8
+MEPS-kjøringer tilgjengelig: 577 fra 2026-09-30 00:00:00+00:00 til 2026-12-11 03:00:00+00:00
+MEPS-cache: 0/1711 timer fra repoet
+MEPS-pass lead 3-9: 1711 timer fra 571 kjøringer
