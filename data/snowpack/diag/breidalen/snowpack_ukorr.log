@@ -1,0 +1,34 @@
+[W] Using deprecated key: WINDOW_SIZE in section Interpolations1D.
+ Please use MAX_GAP_SIZE instead.
+[W] Using deprecated key: WINDOW_SIZE in section Interpolations1D.
+ Please use MAX_GAP_SIZE instead.
+[i] [2026-12-11T09:03:33] ---> Start SNOWPACK in RESEARCH mode
+[i] []                 snowpack compiled on Dec  4 2026 at 14:07:04
+[i] []                 Experiment : ukorr
+[i] []                 Output dir : /tmp/sp_arb/ukorr/out
+
+[i] []                 Run on meteo station breidalen
+[i] []                 Reading snow cover data for station breidalen
+[i] []                 Finished initializing station breidalen
+[i] []                 No *.haz file(s) to erase
+[i] []                 No *.sno file(s) to erase
+[i] []                 No file /tmp/sp_arb/ukorr/out/breidalen_ukorr.ini to erase
+[i] [2026-12-11T09:03:34] ---> Start simulation for breidalen on 2026-09-30T23:00:00+00:00
+[i] []                 End date specified by user: 2026-12-11T07:00:00+00:00
+[i] []                 Integration step length: 60.000000 min
+[i] [2026-10-16T00:00:00] ---> Station breidalen (1 slope(s)): advanced to 16.10.2026 00:00:00 station time
+[i] [2026-10-21T21:00:00] : using adaptive timestepping
+                            --> time step temporarily reduced to: 1800
+[i] [2026-10-31T00:00:00] ---> Station breidalen (1 slope(s)): advanced to 31.10.2026 00:00:00 station time
+[i] [2026-11-15T00:00:00] ---> Station breidalen (1 slope(s)): advanced to 15.11.2026 00:00:00 station time
+[i] [2026-11-30T00:00:00] ---> Station breidalen (1 slope(s)): advanced to 30.11.2026 00:00:00 station time
+[i] [2026-12-11T09:03:34] ---> Writing data to sno file(s) for breidalen (station breidalen) on 2026-12-11T07:00:00
+[i] []                 Total time to read meteo data : 0.014231 s
+[i] []                 Runtime for station breidalen: 0.637927 s
+
+[i] []                 STARTED  running SLF RESEARCH Snowpack Model on Fri Dec 11 09:03:33 2026
+                       ========================================================================
+                       FINISHED running SLF RESEARCH Snowpack Model on Fri Dec 11 09:03:34 2026
+
+
+[W] The precipitation should be re-accumulated over CALCULATION_STEP_LENGTH, not doing it is most probably an error!
