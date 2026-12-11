@@ -25,8 +25,9 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
-        stasjon: [honningsvag, vikafjell]
+        stasjon: [honningsvag, vikafjell, haukeliseter, vetlebotn, breidalen, tyinosen, kanstadbotn, straumsnes, hammerfest]
     steps:
       - uses: actions/checkout@v4
 

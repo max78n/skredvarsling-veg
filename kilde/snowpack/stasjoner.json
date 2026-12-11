@@ -1,17 +1,251 @@
 {
-  "honningsvag": {
-    "navn": "Honningsvåg lufthavn (SN94680)", "lat": 71.0105, "lon": 25.9782, "moh": 14, "start": "2026-11-15",
-    "obs": [{"type": "frost", "sn": "SN94680", "vars": ["TA", "RH", "FF", "DD", "RR", "HS"]}],
-    "rr_vindkilde": "SN94680",
-    "beskrivelse": "Frost SN94680 (temperatur, fuktighet, vind, nedbør, snødybde)"
-  },
-  "vikafjell": {
-    "navn": "Vikafjell cs001 (snøfokk), Skred AS", "lat": 60.9462, "lon": 6.4489, "moh": 971, "start": "2026-10-01",
-    "obs": [
-      {"type": "skredas", "stasjon": "skredas_vikafjell", "vars": ["TA", "RH", "FF", "DD"]},
-      {"type": "frost", "sn": "SN53010", "vars": ["TA", "RH", "FF", "DD", "RR"]}
-    ],
-    "rr_vindkilde": "SN53010",
-    "beskrivelse": "Skred AS cs001 (temperatur, fuktighet, vind) med Frost SN53010 Rv13 Vikafjell (892 moh., 3 km unna) som reserve og som nedbørskilde"
-  }
+ "honningsvag": {
+  "navn": "Honningsvåg lufthavn (SN94680)",
+  "lat": 71.0105,
+  "lon": 25.9782,
+  "moh": 14,
+  "start": "2026-11-15",
+  "obs": [
+   {
+    "type": "frost",
+    "sn": "SN94680",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR",
+     "HS"
+    ]
+   }
+  ],
+  "rr_vindkilde": "SN94680",
+  "beskrivelse": "Frost SN94680 (temperatur, fuktighet, vind, nedbør, snødybde)"
+ },
+ "vikafjell": {
+  "navn": "Vikafjell cs001 (snøfokk), Skred AS",
+  "lat": 60.9462,
+  "lon": 6.4489,
+  "moh": 971,
+  "start": "2026-10-01",
+  "obs": [
+   {
+    "type": "skredas",
+    "stasjon": "skredas_vikafjell",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD"
+    ]
+   },
+   {
+    "type": "frost",
+    "sn": "SN53010",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR"
+    ]
+   }
+  ],
+  "rr_vindkilde": "SN53010",
+  "beskrivelse": "Skred AS cs001 (temperatur, fuktighet, vind) med Frost SN53010 Rv13 Vikafjell (892 moh., 3 km unna) som reserve og som nedbørskilde"
+ },
+ "haukeliseter": {
+  "navn": "Haukeliseter testfelt (SN33950)",
+  "lat": null,
+  "lon": null,
+  "moh": null,
+  "start": "2026-10-01",
+  "obs": [
+   {
+    "type": "frost",
+    "sn": "SN33950",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR",
+     "HS"
+    ]
+   },
+   {
+    "type": "frost",
+    "sn": "SN33990",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR"
+    ]
+   }
+  ],
+  "rr_vindkilde": "SN33950",
+  "beskrivelse": "Frost SN33950 Haukeliseter testfelt (temperatur, fuktighet, nedbør, snødybde, vind) med SN33990 E134 Haukelifjell (0,1 km fra vegen, 990 moh.) som reserve for vind og hull"
+ },
+ "vetlebotn": {
+  "navn": "Myrkdalen-Vetlebotn (SN51990)",
+  "lat": null,
+  "lon": null,
+  "moh": null,
+  "start": "2026-10-01",
+  "obs": [
+   {
+    "type": "frost",
+    "sn": "SN51990",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR",
+     "HS"
+    ]
+   },
+   {
+    "type": "frost",
+    "sn": "SN51991",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR"
+    ]
+   }
+  ],
+  "rr_vindkilde": "SN51990",
+  "beskrivelse": "Frost SN51990 Myrkdalen-Vetlebotn (temperatur, fuktighet, nedbør, snødybde; ingen vind) med SN51991 Vetlebotn II (NVE, vind og snødybde) som reserve; vind ellers fra MEPS"
+ },
+ "breidalen": {
+  "navn": "Rv15 Breidalen II (SN15951)",
+  "lat": null,
+  "lon": null,
+  "moh": null,
+  "start": "2026-10-01",
+  "obs": [
+   {
+    "type": "frost",
+    "sn": "SN15951",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR",
+     "HS"
+    ]
+   }
+  ],
+  "rr_vindkilde": "SN15951",
+  "beskrivelse": "Frost SN15951 (temperatur, fuktighet, vind, nedbør, snødybde)"
+ },
+ "tyinosen": {
+  "navn": "Fv53 Tyinosen (SN54815)",
+  "lat": null,
+  "lon": null,
+  "moh": null,
+  "start": "2026-10-01",
+  "obs": [
+   {
+    "type": "frost",
+    "sn": "SN54815",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR",
+     "HS"
+    ]
+   },
+   {
+    "type": "frost",
+    "sn": "SN54710",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR"
+    ]
+   }
+  ],
+  "rr_vindkilde": "SN54815",
+  "beskrivelse": "Frost SN54815 Fv53 Tyinosen (temperatur, fuktighet, vind, nedbør, snødybde) med SN54710 Filefjell-Kyrkjestølane (MET, 956 moh., 7 km) som reserve for nedbørhull"
+ },
+ "kanstadbotn": {
+  "navn": "Kanstadbotn (SN85080)",
+  "lat": null,
+  "lon": null,
+  "moh": null,
+  "start": "2026-10-01",
+  "obs": [
+   {
+    "type": "frost",
+    "sn": "SN85080",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR",
+     "HS"
+    ]
+   }
+  ],
+  "rr_vindkilde": "SN85080",
+  "beskrivelse": "Frost SN85080 Kanstadbotn (temperatur, fuktighet, nedbør, snødybde; ingen vind, vind fra MEPS)"
+ },
+ "straumsnes": {
+  "navn": "Straumsnes (SN84500, Bane NOR)",
+  "lat": null,
+  "lon": null,
+  "moh": null,
+  "start": "2026-10-01",
+  "obs": [
+   {
+    "type": "frost",
+    "sn": "SN84500",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR",
+     "HS"
+    ]
+   }
+  ],
+  "rr_vindkilde": "SN84500",
+  "beskrivelse": "Frost SN84500 (temperatur, fuktighet, vind, nedbør, snødybde)"
+ },
+ "hammerfest": {
+  "navn": "Hammerfest lufthavn (SN94280)",
+  "lat": null,
+  "lon": null,
+  "moh": null,
+  "start": "2026-10-01",
+  "obs": [
+   {
+    "type": "frost",
+    "sn": "SN94280",
+    "vars": [
+     "TA",
+     "RH",
+     "FF",
+     "DD",
+     "RR",
+     "HS"
+    ]
+   }
+  ],
+  "rr_vindkilde": "SN94280",
+  "beskrivelse": "Frost SN94280 Hammerfest lufthavn (temperatur, fuktighet, vind, nedbør; ingen snødybde, seNorge som referanse)"
+ }
 }
