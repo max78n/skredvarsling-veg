@@ -1,37 +1,33 @@
-SN33950 TA: 1726/1726 timer
-SN33950 RH: 1726/1726 timer
-SN33950 FF: 1726/1726 timer
-SN33950 DD: 1724/1726 timer
-SN33950 RR: 617/1726 timer
-SN33950 HS: 1726/1726 timer
-SN33990 TA: 1726/1726 timer
-SN33990 RH: 1726/1726 timer
-SN33990 FF: 1726/1726 timer
-SN33990 DD: 1718/1726 timer
-SN33990 RR: 1706/1726 timer
-Sammenslått obs TA: 1726/1726 timer
-Sammenslått obs RH: 1726/1726 timer
-Sammenslått obs FF: 1726/1726 timer
-Sammenslått obs DD: 1726/1726 timer
-Sammenslått obs RR: 1718/1726 timer
-Sammenslått obs HS: 1726/1726 timer
-seNorge sd: 72 døgn, rute 981 moh.
-mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 582 fra 2026-09-30 00:00:00+00:00 til 2026-12-11 18:00:00+00:00
-MEPS-cache: 1711/1726 timer fra repoet
-MEPS-pass lead 3-9: 15 timer fra 6 kjøringer
-  MEPS-feil: 0 av 6 kjøringer []
-MEPS TA: 1726/1726 timer
-MEPS RH: 1726/1726 timer
-MEPS FF: 1726/1726 timer
-MEPS DD: 1726/1726 timer
-MEPS RR: 1726/1726 timer
-MEPS SW: 1726/1726 timer
-MEPS LW: 1726/1726 timer
-Obs mot MEPS: {"TA": {"n": 1726, "bias_meps_minus_obs": -1.136, "rmse": 1.901, "sum_obs": -838.2, "sum_meps": -2799.5}, "RH": {"n": 1726, "bias_meps_minus_obs": 0.063, "rmse": 0.102, "sum_obs": 1378.6, "sum_meps": 1487.7}, "FF": {"n": 1726, "bias_meps_minus_obs": 0.273, "rmse": 1.789, "sum_obs": 6363.6, "sum_meps": 6835.1}, "RR": {"n": 1718, "bias_meps_minus_obs": 0.077, "rmse": 0.431, "sum_obs": 235.7, "sum_meps": 368.2}}
-Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 1726, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 1726, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 1726, interpolert 0, MEPS 0, mangler 0
-Fyllrate RR: Frost 1718, interpolert 0, MEPS 8, mangler 0
-Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-11 21:00:00+00:00 (1726 timer); sum RR ukorr 236 mm, Wolff 254 mm
+SN33950 TA: 1749/1749 timer
+SN33950 RH: 1749/1749 timer
+SN33950 FF: 1749/1749 timer
+SN33950 DD: 1747/1749 timer
+SN33950 RR: 617/1749 timer
+SN33950 HS: 1749/1749 timer
+SN33990 TA: 1749/1749 timer
+SN33990 RH: 1749/1749 timer
+SN33990 FF: 1749/1749 timer
+SN33990 DD: 1741/1749 timer
+SN33990 RR: 1729/1749 timer
+Sammenslått obs TA: 1749/1749 timer
+Sammenslått obs RH: 1749/1749 timer
+Sammenslått obs FF: 1749/1749 timer
+Sammenslått obs DD: 1749/1749 timer
+Sammenslått obs RR: 1741/1749 timer
+Sammenslått obs HS: 1749/1749 timer
+seNorge sd: 73 døgn, rute 981 moh.
+mepslatest TimeoutError The read operation timed out
+mepslatest-kjøringer: 0
+MEPS-arkiv 2026-09-30 TimeoutError The read operation timed out
+MEPS-arkiv 2026-10-01 TimeoutError The read operation timed out
+MEPS-arkiv 2026-10-02 TimeoutError The read operation timed out
+MEPS-arkiv 2026-10-03 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-04 TimeoutError The read operation timed out
+MEPS-arkiv 2026-10-05 TimeoutError The read operation timed out
+MEPS-arkiv 2026-10-06 TimeoutError The read operation timed out
+MEPS-arkiv 2026-10-07 TimeoutError The read operation timed out
+MEPS-arkiv 2026-10-08 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-09 TimeoutError The read operation timed out
+MEPS-arkiv 2026-10-10 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-11 TimeoutError The read operation timed out
+MEPS-arkiv 2026-10-12 TimeoutError The read operation timed out
