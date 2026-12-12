@@ -1,32 +1,27 @@
-SN94680 TA: 646/646 timer
-SN94680 RH: 646/646 timer
-SN94680 FF: 646/646 timer
-SN94680 DD: 646/646 timer
-SN94680 RR: 646/646 timer
-SN94680 HS: 640/646 timer
-Sammenslått obs TA: 646/646 timer
-Sammenslått obs RH: 646/646 timer
-Sammenslått obs FF: 646/646 timer
-Sammenslått obs DD: 646/646 timer
-Sammenslått obs RR: 646/646 timer
-Sammenslått obs HS: 640/646 timer
-seNorge sd: 27 døgn, rute 5 moh.
-mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 223 fra 2026-11-14 00:00:00+00:00 til 2026-12-11 18:00:00+00:00
-MEPS-cache: 631/646 timer fra repoet
-MEPS-pass lead 3-9: 15 timer fra 6 kjøringer
-  MEPS-feil: 0 av 6 kjøringer []
-MEPS TA: 219/646 timer
-MEPS RH: 219/646 timer
-MEPS FF: 219/646 timer
-MEPS DD: 219/646 timer
-MEPS RR: 219/646 timer
-MEPS SW: 646/646 timer
-MEPS LW: 646/646 timer
-Obs mot MEPS: {"TA": {"n": 219, "bias_meps_minus_obs": -0.076, "rmse": 0.631, "sum_obs": 576.8, "sum_meps": 560.2}, "RH": {"n": 219, "bias_meps_minus_obs": 0.057, "rmse": 0.076, "sum_obs": 173.1, "sum_meps": 185.6}, "FF": {"n": 219, "bias_meps_minus_obs": -0.417, "rmse": 1.934, "sum_obs": 1360.8, "sum_meps": 1269.5}, "RR": {"n": 219, "bias_meps_minus_obs": 0.039, "rmse": 0.363, "sum_obs": 35.6, "sum_meps": 44.1}}
-Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 646, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 646, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 646, interpolert 0, MEPS 0, mangler 0
-Fyllrate RR: Frost 646, interpolert 0, MEPS 0, mangler 0
-Skrev forcing 2026-11-15 00:00:00+00:00 – 2026-12-11 21:00:00+00:00 (646 timer); sum RR ukorr 86 mm, Wolff 90 mm
+SN94680 TA: 669/669 timer
+SN94680 RH: 669/669 timer
+SN94680 FF: 669/669 timer
+SN94680 DD: 669/669 timer
+SN94680 RR: 669/669 timer
+SN94680 HS: 663/669 timer
+Sammenslått obs TA: 669/669 timer
+Sammenslått obs RH: 669/669 timer
+Sammenslått obs FF: 669/669 timer
+Sammenslått obs DD: 669/669 timer
+Sammenslått obs RR: 669/669 timer
+Sammenslått obs HS: 663/669 timer
+seNorge sd: 28 døgn, rute 5 moh.
+mepslatest TimeoutError The read operation timed out
+mepslatest-kjøringer: 0
+MEPS-arkiv 2026-11-14 TimeoutError The read operation timed out
+MEPS-arkiv 2026-11-15 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-16 TimeoutError The read operation timed out
+MEPS-arkiv 2026-11-17 TimeoutError The read operation timed out
+MEPS-arkiv 2026-11-18 TimeoutError The read operation timed out
+MEPS-arkiv 2026-11-19 TimeoutError The read operation timed out
+MEPS-arkiv 2026-11-20 TimeoutError The read operation timed out
+MEPS-arkiv 2026-11-21 TimeoutError The read operation timed out
+MEPS-arkiv 2026-11-22 TimeoutError The read operation timed out
+MEPS-arkiv 2026-11-23 TimeoutError The read operation timed out
+MEPS-arkiv 2026-11-24 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-25 TimeoutError The read operation timed out
