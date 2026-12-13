@@ -1,28 +1,90 @@
-SN84500 TA: 1751/1751 timer
-SN84500 RH: 1751/1751 timer
-SN84500 FF: 1751/1751 timer
-SN84500 DD: 1387/1751 timer
-SN84500 RR: 1389/1751 timer
-SN84500 HS: 645/1751 timer
-Sammenslått obs TA: 1751/1751 timer
-Sammenslått obs RH: 1751/1751 timer
-Sammenslått obs FF: 1751/1751 timer
-Sammenslått obs DD: 1387/1751 timer
-Sammenslått obs RR: 1389/1751 timer
-Sammenslått obs HS: 645/1751 timer
-seNorge sd: 73 døgn, rute 119 moh.
-mepslatest TimeoutError The read operation timed out
-mepslatest-kjøringer: 0
-MEPS-arkiv 2026-09-30 HTTPError HTTP Error 502: Bad Gateway
-MEPS-arkiv 2026-10-01 TimeoutError The read operation timed out
-MEPS-arkiv 2026-10-02 TimeoutError The read operation timed out
-MEPS-arkiv 2026-10-03 TimeoutError The read operation timed out
-MEPS-arkiv 2026-10-04 TimeoutError The read operation timed out
-MEPS-arkiv 2026-10-05 HTTPError HTTP Error 502: Bad Gateway
-MEPS-arkiv 2026-10-06 TimeoutError The read operation timed out
-MEPS-arkiv 2026-10-07 TimeoutError The read operation timed out
-MEPS-arkiv 2026-10-08 TimeoutError The read operation timed out
-MEPS-arkiv 2026-10-09 TimeoutError The read operation timed out
-MEPS-arkiv 2026-10-10 TimeoutError The read operation timed out
-MEPS-arkiv 2026-10-11 TimeoutError The read operation timed out
-MEPS-arkiv 2026-10-12 HTTPError HTTP Error 502: Bad Gateway
+SN84500 TA: 1772/1772 timer
+SN84500 RH: 1772/1772 timer
+SN84500 FF: 1772/1772 timer
+SN84500 DD: 1387/1772 timer
+SN84500 RR: 1389/1772 timer
+SN84500 HS: 645/1772 timer
+Sammenslått obs TA: 1772/1772 timer
+Sammenslått obs RH: 1772/1772 timer
+Sammenslått obs FF: 1772/1772 timer
+Sammenslått obs DD: 1387/1772 timer
+Sammenslått obs RR: 1389/1772 timer
+Sammenslått obs HS: 645/1772 timer
+seNorge sd: 74 døgn, rute 119 moh.
+mepslatest-kjøringer: 8
+MEPS-arkiv 2026-09-30 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-01 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-02 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-03 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-04 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-05 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-06 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-07 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-08 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-09 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-10 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-11 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-12 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-13 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-14 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-15 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-16 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-17 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-18 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-19 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-20 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-21 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-22 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-23 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-24 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-25 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-26 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-27 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-28 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-29 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-30 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-10-31 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-01 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-02 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-03 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-04 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-05 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-06 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-07 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-08 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-09 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-10 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-11 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-12 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-13 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-14 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-15 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-16 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-17 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-18 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-19 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-20 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-21 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-22 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-23 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-24 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-25 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-26 HTTPError HTTP Error 404: Not Found
+MEPS-kjøringer tilgjengelig: 104 fra 2026-11-30 18:00:00+00:00 til 2026-12-13 15:00:00+00:00
+MEPS-cache: 1726/1772 timer fra repoet
+MEPS-pass lead 3-9: 46 timer fra 16 kjøringer
+  MEPS-feil: 0 av 16 kjøringer []
+MEPS TA: 1772/1772 timer
+MEPS RH: 1772/1772 timer
+MEPS FF: 1772/1772 timer
+MEPS DD: 1772/1772 timer
+MEPS RR: 1772/1772 timer
+MEPS SW: 1772/1772 timer
+MEPS LW: 1772/1772 timer
+Obs mot MEPS: {"TA": {"n": 1772, "bias_meps_minus_obs": -2.526, "rmse": 3.105, "sum_obs": 4533.9, "sum_meps": 57.1}, "RH": {"n": 1772, "bias_meps_minus_obs": 0.114, "rmse": 0.159, "sum_obs": 1286.7, "sum_meps": 1488.1}, "FF": {"n": 1772, "bias_meps_minus_obs": 1.899, "rmse": 2.941, "sum_obs": 5448.5, "sum_meps": 8813.5}, "RR": {"n": 1389, "bias_meps_minus_obs": 0.096, "rmse": 0.713, "sum_obs": 260.8, "sum_meps": 394.0}}
+Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
+Fyllrate TA: Frost 1772, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 1772, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 1772, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 1389, interpolert 0, MEPS 383, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-13 19:00:00+00:00 (1772 timer); sum RR ukorr 452 mm, Wolff 455 mm
