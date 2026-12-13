@@ -51,6 +51,11 @@ jobs:
         run: |
           H=$(TZ=Europe/Oslo date +%H); I_DAG=$(TZ=Europe/Oslo date +%F)
           SIST=$(cut -c1-10 sist_kjort.txt 2>/dev/null || true)
+          # Dagens brief manglet seNorge/GTS (NVE gir ofte HTTP 500 rundt 06–07 UTC): regnes som ikke laget,
+          # og lages på nytt ved neste kjøring til og med kl. 10 norsk tid. Arkivutgaven erstattes da.
+          UFULL=0
+          if [ "$SIST" = "$I_DAG" ] && grep -q ufullstendig sist_kjort.txt 2>/dev/null; then UFULL=1; SIST=""; fi
+          MAKS=9; [ "$UFULL" = 1 ] && MAKS=10
           M=vaerpakke
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ github.event.inputs.modus || 'vaerpakke' }}"
             case "$M" in brief|brief_ny|vaerpakke) ;; *) M=vaerpakke ;; esac
@@ -58,13 +63,14 @@ jobs:
             if [ "$M" = "brief" ] && [ "$SIST" = "$I_DAG" ]; then echo "Dagens morgenbrief finnes allerede – lager bare Værpakke"; M=vaerpakke; fi
             if [ "$M" = "brief_ny" ]; then M=brief; fi
           elif [ "${{ github.event.schedule }}" = "13,33,53 5,6 * * *" ]; then
-            if [ "$H" -ge 7 ] && [ "$H" -le 9 ] && [ "$SIST" != "$I_DAG" ]; then M=brief; else M=hopp; fi
+            if [ "$H" -ge 7 ] && [ "$H" -le $MAKS ] && [ "$SIST" != "$I_DAG" ]; then M=brief; else M=hopp; fi
           elif [ "${{ github.event.schedule }}" = "8,38,53 10-14 * * *" ]; then M=varsler
           fi
           # Første kjøring kl. 07–09 uten dagens brief lager briefen (gjelder også manuell kjøring og push)
-          if [ "$M" = "vaerpakke" ] && [ "$H" -ge 7 ] && [ "$H" -le 9 ] && [ "$SIST" != "$I_DAG" ]; then M=brief; fi
-          echo "Oslo $H, sist brief $SIST, modus $M"
+          if [ "$M" = "vaerpakke" ] && [ "$H" -ge 7 ] && [ "$H" -le $MAKS ] && [ "$SIST" != "$I_DAG" ]; then M=brief; fi
+          echo "Oslo $H, sist brief $SIST, ufullstendig $UFULL, modus $M"
           echo "modus=$M" >> $GITHUB_OUTPUT
+          echo "ufull=$UFULL" >> $GITHUB_OUTPUT
 
       - uses: actions/setup-python@v5
         if: steps.tid.outputs.modus != 'hopp'
@@ -161,10 +167,11 @@ jobs:
         if: steps.tid.outputs.modus == 'brief'
         run: |
           D=$(TZ=Europe/Oslo date +%F)
-          echo "$D $(date -u +%H:%MZ) morgenbrief ok" > sist_kjort.txt
-          # Arkiv: første utgave per dato fryses og overskrives aldri
+          GTS=$(python3 -c "import json;s=json.load(open('data.json'))['status']['gts'];print('ok' if s['ok']==s['tot'] else 'ufullstendig')" || echo ok)
+          echo "$D $(date -u +%H:%MZ) morgenbrief $GTS" > sist_kjort.txt
+          # Arkiv: første utgave per dato fryses, unntatt når forrige utgave manglet seNorge/GTS
           mkdir -p site/morgenbrief
-          [ -f "site/morgenbrief/$D.html" ] || cp site/morgenbrief.html "site/morgenbrief/$D.html"
+          if [ ! -f "site/morgenbrief/$D.html" ] || [ "${{ steps.tid.outputs.ufull }}" = "1" ]; then cp site/morgenbrief.html "site/morgenbrief/$D.html"; fi
           ls site/morgenbrief | sed -n 's/^\([0-9-]\{10\}\)\.html$/\1/p' | sort -r | python3 -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))" > site/morgenbrief/arkiv.json
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
