@@ -1,27 +1,45 @@
-SN94680 TA: 669/669 timer
-SN94680 RH: 669/669 timer
-SN94680 FF: 669/669 timer
-SN94680 DD: 669/669 timer
-SN94680 RR: 669/669 timer
-SN94680 HS: 663/669 timer
-Sammenslått obs TA: 669/669 timer
-Sammenslått obs RH: 669/669 timer
-Sammenslått obs FF: 669/669 timer
-Sammenslått obs DD: 669/669 timer
-Sammenslått obs RR: 669/669 timer
-Sammenslått obs HS: 663/669 timer
-seNorge sd: 28 døgn, rute 5 moh.
-mepslatest TimeoutError The read operation timed out
-mepslatest-kjøringer: 0
-MEPS-arkiv 2026-11-14 TimeoutError The read operation timed out
-MEPS-arkiv 2026-11-15 HTTPError HTTP Error 502: Bad Gateway
-MEPS-arkiv 2026-11-16 TimeoutError The read operation timed out
-MEPS-arkiv 2026-11-17 TimeoutError The read operation timed out
-MEPS-arkiv 2026-11-18 TimeoutError The read operation timed out
-MEPS-arkiv 2026-11-19 TimeoutError The read operation timed out
-MEPS-arkiv 2026-11-20 TimeoutError The read operation timed out
-MEPS-arkiv 2026-11-21 TimeoutError The read operation timed out
-MEPS-arkiv 2026-11-22 TimeoutError The read operation timed out
-MEPS-arkiv 2026-11-23 TimeoutError The read operation timed out
-MEPS-arkiv 2026-11-24 HTTPError HTTP Error 502: Bad Gateway
-MEPS-arkiv 2026-11-25 TimeoutError The read operation timed out
+SN94680 TA: 692/692 timer
+SN94680 RH: 692/692 timer
+SN94680 FF: 692/692 timer
+SN94680 DD: 692/692 timer
+SN94680 RR: 692/692 timer
+SN94680 HS: 686/692 timer
+Sammenslått obs TA: 692/692 timer
+Sammenslått obs RH: 692/692 timer
+Sammenslått obs FF: 692/692 timer
+Sammenslått obs DD: 692/692 timer
+Sammenslått obs RR: 692/692 timer
+Sammenslått obs HS: 686/692 timer
+seNorge sd: 29 døgn, rute 5 moh.
+mepslatest-kjøringer: 8
+MEPS-arkiv 2026-11-14 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-15 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-16 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-17 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-18 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-19 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-20 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-21 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-22 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-23 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-24 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-25 HTTPError HTTP Error 404: Not Found
+MEPS-arkiv 2026-11-26 HTTPError HTTP Error 404: Not Found
+MEPS-kjøringer tilgjengelig: 104 fra 2026-11-30 18:00:00+00:00 til 2026-12-13 15:00:00+00:00
+MEPS-cache: 646/692 timer fra repoet
+MEPS-pass lead 3-9: 46 timer fra 16 kjøringer
+  MEPS-feil: 0 av 16 kjøringer []
+MEPS TA: 265/692 timer
+MEPS RH: 265/692 timer
+MEPS FF: 265/692 timer
+MEPS DD: 265/692 timer
+MEPS RR: 265/692 timer
+MEPS SW: 692/692 timer
+MEPS LW: 692/692 timer
+Obs mot MEPS: {"TA": {"n": 265, "bias_meps_minus_obs": 0.043, "rmse": 0.665, "sum_obs": 365.2, "sum_meps": 376.7}, "RH": {"n": 265, "bias_meps_minus_obs": 0.05, "rmse": 0.071, "sum_obs": 205.9, "sum_meps": 219.2}, "FF": {"n": 265, "bias_meps_minus_obs": -0.555, "rmse": 2.069, "sum_obs": 1773.7, "sum_meps": 1626.7}, "RR": {"n": 265, "bias_meps_minus_obs": 0.032, "rmse": 0.33, "sum_obs": 35.6, "sum_meps": 44.1}}
+Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
+Fyllrate TA: Frost 692, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 692, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 692, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 692, interpolert 0, MEPS 0, mangler 0
+Skrev forcing 2026-11-15 00:00:00+00:00 – 2026-12-13 19:00:00+00:00 (692 timer); sum RR ukorr 86 mm, Wolff 90 mm
