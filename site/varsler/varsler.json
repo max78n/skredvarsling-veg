@@ -1,6 +1,142 @@
 {
  "varsler": [
   {
+   "prosjekt": "rv15",
+   "strekning": "Rv15 Strynefjellet",
+   "tittel": "Skredvarsel for rv. 15 Strynefjellet",
+   "gyldig_fra": "2026-12-14T12:50:00+01:00",
+   "neste": "2026-12-16T14:00:00+01:00",
+   "mottatt": "2026-12-14T12:52+01:00",
+   "utarbeidet": "Tore Humstad",
+   "kontrollert": "Jeanette Kvalvågnes",
+   "tekst": {
+    "Førebyggjande skredkontroll": "",
+    "Vurdering": "Både tørre og våte snøskred kan lausne av seg sjølve som følgje av nysnø og etter kvart regn opp til 1200 moh. Det ligg lite snø på bakken frå før, noko som gir stor friksjon mot underlaget og avgrensa medriving av snø. Dei fleste skred vil difor truleg vere for små til å nå veg.\nUsikre nedbørsmengder gjer skredfarevurderinga litt usikker. Ein bør difor følgje med på korleis snøforholda utviklar seg på strekninga mellom Grasdaltunnelen og skredoverbygget (Sætreskardsfjellet sør), der det skal lite til før skred kan nå vegen.",
+    "Kommentar til vêrprognose": "Det er venta om lag 30 mm nedbør fram til onsdag. Temperaturen vil stige noko, og nedbøren vil kome som snø, sludd eller regn, avhengig av høgda. Over 1300 moh. vil all nedbør kome som snø. Det er venta lett til frisk bris frå sør, etter kvart dreiande vestleg.",
+    "Snødekke": "Det er lite snø i terrenget. Stein og vegetasjon stikk fram mellom vindpåverka snø.",
+    "Skredaktivitet": "Ingen registrerte skred sidan torsdag.",
+    "Vêret fram til no": "I helga det vore kaldt og for det meste klårt vêr, med varierande vindstryrke og -retning. Siste større snøfall var torsdag - fredag."
+   },
+   "kilde": "<46RPSQV03VU4.32P5WIXQ7VW1@svvpsn3kartgc01>",
+   "soner": [
+    "Breiddalen",
+    "Grasdalen",
+    "Skjerdingsdalen",
+    "Skoresvingane"
+   ],
+   "slots": [
+    [
+     "Måndag 14.12",
+     "12"
+    ],
+    [
+     "Måndag 14.12",
+     "18"
+    ],
+    [
+     "Tysdag 15.12",
+     "00"
+    ],
+    [
+     "Tysdag 15.12",
+     "06"
+    ],
+    [
+     "Tysdag 15.12",
+     "12"
+    ],
+    [
+     "Tysdag 15.12",
+     "18"
+    ],
+    [
+     "Onsdag 16.12",
+     "00"
+    ],
+    [
+     "Onsdag 16.12",
+     "06"
+    ],
+    [
+     "Onsdag 16.12",
+     "12"
+    ],
+    [
+     "Onsdag 16.12",
+     "18"
+    ]
+   ],
+   "tider": [
+    "2026-12-14T12:00:00+01:00",
+    "2026-12-14T18:00:00+01:00",
+    "2026-12-15T00:00:00+01:00",
+    "2026-12-15T06:00:00+01:00",
+    "2026-12-15T12:00:00+01:00",
+    "2026-12-15T18:00:00+01:00",
+    "2026-12-16T00:00:00+01:00",
+    "2026-12-16T06:00:00+01:00",
+    "2026-12-16T12:00:00+01:00",
+    "2026-12-16T18:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 1,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
+   },
+   "id": "c60715abf172"
+  },
+  {
    "prosjekt": "e134",
    "strekning": "E134 Haukelifjell",
    "tittel": "Skredvarsel for E134 Haukelifjell",
@@ -47145,5 +47281,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-14T12:16+01:00"
+ "hentet": "2026-12-14T12:56+01:00"
 }
