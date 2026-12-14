@@ -103,6 +103,8 @@ def skredas_obs(stn, vars_):
 obs = {k: tom() for k in ('TA', 'RH', 'FF', 'DD', 'RR', 'HS')}
 obs_kilde = {k: [''] * N for k in obs}; vind_rr = tom()
 for src in SPEC['obs']:
+    if src['type'] == 'skredas' and os.environ.get('VAERPAKKE_INTERN') != '1':
+        logg('Hopper over Skred AS-kilde (ikke offentlig, krever VAERPAKKE_INTERN=1)'); continue
     try:
         d = frost_obs(src['sn'], src['vars']) if src['type'] == 'frost' else skredas_obs(src['stasjon'], src['vars'])
     except Exception as e:

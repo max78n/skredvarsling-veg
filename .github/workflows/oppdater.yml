@@ -123,8 +123,6 @@ jobs:
         working-directory: site
         env:
           FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
-          SKREDAS_TOKEN: ${{ secrets.SKREDAS_TOKEN }}
-          WYSSEN_KEY: ${{ secrets.WYSSEN_KEY }}
         run: |
           python3 ../kilde/vaerpakke/bygg.py ../kilde/vaerpakke/config.json ../kilde/vaerpakke/mal.html vaerpakke.html --json ../data.json
           rm -f kart_filer.txt
