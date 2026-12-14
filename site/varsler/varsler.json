@@ -1,6 +1,137 @@
 {
  "varsler": [
   {
+   "prosjekt": "e134",
+   "strekning": "E134 Haukelifjell",
+   "tittel": "Skredvarsel for E134 Haukelifjell",
+   "gyldig_fra": "2026-12-14T10:50:00+01:00",
+   "neste": "2026-12-16T14:00:00+01:00",
+   "mottatt": "2026-12-14T10:56+01:00",
+   "utarbeidet": "Tore Humstad",
+   "kontrollert": "Jeanette Kvalvågnes",
+   "tekst": {
+    "Førebyggjande skredkontroll": "",
+    "Vurdering": "Frå natt til tysdag vil regn og stigande temperatur auke faren for naturleg utløyste, våte laussnøskred. Det er framleis lite snø i skredløpa, og eventuelle skred vil truleg bli små. Det er derfor lite sannsynleg at skred vil nå ned til vegen.",
+    "Kommentar til vêrprognose": "Måndag er det venta 10–15 mm nedbør som snø under rolege vindforhold. Frå natt til tysdag kjem eit markert vêromslag med rask temperaturauke og plussgrader i dei fleste skredløpa. Det er venta ytterlegare 25–30 mm nedbør, hovudsakleg som sludd og regn. Samstundes aukar vestleg til sørvestleg vind til kuling styrke.",
+    "Snødekke": "Det er framleis lite snø og usamanhengande snødekke i skredløpa. Nysnø og vind har danna fokksnøflak enkelte stader. Snøoverflata varierer, med stadvis tynne skarelag og kantkorn under (Regobs 473505, 473494).",
+    "Skredaktivitet": "Det er ikkje registrert ferske skred.",
+    "Vêret fram til no": "I helga har det kome inntil 15 mm nedbør som snø. Det har vore minusgrader og roleg vind."
+   },
+   "kilde": "<HIMEXLZZ2VU4.L2GFTQ8P68DJ2@svvpsn3kartgc01>",
+   "soner": [
+    "Austmannalia",
+    "Bergsstølen-Midtlæger",
+    "Pepparstein"
+   ],
+   "slots": [
+    [
+     "Måndag 14.12",
+     "10"
+    ],
+    [
+     "Måndag 14.12",
+     "12"
+    ],
+    [
+     "Måndag 14.12",
+     "18"
+    ],
+    [
+     "Tysdag 15.12",
+     "00"
+    ],
+    [
+     "Tysdag 15.12",
+     "06"
+    ],
+    [
+     "Tysdag 15.12",
+     "12"
+    ],
+    [
+     "Tysdag 15.12",
+     "18"
+    ],
+    [
+     "Onsdag 16.12",
+     "00"
+    ],
+    [
+     "Onsdag 16.12",
+     "06"
+    ],
+    [
+     "Onsdag 16.12",
+     "12"
+    ],
+    [
+     "Onsdag 16.12",
+     "18"
+    ]
+   ],
+   "tider": [
+    "2026-12-14T10:00:00+01:00",
+    "2026-12-14T12:00:00+01:00",
+    "2026-12-14T18:00:00+01:00",
+    "2026-12-15T00:00:00+01:00",
+    "2026-12-15T06:00:00+01:00",
+    "2026-12-15T12:00:00+01:00",
+    "2026-12-15T18:00:00+01:00",
+    "2026-12-16T00:00:00+01:00",
+    "2026-12-16T06:00:00+01:00",
+    "2026-12-16T12:00:00+01:00",
+    "2026-12-16T18:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-66480/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-66480"
+   },
+   "id": "a4855b5252a3"
+  },
+  {
    "prosjekt": "rv13",
    "strekning": "Rv13 Vikafjellet",
    "tittel": "Skredvarsel for rv. 13 Vikafjellet",
@@ -47014,5 +47145,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-14T10:35+01:00"
+ "hentet": "2026-12-14T12:16+01:00"
 }
