@@ -23,22 +23,12 @@
   "beskrivelse": "Frost SN94680 (temperatur, fuktighet, vind, nedbør, snødybde)"
  },
  "vikafjell": {
-  "navn": "Vikafjell cs001 (snøfokk), Skred AS",
-  "lat": 60.9462,
-  "lon": 6.4489,
-  "moh": 971,
+  "navn": "Rv13 Vikafjellet (Hestavollen) (SN53010)",
+  "lat": null,
+  "lon": null,
+  "moh": null,
   "start": "2026-10-01",
   "obs": [
-   {
-    "type": "skredas",
-    "stasjon": "skredas_vikafjell",
-    "vars": [
-     "TA",
-     "RH",
-     "FF",
-     "DD"
-    ]
-   },
    {
     "type": "frost",
     "sn": "SN53010",
@@ -52,7 +42,7 @@
    }
   ],
   "rr_vindkilde": "SN53010",
-  "beskrivelse": "Skred AS cs001 (temperatur, fuktighet, vind) med Frost SN53010 Rv13 Vikafjell (892 moh., 3 km unna) som reserve og som nedbørskilde"
+  "beskrivelse": "Frost SN53010 Rv13 Vikafjellet (temperatur, fuktighet, vind, nedbør; ingen snødybde, seNorge som referanse)"
  },
  "haukeliseter": {
   "navn": "Haukeliseter testfelt (SN33950)",

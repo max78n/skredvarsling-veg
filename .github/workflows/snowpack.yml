@@ -1,4 +1,4 @@
-# SNOWPACK flat field per stasjon i kilde/snowpack/stasjoner.json (Honningsvåg lufthavn, Vikafjell cs001).
+# SNOWPACK flat field per stasjon i kilde/snowpack/stasjoner.json.
 # Forcing: observasjoner + MEPS (kilde/snowpack/lag_forcing.py). Resultat: data/snowpack/<id>.json (leses av Værpakke, fanen Snødekke).
 # Kjører daglig 05:40 UTC (etter MEPS-kjøring 00 UTC) fra standardgrenen, og manuelt via workflow_dispatch.
 name: SNOWPACK flat field
@@ -84,7 +84,6 @@ jobs:
         timeout-minutes: 55
         env:
           FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
-          SKREDAS_TOKEN: ${{ secrets.SKREDAS_TOKEN }}
         run: python3 kilde/snowpack/lag_forcing.py ${{ matrix.stasjon }} /tmp/forcing
 
       - name: Kjør SNOWPACK

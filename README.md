@@ -25,14 +25,14 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 
 ## Oppsett (én gang)
 1. Lag et offentlig repo, for eksempel `skredvarsling-veg`, og last opp innholdet i denne mappa.
-2. **Settings → Secrets and variables → Actions → New repository secret**. Legg inn tre hemmeligheter:
+2. **Settings → Secrets and variables → Actions → New repository secret**. Legg inn hemmelighetene:
    - `FROST_CLIENT_ID`: Frost client-ID
-   - `SKREDAS_TOKEN`: Skred AS-token
-   - `WYSSEN_KEY`: Wyssen-nøkkel
    - `GMAIL_BRUKER`, `GMAIL_APP_PASSORD` (app-passord), `VARSEL_AVSENDER` (avsenderadressen til varslingsverktøyet): for fanen Varslinger. Uten disse hentes ingen varsel.
 3. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 4. **Actions**: slå på arbeidsflytene hvis GitHub spør om det. Kjør så **Oppdater data → Run workflow**.
 5. Sida ligger på `https://<brukernavn>.github.io/<repo>/`.
+
+Skred AS-stasjonen (Vikafjell cs001) og Wyssen-tårnene er ikke offentlige data og skal ikke ligge i dette repoet eller på Pages. `bygg.py` og `lag_forcing.py` tar dem bare med når `VAERPAKKE_INTERN=1` er satt (intern kjøring med egen config og egne nøkler).
 
 ## Endringer
 - **Strekninger, stasjoner, kameraer og meteogrampunkter** endres i `kilde/vaerpakke/config.json`. Gjelder fra neste kjøring.

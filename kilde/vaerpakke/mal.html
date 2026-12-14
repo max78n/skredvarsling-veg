@@ -1097,7 +1097,7 @@ function renderStatus(){
   const S=BAKED.status,mk=manglendeKjoringer(),gammel=mk.length>=2,sist=mk[mk.length-1];
   const b=(ok,tot)=>ok===tot?'b-ok':ok>0?'b-warn':'b-err';
   const rows=[
-   ['Stasjonsobservasjoner (Frost, Skred AS)',b(S.frost.ok-S.frost.tomme.length,S.frost.tot),`${S.frost.ok-S.frost.tomme.length}/${S.frost.tot} stasjoner`,S.frost.siste?`siste måling ${fmtT(new Date(S.frost.siste))}`:'–'],
+   ['Stasjonsobservasjoner (Frost)',b(S.frost.ok-S.frost.tomme.length,S.frost.tot),`${S.frost.ok-S.frost.tomme.length}/${S.frost.tot} stasjoner`,S.frost.siste?`siste måling ${fmtT(new Date(S.frost.siste))}`:'–'],
    ['seNorge døgnverdier (GTS)',b(S.gts.ok,S.gts.tot),`${S.gts.ok}/${S.gts.tot} punkt`,S.gts.siste_dogn?`siste døgn slutter ${fmtD(S.gts.siste_dogn)} kl. ${kl06(S.gts.siste_dogn)}`:'–'],
    ['Prognosekart (MEPS)',S.meps?'b-ok':'b-err',S.meps?`${S.meps.filer} kart`:'–',S.meps?`kjøring ${S.meps.kjoring}`:'ikke hentet'],
    ['Prognose (MET Locationforecast)',b(S.prog.ok,S.prog.tot),`${S.prog.ok}/${S.prog.tot} punkt`,S.prog.modell?`prognose oppdatert ${fmtT(new Date(S.prog.modell))}`:'–'],

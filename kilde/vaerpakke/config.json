@@ -1075,36 +1075,6 @@
      "navn": "E134 Røldalstunnelen aust",
      "eier": "SVV",
      "sn": "SN46425"
-    },
-    {
-     "navn": "Austmannalia 3 (tårn)",
-     "eier": "Wyssen",
-     "lat": 59.8592,
-     "lon": 6.8791,
-     "moh": 886,
-     "kilde": "wyssen",
-     "id": "wyssen_11886",
-     "wid": "WYSSEN-11886"
-    },
-    {
-     "navn": "Svandalsflona 1 (tårn)",
-     "eier": "Wyssen",
-     "lat": 59.8527,
-     "lon": 6.9477,
-     "moh": 1200,
-     "kilde": "wyssen",
-     "id": "wyssen_11894",
-     "wid": "WYSSEN-11894"
-    },
-    {
-     "navn": "Peparstein 1 (tårn)",
-     "eier": "Wyssen",
-     "lat": 59.8444,
-     "lon": 7.0897,
-     "moh": 1309,
-     "kilde": "wyssen",
-     "id": "wyssen_9902",
-     "wid": "WYSSEN-9902"
     }
    ],
    "terskel": {
@@ -3390,17 +3360,6 @@
      "sn": "SN53010"
     },
     {
-     "navn": "Vikafjell cs001 (snøfokk)",
-     "eier": "Skred AS",
-     "id": "skredas_vikafjell",
-     "kilde": "skredas",
-     "bucket": "skred_api_vikafjell",
-     "measurement": "aws_vikafjell",
-     "lat": 60.9462,
-     "lon": 6.4489,
-     "moh": 971
-    },
-    {
      "navn": "Myrkdalen – Vetlebotn",
      "eier": "MET",
      "sn": "SN51990"
@@ -3419,16 +3378,6 @@
      "navn": "Vik i Sogn III",
      "eier": "MET",
      "sn": "SN53070"
-    },
-    {
-     "navn": "Skredene 1 (tårn)",
-     "eier": "Wyssen",
-     "lat": 61.0331,
-     "lon": 6.5441,
-     "moh": 862,
-     "kilde": "wyssen",
-     "id": "wyssen_12707",
-     "wid": "WYSSEN-12707"
     }
    ],
    "terskel": {
@@ -19231,15 +19180,11 @@
  ],
  "mangler": [
   "Prognosepunkt = tyngdepunkt av løsneområdene; vegpunkt = snitt av nedre ende av skredløpene (løsneområde- og skredløpdata 15.11.2026).",
-  "Wyssen-tårn (Peparstein 1, Svandalsflona 1, Austmannalia 3, Skredene 1) hentes via SVV-proxy (Respons): temperatur, vind og vindretning. Snødybdesensorer (Tilsig, Snower) har ikke åpent API.",
   "Tersklene er beregnet fra seNorge-celler ved vegen (skred innen 200 m) og vurderes derfor i vegpunktet. Prognose for nysnø er et estimat (nedbør med T ≤ 0,5 °C i vegpunktet, 1 mm ≈ 1 cm).",
   "Varsom høydekode: 1 = over, 2 = under, 3 og 4 = mellom to høyder (kontrollert mot varsler 2025/26: kode 4 i 406 problemer, kode 3 i 3).",
   "Navnerettinger: «Austmannali tunnel øvre I» (866–882 moh.) = Austmannalia tunnel øvre II; «Nova» = Nova_4."
  ],
  "kjoreplan": {"tz": "Europe/Oslo", "tider": ["07:00", "10:00", "13:00", "16:20"], "slingring_min": 60, "merknad": "Startes av cron-job.org via workflow_dispatch. Ingen kjøring 16:20–07:00. GitHub-planlagte kjøringer er reserve og kan komme når som helst."},
- "skredas": {
-  "url": "https://api.skredvarsling.no/api/v2/query?org=skred_as"
- },
  "bakgrunn": {
   "e134": {
    "fil": "e134.jpg",
@@ -19890,9 +19835,6 @@
     ]
    }
   }
- },
- "wyssen": {
-  "url": "https://jhaalbu.pythonanywhere.com/weather/api/timeseries"
  },
  "skygge": {
   "parametre": {
