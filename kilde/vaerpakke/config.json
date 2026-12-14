@@ -19179,8 +19179,7 @@
   }
  ],
  "mangler": [
-  "Prognosepunkt = tyngdepunkt av løsneområdene; vegpunkt = snitt av nedre ende av skredløpene (løsneområde- og skredløpdata 15.11.2026).",
-  "Tersklene er beregnet fra seNorge-celler ved vegen (skred innen 200 m) og vurderes derfor i vegpunktet. Prognose for nysnø er et estimat (nedbør med T ≤ 0,5 °C i vegpunktet, 1 mm ≈ 1 cm).",
+  "Prognose for nysnø i terskelvurderingen er et estimat (nedbør med T ≤ 0,5 °C i vegpunktet, 1 mm ≈ 1 cm).",
   "Varsom høydekode: 1 = over, 2 = under, 3 og 4 = mellom to høyder (kontrollert mot varsler 2025/26: kode 4 i 406 problemer, kode 3 i 3).",
   "Navnerettinger: «Austmannali tunnel øvre I» (866–882 moh.) = Austmannalia tunnel øvre II; «Nova» = Nova_4."
  ],
