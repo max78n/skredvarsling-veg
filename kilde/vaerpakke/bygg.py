@@ -770,6 +770,33 @@ if _nye:
         for l in _nye: f.write(json.dumps(l, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'Skyggelogg: {len(_nye)} nye linjer (varsel × skredbane) i {_LOGG}')
 
+def skyggestat(sti):
+    """POD/FAR for sesongen fra avviksloggen. Enhet: delområde × døgn × varsel (kjeden = høyeste nivå blant skredbanene i delområdet).
+    Fasit er nivået i det utsendte varselet for delområdet, ikke observerte skred. Bare døgn der Varsom var publisert før varselet ble mottatt."""
+    if not os.path.exists(sti): return None
+    rader = {}
+    for l in open(sti, encoding='utf-8'):
+        try: x = json.loads(l)
+        except Exception: continue
+        niv = (x.get('varsler') or {}).get('nivaa_per_dag') or {}
+        for d, sk in (x.get('skygge') or {}).items():
+            if not sk or not sk.get('ved_sending') or not sk.get('utstedt') or niv.get(d) is None: continue
+            r = rader.setdefault((x['prosjekt'], x['varsel_id'], x['delomrade'], d), [0, niv[d]])
+            r[0] = max(r[0], sk.get('kjede_nivaa') or 0)
+    def tell(it):
+        it = list(it)
+        ut = {'n': len(it), 'eksakt': sum(k == v for k, v in it)}
+        for t, navn in ((1, 'gult'), (2, 'oransje')):
+            ut[navn] = {'fasit': sum(v >= t for k, v in it), 'kjede': sum(k >= t for k, v in it), 'treff': sum(k >= t and v >= t for k, v in it)}
+        return ut
+    if not rader: return None
+    st = tell(rader.values())
+    st['strekning'] = {rid: tell(v for key, v in rader.items() if key[0] == rid) for rid in sorted({key[0] for key in rader})}
+    st['n_varsel'] = len({key[1] for key in rader}); st['fra'] = min(key[3] for key in rader); st['til'] = max(key[3] for key in rader)
+    return st
+try: B['skyggestat'] = skyggestat(_LOGG)
+except Exception as e: B['skyggestat'] = None; B['feil'].append(f'skyggestat: {type(e).__name__}: {e}')
+
 
 # ---------------- webkamera (offentlige bilder bakes inn som filer) ----------------
 def webkamera(ut='kart/kamera'):

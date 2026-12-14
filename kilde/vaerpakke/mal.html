@@ -854,6 +854,7 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
     <span class="sklegende"><span class="skcel" style="--a:#ed9300;--b:#f2d21a"></span> Øvre trekant: Varsom-varselet gjennom skredbanekjeden · nedre: utsendt varsel for delområdet. Ensfarget celle = samme nivå. Ikke et forslag til nivå.</span></div>
   <div id="skBody"></div>
   <div class="card" id="skDet" style="margin-top:12px;display:none"></div>
+  <div class="card" id="skStat" style="margin-top:12px"></div>
   <p class="note" id="skNote"></p>
 </section>
 
@@ -1366,7 +1367,15 @@ function skMatrise(r,dager){const SK=BAKED.skygge[r.id],E=CONFIG.skygge?.enheter
   return`<div><table class="skmat"><tr><th colspan="2" rowspan="2"></th><th colspan="4">Varsom-kjeden</th></tr><tr>${SKN.map((t,j)=>`<th class="sk${j}">${t}</th>`).join('')}</tr>`+
     M.map((rw,i)=>`<tr>${i?'':`<th rowspan="4" style="writing-mode:vertical-rl;transform:rotate(180deg)">Utsendt</th>`}<th class="sk${i}">${SKN[i]}</th>${rw.map((x,j)=>`<td class="${!x?'nul':i===j?'diag':j>i?'ovr':'und'}" title="Utsendt ${SKN[i]}, Varsom-kjeden ${SKN[j]}: ${x} skredbane-døgn">${x}</td>`).join('')}</tr>`).join('')+
     `</table><div class="note" style="margin-top:4px">${n} skredbane-døgn: ${enig} like (${Math.round(100*enig/n)} %), ${over} der kjeden er høyere, ${n-enig-over} der utsendt er høyere.</div></div>`}
+const skPF=(a,b)=>b?`${a}/${b} (${Math.round(100*a/b)} %)`:'–';
+function skStatHtml(){const S=BAKED?.skyggestat;
+  if(!S)return'<b>POD og FAR denne sesongen</b> <span class="note">vises når utsendte varsel er logget med Varsom publisert før varselet.</span>';
+  const rad=(navn,x)=>`<tr><td class="l">${esc(navn)}</td><td>${x.n}</td><td>${skPF(x.eksakt,x.n)}</td>`+['gult','oransje'].map(t=>`<td>${skPF(x[t].treff,x[t].fasit)}</td><td>${skPF(x[t].kjede-x[t].treff,x[t].kjede)}</td>`).join('')+'</tr>';
+  return`<b>POD og FAR denne sesongen</b> <span class="note">${fmtD(S.fra)} – ${fmtD(S.til)}, ${S.n} delområde-døgn fra ${S.n_varsel} utsendte varsel. Fasit er nivået i det utsendte varselet for delområdet, ikke observerte skred. Bare døgn der Varsom var publisert før varselet ble mottatt. Kjeden = høyeste nivå blant skredbanene i delområdet. POD = andel av varslede nivåer (≥ gult eller ≥ oransje) som kjeden også ga. FAR = andel av kjedens nivåer på eller over grensen som ikke var varslet. Små tall: vær forsiktig med tolkning.</span>
+   <div class="tblwrap" style="max-height:none"><table><tr><th class="l">Strekning</th><th>Delområde-døgn</th><th>Lik nivå</th><th>POD ≥ gult</th><th>FAR ≥ gult</th><th>POD ≥ oransje</th><th>FAR ≥ oransje</th></tr>`+
+   rad('Alle',S)+Object.entries(S.strekning||{}).map(([rid,x])=>rad(CONFIG.strekninger.find(r=>r.id===rid)?.navn||rid,x)).join('')+'</table></div>'}
 function renderSkygge(){
+  skStat.innerHTML=skStatHtml();
   const roads=CONFIG.strekninger.filter(r=>BAKED?.skygge?.[r.id]&&(!skRoad.value||skRoad.value===r.id));
   skBody.innerHTML=roads.map(r=>{const SK=BAKED.skygge[r.id],E=CONFIG.skygge?.enheter?.[r.id]||{},x0=SK[SEL],F=BAKED?.skyggeflagg?.[r.id],win=skDager(SK);
     const rows=Object.keys(E);const nOver=rows.filter(en=>skFl(r.id,SEL,en)?.[0]==='over').length;
