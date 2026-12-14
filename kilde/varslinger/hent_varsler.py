@@ -145,7 +145,10 @@ def rader_i(tab):
                 elif b['tag'] in ('tbody', 'thead'): gaa(b)
     gaa(tab); return ut
 
-DAG = re.compile(r'(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)\s+\d{1,2}\.\d{1,2}', re.I)
+# nynorske varsel (f.eks. Rv13 Vikafjellet): metafelt får bokmålsnøkler
+NYNORSK_META = {'Gyldig frå': 'Gyldig fra', 'Utarbeidd av': 'Utarbeidet av', 'Neste varsel innan': 'Neste varsel innen'}
+
+DAG = re.compile(r'(mandag|måndag|tirsdag|tysdag|onsdag|torsdag|fredag|lørdag|laurdag|søndag|sundag)\s+\d{1,2}\.\d{1,2}', re.I)
 
 def tolk_epost(src):
     t = Tre(); t.feed(src)
@@ -159,7 +162,8 @@ def tolk_epost(src):
         c = celler(tr)
         for i in range(len(c) - 1):
             k = tekst(c[i])
-            if k.endswith(':') and len(k) < 30: ut['meta'][k[:-1].strip()] = tekst(c[i + 1])
+            if k.endswith(':') and len(k) < 30:
+                k = k[:-1].strip(); ut['meta'][NYNORSK_META.get(k, k)] = tekst(c[i + 1])
     # aktsomhetstabell
     for tab in alle(t.rot, 'table'):
         rr = rader_i(tab)
@@ -197,7 +201,7 @@ def tolk_epost(src):
             img = next(alle(tr, 'img'), None); a = next(alle(tr, 'a'), None)
             if sist.lower() == 'meteogram' and img is not None:
                 ut['meteogram'] = {'img': img['a'].get('src'), 'href': a['a'].get('href') if a else None}
-            elif sist.lower() != 'anbefalt aktsomhetsnivå':
+            elif sist.lower() not in ('anbefalt aktsomhetsnivå', 'tilrådd aktsemd'):
                 ut['tekst'][sist] = tekst(tr)
             sist = None
     # tiltakstabell (Nivå | Typisk tiltaksnivå | Trafikkavvikling | Drift)
@@ -325,11 +329,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ut', required=True)
     ap.add_argument('--fil', nargs='*', help='lokale .html/.eml-filer i stedet for IMAP')
+    ap.add_argument('--tolk-pa-nytt', action='store_true', help='tolk e-postvarsel i arkivet på nytt fra originalene i v/ (etter parserendring)')
     ap.add_argument('--innebygd', action='store_true', help='legg originalene inn i varsler_data.js (forhåndsvisning)')
     a = ap.parse_args()
     os.makedirs(a.ut, exist_ok=True)
     arkiv = last_arkiv(a.ut)
     tillatt = [x.strip().lower() for x in os.environ.get('VARSEL_AVSENDER', '').split(',') if x.strip()]
+    if a.tolk_pa_nytt:
+        nye = 0
+        for i, x in enumerate(arkiv['varsler']):
+            f = os.path.join(a.ut, 'v', x['id'] + '.html')
+            if not str(x.get('kilde', '')).startswith('<') or not os.path.exists(f): continue
+            v = tolk(open(f, encoding='utf-8').read(), x.get('mottatt'), x['kilde']); v['id'] = x['id']
+            if v != x: arkiv['varsler'][i] = v; nye += 1
+        skriv(arkiv, a.ut, a.innebygd); print(f'{nye} varsel tolket på nytt, {len(arkiv["varsler"])} totalt'); return
     if a.fil is not None:
         nye = 0
         for f in a.fil:
