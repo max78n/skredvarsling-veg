@@ -145,11 +145,18 @@ WINDOW_SIZE = 7200
             m = re.match(r'(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)', rest.strip())
             t = f'{m[3]}-{m[2]}-{m[1]}T{m[4]}:{m[5]}'
             cur = {'t': t}; prof.append(cur)
-        elif cur is not None and kode in ('0501', '0502', '0503', '0506', '0512', '0513', '0532', '0533'):
+        elif cur is not None and kode in ('0501', '0502', '0503', '0506', '0512', '0513', '0532', '0533', '0534'):
             v = rest.split(',')
             try: n = int(v[0]); vals = [float(x) for x in v[1:1 + n]]
             except Exception: continue
             cur[kode] = vals
+    # håndhardhet (0534): SNOWPACK skriver indeks (1 F … 5 K, 6 I) eller N, ofte med negativt fortegn.
+    # Lagres som indeks med én desimal; N omregnes med N = 19,3·h^2,4 (samme skala som niViz-aksen).
+    hmax = max([abs(x) for pr in prof for x in pr.get('0534', [])] or [0])
+    def hardhet(v):
+        if v is None or v == 0: return None
+        v = abs(v)
+        return round(v if hmax <= 6.5 else (v / 19.3) ** (1 / 2.4), 1)
     lag = []
     for pr in prof:
         h = pr.get('0501', [])
@@ -158,7 +165,7 @@ WINDOW_SIZE = 7200
             v = pr.get(k, []); return v[a] if a < len(v) else None
         lagene = [[round(h[a], 1), None if g('0502', a) is None else round(g('0502', a)), None if g('0503', a) is None else round(g('0503', a), 1),
                    None if g('0506', a) is None else round(g('0506', a), 1), None if g('0512', a) is None else round(g('0512', a), 2),
-                   None if g('0513', a) is None else int(g('0513', a))] for a in range(len(h))]
+                   None if g('0513', a) is None else int(g('0513', a)), hardhet(g('0534', a))] for a in range(len(h))]
         lag.append({'t': pr['t'], 'hs': round(h[-1], 1), 'l': lagene})
     # tidsserie (HS, SWE, temperaturer) fra .met
     met = [f for f in os.listdir(os.path.join(d, 'out')) if f.endswith('.met')]
