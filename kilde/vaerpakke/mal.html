@@ -910,6 +910,7 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
 <section id="snodekke">
   <div class="ctrl"><b>SNOWPACK flat field</b> <label>Stasjon <select id="sdSt"></select></label>
     <label>Fargelegg <select id="sdFarge"><option value="type">Kornform</option><option value="rho">Tetthet</option><option value="T">Temperatur</option><option value="lwc">Vanninnhold</option><option value="gs">Kornstørrelse</option></select></label>
+    <label>Farger <select id="sdPal"><option value="sarp">SARP (Horton mfl. 2020)</option><option value="niviz">niViz/IACS</option></select></label>
     <label>Nedbør <select id="sdVar"></select></label>
     <span class="note" id="sdMeta"></span></div>
   <div class="sdrad">
@@ -1125,17 +1126,22 @@ function renderStatus(){
 
 /* ---------- Snødekke (SNOWPACK flat field) ---------- */
 // Kornform etter SNOWPACK sin sveitsiske kode F1F2F3 (F1 = hovedform; 772 = smelteskare MFcr, 0 = PPgp, 9 = FCxr).
-// Farger som i SLF niViz-visningen Max viste (14.12.2026).
-const SD_TYPE=[['PP','#00ff00','Nysnø'],['DF','#228b22','Nedbrutt nysnø'],['RG','#ffb6c1','Runde korn'],['FC','#add8e6','Kantkorn'],['DH','#0000ff','Begerkrystaller'],['SH','#ff00ff','Overflaterim'],['MF','#ff0000','Smelteformer'],['MFcr','#ff0000','Smelteskare'],['IF','#00ffff','Islag'],['PPgp','#ffd700','Sprøhagl'],['FCxr','#808080','Rundende kantkorn']];
+// Paletter: «sarp» etter Horton, Nowak og Haegeli (2020, NHESS 20, 1557–1572), som i sarp.snowprofile og ISSW 2026-figurene til Kruyt mfl.
+// (PPgp er ikke definert der; gul som DF). «niviz»: IACS-fargene slik SLF niViz viser dem (MFcr skravert).
+const SD_TYPE=[['PP','Nysnø'],['DF','Nedbrutt nysnø'],['RG','Runde korn'],['FC','Kantkorn'],['DH','Begerkrystaller'],['SH','Overflaterim'],['MF','Smelteformer'],['MFcr','Smelteskare'],['IF','Islag'],['PPgp','Sprøhagl'],['FCxr','Rundende kantkorn']];
+const SD_PAL={sarp:{f:['#ffde00','#f1f501','#ffccd9','#b2edff','#4678e8','#ee3a1d','#d5ebb5','#addd8e','#a3ddbb','#f1f501','#dacef4'],rekke:[0,1,9,5,4,3,10,2,6,7,8]},
+  niviz:{f:['#00ff00','#228b22','#ffb6c1','#add8e6','#0000ff','#ff00ff','#ff0000','#ff0000','#00ffff','#ffd700','#808080'],rekke:[0,1,2,3,4,5,6,7,8,9,10],skravur:7}};
 const SD_KODE={1:0,2:1,3:2,4:3,5:4,6:5,7:6,8:8,0:9,9:10};
-const sdTyp=c=>c==null?null:SD_TYPE[c===772?7:SD_KODE[Math.floor(c/100)]]||null;
+let sdPalNavn=localStorage.getItem('vp.sd.palett')||'sarp';
+const sdIdx=c=>c==null?null:c===772?7:SD_KODE[Math.floor(c/100)]??null;
+const sdTyp=c=>{const i=sdIdx(c);return i==null?null:[SD_TYPE[i][0],SD_PAL[sdPalNavn].f[i],SD_TYPE[i][1]]};
 const SD_HH=['','F','4F','1F','P','K','I'],sdN=h=>19.3*Math.pow(h,2.4); // håndhardhetsindeks → N (Geldsetzer & Jamieson 2000, som niViz)
 const sdHHtxt=h=>{if(h==null)return'';const i=Math.round(h);return(SD_HH[i]||'')+(Math.abs(h-i)>=0.3?(h>i?'+':'-'):'')};
 const sdFargeEl=document.getElementById('sdFarge'),SDALL=(BAKED.snowpack&&BAKED.snowpack.kjoringer?{honningsvag:BAKED.snowpack}:BAKED.snowpack)||null;
 let sdSel=null,sdHov=null,sdZ=null,sdLast=null,sdS=null,sdDrag=null,sdProfLag=null;
 let sdPat=null;function sdMFcr(g){if(!sdPat){const c=document.createElement('canvas');c.width=4;c.height=4;const q=c.getContext('2d');q.fillStyle='#ff0000';q.fillRect(0,0,4,4);q.fillStyle='#000';q.fillRect(0,0,1.3,4);sdPat=c}return g.createPattern(sdPat,'repeat')}
 function sdCol(mode,l,g){
-  if(mode==='type'){if(l[5]===772)return sdMFcr(g);const k=sdTyp(l[5]);return k?k[1]:'#ddd'}
+  if(mode==='type'){if(l[5]===772&&SD_PAL[sdPalNavn].skravur===7)return sdMFcr(g);const k=sdTyp(l[5]);return k?k[1]:'#ddd'}
   const lerp=(v,a,b,c0,c1)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return'rgb('+c0.map((x,i)=>Math.round(x+(c1[i]-x)*f)).join(',')+')'};
   if(mode==='rho')return l[1]==null?'#ddd':lerp(l[1],50,500,[235,245,255],[20,50,140]);
   if(mode==='T')return l[2]==null?'#ddd':lerp(l[2],-15,0,[40,70,200],[245,245,250]);
@@ -1192,7 +1198,7 @@ function sdTegnTS(){
   g.textAlign='center';g.textBaseline='top';tk.forEach(t=>{const X=x(t);if(X>L+15&&X<W-R-15)g.fillText(sdDato(t,time).replace(',',''),X,h-B+6)});
   S.base=g.getImageData(0,0,sdCv.width,sdCv.height);
   // forklaring
-  sdLeg.innerHTML=mode==='type'?SD_TYPE.map((v,i)=>`<div data-tip="${v[2]}"><span class="s" style="background:${i===7?'repeating-linear-gradient(90deg,#000 0 1px,#ff0000 1px 4px)':v[1]}"></span>${v[0]}</div>`).join(''):
+  const Pl=SD_PAL[sdPalNavn];sdLeg.innerHTML=mode==='type'?Pl.rekke.map(i=>`<div data-tip="${SD_TYPE[i][1]}"><span class="s" style="background:${Pl.skravur===i?'repeating-linear-gradient(90deg,#000 0 1px,#ff0000 1px 4px)':Pl.f[i]}"></span>${SD_TYPE[i][0]}</div>`).join(''):
     `<div style="font-size:11px">${({rho:'Tetthet<br>50–500 kg/m³',T:'Temperatur<br>−15–0 °C',lwc:'Vanninnhold<br>0–8 vol-%',gs:'Kornstørrelse<br>0,2–3 mm'})[mode]}</div>`;
   sdLinjer.textContent=(S.hsObs.length?'Svart linje: målt snødybde (glattet). ':'')+(S.hsRef.length?'Stiplet lilla linje: seNorge snødybde (1 km modell, '+S.HR.moh+' moh.). ':'')+(S.harHH?'':'Kjøringen mangler håndhardhet; profilen viser tetthet til neste kjøring.')}
 function sdOverlay(){
@@ -1245,7 +1251,7 @@ function sdTegnProfil(){
   sdProfLag={lag,y,yMax:S.yMax};if(!sdPc.dataset.hov)sdPinfo.textContent=p.hs>0?'Hold musa over et lag for detaljer.':'Ingen snø.'}
 function sdLagTekst(a,l){const k=sdTyp(l[5]);return`<b>${a.toFixed(1)}–${l[0].toFixed(1)} cm</b>: ${k?k[0]+' ('+k[2].toLowerCase()+')':'ukjent kornform'}${l[5]!=null?' ['+l[5]+']':''} · ${l[1]??'–'} kg/m³ · ${l[2]??'–'} °C · korn ${l[4]??'–'} mm · vann ${l[3]??'–'} vol-%`+(l[6]!=null?` · hardhet ${sdHHtxt(l[6])} (${Math.round(sdN(l[6]))} N)`:'')}
 function sdInit(){
-  sdVar.dataset.init='1';sdSt.onchange=sdVar.onchange=sdFargeEl.onchange=()=>renderSnodekke();
+  sdVar.dataset.init='1';sdSt.onchange=sdVar.onchange=sdFargeEl.onchange=()=>renderSnodekke();sdPal.value=sdPalNavn;sdPal.onchange=()=>{sdPalNavn=sdPal.value;localStorage.setItem('vp.sd.palett',sdPalNavn);renderSnodekke()};
   sdZoom.onclick=()=>{sdZ=null;renderSnodekke()};
   const px=e=>e.clientX-sdCv.getBoundingClientRect().left;
   sdCv.onmousedown=e=>{if(sdS)sdDrag=[px(e),px(e)]};
