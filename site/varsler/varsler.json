@@ -46714,6 +46714,77 @@
    "tittel": "Skredvarsel for rv. 13 Vikafjellet",
    "gyldig_fra": null,
    "neste": null,
+   "mottatt": "2026-12-14T09:47+01:00",
+   "utarbeidet": "",
+   "kontrollert": "Jeanette Kvalvågnes",
+   "tekst": {
+    "Tilrådd aktsemd": "Måndag 14.12\nTysdag 15.12\nOnsdag 16.12\n09\n12\n18\n00\n06\n12\n18\n00\n06\n12\n18\nKvassdalen\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nSkjelingavatnet-Ygnisdal\nGrønt\nGult\nGult\nGult\nOransje\nOransje\nGult\nGult\nGult\nGrønt\nGrønt\nSkredene\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt\nGrønt",
+    "Førebyggjande skredkontroll": "Følg spesielt med på utviklinga ved Skjelingavatnet-Ygnisdal. Om det blir vesentleg flakdanning før regnet kjem, kan skredkontroll ha god effekt.",
+    "Vurdering": "Måndag ettermiddag vil nysnø og frisk bris frå sør-søraust føre til fokksnødanning og auka fare for små snøskred ved Ygnisdalshamrane.\nFrå natt til tysdag vil regn på snødekket auke faren for små, våte snøskred i dei fleste skredløpa. Faren for at skred skal nå vegen, er størst ved Ygnisdalshamrane og Skjelingavatnet, fordi sjølv små skred kan treffe vegen der.",
+    "Kommentar til vêrprognose": "Det er venta rundt 15 mm nedbør per døgn måndag, tysdag og onsdag. Måndag kjem nedbøren som snø i alle lausneområde. Frå natt til tysdag er det venta mildvêr, og både tysdag og onsdag vil nedbøren kome som sludd og regn i dei fleste lausneområda. Måndag blir det frisk bris frå sør-søraust, aukande til stiv kuling frå sørvest tysdag. Onsdag minkar vinden til frisk bris frå sør.",
+    "Snødekke": "Det kom rundt 10 cm nysnø søndag. Under nysnøen er snødekket tynt og prega av vind og tidlegare mildvêr. Før helga vart det observert dårlege bindingar både i fokksnøen og mellom fokksnø og underliggjande skarelag (Regobs 473611, 473565, 473710, 473512).",
+    "Skredaktivitet": "Fredag vart eit lite skred løyst ut av skiløparar sørvest for Skjelingavatnet (Regobs 473565).",
+    "Vêret fram til no": "Fredag og laurdag var det kaldt opphaldsvêr og lite vind. Søndag kom det inntil 10 cm nysnø, samtidig som vinden auka til frisk bris og liten kuling frå sør-sørvest."
+   },
+   "kilde": "<VBGFTLGZ2VU4.YJQSK2REGLWJ@svvpsn3kartgc01>",
+   "soner": [
+    "Kvassdalen",
+    "Skjelingavatnet-Ygnisdal",
+    "Skredene"
+   ],
+   "slots": [
+    [
+     "Onsdag 16.12",
+     "00"
+    ],
+    [
+     "Onsdag 16.12",
+     "06"
+    ],
+    [
+     "Onsdag 16.12",
+     "12"
+    ],
+    [
+     "Onsdag 16.12",
+     "18"
+    ]
+   ],
+   "tider": [],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 1,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
+   },
+   "id": "9819f4c68694"
+  },
+  {
+   "prosjekt": "rv13",
+   "strekning": "Rv13 Vikafjellet",
+   "tittel": "Skredvarsel for rv. 13 Vikafjellet",
+   "gyldig_fra": null,
+   "neste": null,
    "mottatt": "2026-12-10T14:11+01:00",
    "utarbeidet": "",
    "kontrollert": "Jeanette Kvalvågnes",
@@ -46828,5 +46899,5 @@
    "id": "dda284b28400"
   }
  ],
- "hentet": "2026-12-11T13:01+01:00"
+ "hentet": "2026-12-14T10:01+01:00"
 }
