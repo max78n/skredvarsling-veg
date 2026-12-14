@@ -1,0 +1,31 @@
+SN53010 TA: 1785/1785 timer
+SN53010 RH: 1785/1785 timer
+SN53010 FF: 1785/1785 timer
+SN53010 DD: 1598/1785 timer
+SN53010 RR: 1579/1785 timer
+Sammenslått obs TA: 1785/1785 timer
+Sammenslått obs RH: 1785/1785 timer
+Sammenslått obs FF: 1785/1785 timer
+Sammenslått obs DD: 1598/1785 timer
+Sammenslått obs RR: 1579/1785 timer
+Sammenslått obs HS: 0/1785 timer
+seNorge sd: 75 døgn, rute 901 moh.
+mepslatest-kjøringer: 8
+MEPS-kjøringer tilgjengelig: 602 fra 2026-09-30 00:00:00+00:00 til 2026-12-14 06:00:00+00:00
+MEPS-cache: 0/1785 timer fra repoet
+MEPS-pass lead 3-9: 1785 timer fra 595 kjøringer
+  MEPS-feil: 0 av 595 kjøringer []
+MEPS TA: 1785/1785 timer
+MEPS RH: 1785/1785 timer
+MEPS FF: 1785/1785 timer
+MEPS DD: 1785/1785 timer
+MEPS RR: 1785/1785 timer
+MEPS SW: 1785/1785 timer
+MEPS LW: 1785/1785 timer
+Obs mot MEPS: {"TA": {"n": 1785, "bias_meps_minus_obs": -0.97, "rmse": 2.295, "sum_obs": -696.3, "sum_meps": -2427.6}, "RH": {"n": 1785, "bias_meps_minus_obs": 0.031, "rmse": 0.106, "sum_obs": 1516.1, "sum_meps": 1571.9}, "FF": {"n": 1785, "bias_meps_minus_obs": 2.256, "rmse": 3.247, "sum_obs": 7872.4, "sum_meps": 11899.3}, "RR": {"n": 1579, "bias_meps_minus_obs": 0.069, "rmse": 0.368, "sum_obs": 249.0, "sum_meps": 358.6}}
+Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
+Fyllrate TA: Frost 1785, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 1785, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 1785, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 1579, interpolert 0, MEPS 206, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-14 08:00:00+00:00 (1785 timer); sum RR ukorr 331 mm, Wolff 367 mm
