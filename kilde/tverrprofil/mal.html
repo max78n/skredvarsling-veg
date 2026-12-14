@@ -105,7 +105,7 @@ a{color:#0b5f8a}
     <tr><td>Veglinje og veghøyde</td><td>Veglinje fra NVDB (config.json). Høyde = Kartverket DTM 1 m i vegsenter, hvert 25 m. Bru, tunnel og overbygg gir terrenghøyde, ikke veghøyde.</td><td><span class="tag t-malt">målt</span></td></tr>
     <tr><td>Terrengsilhuett</td><td>Høyeste DTM-verdi innen valgt avstand på hver side av vegen (tverrsnitt hvert 250 m, punkt hvert 100 m). Viser ikke én bestemt fjellside. Høydeaksen starter ved 0 moh. bare når 0-isotermen ligger lavere enn vegen.</td><td><span class="tag t-tolk">idealisert</span></td></tr>
     <tr><td>Delområder</td><td>Fjellet er farget per delområde, mellom vegen og terrengsilhuetten, over delområdets kjørelengde (løsneområder og skredløp ±150 m). Lysere utenfor høydeintervallet til løsneområdene (oppgitt på kortet). Temperatur er en gradient mellom topp og bunn av løsneområdene, andre parametere én verdi per delområde. Løsneområder og skredløp ligger i config.json fra skredvarslingsplanen.</td><td><span class="tag t-malt">kartlagt</span> <span class="tag t-tolk">fargeflate idealisert</span></td></tr>
-    <tr><td>Stasjoner</td><td>Posisjon og høyde fra Frost/Skred AS/Wyssen. Verdier er målt. Stasjoner mer enn 1 km fra vegen er tegnet hule.</td><td><span class="tag t-malt">målt</span></td></tr>
+    <tr><td>Stasjoner</td><td>Posisjon og høyde fra Frost. Verdier er målt. Stasjoner mer enn 1 km fra vegen er tegnet hule.</td><td><span class="tag t-malt">målt</span></td></tr>
     <tr><td>Prognose topp/bunn</td><td>MET Locationforecast (MEPS) for prognosepunktet, høydejustert til topp og bunn av løsneområdene.</td><td><span class="tag t-mod">modell</span></td></tr>
     <tr><td>0-isoterm</td><td>Prognose: fra temperatur topp og bunn (lineær gradient, ellers −0,65 °C/100 m), som i Værpakke. Observert døgn: fra seNorge døgnmiddel i to gridpunkt. Mellom delområdene er linja interpolert (stiplet).</td><td><span class="tag t-mod">modell</span> <span class="tag t-tolk">interpolert</span></td></tr>
     <tr><td>seNorge</td><td>NVE seNorge 1 km, døgn 06–06 UTC, i gridcellen for løsneområdet og vegen. Tegnet i gridcellens høyde, som kan avvike fra terrenget.</td><td><span class="tag t-mod">modell</span></td></tr>
@@ -466,7 +466,7 @@ addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(te
 /* ---------- start ---------- */
 $('tittel').textContent=D.navn+' – lengdeprofil';
 $('undertittel').textContent=`${D.ref} · ${km(D.lengde)} km · datauttak ${fmtT(NAA)}`;
-$('kilder').innerHTML=`Kilder: veglinje NVDB (${esc(D.ref)}); høyder ${esc(D.profil_kilde)}, hentet ${esc(D.profil_hentet)}; løsneområder og skredløp fra skredvarslingsplanen (config.json); MET Frost, Skred AS, Wyssen; MET Locationforecast (MEPS); NVE seNorge; regObs (${esc(D.regobs_kilde)}); Varsom API. Faregrad vises ikke.`;
+$('kilder').innerHTML=`Kilder: veglinje NVDB (${esc(D.ref)}); høyder ${esc(D.profil_kilde)}, hentet ${esc(D.profil_hentet)}; løsneområder og skredløp fra skredvarslingsplanen (config.json); MET Frost; MET Locationforecast (MEPS); NVE seNorge; regObs (${esc(D.regobs_kilde)}); Varsom API. Faregrad vises ikke.`;
 (()=>{const sel=$('param'),seg=$('paramSeg');[...sel.options].forEach(o=>{const b=document.createElement('button');b.textContent=o.textContent.replace(/ \(.*\)/,'').replace(' seNorge','');b.dataset.v=o.value;b.onclick=()=>{sel.value=o.value;sel.onchange();mark()};seg.appendChild(b)});
   function mark(){[...seg.children].forEach(b=>b.classList.toggle('on',b.dataset.v===sel.value))}mark()})();
 tegnSkala();settTid(IX);tegnKart();

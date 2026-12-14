@@ -22,6 +22,11 @@ cfg = json.load(open(CFG, encoding='utf-8'))
 if os.environ.get('FROST_CLIENT_ID'): cfg['frost_client_id'] = os.environ['FROST_CLIENT_ID'].strip()
 if os.environ.get('SKREDAS_TOKEN'): cfg.setdefault('skredas', {})['token'] = os.environ['SKREDAS_TOKEN'].strip()
 if os.environ.get('WYSSEN_KEY'): cfg.setdefault('wyssen', {})['key'] = os.environ['WYSSEN_KEY'].strip()
+# Skred AS- og Wyssen-data er ikke offentlige: tas bare med ved intern kjøring (VAERPAKKE_INTERN=1),
+# aldri i bygget som publiseres på GitHub Pages.
+if os.environ.get('VAERPAKKE_INTERN') != '1':
+    for _r in cfg['strekninger']:
+        _r['stasjoner'] = [s for s in _r['stasjoner'] if s.get('kilde') not in ('skredas', 'wyssen')]
 NOW = dt.datetime.now(dt.timezone.utc)
 now = NOW.replace(minute=0, second=0, microsecond=0)
 iso = lambda t: t.strftime('%Y-%m-%dT%H:%M:%SZ')
