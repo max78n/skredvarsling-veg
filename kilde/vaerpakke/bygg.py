@@ -27,6 +27,9 @@ if os.environ.get('WYSSEN_KEY'): cfg.setdefault('wyssen', {})['key'] = os.enviro
 if os.environ.get('VAERPAKKE_INTERN') != '1':
     for _r in cfg['strekninger']:
         _r['stasjoner'] = [s for s in _r['stasjoner'] if s.get('kilde') not in ('skredas', 'wyssen')]
+# Interne kamera-IP-adresser (10.x.x.x) hører ikke hjemme på offentlig side: tas bare med ved intern kjøring.
+if os.environ.get('VAERPAKKE_INTERN') != '1':
+    cfg['kamera'] = {k: [c for c in v if not re.match(r'https?://(10|192\.168|172\.(1[6-9]|2\d|3[01]))\.', c.get('u', ''))] for k, v in (cfg.get('kamera') or {}).items()}
 NOW = dt.datetime.now(dt.timezone.utc)
 now = NOW.replace(minute=0, second=0, microsecond=0)
 iso = lambda t: t.strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -81,6 +84,11 @@ print(f'Arkiv: {"til " + ARK["til"] if siste else "tomt"} – henter fra {FRA} t
 
 # ---------------- Frost ----------------
 FID = cfg.get('frost_client_id')
+# Kvalitetskontroll av Frost-timesverdier: Frost qualityCode >= KV_MAX regnes som mistenkelig/feil (0–3 = ok, kontrollert eller korrigert),
+# pluss enkle fysiske grenser. Forkastede verdier telles per stasjon og vises i Datastatus.
+KV_MAX = 5
+KV_GRENSER = {'T': (-50, 35), 'RR': (0, 100), 'FF': (0, 80), 'FG': (0, 100), 'DD': (0, 360), 'HS': (0, 1000)}
+KV_FORKASTET = {}
 FEL = ['air_temperature', 'sum(precipitation_amount PT1H)', 'wind_speed', 'max(wind_speed_of_gust PT1H)',
        'wind_from_direction', 'surface_snow_thickness']
 KEY = dict(zip(FEL, ['T', 'RR', 'FF', 'FG', 'DD', 'HS']))
@@ -116,7 +124,12 @@ def frost_timer(sn, fra_t, til_t):
             row = timer.setdefault(t, {})
             for o in d['observations']:
                 k = KEY.get(o['elementId'])
-                if k and (k not in row or o.get('timeResolution') == 'PT1H'): row[k] = o['value']
+                if not k: continue
+                v = o.get('value'); q = o.get('qualityCode')
+                lo, hi = KV_GRENSER[k]
+                if v is None or (q is not None and q >= KV_MAX) or not (lo <= v <= hi):
+                    KV_FORKASTET[(sn, k)] = KV_FORKASTET.get((sn, k), 0) + 1; continue
+                if k not in row or o.get('timeResolution') == 'PT1H': row[k] = v
         a = b
     return timer
 
@@ -184,7 +197,7 @@ def dognverdier(timer):
         xs.sort(key=lambda x: x[0])
         v = lambda k: [r[k] for _, r in xs if r.get(k) is not None]
         T, RR, FF, FG, HS, SFl, SFh = v('T'), v('RR'), v('FF'), v('FG'), v('HS'), v('SFl'), v('SFh')
-        o = {'n': len(xs)}
+        o = {'n': len(xs), 'nT': len(T), 'nRR': len(RR)}
         if len(T) >= 12: o.update(Tmin=min(T), Tmax=max(T), Tm=round(sum(T) / len(T), 1))
         if len(RR) >= 18: o['RR'] = round(sum(RR), 1)
         if len(FF) >= 12: o.update(FFmax=round(max(FF), 1), FFm=round(sum(FF) / len(FF), 1))
@@ -204,7 +217,8 @@ def stasjon(s):
     for k in range(72):
         t = now - dt.timedelta(hours=71 - k); r = {'t': iso(t)}; r.update(timer.get(t, {})); rows.append(r)
     sist = max((r['t'] for r in rows if len(r) > 1), default=None)
-    return {'rows': rows, 'siste': sist, 'elementer': sorted({k for r in rows for k in r if k != 't'}), 'dag': dognverdier(timer)}
+    return {'rows': rows, 'siste': sist, 'elementer': sorted({k for r in rows for k in r if k != 't'}), 'dag': dognverdier(timer),
+            'kv': {k: n for (sn, k), n in KV_FORKASTET.items() if sn == s.get('sn')}}
 
 # ---------------- seNorge / GTS ----------------
 def gts(lat, lon, temaer, fra, til):
@@ -494,7 +508,7 @@ for typ, key, val, err in resultater:
     if err: B['feil'].append(err); continue
     ok[typ].add(key)
     if typ == 'stasjon':
-        B['frost'][key] = {k: val[k] for k in ('rows', 'siste', 'elementer')}
+        B['frost'][key] = {k: val[k] for k in ('rows', 'siste', 'elementer', 'kv')}
         ARK['frostdag'].setdefault(key, {}).update(val['dag'])
     elif typ in ('gts', 'gtsveg'):
         ARK[typ].setdefault(key, {}).update(val['serie'])

@@ -41,15 +41,16 @@ a.knapp{font-size:12px;border:1px solid var(--line);border-radius:3px;padding:2p
 a.knapp:hover{background:#f6efe2}
 .gr{color:#9aa4a9}
 /* observert (grønngrå) vs prognose (blå) */
-:root{--obs:#e4eedf;--obs2:#f6f9f4;--prog:#dbe8f6;--prog2:#f3f7fc}
-.go{background:var(--obs)!important}.gp{background:var(--prog)!important}
+:root{--obs:#e4eedf;--obs2:#f6f9f4;--prog:#dbe8f6;--prog2:#f3f7fc;--ana:#ebe3f4;--ana2:#f7f3fb}
+.go{background:var(--obs)!important}.ga{background:var(--ana)!important}.gp{background:var(--prog)!important}
 .gs{border-left:2px solid #8a979e!important}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:3px;margin-right:4px;vertical-align:1px}
-.tag.o{background:#5d7a52;color:#fff}.tag.p{background:#2b6cb0;color:#fff}
+.tag.o,.tag.m{background:#5d7a52;color:#fff}.tag.a{background:#6a3d9a;color:#fff}.tag.p{background:#2b6cb0;color:#fff}
+details.fk summary{cursor:pointer;font-weight:600;font-size:13px}
 .forkl{display:flex;gap:14px;align-items:center;font-size:12.5px;margin:4px 0 2px}.forkl i{display:inline-block;width:14px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-table.dt td:nth-child(n+2):nth-child(-n+7){background:var(--obs2)}table.dt td:nth-child(n+8){background:var(--prog2)}
+table.dt td:nth-child(n+2):nth-child(-n+7){background:var(--ana2)}table.dt td:nth-child(n+8){background:var(--prog2)}
 table.dt td:nth-child(2),table.dt td:nth-child(8),table.dt td:nth-child(16){border-left:2px solid #8a979e}
-table.dt tr.h2 th:nth-child(-n+6){background:var(--obs)}table.dt tr.h2 th:nth-child(n+7){background:var(--prog)}
+table.dt tr.h2 th:nth-child(-n+6){background:var(--ana)}table.dt tr.h2 th:nth-child(n+7){background:var(--prog)}
 table.dt tr.h2 th:nth-child(1),table.dt tr.h2 th:nth-child(7),table.dt tr.h2 th:nth-child(15){border-left:2px solid #8a979e}
 /* regn på snø (prøve): lilla skala, bevisst ikke trafikklys */
 .rs{display:inline-block;padding:0 5px;border-radius:3px;white-space:nowrap}.rs0{color:#9aa4a9}.rsn{color:#9aa4a9;font-style:italic}
@@ -75,11 +76,12 @@ table.sum th,table.sum td{padding:3px 4px;font-size:12px}table.sum .sk{padding:0
   <div class="topp"><h1>Morgenbrief – stedsspesifikk skredvarsling</h1><span id="dato" style="font-size:16px;font-weight:600"></span></div>
   <div class="chips" id="chips"></div>
   <div class="auto" id="autoNote"></div>
-  <div class="forkl"><span><i style="background:var(--obs);border:1px solid #9fb59a"></i><span class="tag o">OBS</span>Observert (seNorge, værstasjoner) – døgnet som slutter <span id="kl06a">kl. 07:00</span> i dag</span><span><i style="background:var(--prog);border:1px solid #9ab8da"></i><span class="tag p">PROGNOSE</span>MET Locationforecast (MEPS) i løsneområdet</span><span><span class="tag p">VARSEL</span>Varsom og MET farevarsler</span></div>
+  <div class="forkl"><span><i style="background:var(--obs);border:1px solid #9fb59a"></i><span class="tag m">MÅLT</span>Værstasjoner</span><span><i style="background:var(--ana);border:1px solid #b9a5d3"></i><span class="tag a">ANALYSE</span>seNorge, 1 km interpolert analyse og snømodell (ikke målt) – døgnet som slutter <span id="kl06a">kl. 07:00</span> i dag</span><span><i style="background:var(--prog);border:1px solid #9ab8da"></i><span class="tag p">PROGNOSE</span>MET Locationforecast (MEPS) i løsneområdet</span><span><span class="tag p">VARSEL</span>Varsom og MET farevarsler</span></div>
   <h2>Det store bildet</h2>
   <div class="ld" id="ld"></div>
   <h2>Prosjektene</h2>
   <div id="prosjekt"></div>
+  <details class="card fk" id="forkl" style="margin-top:12px"></details>
   <p class="note" id="fot"></p>
 </main>
 <script>
@@ -113,6 +115,9 @@ const SKN=['Grønt','Gult','Oransje','Rødt'];
 const skB=s=>s==null?'<span class="sk skx">–</span>':!s.varslet?'<span class="sk skx" title="Ingen utsendt varsel for datoen">ikke varslet</span>':s.n_over?`<span class="sk skf" title="Varsom-kjeden høyere enn varslet: ${esc(s.flagget.join(', '))}">⚑ ${s.n_over}</span>`:'<span class="sk skx" title="Ingen skredbane der Varsom-kjeden er høyere enn varslet">ingen flagg</span>';
 const hl=(v,g,g2)=>v!=null&&g2!=null&&v>=g2?'hi2':v!=null&&v>=g?'hi':'';
 const M=BRIEF.merk,K6=BRIEF.kl06||'07:00';
+/* skredrelevante farevarsler først (snø, skred, nedbør, vind, flom), øvrige (f.eks. is på veg) sist; beskrivelsen åpnes ved klikk */
+const fvRel=x=>/sn[øo]|skred|nedb|vind|kuling|storm|flom|regn|jord/i.test(x.type||'')?0:1;
+const fvSort=L=>[...L].sort((a,b)=>fvRel(a)-fvRel(b));
 const fvTxt=x=>`${esc(x.type||'')}, ${esc(x.omrade||'')}, ${tid(x.fra)} – ${tid(x.til)}`;
 function render(){
   const B=BRIEF,P=B.prosjekt,T=B.tekst||{};
@@ -128,7 +133,7 @@ function render(){
     (alder>20?` <b style="color:#b0302a">Briefen er ${Math.round(alder)} timer gammel.</b>`:'');
   /* landsdeler: MET farevarsler. */
   ld.innerHTML=Object.entries(B.landsdeler).map(([k,L])=>{
-    const fv=L.farevarsler.length?L.farevarsler.map(x=>`<div class="fv"><span class="fvn ${esc(x.niva)}"></span>${fvTxt(x)}${x.beskrivelse?` <span class="note">– ${esc(x.beskrivelse)}</span>`:''}</div>`).join(''):'<span class="note">Ingen farevarsler for land.</span>';
+    const fv=L.farevarsler.length?fvSort(L.farevarsler).map(x=>x.beskrivelse?`<details class="fv"><summary style="cursor:pointer;list-style:none"><span class="fvn ${esc(x.niva)}"></span>${fvTxt(x)} <span class="note">▸</span></summary><span class="note">${esc(x.beskrivelse)}</span></details>`:`<div class="fv"><span class="fvn ${esc(x.niva)}"></span>${fvTxt(x)}</div>`).join(''):'<span class="note">Ingen farevarsler for land.</span>';
     const tx=T.landsdel?.[k];
     const pr=L.prosj.map(id=>{const p=P[id];return`<a href="#p_${id}" onclick="document.getElementById('p_${id}').scrollIntoView({behavior:'smooth'});return false" style="color:inherit">${esc(p.navn)}</a>`}).join(' · ');
     return `<div class="card"><h3>${esc(L.navn)}</h3>
@@ -151,13 +156,13 @@ function render(){
        <span class="note">Skyggevarsel: ${skB(p.skygge.i_dag)} i dag, ${skB(p.skygge.i_morgen)} i morgen</span>
        <a class="knapp" href="#" onclick="SKRED.gaa('vaerpakke');return false">Åpne Værpakke ↗</a></div>
      ${tx?`<div class="tekst">${txt(tx)}</div>`:''}
-     <table class="dt"><tr><th class="l" rowspan="2">Delområde</th><th colspan="6" class="go gs" style="text-align:center"><span class="tag o">OBS</span>Observert siste døgn (seNorge, døgnet til ${dag(BRIEF.d0)} ${K6})</th><th colspan="8" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I dag (MEPS i løsneområdet, 24 t fra ${K6})</th><th colspan="6" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I morgen</th></tr>
-      <tr class="h2"><th>RR</th><th>Nysnø</th><th>Tm</th><th>HS</th><th>ΔHS 3 d</th><th title="Regn ≈ RR − nysnø når ruta hadde snø (prøve)">Regn på snø</th><th>RR (maks)</th><th>Snø est.</th><th title="Regn i bunnen av løsneområdet (prøve)">Regn på snø</th><th>T topp min/maks</th><th>T bunn maks</th><th>Vind / kast</th><th title="Timer med middelvind ≥ ${VT.transport} m/s og hovedretning (prøve)">t ≥ ${VT.transport} m/s</th><th>0-iso maks</th><th>RR</th><th>Regn på snø</th><th>T topp</th><th>Vind / kast</th><th>t ≥ ${VT.transport} m/s</th><th>0-iso</th></tr>
+     <table class="dt"><tr><th class="l" rowspan="2">Delområde</th><th colspan="6" class="ga gs" style="text-align:center"><span class="tag a">ANALYSE</span>Siste døgn, seNorge (modell, døgnet til ${dag(BRIEF.d0)} ${K6})</th><th colspan="8" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I dag (MEPS i løsneområdet, 24 t fra ${K6})</th><th colspan="6" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I morgen</th></tr>
+      <tr class="h2"><th>RR</th><th>Nysnø</th><th>Tm</th><th title="Modellert snødybde (seNorge), ikke målt">HS</th><th title="Endring i modellert snødybde (seNorge) siste 3 døgn">ΔHS 3 d</th><th title="Regn ≈ RR − nysnø når ruta hadde snø (prøve)">Regn på snø</th><th>RR (maks)</th><th>Snø est.</th><th title="Regn i bunnen av løsneområdet (prøve)">Regn på snø</th><th>T topp min/maks</th><th>T bunn maks</th><th>Vind / kast</th><th title="Timer med middelvind ≥ ${VT.transport} m/s og hovedretning (prøve)">t ≥ ${VT.transport} m/s</th><th>0-iso maks</th><th>RR</th><th>Regn på snø</th><th>T topp</th><th>Vind / kast</th><th>t ≥ ${VT.transport} m/s</th><th>0-iso</th></tr>
       ${p.deler.map(rad).join('')}</table>
-     <p class="note" style="margin:3px 0 0">Enheter: mm, cm (nysnø, HS), °C, m/s, moh. «Snø est.» = nedbør ved T ≤ 0,5 °C i toppen av løsneområdet (mm vannekv.). Vind gjelder 10 m i prognosepunktet. 0-iso er ekstrapolert fra temperatur i topp og bunn; verdier under bunnen betyr kuldegrader i hele løsneområdet.<br>Farger: temperatur blå &lt; 0, rød &gt; 0 °C. Nedbør: &lt; 5 / 5–10 / 10–20 / 20–30 / ≥ 30 mm. Nysnø og snø est.: blå tekst ≥ halv grense, blå boks ≥ ${M.nysno}, mørk boks ≥ 2 × ${M.nysno} (indikativ grense). Vind og kast (prøve, snøtransport): gul ≥ ${VT.transport}, oransje ≥ ${VT.kraftig}, rød ≥ ${VT.sterk} m/s; «t ≥ ${VT.transport} m/s» = timer med middelvind over grensen for vanlig transport av løs snø, med hovedretning. 0-iso rød = over bunnen av løsneområdet. Skyggevarsel: ⚑ n = antall skredbaner der Varsom-varselet gjennom skredbanekjeden gir høyere nivå enn det utsendte varselet (flagg, ikke nivåforslag; FAR 71 % mot fasit 2025/26).<br>Regn på snø (prøve): mm regn i bunnen av løsneområdet (T ≥ ${String(RS.T).replace('.',',')} °C) når seNorge har ≥ ${RS.hs} cm snø; <span class="rs rs1">≥ ${RS.g[0]}</span> <span class="rs rs2">≥ ${RS.g[1]} eller ≥ ${RS.gt[0]} til topps</span> <span class="rs rs3">≥ ${RS.g[2]} eller ≥ ${RS.gt[1]} til topps</span> mm per døgn, «≤ 1300» = regn opp til ca. 1300 moh. Observert: regn ≈ RR − nysnø når seNorge Tm ≥ −1 °C. Indikative grenser.</p>
+
      <div class="grid2">
-      <div><b style="font-size:13px"><span class="tag o">OBS</span>Værstasjoner – observert siste døgn</b>
-       ${(()=>{/* kolonner uten verdier på noen stasjon tas bort */const K=[['Tmin','Tmin',tf],['Tmax','Tmaks',tf],['RR','RR',nb],['FFmax','Vind maks',wv],['FGmax','Kast maks',wv],['retn','Fra',rC],['dHS72','ΔHS 72 t',f]].filter(k=>st.some(s=>s[k[0]]!=null));
+      <div><b style="font-size:13px"><span class="tag m">MÅLT</span>Værstasjoner – siste døgn</b>
+       ${(()=>{/* kolonner uten verdier på noen stasjon tas bort */const K=[['Tmin','Tmin',tf],['Tmax','Tmaks',tf],['RR','RR',nb],['FFmax','Vind maks',wv],['FGmax','Kast maks',wv],['retn','Fra',rC],['dHS72','ΔHS målt 72 t',f]].filter(k=>st.some(s=>s[k[0]]!=null));
         return `<table class="st" style="margin-top:4px"><tr><th class="l">Stasjon</th><th>moh.</th>${K.map(k=>`<th>${k[1]}</th>`).join('')}</tr>
        ${st.map(s=>`<tr><td class="l">${esc(s.navn)}</td><td>${f(s.moh)}</td>${K.map(k=>`<td>${k[2](s[k[0]])}</td>`).join('')}</tr>`).join('')||'<tr><td class="l note" colspan="9">Ingen stasjonsdata</td></tr>'}</table>`})()}
        ${p.mangler.length?`<p class="note" style="margin:3px 0">Uten data: ${esc(p.mangler.join(', '))}</p>`:''}
@@ -167,6 +172,7 @@ function render(){
        <b style="font-size:13px;display:block;margin-top:8px"><span class="tag p">VARSEL</span>MET farevarsler for strekningen</b>
        ${p.farevarsler.length?p.farevarsler.map(x=>`<div class="fv"><span class="fvn ${esc(x.niva)}"></span>${fvTxt(x)}</div>`).join(''):'<span class="note">Ingen.</span>'}</div>
      </div></div>`}).join('');
+  forkl.innerHTML=`<summary>Forklaring og farger</summary><p class="note" style="margin:3px 0 0">Enheter: mm, cm (nysnø, HS), °C, m/s, moh. «Snø est.» = nedbør ved T ≤ 0,5 °C i toppen av løsneområdet (mm vannekv.). Vind gjelder 10 m i prognosepunktet. 0-iso er ekstrapolert fra temperatur i topp og bunn; verdier under bunnen betyr kuldegrader i hele løsneområdet.<br>Farger: temperatur blå &lt; 0, rød &gt; 0 °C. Nedbør: &lt; 5 / 5–10 / 10–20 / 20–30 / ≥ 30 mm. Nysnø og snø est.: blå tekst ≥ halv grense, blå boks ≥ ${M.nysno}, mørk boks ≥ 2 × ${M.nysno} (indikativ grense). Vind og kast (prøve, snøtransport): gul ≥ ${VT.transport}, oransje ≥ ${VT.kraftig}, rød ≥ ${VT.sterk} m/s; «t ≥ ${VT.transport} m/s» = timer med middelvind over grensen for vanlig transport av løs snø, med hovedretning. 0-iso rød = over bunnen av løsneområdet. Skyggevarsel: ⚑ n = antall skredbaner der Varsom-varselet gjennom skredbanekjeden gir høyere nivå enn det utsendte varselet (flagg, ikke nivåforslag; FAR 71 % mot fasit 2025/26).<br>Regn på snø (prøve): mm regn i bunnen av løsneområdet (T ≥ ${String(RS.T).replace('.',',')} °C) når seNorge har ≥ ${RS.hs} cm snø; <span class="rs rs1">≥ ${RS.g[0]}</span> <span class="rs rs2">≥ ${RS.g[1]} eller ≥ ${RS.gt[0]} til topps</span> <span class="rs rs3">≥ ${RS.g[2]} eller ≥ ${RS.gt[1]} til topps</span> mm per døgn, «≤ 1300» = regn opp til ca. 1300 moh. Observert: regn ≈ RR − nysnø når seNorge Tm ≥ −1 °C. Indikative grenser.</p><p class="note" style="margin:3px 0 0">Datatyper: <b>MÅLT</b> = værstasjon. <b>ANALYSE</b> = seNorge (interpolert fra stasjoner, snø fra snømodell); HS, nysnø og ΔHS er modellverdier. <b>PROGNOSE</b> = MET Locationforecast (MEPS 2,5 km, deretter ECMWF). Nedbør fra stasjoner er ukorrigert og undermåler snø i vind. «–» = mangler.</p>`;
   fot.innerHTML=`Briefen lages automatisk kl. 07:00 (ferdig ca. 07:05), etter at observasjonsdøgnet er avsluttet, og endres ikke av senere oppdateringer samme dag, unntatt når seNorge/GTS manglet ved første kjøring. Utgaven arkiveres per dato. Detaljer, grafer og kart: fanen Værpakke.`+
     (B.feil.length?`<br><b>Feil ved henting:</b> ${B.feil.map(esc).join(' · ')}`:'');
 }

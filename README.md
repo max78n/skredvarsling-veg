@@ -87,3 +87,10 @@ Skred AS-stasjonen (Vikafjell cs001) og Wyssen-tårnene er ikke offentlige data 
 - Notat lagres i nettleseren under `vp.dash.notat.<strekning>` og deles ikke med Notat-fanen. Oppsett lagres under `vp.dash.proto.v1`.
 - Lokalt: `python3 kilde/dashboard/bygg_dashboard.py <data.json eller vaerpakke.html> site/varsler/varsler.json kilde/dashboard/mal_dashboard.html site/dashboard.html`.
 - Kobling til prosjektlåsen i menyen (postMessage) er ikke gjort.
+
+## Datatyper og datakvalitet (analyse 14.12.2026)
+- Alle visninger merker data som **MÅLT** (værstasjon), **ANALYSE/MODELL** (seNorge, SNOWPACK) eller **PROGNOSE** (MEPS/ECMWF). seNorge er en interpolert analyse og snømodell, ikke observasjon.
+- Vindfarger og vindrose bruker grensene for snøtransport i `config.json → vind_transport` (lav 5, transport 8, kraftig 15, sterk 20 m/s) i hele Værpakke, Morgenbrief og dashboard.
+- Frost-timesverdier med `qualityCode` ≥ 5 eller utenfor fysiske grenser forkastes (`KV_MAX`, `KV_GRENSER` i `bygg.py`); antallet vises under stasjonstabellen. Døgnverdier lagrer antall timer (`nT`, `nRR`); døgn med færre enn 24 timer vises kursivt med n/24. `?` = mangler, `·` = stasjonen måler ikke elementet.
+- Interne kamera-IP-adresser (10.x.x.x) tas bare med ved `VAERPAKKE_INTERN=1`.
+- Ikke gjort: klimatologisk persentil for nedbør/nysnø, og avvik MEPS mot stasjon siste 24 t (krever lagret prognosearkiv).
