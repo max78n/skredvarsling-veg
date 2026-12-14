@@ -40,6 +40,15 @@ I_MORGEN = I_DAG + dt.timedelta(days=1)
 D0 = B['d0']                                         # siste observerte døgn (slutter kl. 06 UTC denne datoen)
 P1 = dt.datetime.combine(dt.date.fromisoformat(D0), dt.time(6), dt.timezone.utc)   # start prognosedøgn 1
 feil = list(B.get('feil', []))
+# seNorge/GTS-feil slås sammen til én linje (ved utfall hos NVE feiler alle 2 × delområder med samme melding)
+_gts = [x for x in feil if x.startswith(('gts ', 'gtsveg '))]
+if len(_gts) > 2:
+    _st = B.get('status', {}).get('gts') or {}
+    _msg = sorted({x.split(': ', 1)[-1] for x in _gts})
+    feil = [x for x in feil if x not in _gts] + [
+        f"seNorge/GTS (gts.nve.no): {len(_gts)} av {_st.get('tot', '?')} punkt feilet ({'; '.join(_msg)}). "
+        + ('Feil hos NVE. ' if all('HTTP Error 5' in m for m in _msg) else '')
+        + "Briefen lages på nytt automatisk ved neste kjøring fram til kl. 10."]
 
 def get(url, forsok=3, timeout=60):
     for i in range(forsok):
