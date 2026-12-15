@@ -884,9 +884,6 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
   <div class="tblwrap"><table id="progTbl"></table></div></details>
   <h2 id="langHead">Lengre prognose – 6-timers verdier</h2>
   <div class="chartbox" style="height:340px"><canvas id="cPrL"></canvas></div>
-  <div class="chartbox" style="height:210px;margin-top:10px"><canvas id="cPrA"></canvas></div>
-  <details class="fold"><summary>6-timers verdier (tabell)</summary>
-  <div class="tblwrap"><table id="langTbl"></table></div></details>
   <p class="note">Kilde: MET Locationforecast. De første ca. 2,5 døgn er MEPS (2,5 km), deretter ECMWF (ca. 9 km) – usikkerheten øker kraftig utover. Temperatur høydekorrigert til topp og bunn av løsneområdet; nedbør og vind gjelder punktet.</p>
   <div class="card notat"><b>Notat – kommentar til værprognose</b> <span class="note">(lagres i nettleseren per strekning)</span>
     <textarea id="progNotat" placeholder="Referer til prognoseverdier. Spesifiser for hvilket delområde beskrivelsen gjelder."></textarea>
@@ -1606,9 +1603,9 @@ function renderProg(){
   renderLang(x);
 }
 
-let chPrA=null,chPrL;
-function renderLang(x){chPrL&&chPrL.destroy();chPrL=null;chPrA&&chPrA.destroy();chPrA=null;const L=x?.lang||[];
-  if(!L.length){langTbl.innerHTML='<tr><td class="l note">Lengre prognose er ikke hentet ennå (kommer ved neste oppdatering).</td></tr>';return}
+let chPrL;
+function renderLang(x){chPrL&&chPrL.destroy();chPrL=null;const L=x?.lang||[];
+  if(!L.length){langHead.textContent='Lengre prognose er ikke hentet ennå (kommer ved neste oppdatering).';return}
   L.forEach(v=>v.ISO=v.T!=null?isoterm(v.T,v.Tb,x.topp,x.bunn):null);
   langHead.textContent=`Lengre prognose – 6-timers verdier, ${x.navn}, løsneområder ${x.bunn}–${x.topp} moh. (til ${fmtT(L.at(-1).t)})`;
   /* skille mellom MEPS (2,5 km, ca. første 66 t) og ECMWF (ca. 9 km) */
@@ -1621,15 +1618,7 @@ function renderLang(x){chPrL&&chPrL.destroy();chPrL=null;chPrA&&chPrA.destroy();
     {type:'line',label:'Middelvind (m/s)',data:L.map(v=>v.FF),borderColor:'#2c6e49',pointRadius:0,yAxisID:'yw',order:1},
     {type:'line',label:'0-isoterm (moh.)',data:L.map(v=>v.ISO),borderColor:'#ed9300',pointRadius:0,yAxisID:'y2',order:1,hidden:true}]},
     options:opt('Temperatur, nedbør og vind – hele prognoseperioden',{y:{title:{display:true,text:'°C'}},y1:{position:'right',min:0,title:{display:true,text:'mm'},grid:{drawOnChartArea:false}},yw:{position:'right',min:0,title:{display:true,text:'m/s'},grid:{drawOnChartArea:false}},y2:{display:false,min:0}}),plugins:[skille]});
-  /* akkumulert nedbør fra prognosestart, delt i snø (T topp ≤ 0,5 °C) og regn */
-  let aS=0,aR=0;const AS=[],AR=[];L.forEach(v=>{const r=v.RR||0;(v.T!=null&&v.T<=0.5)?aS+=r:aR+=r;AS.push(+aS.toFixed(1));AR.push(+aR.toFixed(1))});
-  chPrA=new Chart(cPrA,{type:'line',data:{labels:L.map(v=>tLab(v.t)),datasets:[
-    {label:'Akkumulert snø (mm vannekv.), T topp ≤ 0,5 °C',data:AS,borderColor:'#1f6fd1',backgroundColor:'rgba(31,111,209,.18)',fill:true,pointRadius:0,stepped:true},
-    {label:'Akkumulert regn (mm), T topp > 0,5 °C',data:AR,borderColor:'#c2410c',backgroundColor:'rgba(194,65,12,.15)',fill:true,pointRadius:0,stepped:true}]},
-    options:opt('Akkumulert nedbør fra prognosestart – snø og regn i toppen av løsneområdet (ca. 1 mm ≈ 1–1,5 cm nysnø)',{y:{min:0,title:{display:true,text:'mm'}}}),plugins:[skille]});
-  klAkse(chPrL,L,0,2);klAkse(chPrA,L,0,2);dagband(chPrL,L.map(v=>v.t),null,'y');dagband(chPrA,L.map(v=>v.t),null);
-  langTbl.innerHTML=`<tr><th class="l">Periode fra</th><th>T topp (°C)</th><th>T bunn (°C)</th><th>T maks/min 6 t</th><th>RR 6 t (mm)</th><th>Vind (m/s)</th><th>Kast (m/s)</th><th>Retning</th><th>0-isoterm (moh.)</th></tr>`+
-   L.map(v=>`<tr><td class="l">${fmtT(v.t)}</td><td>${tC(v.T)}</td><td>${tC(v.Tb)}</td><td>${tC(v.Tx)} / ${tC(v.Tn)}</td><td>${r1(v.RR)}</td><td>${wv(v.FF)}</td><td>${wv(v.FG)}</td><td>${arrow(v.DD)} ${dirC(v.DD)}</td><td>${isoC(v.ISO,x.bunn)}</td></tr>`).join('');
+  klAkse(chPrL,L,0,2);dagband(chPrL,L.map(v=>v.t),null,'y');
 }
 progRoad.onchange=()=>{selDel=0;renderProg();lastNotat('prog')};
 
