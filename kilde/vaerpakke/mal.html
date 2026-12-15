@@ -981,6 +981,7 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
 <script>
 const CONFIG=/*__CONFIG__*/null;
 const BAKED=/*__BAKED__*/null;
+const EAWS_IKON=/*__EAWS__*/{};
 const TA=CONFIG.terskel_aktiv!==false; // terskler kan slås av i config.json (terskel_aktiv: false)
 const H=3600e3,NOW=new Date();
 const tLab=t=>{const o=osloParts(t),wd=t.toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo',weekday:'short'}).replace('.','');return `${wd} ${+o.day}.${+o.month} ${o.hour}`};
@@ -1566,7 +1567,7 @@ function fjell(p){const id='fj'+(++fjN),f=p.fill,y=p.h1==null?[0,52]:f===1?[0,26
 function eaws(t){t=String(t||'').toLowerCase();let f,k;
   if(/glid/.test(t)){f='glid';k='Glideskred'}else if(/fokk/.test(t)){f='fokk';k='Fokksnø'}else if(/vedvarende|svakt/.test(t)){f='svakt';k='Vedvarende svakt lag'}
   else if(/våt/.test(t)){f='vat';k='Våt snø'}else if(/nysnø|ny snø/.test(t)){f='ny';k='Nysnø'}else return'';
-  return`<img class="eaws" src="ikoner/eaws/${f}.svg" alt="${k}" title="${k} (© EAWS)">`}
+  return`<img class="eaws" src="${EAWS_IKON[f]||`ikoner/eaws/${f}.svg`}" alt="${k}" title="${k} (© EAWS)">`}
 function hoyde(p){const h1=p.h1,h2=p.h2;if(h1==null)return'–';if(p.fill===1)return`over ${h1} moh.`;if(p.fill===2)return`under ${h1} moh.`;return`<span title="Varsom høydekode ${p.fill}">mellom ${Math.min(h1,h2)} og ${Math.max(h1,h2)} moh.</span>`}
 function renderVarsom(d){
   const win=[-1,0,1].map(n=>addD(SEL,n)).filter(x=>d.varsom[x]);

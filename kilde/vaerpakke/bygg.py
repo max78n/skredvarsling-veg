@@ -893,6 +893,21 @@ cfg_pub['skygge'] = {'parametre': (cfg.get('skygge') or {}).get('parametre'), 'e
 html = open(MAL, encoding='utf-8').read()
 html = html.replace('/*__CONFIG__*/null', json.dumps(cfg_pub, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('/*__BAKED__*/null', json.dumps(B, ensure_ascii=False, separators=(',', ':')))
+# EAWS-ikoner bygges inn som data-URI, slik at Varsom-boksen ikke er avhengig av egne filforespørsler
+# (våt snø-ikonet ble vist som brutt bilde hos bruker selv om fila fantes på serveren).
+def _eaws_ikoner():
+    mappe = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), '..', '..', 'site', 'ikoner', 'eaws')
+    ut = {}
+    for _p in sorted(glob.glob(os.path.join(mappe, '*.svg'))):
+        try:
+            t = open(_p, encoding='utf-8').read()
+            t = re.sub(r'<\?xml.*?\?>|<!--.*?-->|<!DOCTYPE[^>]*>', '', t, flags=re.S)
+            t = re.sub(r'\s+', ' ', t).replace('> <', '><').strip().replace('"', "'")
+            ut[os.path.basename(_p)[:-4]] = 'data:image/svg+xml,' + urllib.parse.quote(t, safe=" '=:/;,.-_()")
+        except Exception as e: B['feil'].append(f'EAWS-ikon {os.path.basename(_p)}: {type(e).__name__}: {e}')
+    return ut
+import glob
+html = html.replace('/*__EAWS__*/{}', json.dumps(_eaws_ikoner(), separators=(',', ':')))
 open(UT, 'w', encoding='utf-8').write(html)
 if JSON_UT: json.dump({'config': cfg_pub, 'baked': B}, open(JSON_UT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 if ARK_UT and not TILBAKE: skriv_arkiv(ARK, ARK_UT)
