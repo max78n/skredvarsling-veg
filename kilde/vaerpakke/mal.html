@@ -987,8 +987,7 @@ const sumN=(a,k)=>{const v=vals(a,k);return v.length?+v.reduce((x,y)=>x+y,0).toF
 const last=(a,k)=>{for(let i=a.length-1;i>=0;i--)if(a[i][k]!=null)return a[i][k];return null};
 const mx=a=>{const v=a.filter(x=>x!=null&&isFinite(x));return v.length?Math.max(...v):null};
 const r1=v=>v==null||!isFinite(v)?'–':(+v).toFixed(1);
-/* tallverdier vises uten fargetrinn; bare temperatur har farge (blå/rød). VT brukes fortsatt av Meteogram. */
-const VT=Object.assign({lav:5,transport:8,kraftig:15,sterk:20},CONFIG.vind_transport||{});
+/* tallverdier vises uten fargetrinn; bare temperatur har farge (blå/rød). Vind klassifiseres bare etter Beaufort (BFG). */
 const kk=v=>String(v).replace('.',',');
 const nb=v=>r1(v);
 const nbT=(v,hva)=>v==null||!isFinite(v)?`${hva}: ingen data.`:`${hva}: ${kk(r1(v))} mm.`;
@@ -1413,7 +1412,7 @@ kamRoad.onchange=renderKamera;
 
 
 /* ---------- observasjoner ---------- */
-/* dagbånd: annenhver dag skyggelagt + dagnavn; kulinglinjer i vindgrafer */
+/* dagbånd: annenhver dag skyggelagt + dagnavn */
 const DAGBAND={id:'dagband',beforeDatasetsDraw(ch){const o=ch.options.plugins?.dagband;if(!o?.t?.length)return;const {ctx,chartArea:a,scales:{x}}=ch;if(!x)return;
   const key=d=>{const p=osloParts(d);return p.year+p.month+p.day},n=o.t.length,half=n>1?(x.getPixelForValue(1)-x.getPixelForValue(0))/2:0;
   ctx.save();ctx.beginPath();ctx.rect(a.left,a.top,a.right-a.left,a.bottom-a.top);ctx.clip();let i=0,nr=0;
@@ -1425,9 +1424,6 @@ const DAGBAND={id:'dagband',beforeDatasetsDraw(ch){const o=ch.options.plugins?.d
     i=j+1;nr++}
   if(o.t0&&ch.scales[o.t0]){const y=ch.scales[o.t0],py=y.getPixelForValue(0);if(py>=a.top&&py<=a.bottom){ctx.strokeStyle='rgba(31,42,48,.7)';ctx.lineWidth=1.2;ctx.setLineDash([6,3]);ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle='rgba(31,42,48,.75)';ctx.font='600 10px Segoe UI,Arial';ctx.textAlign='right';ctx.fillText('0 °C',a.right-4,py-3);ctx.textAlign='left'}}
-  if(o.bf&&ch.scales[o.bf]){const y=ch.scales[o.bf];[[VT.transport,'snøtransport'],[VT.kraftig,'kraftig'],[VT.sterk,'sterk']].forEach(([v,t])=>{if(v>y.max)return;const py=y.getPixelForValue(v);
-    ctx.strokeStyle='rgba(176,48,42,.55)';ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.setLineDash([]);
-    ctx.fillStyle='rgba(176,48,42,.8)';ctx.font='10px Segoe UI,Arial';ctx.textAlign='right';ctx.fillText(t,a.right-4,py-3);ctx.textAlign='left'})}
   ctx.restore()}};
 if(window.Chart)Chart.register(DAGBAND);
 /* husk hvilke kurver som er slått av/på i grafene, også når stasjon/delområde byttes */
@@ -1656,7 +1652,8 @@ function kInit(){
   /* start på nærmeste tidssteg fram i tid (nå), ikke på siste steg */
   {const nu=Date.now(),k=MP.steg.findIndex(t=>new Date(t).getTime()>=nu);kT.value=k<0?0:k}
 }
-const pil=(dd,ff)=>{const c=ff>=VT.kraftig?'#c41f2a':ff>=VT.transport?'#e8601c':ff>=VT.lav?'#1f2a30':'#5b6770';const sz=ff>=VT.transport?20:16;
+/* vindpil: farge og størrelse etter Beaufort-klassene i vindrosa (VKL) */
+const pil=(dd,ff)=>{const k=Math.max(0,VKL.findIndex(c=>ff>=c[0]&&ff<c[1])),c=k<2?'#5b6770':VKL[k][2];const sz=ff>=BFG[5]?20:16;
   return L.divIcon({className:'',iconSize:[sz,sz],html:`<svg width="${sz}" height="${sz}" viewBox="-10 -10 20 20" style="transform:rotate(${dd+180}deg)"><path d="M0 9 L0 -7 M-4 -2 L0 -8 L4 -2" stroke="${c}" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`})};
 function renderKart(){
   if(!MP){kStatus.textContent='MEPS-kartene er ikke hentet ennå.';return}
@@ -1760,9 +1757,6 @@ function mgSvg(d,v,uid,cw,sc){
   const ss=Math.max(1,Math.ceil(26/dx)),iz=Math.min(30,dx*ss-2);
   for(let i=0;i<n;i+=ss){if(!s.S[i]||s.T[i]==null)continue;const y=Math.max(top+1,Math.min(yT(s.T[i])-iz-6,top+h1-iz));
     o+=`<image href="kart/ikon/${s.S[i]}.svg" x="${XC(i)-iz/2}" y="${y}" width="${iz}" height="${iz}"/>`}
-  // vindgrenser for snøtransport (config.vind_transport)
-  [[VT.transport,'snøtransport'],[VT.kraftig,'kraftig'],[VT.sterk,'sterk']].forEach(([w,t])=>{if(w>wmax)return;const y=yW(w);
-    o+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#b0302a" stroke-dasharray="4 3" opacity=".55"/><text x="${W-R-4}" y="${y-3}" font-size="9.5" text-anchor="end" fill="#b0302a">${t}</text>`});
   // vind
   const lin=k=>s[k].map((w,i)=>w==null?null:`${X(i).toFixed(1)},${yW(w).toFixed(1)}`).filter(Boolean).join(' ');
   o+=`<polyline points="${lin('FG')}" fill="none" stroke="#7b2bd6" stroke-width="1.6" stroke-dasharray="5 3"/><polyline points="${lin('FF')}" fill="none" stroke="#7b2bd6" stroke-width="2.4"/>`;
