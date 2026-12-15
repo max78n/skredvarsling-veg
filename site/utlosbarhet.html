@@ -72,8 +72,6 @@ span.b{display:inline-block;padding:0 6px;border-radius:3px}
       <div>
         <div class="card"><h2>1 Skredproblem og område</h2>
           <div class="rad"><label class="t">Skredproblem</label><div class="valg" data-k="prob"></div></div>
-          <div class="rad"><label class="t">Strekning og delområde<span>fyller inn antall løsneområder</span></label><div><select id="dStr"></select> <select id="dDel"></select></div></div>
-          <div class="rad"><label class="t">Løsneområder i vurderingen<span>hentes fra delområdet; kan overstyres</span></label><div><input type="number" id="N" min="1" value="4"> <span class="note" id="Nmin"></span></div></div>
         </div>
         <div class="card"><h2>2 Observasjoner <span class="note">(velg det som er observert; «ikke observert» = ingen informasjon)</span></h2><div id="obs"></div></div>
         <div class="card"><h2>3 Utbredelse i løsneområdet <span class="note">(potensielle utløsningspunkter og fordelingen av dem)</span></h2><div id="utb"></div>
@@ -101,7 +99,7 @@ span.b{display:inline-block;padding:0 6px;border-radius:3px}
       <h3>Utbredelse – fordeling av potensielle utløsningspunkter</h3>
       <p>Utbredelse vurderes som hvor stor del av løsneområdet som har potensielle utløsningspunkter, dvs. flak over et svakt lag med den aktuelle stabiliteten. Hovedkriteriet er hvor flaket ligger: i hele løsneområdet (2), i store deler (1,6), i spesifikke terrengformer som le-heng, renner og under kammer (1) eller flekkvis, f.eks. bak én rygg (0). Skåren justeres for kontinuiteten i det svake laget (+0,3 til −0,5), hvor mange stabilitetstester som viser ustabilitet (+0,5 til −0,5) og hvor lette faretegnene er å finne (Tabell 12, +0,4 til −0,4). Nedjusteringer gjelder fullt, men samlet oppjustering er begrenset til +0,4, fordi tester og faretegn sier hvor ustabilt flaket er – ikke at det er større enn observert. Skår ≥ 1,5 gir mange, 0,5–1,5 noen og &lt; 0,5 få.</p>
       <p>Eksempel: svakt lag under flak i hele løsneområdet og stabilitetstester som viser høy ustabilitet → mange. Fokksnøflak bak én rygg → få.</p>
-      <p>Andelen løsneområder med skred ved sprengning eller naturlig vises som en kontroll. Den måler noe annet (antall løsneområder, ikke punkter innenfor ett løsneområde) og brukes bare til å flagge store avvik.</p>
+      <p>Andelen sprengte løsneområder som ga skred vises som en kontroll. Den måler noe annet (antall løsneområder, ikke punkter innenfor ett løsneområde) og brukes bare til å flagge store avvik.</p>
       <h3>Begrensninger</h3>
       <ul><li>Vektene er satt faglig, ikke kalibrert.</li>
       <li>Et lite utvalg (få løsneområder, én sprengning) gir stor usikkerhet – verktøyet viser antall punkter.</li>
@@ -167,24 +165,13 @@ const LADN=[['ukjent',null],['én håndladning',[0,1,0,0]],['flere/store detonas
 const valg={prob:null,ladning:0};let LAST=null;
 const PTYPE={ns:'Nysnø (flakskred)',fs:'Fokksnø (flakskred)',vsl:'Vedvarende svakt lag (flakskred)',vls:'Våt snø (løssnøskred)',vfs:'Våt snø (flakskred)',gl:'Glideskred'};
 document.addEventListener('click',e=>{if(e.target.id!=='ovfBtn'||!LAST)return;
-  const sp='SP'+(+$('ovfSp').value+1),str=$('dStr'),del=$('dDel'),strN=str.selectedOptions[0]?.text||'',delN=del.value?del.selectedOptions[0]?.text:'';
+  const sp='SP'+(+$('ovfSp').value+1),strN=SKRED.id?(SKRED.prosj(SKRED.id)||{}).navn||'':'';
   const ren=h=>h.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-  const tekst=`${sp} ${PTYPE[valg.prob]}${delN?', '+delN:''}: utløsbarhet ${ST[LAST.best].toLowerCase()} (sikkerhet ${LAST.sik}), utbredelse ${UTB[LAST.u].toLowerCase()} → S${LAST.S+1} ${SANN[LAST.S].toLowerCase()}.`
+  const tekst=`${sp} ${PTYPE[valg.prob]}: utløsbarhet ${ST[LAST.best].toLowerCase()} (sikkerhet ${LAST.sik}), utbredelse ${UTB[LAST.u].toLowerCase()} → S${LAST.S+1} ${SANN[LAST.S].toLowerCase()}.`
     +(LAST.spor.length?`\nGrunnlag: ${LAST.spor.map(ren).join('; ')}.`:'')+(LAST.mot.length?`\nSjekk: ${LAST.mot.map(ren).join(' ')}`:'');
-  SKRED.send('notat',{kilde:'stab',del:'stab',prosjekt:str.value||SKRED.id||undefined,tekst,merk:sp+' · '+strN,
-    stab:{sp,type:PTYPE[valg.prob],del:delN,best:LAST.best,u:LAST.u,S:LAST.S,sik:LAST.sik,andel:LAST.andel,spor:LAST.spor.map(ren),mot:LAST.mot.map(ren)}})});
-/* strekning/delområde -> antall løsneområder (fra tabell 4 i skredvarslingsplanene) */
-const DELO=[{"id":"e134","navn":"E134 Haukelifjell","del":{"Austmannalia":4,"Bergsstølen – Midtlæger":10,"Pepparstein":2}},{"id":"rv13","navn":"Rv13 Vikafjellet","del":{"Kvassdalen":14,"Skjelingavatnet – Ygnisdalshamrane":9,"Skredene":4}},{"id":"rv15","navn":"Rv15 Strynefjellet","del":{"Skoresvingane":6,"Skjeringsdalen":2,"Grasdalen":19,"Breidalen":2}},{"id":"tyin","navn":"Fv53 Tyin","del":{"Mellvike–Gamle Varden":3,"Ved Langøddin–Sør for Tyinsstølen":4}},{"id":"rv85","navn":"Rv85 Gullesfjord","del":{"Gullesfjord":4}},{"id":"beisfjord","navn":"Fv7570 Beisfjorden","del":{"Beisfjord I–II":2,"Blomlia":4}},{"id":"rv94","navn":"Rv94 Hammerfest","del":{"Klinkastupet":1,"Leirvikfloget":3,"Stallogargo":4}},{"id":"e69","navn":"E69 Nordkapp","del":{"Bibelberget – Cielkavárri":2,"Nova":6,"Vesterpollen":4,"Skipsfjorden – Seibukta":7}}]||[];
-DELO.forEach(x=>$('dStr').add(new Option(x.navn,x.id)));
-function fyllDel(){const x=DELO.find(y=>y.id===$('dStr').value);$('dDel').innerHTML='';if(!x)return;
-  $('dDel').add(new Option(`Hele strekningen (${Object.values(x.del).reduce((a,b)=>a+b,0)})`,'*'));
-  Object.entries(x.del).forEach(([d,n])=>$('dDel').add(new Option(`${d} (${n})`,d)));settN()}
-function settN(){const x=DELO.find(y=>y.id===$('dStr').value);if(!x)return;const d=$('dDel').value;
-  $('N').value=d==='*'?Object.values(x.del).reduce((a,b)=>a+b,0):x.del[d];try{beregn()}catch(e){}}
-$('dStr').onchange=fyllDel;$('dDel').onchange=settN;
-if(DELO.length){$('dStr').value=DELO[0].id;fyllDel()}
-SKRED.on((id,laas)=>{const s=$('dStr');if(laas&&DELO.some(x=>x.id===id)&&s.value!==id){s.value=id;fyllDel()}
-  s.disabled=laas;s.title=laas?'Låst til arbeidsprosjektet (velges i menyen øverst)':'';try{beregn()}catch(e){}});
+  SKRED.send('notat',{kilde:'stab',del:'stab',prosjekt:SKRED.id||undefined,tekst,merk:sp+(strN?' · '+strN:''),
+    stab:{sp,type:PTYPE[valg.prob],best:LAST.best,u:LAST.u,S:LAST.S,sik:LAST.sik,andel:LAST.andel,spor:LAST.spor.map(ren),mot:LAST.mot.map(ren)}})});
+SKRED.on(()=>{try{beregn()}catch(e){}});
 function knapper(el,k,liste){el.innerHTML=liste.map((x,i)=>`<button data-i="${i}" class="${valg[k]===(Array.isArray(x)?i:x)?'on':''}">${Array.isArray(x)?x[0]:x}</button>`).join('');}
 function tegnSkjema(){
   document.querySelector('[data-k=prob]').innerHTML=PROB.map(([k,t])=>`<button data-v="${k}" class="${valg.prob===k?'on':''}">${t}</button>`).join('');
@@ -200,10 +187,9 @@ function tegnSkjema(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.valg button');if(!b)return;const k=b.parentElement.dataset.k;
   if(k==='prob')valg.prob=b.dataset.v;else valg[k]=+b.dataset.i;tegnSkjema();beregn()});
-['N','kN','kS'].forEach(id=>$(id).addEventListener('input',beregn));
+['kN','kS'].forEach(id=>$(id).addEventListener('input',beregn));
 function beregn(){
-  const N=Math.max(1,+$('N').value||1),kN=Math.max(0,+$('kN').value||0),kS=Math.min(kN,Math.max(0,+$('kS').value||0));
-  $('Nmin').textContent=`(ett løsneområde = ${Math.round(100/N)} %)`;
+  const kN=Math.max(0,+$('kN').value||0),kS=Math.min(kN,Math.max(0,+$('kS').value||0));
   if(!valg.prob){$('utRes').innerHTML='<h2>Resultat</h2><p class="warn" style="font-size:13px">Velg skredproblem først. Hvilke observasjoner og kriterier som gjelder, avhenger av skredproblemet.</p>';LAST=null;return}
   const st=[0,0,0,0],spor=[];let punkt=0,ustab=0,vekt=0;
   const legg=(navn,s,w,u,n=1)=>{if(!s)return;s.forEach((v,i)=>st[i]+=v*w);vekt+=w;spor.push(`${navn} <span class="note">(vekt ${w})</span>`);if(u!=null){punkt+=n;if(u)ustab+=n}};
@@ -241,9 +227,8 @@ function beregn(){
   if(valg.prob==='fs'&&valg.vind===3&&![1,2].includes(valg.nys))mot.push('Svak vind og lite eller ukjent nysnø – vurder om fokksnø er riktig skredproblem.');
   if(VAAT(valg.prob)&&[1,2].includes(valg.wnat)&&valg.wsno===4)mot.push('Naturlige våte skred, men snødekket er beskrevet som gjenfrosset – sjekk tidspunkt og høyde.');
   if(VAAT(valg.prob)&&valg.temp===3)mot.push('Kaldt og stabilt vær passer dårlig med et vått skredproblem.');
-  // kontroll mot skredkontroll / naturlige skred (andel løsneområder)
-  const natN=(()=>{const k=VAAT(valg.prob)?'wnat':'nat';const i=valg[k];return VAAT(valg.prob)?(i===1?2:i===2?1:0):(i===1?Math.max(2,Math.ceil(N*.25)):i===2?1:i===3?1:0)})();
-  const harA=kN>0||natN>0,fA=Math.min(1,(kS+natN)/N),uA=harA?(fA>.2?2:fA>=.04?1:0):null;
+  // kontroll mot skredkontroll (andel sprengte løsneområder med skred)
+  const harA=kN>0,fA=harA?kS/kN:0,uA=harA?(fA>.2?2:fA>=.04?1:0):null;
   const S=u!=null?SMAT[best][u]:null;
   const tile=(t,inner)=>`<div class="k"><small>${t}</small>${inner}</div>`;
   html+=`<div class="sum">${tile('Utløsbarhet',`<span class="b b-st${best}">${ST[best]}</span>`)}<div class="op">×</div>
@@ -254,7 +239,7 @@ function beregn(){
    <div class="res">Utløsbarhet: <span class="b b-st${best}">${ST[best]}</span> <span class="note">sikkerhet ${sikT}</span></div><div class="bar"><i style="width:${Math.round(sik*100)}%"></i></div>
    <h3>Utbredelse</h3>
    ${u!=null?`<div class="res">Utbredelse: <span class="b b-ub${u}">${UTB[u]}</span> <span class="note">(skår ${uScore.toFixed(1)} av 2)</span></div>${skisse(uScore)}<ul class="spor">${uSpor.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p class="note">${valg.prob==='vls'?'Velg hvor snøoverflaten er våt og ubunden.':'Velg hvor flaket over svakt lag ligger i løsneområdet.'}</p>`}
-   ${harA?`<p class="note">Kontroll: ${kS} av ${kN} sprengninger ga skred${natN?` og ${natN} naturlige`:''} i ${N} løsneområder (${Math.round(fA*100)} %${uA!=null?', tilsvarer '+UTB[uA].toLowerCase():''}).${u!=null&&uA!=null&&Math.abs(u-uA)>=2?' <span class="warn">Stor forskjell mot fordelingsvurderingen – vurder på nytt.</span>':''}</p>`:''}
+   ${harA?`<p class="note">Kontroll: ${kS} av ${kN} sprengte løsneområder ga skred (${Math.round(fA*100)} %${uA!=null?', tilsvarer '+UTB[uA].toLowerCase():''}).${u!=null&&uA!=null&&Math.abs(u-uA)>=2?' <span class="warn">Stor forskjell mot fordelingsvurderingen – vurder på nytt.</span>':''}</p>`:''}
    ${u!=null?`<div class="ovf"><b>Overfør</b> vurderingen som <select id="ovfSp"><option value="0">SP1</option><option value="1">SP2</option><option value="2">SP3</option></select> til Notat${SKRED.laas?` for <b>${(SKRED.prosj(SKRED.id)||{}).navn}</b>`:''} <button id="ovfBtn">Overfør til Notat →</button></div>`:'<p class="note">Velg utbredelse for å kunne overføre til Notat.</p>'}
    ${mot.length?`<div class="warn" style="font-size:12.5px;margin:6px 0"><b>Sjekk:</b><ul style="margin:2px 0 0 18px;padding:0">${mot.map(m=>`<li>${m}</li>`).join('')}</ul></div>`:''}
    <h3>Grunnlag</h3><ul class="spor">${spor.map(s=>`<li>${s}</li>`).join('')}</ul>
