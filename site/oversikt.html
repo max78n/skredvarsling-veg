@@ -18,6 +18,17 @@ a.k:hover{border-color:#ed9300;box-shadow:0 0 0 2px #ed930033}
 a.k h2{font-size:16px;margin:0 0 6px}
 a.k p{font-size:13.5px;line-height:1.5;margin:0;color:#3d4a50}
 a.k span{display:inline-block;margin-top:10px;font-size:13px;color:#8a5a00;font-weight:600}
+table.pt{border-collapse:collapse;width:100%;background:#fff;border:1px solid #d9dee1;border-radius:4px;margin:0 0 22px;font-size:14px}
+table.pt th,table.pt td{padding:9px 12px;border-bottom:1px solid #e6e9eb;text-align:left}
+table.pt th{font-size:12.5px;color:#4a575d;font-weight:600;background:#f0f2f3}
+table.pt th.c,table.pt td.c{text-align:center;width:104px}
+table.pt th small{display:block;font-weight:400;color:#6b777d}
+table.pt td a{color:#1f2a30;font-weight:600;text-decoration:none}
+table.pt td a:hover{text-decoration:underline;color:#8a5a00}
+table.pt td a.i{font-weight:400;color:#8a5a00}
+.nv{display:inline-block;width:24px;height:24px;border-radius:3px;vertical-align:middle}
+.nv.x{background:#9aa4a9;color:#fff;font-weight:700;line-height:24px;text-align:center;font-size:14px}
+h2.t{font-size:16px;margin:0 0 8px}
 footer{max-width:860px;margin:26px auto;padding:0 20px;font-size:12.5px;color:#6b777d;line-height:1.5}
 footer a{color:#6b777d}
 </style>
@@ -26,11 +37,45 @@ footer a{color:#6b777d}
 <header><img src="logo.png" alt="Statens vegvesen"><h1>Skredvarsling for veg – informasjon</h1></header>
 <main>
 <p class="ingress">Her finnes utsendte skredvarsel for vegstrekningene og bakgrunnsinformasjon om prosjektene. Sidene er visning av data og er ikke varslingsverktøy.</p>
+<h2 class="t">Høyeste aktsomhetsnivå per prosjekt</h2>
+<table class="pt" id="pt"><thead></thead><tbody></tbody></table>
 <div class="kort">
   <a class="k" href="varsler.html"><h2>Skredvarsel</h2><p>Utsendte stedsspesifikke skredvarsel per strekning, med aktsomhetsnivå per delområde og tiltak.</p><span>Åpne skredvarsel →</span></a>
   <a class="k" href="info.html"><h2>Prosjektinfo</h2><p>Strekninger, delområder og skredbaner, med kart og lengdeprofil, og dimensjonerende skredstørrelser.</p><span>Åpne prosjektinfo →</span></a>
 </div>
 </main>
 <footer>Statens vegvesen. Varslerne bruker verktøyene på <a href="index.html">forsiden</a>.</footer>
+<script src="varsler/varsler_data.js"></script>
+<script>
+/* Høyeste aktsomhetsnivå per døgn (kl. 00–24 norsk tid) fra utsendte varsel. Samme gyldighet som Skredvarsel-viseren:
+   et varsel gjelder fra «gyldig fra» til «neste varsel innen» eller til et nyere varsel for samme strekning; hver tidsluke gjelder til neste luke. */
+const PROSJ=[['e134','E134 Haukelifjell'],['rv13','Rv13 Vikafjellet'],['rv15','Rv15 Strynefjellet'],['tyin','Fv53 Tyin'],['rv85','Rv85 Gullesfjord'],['beisfjord','Fv7570 Beisfjorden'],['rv94','Rv94 Hammerfest'],['e69','E69 Nordkapp']];
+const NIV=[['Grønt','#5cb85c'],['Gult','#ffd52e'],['Oransje','#ff8f1f'],['Rødt','#c62828']];
+const fmtO=(t,o)=>new Date(t).toLocaleString('nb-NO',Object.assign({timeZone:'Europe/Oslo'},o));
+const ymdO=t=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(t).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`};
+const midnatt=ymd=>{for(const o of['+01:00','+02:00']){const t=Date.parse(ymd+'T00:00:00'+o);if(fmtO(t,{hour:'2-digit',hour12:false})==='24'||fmtO(t,{hour:'2-digit',minute:'2-digit',hour12:false}).replace(/^24/,'00')==='00:00')return t}return Date.parse(ymd+'T00:00:00+01:00')};
+const DAG=864e5,naa=Date.now();
+const d0=ymdO(naa),addDag=(ymd,n)=>{const t=Date.parse(ymd+'T12:00:00Z')+n*DAG;return new Date(t).toISOString().slice(0,10)};
+const DAGER=[0,1,2].map(n=>{const y=addDag(d0,n);return{y,a:midnatt(y),b:midnatt(addDag(y,1)),navn:['I dag','I morgen','I overmorgen'][n]}});
+/* segmenter [a,b,nivå] per prosjekt */
+function segmenter(id){
+  const L=(window.VARSLER.varsler||[]).filter(v=>v.prosjekt===id&&v.gyldig_fra).map(v=>({v,t0:Date.parse(v.gyldig_fra),tt:(v.tider||[]).map(t=>t?Date.parse(t):null)})).sort((x,y)=>x.t0-y.t0);
+  const seg=[];
+  L.forEach((x,j)=>{const tt=x.tt.filter(t=>t!=null);let e=x.v.neste?Date.parse(x.v.neste):NaN;
+    if(!(e>x.t0))e=(tt.length?Math.max(...tt):x.t0)+DAG;const n=L[j+1];if(n&&n.t0>x.t0&&n.t0<e)e=n.t0;x.t1=e;
+    x.tt.forEach((t,s)=>{if(t==null&&s>0)return;const a=Math.max(x.t0,t??x.t0);let b=x.t1;for(let q=s+1;q<x.tt.length;q++)if(x.tt[q]!=null){b=Math.min(b,x.tt[q]);break}
+      if(b<=a)return;let m=null;(x.v.nivaa||[]).forEach(r=>{const k=r[s];if(k!=null&&(m==null||k>m))m=k});if(m!=null)seg.push([a,b,m])})});
+  return{seg,sist:L.length?L[L.length-1].t0:null};
+}
+function celle(seg,d){let m=null,fra=null,til=null;
+  seg.forEach(([a,b,n])=>{const A=Math.max(a,d.a),B=Math.min(b,d.b);if(B<=A)return;if(m==null||n>m)m=n;fra=fra==null?A:Math.min(fra,A);til=til==null?B:Math.max(til,B)});
+  if(m==null)return`<td class="c"><span class="nv x" title="Ikke varslet ennå" aria-label="${d.navn}: ikke varslet ennå">?</span></td>`;
+  const hel=fra<=d.a&&til>=d.b,t=o=>fmtO(o,{hour:'2-digit',minute:'2-digit'});
+  const tip=`${NIV[m][0]}${hel?'':` (varslet ${fra<=d.a?'til':'fra'} kl. ${t(fra<=d.a?til:fra)})`}`;
+  return`<td class="c"><span class="nv" style="background:${NIV[m][1]}" title="${tip}" aria-label="${d.navn}: ${tip}"></span></td>`}
+pt.tHead.innerHTML=`<tr><th>Prosjekt</th>${DAGER.map(d=>`<th class="c">${d.navn}<small>${fmtO(d.a+36e5,{weekday:'short',day:'numeric',month:'numeric'})}</small></th>`).join('')}<th>Siste varsel</th><th></th></tr>`;
+pt.tBodies[0].innerHTML=PROSJ.map(([id,navn])=>{const{seg,sist}=segmenter(id);
+  return`<tr><td><a href="varsler.html#${id}" title="Åpne skredvarselet for ${navn}">${navn}</a></td>${DAGER.map(d=>celle(seg,d)).join('')}<td>${sist?fmtO(sist,{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'–'}</td><td><a class="i" href="info.html#${id}">Prosjektinfo →</a></td></tr>`}).join('');
+</script>
 </body>
 </html>
