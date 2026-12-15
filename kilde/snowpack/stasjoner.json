@@ -237,5 +237,16 @@
   ],
   "rr_vindkilde": "SN94280",
   "beskrivelse": "Frost SN94280 Hammerfest lufthavn (temperatur, fuktighet, vind, nedbør; ingen snødybde, seNorge som referanse)"
+ },
+ "karitinden": {
+  "navn": "MODELL Karitinden, Rv85 Gullesfjord (450 moh.)",
+  "lat": 68.5507,
+  "lon": 15.7306,
+  "moh": 450,
+  "start": "2026-10-01",
+  "modus": "modell",
+  "obs": [],
+  "beskrivelse": "Virtuell stasjon (bare modelldata) i løsneområdene Gullesfjord I–III under Karitinden: MEPS 2,5 km nærmeste gridpunkt, temperatur og fuktighet flyttet til 450 moh. med lokal vertikalgradient fra MEPS",
+  "merknad": "Punkt = arealvektet tyngdepunkt av de fire løsneområdene (203–546 moh., arealvektet middelhøyde 393 moh.). 450 moh. = øvre del, nær prognosepunktene for Gullesfjord II (453 moh.). Ingen observasjoner; validering mot SN85080 Kanstadbotn er bare indirekte."
  }
 }
