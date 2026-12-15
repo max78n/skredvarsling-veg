@@ -873,7 +873,7 @@ th.gs,td.gs{border-left:1px solid #c5ccd0}
   <h2 id="delHead"></h2><div class="ppkt" id="progPkt"></div>
   <div class="charts charts3"><div class="chartbox"><canvas id="cPrT"></canvas></div><div class="chartbox"><canvas id="cPrW"></canvas></div><div class="chartbox rosebox" id="rPr"></div></div>
   <h2 id="langHead">Lengre prognose – 6-timers verdier</h2>
-  <div class="chartbox" style="height:340px"><canvas id="cPrL"></canvas></div>
+  <div class="chartbox" style="height:420px"><canvas id="cPrL"></canvas></div>
   <p class="note">Kilde: MET Locationforecast. De første ca. 2,5 døgn er MEPS (2,5 km), deretter ECMWF (ca. 9 km) – usikkerheten øker kraftig utover. Temperatur høydekorrigert til topp og bunn av løsneområdet; nedbør og vind gjelder punktet.</p>
 </section>
 
@@ -1385,7 +1385,7 @@ const DAGBAND={id:'dagband',beforeDatasetsDraw(ch){const o=ch.options.plugins?.d
   ctx.restore()}};
 if(window.Chart)Chart.register(DAGBAND);
 /* husk hvilke kurver som er slått av/på i grafene, også når stasjon/delområde byttes */
-const VISGRP={cPrT:'progT',cPrL:'progT',cPrW:'progW',cObsT:'obsT',cObsW:'obsW'},VIS={};
+const VISGRP={cObsT:'obsT',cObsW:'obsW'},VIS={};
 const visKey=l=>String(l||'').replace(/\d+([.,]\d+)?/g,'').replace(/\s+/g,' ').trim();
 const visGrp=ch=>VISGRP[ch.canvas?.id]||ch.canvas?.id;
 try{Object.assign(VIS,JSON.parse(localStorage.getItem('vp_vis')||'{}'))}catch(e){}
@@ -1483,15 +1483,24 @@ function renderObsCharts(){
   const d=DATA.find(x=>x.id===obsRoad.value),s=d.st[obsStation.value];chObsT&&chObsT.destroy();chObsW&&chObsW.destroy();chObsT=chObsW=null;if(!s){rObs.innerHTML='';return}
   rObs.innerHTML=vindrose(s.obs,`Vindrose ${esc(s.navn)} (${s.moh??'?'} moh.) – siste 72 t`);
   const o=s.obs,lab=o.map(x=>tLab(x.t)),sfx=o.some(x=>x.SFl!=null);
-  chObsT=new Chart(cObsT,{data:{labels:lab,datasets:[nbDS(o,'RR',false,'',{label:'Nedbør (mm/t)',data:o.map(x=>x.RR),backgroundColor:'#4a90c2'}),
-    {type:'line',label:'Temperatur (°C)',data:o.map(x=>x.T),borderColor:'#d0342c',pointRadius:0,yAxisID:'y'},{type:'line',label:'Snødybde (cm)',data:o.map(x=>x.HS),borderColor:'#444f55',borderDash:[4,3],pointRadius:0,yAxisID:'y2'}]},
-    options:opt(`${s.navn} – siste 72 t`,{y:{title:{display:true,text:'°C'}},y1:{position:'right',min:0,title:{display:true,text:'mm'},grid:{drawOnChartArea:false}},y2:{position:'right',title:{display:true,text:'cm'},grid:{drawOnChartArea:false}}})});
-  chObsW=new Chart(cObsW,{type:'line',data:{labels:lab,datasets:[{label:'Middelvind (m/s)',data:o.map(x=>x.FF),borderColor:'#2c6e49',pointRadius:0},{label:'Vindkast (m/s)',data:o.map(x=>x.FG),borderColor:'#8fbf9f',pointRadius:0},
-    {label:'Retning (°)',data:o.map(x=>x.DD),borderColor:'#999',showLine:false,pointRadius:2,yAxisID:'yd'},
-    ...(sfx?[{type:'bar',label:'Snøfokk lav (g/m² per t)',data:o.map(x=>x.SFl),backgroundColor:'rgba(106,61,154,.45)',yAxisID:'ys'},{type:'bar',label:'Snøfokk høy (g/m² per t)',data:o.map(x=>x.SFh),backgroundColor:'rgba(106,61,154,.85)',yAxisID:'ys'}]:[])]},
-    options:opt(`${s.navn} – vind${sfx?' og snøfokk':''}`,{y:{min:0,title:{display:true,text:'m/s'}},yd:{position:'right',min:0,max:360,ticks:{stepSize:90},grid:{drawOnChartArea:false}},...(sfx?{ys:{position:'right',min:0,title:{display:true,text:'g/m²'},grid:{drawOnChartArea:false}}}:{})})});
-  klAkse(chObsT,o,6);klAkse(chObsW,o,6);
-  dagband(chObsT,o.map(x=>x.t),null,'y');dagband(chObsW,o.map(x=>x.t),null);
+  const sm={color:MC.mut,font:{size:10.5,family:MF},maxTicksLimit:3};
+  const o1=mOpt(o,`${s.navn} – siste 72 t`,'snødybde cm øverst · temperatur °C · nedbør mm/t nederst');
+  o1.scales={x:o1.scales.x,y1:mYs('mm/t',1,{min:0,ticks:sm}),y:mYs('°C',2,{suggestedMin:-2,suggestedMax:2}),y2:mYs('cm',1,{ticks:sm})};
+  o1.plugins.mdag={t:o.map(x=>new Date(x.t)),null:'y'};
+  chObsT=new Chart(cObsT,{data:{labels:lab,datasets:[
+    mLin('Snødybde (cm)',o.map(x=>x.HS),'#444f55',MLW.bi,{yAxisID:'y2',order:1,borderDash:[4,3],etikett:'snødybde'}),
+    mLin('Temperatur (°C)',o.map(x=>x.T),MC.tt,MLW.hoved,{yAxisID:'y',order:1,etikett:'T'}),
+    mSol('Nedbør (mm/t)',o.map(x=>x.RR),'rgba(61,127,181,.75)',{order:2,etikett:'nedbør',etikettFarge:MC.rr})]},options:o1,plugins:[M_DAG,M_ETIKETT,mToppverdi(2,MC.rr,.2)]});
+  const ffMax=Math.max(1,...o.map(x=>x.FG??x.FF??0));
+  const o2=mOpt(o,`${s.navn} – vind${sfx?' og snøfokk':''}`,'m/s · pilene viser vindretning (hver 3. time)'+(sfx?' · snøfokk g/m² per t nederst':''));
+  if(sfx){o2.scales.y=mYs('m/s',2,{min:-ffMax*.16,suggestedMax:ffMax*1.1,ticks:{...sm,maxTicksLimit:5,callback:v=>v<0?null:v}});o2.scales.ys=mYs('g/m²',1,{min:0,ticks:sm});o2.scales={x:o2.scales.x,ys:o2.scales.ys,y:o2.scales.y}}
+  else o2.scales.y=mY('m/s',{min:-ffMax*.16,suggestedMax:ffMax*1.1,ticks:{color:MC.mut,font:{size:10.5,family:MF},maxTicksLimit:6,callback:v=>v<0?null:v}});
+  o2.plugins.mdag={t:o.map(x=>new Date(x.t))};
+  o2.plugins.tooltip.callbacks.afterBody=it=>{const v=o[it[0].dataIndex];return v?.DD==null?'':` Retning fra: ${Math.round(v.DD)}°`};
+  chObsW=new Chart(cObsW,{type:'line',data:{labels:lab,datasets:[
+    mLin('Middelvind (m/s)',o.map(x=>x.FF),MC.ff,MLW.hoved,{yAxisID:'y',etikett:'middel'}),
+    mLin('Vindkast (m/s)',o.map(x=>x.FG),MC.fg,MLW.bi,{yAxisID:'y',etikett:'kast'}),
+    ...(sfx?[mSol('Snøfokk lav (g/m² per t)',o.map(x=>x.SFl),'rgba(106,61,154,.45)',{yAxisID:'ys',order:3}),mSol('Snøfokk høy (g/m² per t)',o.map(x=>x.SFh),'rgba(106,61,154,.85)',{yAxisID:'ys',order:2,etikett:'snøfokk',etikettFarge:'#6a3d9a'})]:[])]},options:o2,plugins:[M_DAG,M_ETIKETT,mToppverdi(1,MC.fg),mPiler(o)]});
 }
 obsRoad.onchange=()=>{obsStation.value='';renderObs()};obsStation.onchange=renderObsCharts;robsVindu.onchange=()=>{const d=DATA.find(x=>x.id===obsRoad.value);if(d)renderRegobs(d)};
 
@@ -1520,6 +1529,54 @@ function renderVarsom(d){
    <p class="note" style="margin-top:6px">Kilde: varsom.no (NVE). Ikoner © EAWS. Røde sektorer = utsatte himmelretninger, rødt i fjellet = utsatt høyde (skjematisk).</p>`;
 }
 
+/* ---------- prognosegrafer, minimalistisk stil (variant C, 15.12.2026) ----------
+   tynne linjer (1,25–1,6 px), ingen legende: navnet står ved enden av linjen, stablede akser i stedet for dobbel akse,
+   toppverdier skrevet ut, vindretning som piler. Dagbånd og klokkeslett på x-aksen som før. */
+const MF='"Segoe UI",Arial,sans-serif';
+const MC={tt:'#c0392b',tb:'#e0796e',iso:'#d98200',rr:'#3d7fb5',ff:'#256847',fg:'#7fae8f',dd:'#8d979d',ink:'#1f2a30',mut:'#6b7780',grid:'#f0f2f4',mod:'#6a3d9a'};
+const MLW={hoved:1.6,bi:1.25};
+const mDag=t=>{const p=osloParts(t),wd=t.toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo',weekday:'short'}).replace('.','');return `${wd} ${+p.day}.${+p.month}`};
+const mR1=v=>v==null?'–':(Math.round(v*10)/10).toString().replace('.',',');
+const M_DAG={id:'mdag',beforeDatasetsDraw(ch){const o=ch.options.plugins?.mdag;if(!o?.t?.length)return;const {ctx,chartArea:a,scales:{x}}=ch;
+  const t=o.t,n=t.length,half=n>1?(x.getPixelForValue(1)-x.getPixelForValue(0))/2:0,key=d=>{const p=osloParts(d);return p.year+p.month+p.day};
+  ctx.save();ctx.beginPath();ctx.rect(a.left,a.top,a.right-a.left,a.bottom-a.top);ctx.clip();let i=0,nr=0;
+  while(i<n){const k=key(t[i]);let j=i;while(j+1<n&&key(t[j+1])===k)j++;
+    const x0=Math.max(a.left,x.getPixelForValue(i)-half),x1=Math.min(a.right,x.getPixelForValue(j)+half);
+    if(nr%2){ctx.fillStyle='rgba(31,42,48,.028)';ctx.fillRect(x0,a.top,x1-x0,a.bottom-a.top)}
+    if(i>0){ctx.strokeStyle='rgba(31,42,48,.10)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(Math.round(x0)+.5,a.top);ctx.lineTo(Math.round(x0)+.5,a.bottom);ctx.stroke()}
+    if(x1-x0>40){ctx.fillStyle='rgba(31,42,48,.5)';ctx.font=`600 10.5px ${MF}`;ctx.textBaseline='top';ctx.fillText(mDag(t[i]),x0+5,a.top+4)}
+    i=j+1;nr++}
+  if(o.null){const y=ch.scales[o.null],py=Math.round(y.getPixelForValue(0))+.5;if(py>=y.top&&py<=y.bottom){ctx.strokeStyle='rgba(31,42,48,.55)';ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.setLineDash([])}}
+  if(o.losne){const y=ch.scales[o.losne.akse],p0=y.getPixelForValue(o.losne.bunn),p1=y.getPixelForValue(o.losne.topp);ctx.fillStyle='rgba(31,42,48,.07)';ctx.fillRect(a.left,p1,a.right-a.left,p0-p1);
+    ctx.fillStyle='rgba(31,42,48,.5)';ctx.font=`10px ${MF}`;ctx.textBaseline='middle';ctx.fillText(`løsneområde ${o.losne.bunn}–${o.losne.topp}`,a.left+4,(p0+p1)/2)}
+  ctx.restore()}};
+/* navn ved enden av linjene, skjøvet fra hverandre */
+const M_ETIKETT={id:'metikett',afterDatasetsDraw(ch){if(!ch.options.plugins?.metikett)return;const a=ch.chartArea,c=ch.ctx,lab=[];
+  ch.data.datasets.forEach((ds,i)=>{if(!ds.etikett||!ch.isDatasetVisible(i))return;let k=ds.data.length-1;while(k>=0&&ds.data[k]==null)k--;if(k<0)return;lab.push({y:ch.getDatasetMeta(i).data[k].y,t:ds.etikett,f:ds.etikettFarge||ds.borderColor})});
+  lab.sort((p,q)=>p.y-q.y);for(let i=1;i<lab.length;i++)if(lab[i].y-lab[i-1].y<12)lab[i].y=lab[i-1].y+12;
+  c.save();c.font=`600 11px ${MF}`;c.textBaseline='middle';c.textAlign='left';lab.forEach(l=>{c.fillStyle=l.f;c.fillText(l.t,a.right+6,l.y)});c.restore()}};
+/* høyeste verdi i en serie skrevet ut (konfig i plugin-instansen, ikke i options, så Chart.js ikke kaller fmt som skriptbar opsjon) */
+const mToppverdi=(ds,farge,min)=>({id:'mtopp',afterDatasetsDraw(ch){if(!ch.isDatasetVisible(ds))return;const d=ch.data.datasets[ds].data;let k=-1,mx=-1e9;d.forEach((v,i)=>{if(v!=null&&v>mx){mx=v;k=i}});if(k<0||mx<=(min??-1e9))return;
+  const pt=ch.getDatasetMeta(ds).data[k],c=ch.ctx;c.save();c.fillStyle=farge;c.beginPath();c.arc(pt.x,pt.y,2.5,0,7);c.fill();c.font=`600 10.5px ${MF}`;c.textAlign='center';c.textBaseline='bottom';c.fillText(mR1(mx),pt.x,pt.y-5);c.restore()}});
+/* vindretning som piler langs bunnen (hver 3. time), pila peker dit vinden blåser */
+const mPiler=rows=>({id:'mpiler',afterDatasetsDraw(ch){const a=ch.chartArea,xs=ch.scales.x,c=ch.ctx;c.save();c.strokeStyle=MC.dd;c.fillStyle=MC.dd;c.lineWidth=1.1;
+  rows.forEach((v,i)=>{if(v.DD==null||i%3)return;const px=xs.getPixelForValue(i),py=a.bottom-9,r=(v.DD+180)*Math.PI/180,dx=Math.sin(r)*6,dy=-Math.cos(r)*6,ang=Math.atan2(dy,dx);
+    c.beginPath();c.moveTo(px-dx,py-dy);c.lineTo(px+dx,py+dy);c.stroke();c.beginPath();c.moveTo(px+dx,py+dy);c.lineTo(px+dx-3.2*Math.cos(ang-.5),py+dy-3.2*Math.sin(ang-.5));c.lineTo(px+dx-3.2*Math.cos(ang+.5),py+dy-3.2*Math.sin(ang+.5));c.closePath();c.fill()});c.restore()}});
+/* MEPS/ECMWF-skille */
+const mSkille=iSk=>({id:'mskille',afterDatasetsDraw(ch){if(iSk<1)return;const xs=ch.scales.x,a=ch.chartArea,px=Math.round((xs.getPixelForValue(iSk-1)+xs.getPixelForValue(iSk))/2)+.5,c=ch.ctx;
+  c.save();c.strokeStyle=MC.mod;c.globalAlpha=.75;c.setLineDash([4,4]);c.lineWidth=1;c.beginPath();c.moveTo(px,a.top);c.lineTo(px,a.bottom);c.stroke();c.setLineDash([]);
+  c.globalAlpha=1;c.fillStyle=MC.mod;c.font=`600 10.5px ${MF}`;c.textBaseline='top';c.textAlign='right';c.fillText('MEPS 2,5 km',px-5,a.top+18);c.textAlign='left';c.fillText('ECMWF ca. 9 km – mer usikker',px+5,a.top+18);c.restore()}});
+const mLin=(label,data,farge,w,extra)=>({type:'line',label,data,borderColor:farge,backgroundColor:farge,borderWidth:w,pointRadius:0,pointHoverRadius:3,cubicInterpolationMode:'monotone',...extra});
+const mSol=(label,data,farge,extra)=>({type:'bar',label,data,backgroundColor:farge,borderColor:MC.rr,borderWidth:0,grouped:false,barPercentage:.62,categoryPercentage:1,yAxisID:'y1',...extra});
+const mTick=(rows,n,k)=>({autoSkip:false,minRotation:0,maxRotation:0,color:MC.mut,font:{size:11,family:MF},padding:4,callback:(v,i)=>{const t=rows[i]?.t;if(!t)return null;const h=+osloParts(new Date(t)).hour;return (k?i%k:h%n)?null:String(h).padStart(2,'0')}});
+const mTittel=t=>({font:{size:12.5,weight:'600',family:MF},color:MC.ink,align:'start',padding:{top:0,bottom:2}});
+const mY=(tittel,extra)=>({grid:{color:MC.grid,drawTicks:false},border:{display:false},ticks:{color:MC.mut,font:{size:10.5,family:MF},padding:6,maxTicksLimit:6},title:{display:true,text:tittel,color:MC.mut,font:{size:11,family:MF},padding:{bottom:2}},...extra});
+const mYs=(tittel,w,extra)=>mY(tittel,{stack:'v',stackWeight:w,offset:true,...extra});
+function mOpt(rows,tittel,undertittel,{n=6,k=0,hoyre=78}={}){return{locale:'nb-NO',responsive:true,maintainAspectRatio:false,animation:false,spanGaps:true,interaction:{mode:'index',intersect:false},layout:{padding:{top:2,right:hoyre}},
+  plugins:{legend:{display:false},title:{display:true,text:tittel,...mTittel()},subtitle:{display:true,text:undertittel,color:MC.mut,font:{size:11,family:MF},align:'start',padding:{bottom:8}},metikett:{},
+    tooltip:{backgroundColor:'rgba(255,255,255,.97)',titleColor:MC.ink,bodyColor:MC.ink,borderColor:'#cfd6da',borderWidth:1,padding:8,boxPadding:4,titleFont:{family:MF,weight:'600',size:12},bodyFont:{family:MF,size:12},
+      callbacks:{label:c=>{const v=c.parsed.y;if(v==null)return null;const l=c.dataset.label;return ` ${l}: ${/0-iso/.test(l)?Math.round(v):mR1(v)}`}}}},
+  scales:{x:{grid:{display:false},border:{display:true,color:'#c9d0d4'},ticks:mTick(rows,n,k)}}}}
 /* ---------- prognose ---------- */
 let selDel=0,chPrT,chPrW;
 function per(p,a,b){const s=p.slice(a,b);return s.length?{rr:+sum(s,'RR').toFixed(1),rrt:max(s,'RRmax'),Tt0:min(s,'T'),Tt1:max(s,'T'),Tb1:max(s,'Tb'),ff:max(s,'FF'),fg:max(s,'FG'),iso0:min(s,'ISO'),iso1:max(s,'ISO')}:null}
@@ -1536,16 +1593,24 @@ function renderProg(){
   const p=x.prog;rPr.innerHTML=vindrose(p,`Vindrose prognose 0–${p.length} t`);delHead.textContent=`${x.navn} – løsneområder ${x.bunn}–${x.topp} moh.`;
   progPkt.innerHTML=`Punkt: tyngdepunkt av løsneområdene, ${x.lat.toFixed(3)}° N, ${x.lon.toFixed(3)}° Ø. Temperatur for topp <b>${x.topp} moh.</b> og bunn <b>${x.bunn} moh.</b>; nedbør og vind for modellruta. Samme punkt i grafene, tabellene og lengre prognose under.`;
   const lab=p.map(v=>tLab(v.t));
-  chPrT=new Chart(cPrT,{data:{labels:lab,datasets:[nbDS(p,'RR',true,'',{label:'Nedbør median (mm/t)',data:p.map(v=>v.RR),backgroundColor:'#4a90c2'}),
-    {type:'bar',label:'Nedbør maks (mm/t)',data:p.map(v=>v.RRmax),backgroundColor:'rgba(74,144,194,.25)',yAxisID:'y1',grouped:false,order:3},
-    {type:'line',label:`T topp ${x.topp} moh. (°C)`,data:p.map(v=>v.T),borderColor:'#d0342c',pointRadius:0,yAxisID:'y',order:1},
-    {type:'line',label:`T bunn ${x.bunn} moh. (°C)`,data:p.map(v=>v.Tb),borderColor:'#f08a7e',borderDash:[4,3],pointRadius:0,yAxisID:'y',order:1},
-    {type:'line',label:'0-isoterm (moh.)',data:p.map(v=>v.ISO),borderColor:'#ed9300',pointRadius:0,yAxisID:'y2',order:1}]},
-    options:opt(`${x.navn}: temperatur topp ${x.topp} / bunn ${x.bunn} moh., nedbør og 0-isoterm`,{y:{title:{display:true,text:'°C'}},y1:{position:'right',min:0,title:{display:true,text:'mm'},grid:{drawOnChartArea:false}},y2:{position:'right',min:0,title:{display:true,text:'moh.'},grid:{drawOnChartArea:false}}})});
-  chPrW=new Chart(cPrW,{type:'line',data:{labels:lab,datasets:[{label:'Middelvind (m/s)',data:p.map(v=>v.FF),borderColor:'#2c6e49',pointRadius:0},{label:'Vindkast (m/s)',data:p.map(v=>v.FG),borderColor:'#8fbf9f',pointRadius:0},
-    {label:'Retning (°)',data:p.map(v=>v.DD),borderColor:'#999',showLine:false,pointRadius:2,yAxisID:'yd'}]},
-    options:opt(`${x.navn}: vind 10 m i modellruta (ikke høydekorrigert)`,{y:{min:0,title:{display:true,text:'m/s'}},yd:{position:'right',min:0,max:360,ticks:{stepSize:90},grid:{drawOnChartArea:false}}})});
-  klAkse(chPrT,p,6);klAkse(chPrW,p,6);dagband(chPrT,p.map(v=>v.t),null,'y');dagband(chPrW,p.map(v=>v.t),null);
+  const iso=p.map(v=>v.ISO),isoMin=Math.floor((Math.min(...iso.filter(v=>v!=null),x.bunn)-50)/100)*100,isoMax=Math.ceil((Math.max(...iso.filter(v=>v!=null),x.topp)+50)/100)*100;
+  const o1=mOpt(p,`${x.navn}: temperatur, 0-isoterm og nedbør`,`0-isoterm moh. øverst · temperatur °C (topp ${x.topp} / bunn ${x.bunn} moh.) · nedbør mm/t nederst`);
+  o1.scales={x:o1.scales.x,y1:mYs('mm/t',1,{min:0,ticks:{color:MC.mut,font:{size:10.5,family:MF},maxTicksLimit:3}}),y:mYs('°C',2,{suggestedMin:-2,suggestedMax:2}),y2:mYs('moh.',1,{min:isoMin,max:isoMax,ticks:{color:MC.mut,font:{size:10.5,family:MF},maxTicksLimit:3}})};
+  o1.plugins.mdag={t:p.map(v=>new Date(v.t)),null:'y',losne:{akse:'y2',bunn:x.bunn,topp:x.topp}};
+  chPrT=new Chart(cPrT,{data:{labels:lab,datasets:[
+    mLin('0-isoterm (moh.)',iso,MC.iso,MLW.hoved,{yAxisID:'y2',order:1,etikett:'0-isoterm'}),
+    mLin(`T topp ${x.topp} moh. (°C)`,p.map(v=>v.T),MC.tt,MLW.hoved,{yAxisID:'y',order:1,etikett:`T ${x.topp} m`}),
+    mLin(`T bunn ${x.bunn} moh. (°C)`,p.map(v=>v.Tb),MC.tb,MLW.bi,{yAxisID:'y',borderDash:[5,3],order:1,etikett:`T ${x.bunn} m`}),
+    mSol('Nedbør median (mm/t)',p.map(v=>v.RR),'rgba(61,127,181,.75)',{order:2,etikett:'nedbør',etikettFarge:MC.rr}),
+    mSol('Nedbør maks (mm/t)',p.map(v=>v.RRmax),'rgba(61,127,181,.16)',{order:3})]},options:o1,plugins:[M_DAG,M_ETIKETT,mToppverdi(3,MC.rr,.2)]});
+  const ffMax=Math.max(1,...p.map(v=>v.FG??v.FF??0));
+  const o2=mOpt(p,`${x.navn}: vind 10 m i modellruta`,'m/s · ikke høydekorrigert · pilene viser vindretning (hver 3. time)');
+  o2.scales.y=mY('m/s',{min:-ffMax*.16,suggestedMax:ffMax*1.1,ticks:{color:MC.mut,font:{size:10.5,family:MF},maxTicksLimit:6,callback:v=>v<0?null:v}});
+  o2.plugins.mdag={t:p.map(v=>new Date(v.t))};
+  o2.plugins.tooltip.callbacks.afterBody=it=>{const v=p[it[0].dataIndex];return v?.DD==null?'':` Retning fra: ${Math.round(v.DD)}°`};
+  chPrW=new Chart(cPrW,{type:'line',data:{labels:lab,datasets:[
+    mLin('Middelvind (m/s)',p.map(v=>v.FF),MC.ff,MLW.hoved,{etikett:'middel'}),
+    mLin('Vindkast (m/s)',p.map(v=>v.FG),MC.fg,MLW.bi,{etikett:'kast'})]},options:o2,plugins:[M_DAG,M_ETIKETT,mToppverdi(1,MC.fg),mPiler(p)]});
   renderLang(x);
 }
 
@@ -1556,15 +1621,15 @@ function renderLang(x){chPrL&&chPrL.destroy();chPrL=null;const L=x?.lang||[];
   langHead.textContent=`Lengre prognose – 6-timers verdier, ${x.navn}, løsneområder ${x.bunn}–${x.topp} moh. (til ${fmtT(L.at(-1).t)})`;
   /* skille mellom MEPS (2,5 km, ca. første 66 t) og ECMWF (ca. 9 km) */
   const t0=x.prog?.[0]?.t?new Date(x.prog[0].t).getTime():new Date(L[0].t).getTime(),iSk=L.findIndex(v=>new Date(v.t).getTime()>t0+66*36e5);
-  const skille={id:'modellskille',afterDatasetsDraw(ch){if(iSk<1)return;const xs=ch.scales.x,a=ch.chartArea,px=(xs.getPixelForValue(iSk-1)+xs.getPixelForValue(iSk))/2,c=ch.ctx;c.save();c.strokeStyle='#6a3d9a';c.setLineDash([5,4]);c.lineWidth=1.5;c.beginPath();c.moveTo(px,a.top);c.lineTo(px,a.bottom);c.stroke();c.setLineDash([]);c.fillStyle='#6a3d9a';c.font='11px sans-serif';c.textAlign='right';c.fillText('MEPS 2,5 km',px-4,a.bottom-6);c.textAlign='left';c.fillText('ECMWF ca. 9 km (mer usikker)',px+4,a.bottom-6);c.restore()}};
-  chPrL=new Chart(cPrL,{data:{labels:L.map(v=>tLab(v.t)),datasets:[
-    nbDS(L,'RR',true,'',{label:'Nedbør 6 t (mm)',data:L.map(v=>v.RR),backgroundColor:'#4a90c2'}),
-    {type:'line',label:`T topp ${x.topp} moh. (°C)`,data:L.map(v=>v.T),borderColor:'#d0342c',pointRadius:0,yAxisID:'y',order:1},
-    {type:'line',label:`T bunn ${x.bunn} moh. (°C)`,data:L.map(v=>v.Tb),borderColor:'#f08a7e',borderDash:[4,3],pointRadius:0,yAxisID:'y',order:1},
-    {type:'line',label:'Middelvind (m/s)',data:L.map(v=>v.FF),borderColor:'#2c6e49',pointRadius:0,yAxisID:'yw',order:1},
-    {type:'line',label:'0-isoterm (moh.)',data:L.map(v=>v.ISO),borderColor:'#ed9300',pointRadius:0,yAxisID:'y2',order:1,hidden:true}]},
-    options:opt('Temperatur, nedbør og vind – hele prognoseperioden',{y:{title:{display:true,text:'°C'}},y1:{position:'right',min:0,title:{display:true,text:'mm'},grid:{drawOnChartArea:false}},yw:{position:'right',min:0,title:{display:true,text:'m/s'},grid:{drawOnChartArea:false}},y2:{display:false,min:0}}),plugins:[skille]});
-  klAkse(chPrL,L,0,2);dagband(chPrL,L.map(v=>v.t),null,'y');
+  const o3=mOpt(L,'Temperatur, vind og nedbør – hele prognoseperioden',`6-timers verdier · temperatur °C (topp ${x.topp} / bunn ${x.bunn} moh.) · middelvind m/s · nedbør mm/6 t`,{k:2});
+  const sm={color:MC.mut,font:{size:10.5,family:MF},maxTicksLimit:3};
+  o3.scales={x:o3.scales.x,y1:mYs('mm',1,{min:0,ticks:sm}),yw:mYs('m/s',1,{min:0,ticks:sm}),y:mYs('°C',2,{suggestedMin:-2,suggestedMax:2})};
+  o3.plugins.mdag={t:L.map(v=>new Date(v.t)),null:'y'};
+  chPrL=new Chart(cPrL,{data:{labels:L.map(v=>tLab(new Date(v.t))),datasets:[
+    mLin(`T topp ${x.topp} moh. (°C)`,L.map(v=>v.T),MC.tt,MLW.hoved,{yAxisID:'y',order:1,etikett:`T ${x.topp} m`}),
+    mLin(`T bunn ${x.bunn} moh. (°C)`,L.map(v=>v.Tb),MC.tb,MLW.bi,{yAxisID:'y',borderDash:[5,3],order:1,etikett:`T ${x.bunn} m`}),
+    mLin('Middelvind (m/s)',L.map(v=>v.FF),MC.ff,MLW.hoved,{yAxisID:'yw',order:1,etikett:'vind'}),
+    mSol('Nedbør 6 t (mm)',L.map(v=>v.RR),'rgba(61,127,181,.75)',{order:2,barPercentage:.5,etikett:'nedbør',etikettFarge:MC.rr})]},options:o3,plugins:[M_DAG,M_ETIKETT,mSkille(iSk)]});
 }
 progRoad.onchange=()=>{selDel=0;renderProg()};
 
