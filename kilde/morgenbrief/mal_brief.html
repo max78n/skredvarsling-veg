@@ -136,7 +136,7 @@ function render(){
   prosjekt.innerHTML=rek.map(id=>{const p=P[id],v0=p.varsom.i_dag,v1=p.varsom.i_morgen,tx=T.prosjekt?.[id];
     const rad=d=>{const o=d.obs||{},a=d.p1||{},b=d.p2||{};return `<tr><td class="l"><b>${esc(d.navn)}</b><br><span class="note">${d.bunn}–${d.topp} moh.</span></td>
       <td>${nb(o.rr)}</td><td>${ns(o.nysno)}</td><td>${tf(o.tm)}</td><td>${f(o.hs)}</td><td>${f(o.dhs3)}</td><td>${rsC(o.rs,o.regn)}</td>
-      <td>${nb(a.rr)}${a.rrx>a.rr?` <span class="note">(${f(a.rrx)})</span>`:''}</td><td>${ns(a.nysno)}</td><td>${rsC(a.rs,a.regn_bunn,a.regn_hmax)}</td><td>${tf(a.Tt0)} / ${tf(a.Tt1)}</td><td>${tf(a.Tb1)}</td>
+      <td>${nb(a.rr)}${a.rrx!=null?` <span class="note">(${f(a.rrx)}/t)</span>`:''}</td><td>${ns(a.nysno)}</td><td>${rsC(a.rs,a.regn_bunn,a.regn_hmax)}</td><td>${tf(a.Tt0)} / ${tf(a.Tt1)}</td><td>${tf(a.Tb1)}</td>
       <td>${wv(a.ff)} / ${wv(a.fg)}</td><td>${a.tr==null?f(null):a.tr+' t'+(a.tr&&a.tr_retn?' '+rC(a.tr_retn):'')}</td><td>${isoC(a.iso1,d.bunn)}</td>
       <td>${nb(b.rr)}</td><td>${rsC(b.rs,b.regn_bunn,b.regn_hmax)}</td><td>${tf(b.Tt0)} / ${tf(b.Tt1)}</td><td>${wv(b.ff)} / ${wv(b.fg)}</td><td>${b.tr==null?f(null):b.tr+' t'+(b.tr&&b.tr_retn?' '+rC(b.tr_retn):'')}</td><td>${isoC(b.iso1,d.bunn)}</td></tr>`};
     const st=p.stasjoner.filter(s=>s.data);
@@ -147,7 +147,7 @@ function render(){
        <a class="knapp" href="#" onclick="SKRED.gaa('vaerpakke');return false">Åpne Værpakke ↗</a></div>
      ${tx?`<div class="tekst">${txt(tx)}</div>`:''}
      <table class="dt"><tr><th class="l" rowspan="2">Delområde</th><th colspan="6" class="ga gs" style="text-align:center"><span class="tag a">ANALYSE</span>Siste døgn, seNorge (modell, døgnet til ${dag(BRIEF.d0)} ${K6})</th><th colspan="8" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I dag (MEPS i løsneområdet, 24 t fra ${K6})</th><th colspan="6" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I morgen</th></tr>
-      <tr class="h2"><th>RR</th><th>Nysnø</th><th>Tm</th><th title="Modellert snødybde (seNorge), ikke målt">HS</th><th title="Endring i modellert snødybde (seNorge) siste 3 døgn">ΔHS 3 d</th><th title="Regn ≈ RR − nysnø når ruta hadde snø (prøve)">Regn på snø</th><th>RR (maks)</th><th>Snø est.</th><th title="Regn i bunnen av løsneområdet (prøve)">Regn på snø</th><th>T topp min/maks</th><th>T bunn maks</th><th>Vind / kast</th><th title="Timer med middelvind ≥ ${VT.transport} m/s og hovedretning (prøve)">t ≥ ${VT.transport} m/s</th><th>0-iso maks</th><th>RR</th><th>Regn på snø</th><th>T topp</th><th>Vind / kast</th><th>t ≥ ${VT.transport} m/s</th><th>0-iso</th></tr>
+      <tr class="h2"><th>RR</th><th>Nysnø</th><th>Tm</th><th title="Modellert snødybde (seNorge), ikke målt">HS</th><th title="Endring i modellert snødybde (seNorge) siste 3 døgn">ΔHS 3 d</th><th title="Regn ≈ RR − nysnø når ruta hadde snø (prøve)">Regn på snø</th><th title="Nedbør 0–24 t (median). I parentes: høyeste timeverdi, øvre anslag (90-persentil), mm/t.">RR (maks/t)</th><th>Snø est.</th><th title="Regn i bunnen av løsneområdet (prøve)">Regn på snø</th><th>T topp min/maks</th><th>T bunn maks</th><th>Vind / kast</th><th title="Timer med middelvind ≥ ${VT.transport} m/s og hovedretning (prøve)">t ≥ ${VT.transport} m/s</th><th>0-iso maks</th><th>RR</th><th>Regn på snø</th><th>T topp</th><th>Vind / kast</th><th>t ≥ ${VT.transport} m/s</th><th>0-iso</th></tr>
       ${p.deler.map(rad).join('')}</table>
 
      <div class="grid2">
