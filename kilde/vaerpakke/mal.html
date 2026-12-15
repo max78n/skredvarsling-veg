@@ -864,8 +864,6 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
   <table id="gtsTbl"></table>
   <h2>Snøbudsjett per delområde <span class="note" style="font-weight:400">(endring i snødybde og ny snø, samme enhet cm)</span></h2>
   <table id="snoTbl"></table>
-  <div class="chartbox" style="height:230px;margin-top:10px"><canvas id="cHsCmp"></canvas></div>
-  <p class="note">Kilde: NVE seNorge (1 × 1 km), punkt = tyngdepunkt av løsneområdene. Interpolert analyse og snømodell, ikke målt: HS, nysnø og ΔHS her er modellverdier.</p>
   <div class="card notat"><b>Notat – været fram til nå</b> <span class="note">(lagres i nettleseren per strekning)</span>
     <textarea id="obsNotat" placeholder="Beskriv været de siste 48 t som påvirket snødekket og skredfaren. Inkluder måleverdier."></textarea>
     <div class="nrad"><button class="b til" id="obsTilVarsel">Overfør til Notat («Været fram til nå») →</button><span class="note" id="obsNotatInfo"></span></div></div>
@@ -1476,7 +1474,7 @@ function renderGts(d){
     return`<tr><td class="l">${x.navn}</td><td>${x.gmeta?.moh??'–'}</td><td>${x.bunn}–${x.topp}</td>${N.map(n=>`<td>${r1(ak(g,'rr',n/24))}</td>`).join('')}${N.map(n=>`<td>${r1(ak(g,'sdfsw',n/24))}</td>`).join('')}<td>${tC(v(SEL,'tm'))}</td><td>${r1(hs)}</td><td>${hs!=null&&hs3!=null?Math.round(hs-hs3):'–'}</td></tr>`}).join('')+
    `<tr><td class="l note" colspan="12" style="white-space:normal">Enheter: mm (RR), cm (nysnø, snødybde), °C. Dato = døgnets slutt kl. ${kl06(SEL)}; 24, 48 og 72 t er summer over de siste ett, to og tre døgnene som slutter kl. 07. «Rute moh.» = høyden til seNorge-ruta ved tyngdepunktet, kan avvike fra løsneområdet. ${erObs(SEL)?'':'Valgt dato er etter siste seNorge-døgn.'}</td></tr>`;
 }
-let chHs=null;
+
 function renderSno(d){
   const med=d.st.filter(s=>s.obs.some(x=>x.HS!=null));
   const km=(a,b,c,e)=>Math.hypot((c-a)*111.2,(e-b)*111.2*Math.cos(a*Math.PI/180));
@@ -1496,14 +1494,6 @@ function renderSno(d){
       <td>${ns(sg(g[SEL],'sdfsw'))}</td><td>${ns(sn72(g))}</td><td>${c(h1!=null&&h0!=null?Math.round(h1-h0):null)}</td><td>${c(h1!=null&&h3!=null?Math.round(h1-h3):null)}</td>
       <td>${pr(x,24)==null?'–':r1(pr(x,24))}</td><td>${pr(x,48)==null?'–':r1(pr(x,48))}</td></tr>`}).join('')+
    `<tr><td class="l note" colspan="10" style="white-space:normal">Endring i snødybde (ΔHS) kan være negativ ved setning, vind eller smelting selv om det har snødd; derfor står nysnø fra seNorge (modell) ved siden av. Målt ΔHS er median av tre timer, siste måling mot 24 og 72 t før. Prognosert nysnø er nedbør ved T topp ≤ 0,5 °C (grov omregning 1 mm ≈ 1 cm). </td></tr>`;
-  /* målt HS (valgt stasjon) mot seNorge-HS (nærmeste delområde), siste 21 døgn */
-  chHs&&chHs.destroy();chHs=null;const sel=d.st[obsStation.value];
-  if(!sel||!(sel.lat!=null)){return}
-  const del=[...d.delomr].sort((a,b)=>km(sel.lat,sel.lon,a.lat,a.lon)-km(sel.lat,sel.lon,b.lat,b.lon))[0],dag=[...Array(21)].map((_,i)=>addD(SEL,i-20));
-  chHs=new Chart(cHsCmp,{type:'line',data:{labels:dag.map(fmtD),datasets:[
-    {label:`HS målt, ${sel.navn} (${sel.moh??'?'} moh.)`,data:dag.map(x=>sel.dag[x]?.HS??null),borderColor:'#1d2327',pointRadius:2,spanGaps:false},
-    {label:`HS seNorge (modell), ${del.navn} (rute ${del.gmeta?.moh??'?'} moh.)`,data:dag.map(x=>del.gts[x]?.sd??null),borderColor:'#6a3d9a',borderDash:[5,4],pointRadius:0,spanGaps:false}]},
-    options:opt('Snødybde: målt (stasjon) mot seNorge (modell), siste 21 døgn',{y:{min:0,title:{display:true,text:'cm'}}})});
 }
 function renderObsCharts(){
   const d=DATA.find(x=>x.id===obsRoad.value),s=d.st[obsStation.value];chObsT&&chObsT.destroy();chObsW&&chObsW.destroy();chObsT=chObsW=null;if(!s){rObs.innerHTML='';return}
