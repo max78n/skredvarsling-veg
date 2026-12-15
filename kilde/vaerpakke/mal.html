@@ -1482,15 +1482,24 @@ function renderObsCharts(){
   const d=DATA.find(x=>x.id===obsRoad.value),s=d.st[obsStation.value];chObsT&&chObsT.destroy();chObsW&&chObsW.destroy();chObsT=chObsW=null;if(!s){rObs.innerHTML='';return}
   rObs.innerHTML=vindrose(s.obs,`Vindrose ${esc(s.navn)} (${s.moh??'?'} moh.) – siste 72 t`);
   const o=s.obs,lab=o.map(x=>tLab(x.t)),sfx=o.some(x=>x.SFl!=null);
-  chObsT=new Chart(cObsT,{data:{labels:lab,datasets:[nbDS(o,'RR',false,'',{label:'Nedbør (mm/t)',data:o.map(x=>x.RR),backgroundColor:'#4a90c2'}),
-    {type:'line',label:'Temperatur (°C)',data:o.map(x=>x.T),borderColor:'#d0342c',pointRadius:0,yAxisID:'y'},{type:'line',label:'Snødybde (cm)',data:o.map(x=>x.HS),borderColor:'#444f55',borderDash:[4,3],pointRadius:0,yAxisID:'y2'}]},
-    options:opt(`${s.navn} – siste 72 t`,{y:{title:{display:true,text:'°C'}},y1:{position:'right',min:0,title:{display:true,text:'mm'},grid:{drawOnChartArea:false}},y2:{position:'right',title:{display:true,text:'cm'},grid:{drawOnChartArea:false}}})});
-  chObsW=new Chart(cObsW,{type:'line',data:{labels:lab,datasets:[{label:'Middelvind (m/s)',data:o.map(x=>x.FF),borderColor:'#2c6e49',pointRadius:0},{label:'Vindkast (m/s)',data:o.map(x=>x.FG),borderColor:'#8fbf9f',pointRadius:0},
-    {label:'Retning (°)',data:o.map(x=>x.DD),borderColor:'#999',showLine:false,pointRadius:2,yAxisID:'yd'},
-    ...(sfx?[{type:'bar',label:'Snøfokk lav (g/m² per t)',data:o.map(x=>x.SFl),backgroundColor:'rgba(106,61,154,.45)',yAxisID:'ys'},{type:'bar',label:'Snøfokk høy (g/m² per t)',data:o.map(x=>x.SFh),backgroundColor:'rgba(106,61,154,.85)',yAxisID:'ys'}]:[])]},
-    options:opt(`${s.navn} – vind${sfx?' og snøfokk':''}`,{y:{min:0,title:{display:true,text:'m/s'}},yd:{position:'right',min:0,max:360,ticks:{stepSize:90},grid:{drawOnChartArea:false}},...(sfx?{ys:{position:'right',min:0,title:{display:true,text:'g/m²'},grid:{drawOnChartArea:false}}}:{})})});
-  klAkse(chObsT,o,6);klAkse(chObsW,o,6);
-  dagband(chObsT,o.map(x=>x.t),null,'y');dagband(chObsW,o.map(x=>x.t),null);
+  const sm={color:MC.mut,font:{size:10.5,family:MF},maxTicksLimit:3};
+  const o1=mOpt(o,`${s.navn} – siste 72 t`,'snødybde cm øverst · temperatur °C · nedbør mm/t nederst');
+  o1.scales={x:o1.scales.x,y1:mYs('mm/t',1,{min:0,ticks:sm}),y:mYs('°C',2,{suggestedMin:-2,suggestedMax:2}),y2:mYs('cm',1,{ticks:sm})};
+  o1.plugins.mdag={t:o.map(x=>new Date(x.t)),null:'y'};
+  chObsT=new Chart(cObsT,{data:{labels:lab,datasets:[
+    mLin('Snødybde (cm)',o.map(x=>x.HS),'#444f55',MLW.bi,{yAxisID:'y2',order:1,borderDash:[4,3],etikett:'snødybde'}),
+    mLin('Temperatur (°C)',o.map(x=>x.T),MC.tt,MLW.hoved,{yAxisID:'y',order:1,etikett:'T'}),
+    mSol('Nedbør (mm/t)',o.map(x=>x.RR),'rgba(61,127,181,.75)',{order:2,etikett:'nedbør',etikettFarge:MC.rr})]},options:o1,plugins:[M_DAG,M_ETIKETT,mToppverdi(2,MC.rr,.2)]});
+  const ffMax=Math.max(1,...o.map(x=>x.FG??x.FF??0));
+  const o2=mOpt(o,`${s.navn} – vind${sfx?' og snøfokk':''}`,'m/s · pilene viser vindretning (hver 3. time)'+(sfx?' · snøfokk g/m² per t nederst':''));
+  if(sfx){o2.scales.y=mYs('m/s',2,{min:-ffMax*.16,suggestedMax:ffMax*1.1,ticks:{...sm,maxTicksLimit:5,callback:v=>v<0?null:v}});o2.scales.ys=mYs('g/m²',1,{min:0,ticks:sm});o2.scales={x:o2.scales.x,ys:o2.scales.ys,y:o2.scales.y}}
+  else o2.scales.y=mY('m/s',{min:-ffMax*.16,suggestedMax:ffMax*1.1,ticks:{color:MC.mut,font:{size:10.5,family:MF},maxTicksLimit:6,callback:v=>v<0?null:v}});
+  o2.plugins.mdag={t:o.map(x=>new Date(x.t))};
+  o2.plugins.tooltip.callbacks.afterBody=it=>{const v=o[it[0].dataIndex];return v?.DD==null?'':` Retning fra: ${Math.round(v.DD)}°`};
+  chObsW=new Chart(cObsW,{type:'line',data:{labels:lab,datasets:[
+    mLin('Middelvind (m/s)',o.map(x=>x.FF),MC.ff,MLW.hoved,{yAxisID:'y',etikett:'middel'}),
+    mLin('Vindkast (m/s)',o.map(x=>x.FG),MC.fg,MLW.bi,{yAxisID:'y',etikett:'kast'}),
+    ...(sfx?[mSol('Snøfokk lav (g/m² per t)',o.map(x=>x.SFl),'rgba(106,61,154,.45)',{yAxisID:'ys',order:3}),mSol('Snøfokk høy (g/m² per t)',o.map(x=>x.SFh),'rgba(106,61,154,.85)',{yAxisID:'ys',order:2,etikett:'snøfokk',etikettFarge:'#6a3d9a'})]:[])]},options:o2,plugins:[M_DAG,M_ETIKETT,mToppverdi(1,MC.fg),mPiler(o)]});
 }
 obsRoad.onchange=()=>{obsStation.value='';renderObs()};obsStation.onchange=renderObsCharts;robsVindu.onchange=()=>{const d=DATA.find(x=>x.id===obsRoad.value);if(d)renderRegobs(d)};
 
