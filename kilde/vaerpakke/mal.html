@@ -1345,7 +1345,8 @@ const E_navn=(rid,en)=>CONFIG.skygge?.enheter?.[rid]?.[en]?.navn||en;
 function renderSkygge(){
   const roads=CONFIG.strekninger.filter(r=>BAKED?.skygge?.[r.id]&&(!skRoad.value||skRoad.value===r.id));
   skBody.innerHTML=roads.map(r=>{const SK=BAKED.skygge[r.id],E=CONFIG.skygge?.enheter?.[r.id]||{},x0=SK[SEL],F=BAKED?.skyggeflagg?.[r.id],win=skDager(SK);
-    const rows=Object.keys(E).filter(en=>!E[en].umat);   /* skredbaner uten konsekvensmatrise vises ikke */const nOver=rows.filter(en=>skFl(r.id,SEL,en)?.[0]==='over').length;
+    const rows=Object.keys(E).filter(en=>!E[en].umat);   /* skredbaner uten konsekvensmatrise vises ikke */
+    if(!rows.length)return'';const nOver=rows.filter(en=>skFl(r.id,SEL,en)?.[0]==='over').length;
     return `<h2>${esc(r.navn)} <span class="note">Varsomregion ${esc(x0?.region||'–')}${x0&&!x0.utstedt?' · ingen Varsom-varsel utstedt':''} · ${skVarselTxt(r.id,SEL)}${nOver?` · <b>${nOver} skredbane${nOver>1?'r':''} flagget</b>`:''}</span></h2>
     <div class="skwrap"><div class="tblwrap"><table><tr><th class="l">Skredbane</th><th class="l">Delområde</th>${win.map(d=>`<th style="text-align:center;font-size:11px;padding:2px 1px${d===SEL?';background:#dbe9f6':''}${erObs(d)?'':';color:#7a5a00'}" title="${erObs(d)?'':'varseldøgn'}">${fmtD(d).replace(' ','<br>')}</th>`).join('')}</tr>`+
     rows.map(en=>`<tr><td class="l">${esc(E[en].navn)}${E[en].merk?` <span class="note" title="${esc(E[en].merk)}">⚠</span>`:''}</td><td class="l note">${esc(E[en].del||'')}${F&&!F.sone?.[en]?' <span title="Fant ikke delområdet i det utsendte varselet">(?)</span>':''}</td>`+win.map(d=>skCelle(r,d,en,SK)).join('')+'</tr>').join('')+`</table></div></div>`}).join('')||'<p class="note">Ingen data.</p>';
