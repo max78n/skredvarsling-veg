@@ -118,11 +118,11 @@ with ThreadPoolExecutor(4) as ex:
 def prog_periode(rows, a, b, d):
     xs = [x for x in rows if a < dt.datetime.fromisoformat(x['t'].replace('Z', '+00:00')) + dt.timedelta(hours=1) <= b]
     if not xs: return None
-    rr = sum(x.get('RR') or 0 for x in xs); rrx = sum(x.get('RRmax') or x.get('RR') or 0 for x in xs)
+    rr = sum(x.get('RR') or 0 for x in xs); rrx = mx(x.get('RRmax') if x.get('RRmax') is not None else x.get('RR') for x in xs)   # høyeste timeverdi (90-persentil), mm/t – ikke summert
     ns = sum((x.get('RR') or 0) for x in xs if x.get('T') is not None and x['T'] <= 0.5)
     iso = [isoterm(x.get('T'), x.get('Tb'), d['topp'], d['bunn']) for x in xs]
     rs = regn_pa_sno(xs, d)
-    return {'timer': len(xs), 'rr': r1(rr), 'rrx': r1(rrx), 'nysno': r1(ns), 'Tt0': r1(mn(x.get('T') for x in xs)), 'Tt1': r1(mx(x.get('T') for x in xs)),
+    return {'timer': len(xs), 'rr': r1(rr), 'rrx': r1(rrx) if rrx is not None else None, 'nysno': r1(ns), 'Tt0': r1(mn(x.get('T') for x in xs)), 'Tt1': r1(mx(x.get('T') for x in xs)),
             'Tb1': r1(mx(x.get('Tb') for x in xs)), 'ff': r1(mx(x.get('FF') for x in xs)), 'fg': r1(mx(x.get('FG') for x in xs)),
             'retn': hovedretning(xs), 'iso0': mn(iso), 'iso1': mx(iso), 'regn_bunn': rs['rb'], 'regn_topp': rs['rt'], 'regn_hmax': rs['hmax'],
             'tr': sum(1 for x in xs if (x.get('FF') or 0) >= VT['transport']), 'tr_retn': hovedretning(xs, VT['transport'])}
@@ -256,7 +256,7 @@ def kort():
             for d in P['deler']:
                 ob, p1, p2 = d['obs'] or {}, d['p1'] or {}, d['p2'] or {}
                 o.append(f"- {d['navn']} ({d['bunn']}–{d['topp']} moh.): siste døgn RR {f(ob.get('rr'), ' mm')}, nysnø {f(ob.get('nysno'), ' cm')}, Tm {f(ob.get('tm'), ' °C')}, HS {f(ob.get('hs'), ' cm')} (Δ3d {f(ob.get('dhs3'))}). "
-                         f"I dag: RR {f(p1.get('rr'))} (maks {f(p1.get('rrx'))}) mm, nysnø est. {f(p1.get('nysno'))} mm, T topp {f(p1.get('Tt0'))}/{f(p1.get('Tt1'))} °C, vind {f(p1.get('ff'))}/kast {f(p1.get('fg'))} m/s fra {f(p1.get('retn'))}, 0-iso {f(p1.get('iso0'))}–{f(p1.get('iso1'))} moh. "
+                         f"I dag: RR {f(p1.get('rr'))} mm (maks {f(p1.get('rrx'))} mm/t), nysnø est. {f(p1.get('nysno'))} mm, T topp {f(p1.get('Tt0'))}/{f(p1.get('Tt1'))} °C, vind {f(p1.get('ff'))}/kast {f(p1.get('fg'))} m/s fra {f(p1.get('retn'))}, 0-iso {f(p1.get('iso0'))}–{f(p1.get('iso1'))} moh. "
                          f"I morgen: RR {f(p2.get('rr'))} mm, T topp {f(p2.get('Tt0'))}/{f(p2.get('Tt1'))}, vind {f(p2.get('ff'))}/kast {f(p2.get('fg'))} fra {f(p2.get('retn'))}, 0-iso {f(p2.get('iso1'))}.")
             sx = [s for s in P['stasjoner'] if s['data']]
             if sx:
