@@ -7,7 +7,6 @@
 <script src="lib/leaflet.js"></script>
 <script src="lib/chart.umd.js"></script>
 <style>
-#mgTilVarsel,#mgVarselInfo,.mgvalg{display:none!important} /* Varselskriver er fjernet */
 /* leaflet 1.9.4 css (inline) */
 /* required styles */
 
@@ -767,11 +766,9 @@ table.robs td.w{white-space:normal;min-width:110px;max-width:280px;line-height:1
 .kartrad img{width:100%;cursor:zoom-in;border:1px solid var(--line);background:#fff}
 @media(max-width:900px){.grid2,.charts{grid-template-columns:1fr}}
 #mgBody{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:1100px){#mgBody{grid-template-columns:1fr}}
-.mgcard{padding:10px 12px;min-width:0}.mgvalg{font-size:12px;color:var(--muted);white-space:nowrap;cursor:pointer;border:1px solid var(--line);border-radius:3px;padding:1px 6px}.mgvalg:has(input:checked){background:#fff1d6;border-color:var(--acc);color:var(--ink)}.mghead{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
+.mgcard{padding:10px 12px;min-width:0}.mghead{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
 .mgwrap{position:relative;overflow-x:auto}.mgsvg{display:block}
 .mgtip{position:absolute;display:none;pointer-events:none;background:#fff;border:1px solid #bbb;border-radius:3px;padding:6px 8px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.15);white-space:nowrap;z-index:5}
-.notat{margin:0 0 12px;padding:10px 12px}.notat textarea{width:100%;min-height:58px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:3px;resize:vertical;margin:4px 0 6px}
-.notat .nrad{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.notat button.til{background:var(--acc);border-color:var(--acc);font-weight:600}
 .bf{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:8px;margin-left:3px;vertical-align:1px;white-space:nowrap;background:#eef0f1;color:#3d4a50}
 .bf5{background:#e3f1d6}.bf6{background:#fff1b8}.bf7{background:#ffd9a6}.bf8,.bf9{background:#f7b2a8;color:#5a1410}
 .seg .b.on{background:var(--svv);color:#fff;border-color:var(--svv)}
@@ -865,9 +862,6 @@ th.gs,td.gs{border-left:1px solid #c5ccd0}
   <table id="robsTbl" class="robs"></table>
   <h2><span class="dt dt-a">ANALYSE/MODELL</span>seNorge ved løsneområdene (døgnverdier <span class="dgnTxt2"></span>)</h2>
   <table id="gtsTbl"></table>
-  <div class="card notat"><b>Notat – været fram til nå</b> <span class="note">(lagres i nettleseren per strekning)</span>
-    <textarea id="obsNotat" placeholder="Beskriv været de siste 48 t som påvirket snødekket og skredfaren. Inkluder måleverdier."></textarea>
-    <div class="nrad"><button class="b til" id="obsTilVarsel">Overfør til Notat («Været fram til nå») →</button><span class="note" id="obsNotatInfo"></span></div></div>
 </section>
 
 <section id="prog">
@@ -880,16 +874,13 @@ th.gs,td.gs{border-left:1px solid #c5ccd0}
   <h2 id="langHead">Lengre prognose – 6-timers verdier</h2>
   <div class="chartbox" style="height:340px"><canvas id="cPrL"></canvas></div>
   <p class="note">Kilde: MET Locationforecast. De første ca. 2,5 døgn er MEPS (2,5 km), deretter ECMWF (ca. 9 km) – usikkerheten øker kraftig utover. Temperatur høydekorrigert til topp og bunn av løsneområdet; nedbør og vind gjelder punktet.</p>
-  <div class="card notat"><b>Notat – kommentar til værprognose</b> <span class="note">(lagres i nettleseren per strekning)</span>
-    <textarea id="progNotat" placeholder="Referer til prognoseverdier. Spesifiser for hvilket delområde beskrivelsen gjelder."></textarea>
-    <div class="nrad"><button class="b til" id="progTilVarsel">Overfør til Notat («Kommentar til værprognose») →</button><span class="note" id="progNotatInfo"></span></div></div>
 </section>
 
 <section id="mgram">
   <div class="ctrl"><label>Strekning <select id="mgRoad"></select></label>
     <span class="seg"><button class="b mgv" data-v="t1">48 timer (time)</button><button class="b mgv" data-v="t6">10 døgn (6 t)</button></span>
     <span class="note" id="mgMeta"></span>
-    <button class="b" id="mgTilVarsel" style="background:var(--acc);border-color:var(--acc);font-weight:600;margin-left:auto">Overfør valgte meteogram til Varselskriver →</button><span class="note" id="mgVarselInfo"></span></div>
+</div>
   <div id="mgBody"></div>
 </section>
 
@@ -1500,7 +1491,7 @@ function renderObsCharts(){
   klAkse(chObsT,o,6);klAkse(chObsW,o,6);
   dagband(chObsT,o.map(x=>x.t),null,'y');dagband(chObsW,o.map(x=>x.t),null);
 }
-obsRoad.onchange=()=>{obsStation.value='';renderObs();lastNotat('obs')};obsStation.onchange=renderObsCharts;robsVindu.onchange=()=>{const d=DATA.find(x=>x.id===obsRoad.value);if(d)renderRegobs(d)};
+obsRoad.onchange=()=>{obsStation.value='';renderObs()};obsStation.onchange=renderObsCharts;robsVindu.onchange=()=>{const d=DATA.find(x=>x.id===obsRoad.value);if(d)renderRegobs(d)};
 
 /* ---------- Varsom ---------- */
 function rose(p){const e=String(p.eksp||'00000000');let w='';for(let i=0;i<8;i++){const a0=(i*45-22.5-90)*Math.PI/180,a1=(i*45+22.5-90)*Math.PI/180;
@@ -1573,7 +1564,7 @@ function renderLang(x){chPrL&&chPrL.destroy();chPrL=null;const L=x?.lang||[];
     options:opt('Temperatur, nedbør og vind – hele prognoseperioden',{y:{title:{display:true,text:'°C'}},y1:{position:'right',min:0,title:{display:true,text:'mm'},grid:{drawOnChartArea:false}},yw:{position:'right',min:0,title:{display:true,text:'m/s'},grid:{drawOnChartArea:false}},y2:{display:false,min:0}}),plugins:[skille]});
   klAkse(chPrL,L,0,2);dagband(chPrL,L.map(v=>v.t),null,'y');
 }
-progRoad.onchange=()=>{selDel=0;renderProg();lastNotat('prog')};
+progRoad.onchange=()=>{selDel=0;renderProg()};
 
 /* ---------- MEPS-kart ---------- */
 const MP=BAKED?.meps;let kTimer=null,kmap=null,kOv={},kPilLag=null,kLeg=null;
@@ -1722,7 +1713,7 @@ function renderMgram(){const vid=mgRoad.value,L=MGP[vid]||[],BM=(BAKED&&BAKED.mg
   let upd=null;const mgSk=mgSkala(BM,MGV);
   mgBody.innerHTML=L.map((p,i)=>{const d=BM[String(i)];if(d&&(!upd||d.upd>upd))upd=d.upd;
     const yr=p.yr?`<a href="https://www.yr.no/nb/værvarsel/graf/${p.yr}" target="_blank" rel="noopener">yr.no ↗</a>`:`<a href="https://www.yr.no/nb/detaljer/graf/${p.lat},${p.lon}" target="_blank" rel="noopener">yr.no ↗</a>`;
-    return `<div class="card mgcard"><div class="mghead"><label class="mgvalg" title="Ta med i skredvarselet"><input type="checkbox" data-mgi="${i}" ${mgValg(vid).includes(i)?'checked':''}> i varsel</label> <b>${p.n}</b> <span class="note">${p.moh} moh · ${p.lat.toFixed(3)}° N, ${p.lon.toFixed(3)}° Ø</span> <span class="note" style="margin-left:auto">${yr}</span></div>
+    return `<div class="card mgcard"><div class="mghead"><b>${p.n}</b> <span class="note">${p.moh} moh · ${p.lat.toFixed(3)}° N, ${p.lon.toFixed(3)}° Ø</span> <span class="note" style="margin-left:auto">${yr}</span></div>
       <div class="ppkt">Punkt: yr-punkt <b>${p.moh} moh.</b> · ${hoydeTxt(p,naerDel(vid,p))}</div>
       <div class="mgwrap" data-i="${i}">${d?mgSvg(d,MGV,vid+i,MGW(),mgSk):'<p class="note">Ingen prognose i siste oppdatering.</p>'}<div class="mgtip"></div></div></div>`}).join('')||'<p class="note">Ingen meteogrampunkter er lagt inn for denne strekningen.</p>';
   if(upd){const u=new Date(upd).getTime(),now=Date.now();let nx=u+3600e3;while(nx<=now)nx+=3600e3;
@@ -1738,54 +1729,20 @@ function renderMgram(){const vid=mgRoad.value,L=MGP[vid]||[],BM=(BAKED&&BAKED.mg
     hit.onmouseleave=()=>{hov.setAttribute('opacity',0);tip.style.display='none'}});
 }
 mgRoad.onchange=renderMgram;
-/* valg av meteogram til skredvarselet (yr-meteogram for punktet tas inn i e-posten) */
-const mgKey=id=>'vp_mgvalg_'+id;
-function mgValg(id){try{return JSON.parse(localStorage.getItem(mgKey(id))||'[]')}catch(e){return[]}}
-function mgSettValg(id,L){try{localStorage.setItem(mgKey(id),JSON.stringify(L))}catch(e){}}
-mgBody.addEventListener('change',e=>{const c=e.target.closest('[data-mgi]');if(!c)return;const id=mgRoad.value,i=+c.dataset.mgi;
-  let L=mgValg(id).filter(x=>x!==i);if(c.checked)L.push(i);L.sort((a,b)=>a-b);mgSettValg(id,L);mgVarselInfo.textContent=`${L.length} valgt`});
-/* meteogrammet som PNG (48 t), så det vises i e-post uten eksterne bilder */
-const IKON={};
-async function ikonData(u){if(!IKON[u]){const t=await (await fetch(u)).text();IKON[u]='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(t)))}return IKON[u]}
-async function mgPng(vid,i){const d=BAKED?.mgram?.[vid]?.[String(i)];if(!d)return null;
-  let s=mgSvg(d,'t1','png'+i,640);const W=+s.match(/width="([\d.]+)"/)[1],H=+s.match(/height="([\d.]+)"/)[1];
-  for(const u of [...new Set(s.match(/kart\/ikon\/[^"]+\.svg/g)||[])]){try{s=s.split(u).join(await ikonData(u))}catch(e){}}
-  s=s.replace(/<line class="mghov"[^>]*\/>/,'').replace(/(<svg[^>]*>)/,'$1<rect width="100%" height="100%" fill="#fff"/>');
-  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await im.decode();
-  const k=2,c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.scale(k,k);g.drawImage(im,0,0,W,H);
-  return{png:c.toDataURL('image/png'),w:W,h:H}}
-mgTilVarsel.onclick=async()=>{const id=mgRoad.value,P=MGP[id]||[],L=mgValg(id).filter(i=>P[i]),r=DATA.find(x=>x.id===id);
-  if(!L.length){mgVarselInfo.textContent='Hak av «i varsel» på ett eller flere meteogram først.';return}
-  mgVarselInfo.textContent='Lager bilder …';
-  const mg=[];for(const i of L){const p=P[i];let b=null;try{b=await mgPng(id,i)}catch(e){console.error(e)}
-    mg.push({n:p.n,moh:p.moh,yr:p.yr||null,lat:p.lat,lon:p.lon,...(b||{})})}
-  SKRED.send('varsel',{kilde:'vaerpakke',prosjekt:id,navn:r?.navn,meteogram:mg});
-  mgVarselInfo.textContent=`Sendt ${L.length} meteogram til Varselskriver for ${r?.navn||id}.`};
 function MGW(){const w=mgBody.clientWidth||1400,en=getComputedStyle(mgBody).gridTemplateColumns.split(' ').length<2;return Math.floor((en?w:(w-12)/2)-26)}
 let mgRT;addEventListener('resize',()=>{clearTimeout(mgRT);mgRT=setTimeout(()=>{if(document.getElementById('mgram').classList.contains('active'))renderMgram()},250)});
 document.querySelectorAll('.mgv').forEach(b=>b.onclick=()=>{MGV=b.dataset.v;renderMgram()});
 
-/* ---------- notater -> Notat-fanen ---------- */
-const NOT={obs:{ta:'obsNotat',sel:()=>obsRoad.value,felt:'vaerhittil',navn:'Været fram til nå',btn:'obsTilVarsel',info:'obsNotatInfo'},
-           prog:{ta:'progNotat',sel:()=>progRoad.value,felt:'vaerkomm',navn:'Kommentar til værprognose',btn:'progTilVarsel',info:'progNotatInfo'}};
-const notKey=(k,id)=>`vp_notat_${k}_${id}`;
-const notGet=(k,id)=>{try{return localStorage.getItem(notKey(k,id))||''}catch(e){return ''}};
-const notSet=(k,id,v)=>{try{localStorage.setItem(notKey(k,id),v)}catch(e){}};
-function lastNotat(k){const n=NOT[k];document.getElementById(n.ta).value=notGet(k,n.sel());document.getElementById(n.info).textContent=''}
-Object.entries(NOT).forEach(([k,n])=>{const ta=document.getElementById(n.ta);
-  ta.oninput=()=>notSet(k,n.sel(),ta.value);
-  document.getElementById(n.btn).onclick=()=>{const t=ta.value.trim(),id=n.sel(),r=DATA.find(x=>x.id===id);
-    if(!t){document.getElementById(n.info).textContent='Notatet er tomt.';return}
-    SKRED.send('notat',{kilde:'vaerpakke',del:k,prosjekt:id,navn:r?.navn,tekst:t,merk:(k==='obs'?'Observasjoner':'Prognose')+' · '+(r?.navn||id)});
-    document.getElementById(n.info).textContent=`Sendt til «${n.navn}» for ${r?.navn||id}.`}});
+/* De faste notatboksene under Observasjoner og Prognose er fjernet 15.12.2026. Notatet åpnes til høyre med «Notat ▸» i menyen;
+   tekst som lå i boksene (vp_notat_obs_<id>, vp_notat_prog_<id>) flyttes inn i notatet av notat.html. */
 
 /* ---------- arbeidsprosjekt (låst fra menysiden) ---------- */
 SKRED.on((id,laas)=>{const sel=[obsRoad,progRoad,terRoad,skRoad,kamRoad,mgRoad];
   sel.forEach(s=>{if(laas&&[...s.options].some(o=>o.value===id))s.value=id;s.disabled=laas;s.title=laas?'Låst til arbeidsprosjektet (velges i menyen øverst)':''});
   selDel=0;renderAll();
-  const a=document.querySelector('section.active')?.id;if(a==='kamera')renderKamera();if(a==='mgram')renderMgram();lastNotat('obs');lastNotat('prog')});
+  const a=document.querySelector('section.active')?.id;if(a==='kamera')renderKamera();if(a==='mgram')renderMgram()});
 
-renderStatus();setSel(DAGER.indexOf(SEL));setInterval(renderStatus,60e3);lastNotat('obs');lastNotat('prog');
+renderStatus();setSel(DAGER.indexOf(SEL));setInterval(renderStatus,60e3);
 </script>
 <script>
 /* hover-forklaring: viser data-tip ved musepeker eller tastaturfokus */
