@@ -7,7 +7,6 @@
 <script src="lib/leaflet.js"></script>
 <script src="lib/chart.umd.js"></script>
 <style>
-#mgTilVarsel,#mgVarselInfo,.mgvalg{display:none!important} /* Varselskriver er fjernet */
 /* leaflet 1.9.4 css (inline) */
 /* required styles */
 
@@ -767,7 +766,7 @@ table.robs td.w{white-space:normal;min-width:110px;max-width:280px;line-height:1
 .kartrad img{width:100%;cursor:zoom-in;border:1px solid var(--line);background:#fff}
 @media(max-width:900px){.grid2,.charts{grid-template-columns:1fr}}
 #mgBody{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:1100px){#mgBody{grid-template-columns:1fr}}
-.mgcard{padding:10px 12px;min-width:0}.mgvalg{font-size:12px;color:var(--muted);white-space:nowrap;cursor:pointer;border:1px solid var(--line);border-radius:3px;padding:1px 6px}.mgvalg:has(input:checked){background:#fff1d6;border-color:var(--acc);color:var(--ink)}.mghead{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
+.mgcard{padding:10px 12px;min-width:0}.mghead{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
 .mgwrap{position:relative;overflow-x:auto}.mgsvg{display:block}
 .mgtip{position:absolute;display:none;pointer-events:none;background:#fff;border:1px solid #bbb;border-radius:3px;padding:6px 8px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.15);white-space:nowrap;z-index:5}
 .bf{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:8px;margin-left:3px;vertical-align:1px;white-space:nowrap;background:#eef0f1;color:#3d4a50}
@@ -879,7 +878,7 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
   <div class="ctrl"><label>Strekning <select id="mgRoad"></select></label>
     <span class="seg"><button class="b mgv" data-v="t1">48 timer (time)</button><button class="b mgv" data-v="t6">10 døgn (6 t)</button></span>
     <span class="note" id="mgMeta"></span>
-    <button class="b" id="mgTilVarsel" style="background:var(--acc);border-color:var(--acc);font-weight:600;margin-left:auto">Overfør valgte meteogram til Varselskriver →</button><span class="note" id="mgVarselInfo"></span></div>
+</div>
   <div id="mgBody"></div>
 </section>
 
@@ -1702,7 +1701,7 @@ function renderMgram(){const vid=mgRoad.value,L=MGP[vid]||[],BM=(BAKED&&BAKED.mg
   let upd=null;const mgSk=mgSkala(BM,MGV);
   mgBody.innerHTML=L.map((p,i)=>{const d=BM[String(i)];if(d&&(!upd||d.upd>upd))upd=d.upd;
     const yr=p.yr?`<a href="https://www.yr.no/nb/værvarsel/graf/${p.yr}" target="_blank" rel="noopener">yr.no ↗</a>`:`<a href="https://www.yr.no/nb/detaljer/graf/${p.lat},${p.lon}" target="_blank" rel="noopener">yr.no ↗</a>`;
-    return `<div class="card mgcard"><div class="mghead"><label class="mgvalg" title="Ta med i skredvarselet"><input type="checkbox" data-mgi="${i}" ${mgValg(vid).includes(i)?'checked':''}> i varsel</label> <b>${p.n}</b> <span class="note">${p.moh} moh · ${p.lat.toFixed(3)}° N, ${p.lon.toFixed(3)}° Ø</span> <span class="note" style="margin-left:auto">${yr}</span></div>
+    return `<div class="card mgcard"><div class="mghead"><b>${p.n}</b> <span class="note">${p.moh} moh · ${p.lat.toFixed(3)}° N, ${p.lon.toFixed(3)}° Ø</span> <span class="note" style="margin-left:auto">${yr}</span></div>
       <div class="ppkt">Punkt: yr-punkt <b>${p.moh} moh.</b> · ${hoydeTxt(p,naerDel(vid,p))}</div>
       <div class="mgwrap" data-i="${i}">${d?mgSvg(d,MGV,vid+i,MGW(),mgSk):'<p class="note">Ingen prognose i siste oppdatering.</p>'}<div class="mgtip"></div></div></div>`}).join('')||'<p class="note">Ingen meteogrampunkter er lagt inn for denne strekningen.</p>';
   if(upd){const u=new Date(upd).getTime(),now=Date.now();let nx=u+3600e3;while(nx<=now)nx+=3600e3;
@@ -1718,29 +1717,6 @@ function renderMgram(){const vid=mgRoad.value,L=MGP[vid]||[],BM=(BAKED&&BAKED.mg
     hit.onmouseleave=()=>{hov.setAttribute('opacity',0);tip.style.display='none'}});
 }
 mgRoad.onchange=renderMgram;
-/* valg av meteogram til skredvarselet (yr-meteogram for punktet tas inn i e-posten) */
-const mgKey=id=>'vp_mgvalg_'+id;
-function mgValg(id){try{return JSON.parse(localStorage.getItem(mgKey(id))||'[]')}catch(e){return[]}}
-function mgSettValg(id,L){try{localStorage.setItem(mgKey(id),JSON.stringify(L))}catch(e){}}
-mgBody.addEventListener('change',e=>{const c=e.target.closest('[data-mgi]');if(!c)return;const id=mgRoad.value,i=+c.dataset.mgi;
-  let L=mgValg(id).filter(x=>x!==i);if(c.checked)L.push(i);L.sort((a,b)=>a-b);mgSettValg(id,L);mgVarselInfo.textContent=`${L.length} valgt`});
-/* meteogrammet som PNG (48 t), så det vises i e-post uten eksterne bilder */
-const IKON={};
-async function ikonData(u){if(!IKON[u]){const t=await (await fetch(u)).text();IKON[u]='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(t)))}return IKON[u]}
-async function mgPng(vid,i){const d=BAKED?.mgram?.[vid]?.[String(i)];if(!d)return null;
-  let s=mgSvg(d,'t1','png'+i,640);const W=+s.match(/width="([\d.]+)"/)[1],H=+s.match(/height="([\d.]+)"/)[1];
-  for(const u of [...new Set(s.match(/kart\/ikon\/[^"]+\.svg/g)||[])]){try{s=s.split(u).join(await ikonData(u))}catch(e){}}
-  s=s.replace(/<line class="mghov"[^>]*\/>/,'').replace(/(<svg[^>]*>)/,'$1<rect width="100%" height="100%" fill="#fff"/>');
-  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await im.decode();
-  const k=2,c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.scale(k,k);g.drawImage(im,0,0,W,H);
-  return{png:c.toDataURL('image/png'),w:W,h:H}}
-mgTilVarsel.onclick=async()=>{const id=mgRoad.value,P=MGP[id]||[],L=mgValg(id).filter(i=>P[i]),r=DATA.find(x=>x.id===id);
-  if(!L.length){mgVarselInfo.textContent='Hak av «i varsel» på ett eller flere meteogram først.';return}
-  mgVarselInfo.textContent='Lager bilder …';
-  const mg=[];for(const i of L){const p=P[i];let b=null;try{b=await mgPng(id,i)}catch(e){console.error(e)}
-    mg.push({n:p.n,moh:p.moh,yr:p.yr||null,lat:p.lat,lon:p.lon,...(b||{})})}
-  SKRED.send('varsel',{kilde:'vaerpakke',prosjekt:id,navn:r?.navn,meteogram:mg});
-  mgVarselInfo.textContent=`Sendt ${L.length} meteogram til Varselskriver for ${r?.navn||id}.`};
 function MGW(){const w=mgBody.clientWidth||1400,en=getComputedStyle(mgBody).gridTemplateColumns.split(' ').length<2;return Math.floor((en?w:(w-12)/2)-26)}
 let mgRT;addEventListener('resize',()=>{clearTimeout(mgRT);mgRT=setTimeout(()=>{if(document.getElementById('mgram').classList.contains('active'))renderMgram()},250)});
 document.querySelectorAll('.mgv').forEach(b=>b.onclick=()=>{MGV=b.dataset.v;renderMgram()});
