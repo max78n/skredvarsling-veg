@@ -36,9 +36,9 @@ body.laast #prosjStripe{display:block}
 #sider iframe{position:absolute;inset:0;border:0;width:100%;height:100%;display:none;background:#f4f5f6}
 #sider iframe.on{display:block}
 /* delt visning («Notat ▸»): valgt fane til venstre, Notat til høyre */
-#deltKnapp{font:inherit;font-size:12.5px;padding:3px 10px;border-radius:3px;border:1px solid #6b777d;background:transparent;color:#c9d1d5;cursor:pointer;margin-left:auto;align-self:center;min-height:28px;white-space:nowrap}
-#deltKnapp:hover{color:#fff;border-color:#c9d1d5}
-body.delt #deltKnapp{background:#ed9300;border-color:#ed9300;color:#000;font-weight:600}
+#deltKnapp{font:inherit;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:3px;border:1px solid #ed9300;background:#ed9300;color:#000;cursor:pointer;margin-left:auto;align-self:center;min-height:28px;white-space:nowrap}
+#deltKnapp:hover{background:#ffa71a;border-color:#ffa71a}
+body.delt #deltKnapp{background:#b86f00;border-color:#b86f00;color:#fff}
 #prosj{margin-left:12px}
 body.delt #sider iframe.venstre{right:auto;width:var(--v,55%)}
 body.delt #sider iframe.hoyre{left:calc(var(--v,55%) + 8px);width:calc(100% - var(--v,55%) - 8px);right:auto}
