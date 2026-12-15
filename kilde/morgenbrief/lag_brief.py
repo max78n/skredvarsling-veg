@@ -7,7 +7,7 @@ Bruk:
 --kort skriver et kompakt tekstsammendrag.
 --tekst legger inn skrevne oppsummeringer: {"landsdel": {"S": "...", "N": "..."}, "prosjekt": {"e134": "...", ...}}.
    (Brukes ikke i GitHub-versjonen; briefen viser da bare tall.)
-Grensene i MERK brukes bare til fargetrinn i tabellene; de er indikative, ikke terskler for varsling."""
+MERK lagres i briefen (merk), men brukes ikke lenger til farger eller utheving i visningen."""
 import json, sys, math, time, datetime as dt, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
