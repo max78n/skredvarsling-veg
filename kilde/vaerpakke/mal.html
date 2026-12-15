@@ -806,6 +806,7 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
 .dt{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;border-radius:3px;padding:1px 6px;margin-right:6px;vertical-align:2px;color:#fff}
 tr.gh th{position:static;text-align:center;font-size:11px;font-weight:600;color:#5d6b73;background:#f6f7f8;padding:3px 8px}
 th.gs,td.gs{border-left:1px solid #c5ccd0}
+#obsTbl tr:not(.gh)>:last-child{width:99%}   /* ledig bredde går til siste kolonne (ID), så Siste måling, Kilde og Eier står tett */
 .dt-m{background:#5d7a52}.dt-a{background:#6a3d9a}.dt-p{background:#2b6cb0}
 .mgl{color:#b45309;font-weight:700}.mgl2{color:#9aa5ad}.ufull{font-style:italic;color:#6b5b2a}.ufull sup{font-size:9px;margin-left:1px}.gml{color:#a0a8ae}
 .ppkt{font-size:12px;color:var(--muted);margin:2px 0 8px}.ppkt b{color:var(--ink)}
@@ -1450,7 +1451,7 @@ function renderObs(){
     ${kol.map(([k,,fn])=>`<td>${obsCell(s,k,fn,x)}</td>`).join('')}<td class="l">${(()=>{const t=sisteM(s);if(!t)return'<span class="mgl">ingen</span>';const h=(bygd-t)/36e5;return`<span class="${h>3?'mgl':''}" data-tip="Siste time med måling. Eldre enn 3 t før siste kjøring markeres.">${fmtT(t)}${h>3?' ('+Math.round(h)+' t gammel)':''}</span>`})()}</td><td class="l">${s.kildeTxt}</td><td class="l">${s.eier}</td><td class="l">${s.sn??(s.kilde==='skredas'?'cs001':s.kilde==='wyssen'?s.wid:'–')}</td></tr>`}).join('')+
    `<tr><td class="l note" colspan="${kol.length+6}" style="white-space:normal">Døgn ${dognTxt(SEL)}. Enheter: °C, mm, m/s, cm. <b>?</b> = mangler for døgnet, <b>·</b> = stasjonen måler ikke elementet, <i>n/24</i> = ufullstendig døgn. Nedbør er ukorrigert (vindutsatte målere undermåler snø). Kolonner uten verdier for valgt døgn er skjult${KOL.length>kol.length?` (${KOL.filter(k=>!kol.includes(k)).map(k=>k[1].replace(/ \(.*/,'')).join(', ')})`:''}.${erObs(SEL)?'':' Valgt dato er et prognosedøgn – ingen stasjonsdata.'}${(()=>{const q=medData.map(o=>[o.s.navn,Object.entries(o.s.kv||{}).map(([k,n])=>k+' '+n).join(', ')]).filter(a=>a[1]);return q.length?`<br>Forkastet i kvalitetskontroll (antall timer i hentet periode): ${q.map(a=>esc(a[0])+' ('+a[1]+')').join('; ')}.`:''})()}${uten.length?`<br>Uten data: ${uten.map(s=>esc(s.navn)+(s.utenData?' (ikke åpent API)':'')).join(', ')}.`:''}</td></tr>`;
   {const GR={Tmin:'Temperatur',Tmax:'Temperatur',RR:'Nedbør',FFm:'Vind',FFmax:'Vind',FGmax:'Vind',HS:'Snø',SFl:'Snø'},g=[];
-   kol.forEach(([k],i)=>{const n=GR[k];if(g.length&&g[g.length-1][0]===n)g[g.length-1][2]++;else g.push([n,i+2,1])});grupper(obsTbl,g)}
+   kol.forEach(([k],i)=>{const n=GR[k];if(g.length&&g[g.length-1][0]===n)g[g.length-1][2]++;else g.push([n,i+2,1])});g.push(['',kol.length+2,4]);grupper(obsTbl,g)}
   obsNote.textContent=`Tabell: valgt døgn. Klikk en stasjon for grafer (siste 72 t, timesverdier fra siste kjøring).`;
   renderGts(d);renderRegobs(d);renderObsCharts();
 }
