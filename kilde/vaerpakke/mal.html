@@ -1004,8 +1004,6 @@ function rsProg(d,rows,hs){if(!rows?.length)return null;let rb=0,rt=0,hmax=null;
     if(Tb>=RS.T&&x.RR>=0.2){const gr=(d.bunn!=null&&d.topp>d.bunn&&x.Tb!=null&&(x.Tb-x.T)/(d.topp-d.bunn)>0.002)?(x.Tb-x.T)/(d.topp-d.bunn):g;const h=Math.round(d.topp+(x.T-RS.T)/gr);hmax=Math.max(hmax??h,h)}});
   rb=+rb.toFixed(1);rt=+rt.toFixed(1);const sno=hs==null?null:hs>=RS.hs;
   return{rb,rt,hmax,hs,niva:sno===false?-1:rsNiva(rb,rt),usikkerSno:hs==null}}
-function rsObs(d,dato){const x=d.gts[dato],f=d.gts[addD(dato,-1)];if(!x||x.rr==null)return null;const regn=x.tm!=null&&x.tm<RS.tmObs?0:Math.max(0,+(x.rr-(x.sdfsw||0)).toFixed(1)),hs=f?.sd??x.sd;
-  return{rb:regn,rt:null,hmax:null,hs,niva:hs!=null&&hs<RS.hs?-1:rsNiva(regn,0),obs:true}}
 const rsTitle=r=>r?(r.obs?`Observert (seNorge-ruta, ${r.hs??'?'} cm snø døgnet før): regn ≈ ${r1(r.rb)} mm (RR − nysnø)`:`Regn i bunnen ${r1(r.rb)} mm, helt til topps ${r1(r.rt)} mm${r.hmax!=null?`, regn opp til ca. ${r.hmax} moh.`:''}. Snødekke seNorge ${r.hs??'ukjent'} cm`)+(r.niva<0?' – lite eller ikke snø (under '+RS.hs+' cm)':''):'';
 const rsCelle=r=>{if(!r)return'–';if(r.niva<0)return`<span class="rs rsn" data-tip="${esc(rsTitle(r))}">lite snø</span>`;
   const t=r.niva===0?(r.rb>=0.5?r1(r.rb):'–'):`${r1(r.rb)} mm${r.hmax!=null?` <small>≤ ${r.hmax}</small>`:''}`;return`<span class="rs" data-tip="${esc(rsTitle(r))}">${t}</span>`};
@@ -1469,12 +1467,14 @@ function renderRegobs(d){
    L.map(x=>`<tr style="${x.harSkred?'font-weight:700':''}"><td class="l">${esc((x.t||'').slice(0,16).replace('T',' '))}</td><td class="l w">${esc(x.sted||'–')}</td><td>${x.moh??'–'}</td><td${x.tillegg?` title="Utenfor 3 km-bufferen, tatt med fra tilleggsområdet ${esc(x.tillegg)}"`:''}>${x.avst}${x.tillegg?` (${esc(x.tillegg)})`:''}</td><td class="l w">${esc(x.skred||'–')}</td><td class="l w">${esc(x.faretegn||'–')}</td><td class="l w">${esc((x.typer||[]).join(', '))}</td><td class="l"><a href="https://regobs.no/Registration/${x.id}" target="_blank" rel="noopener">${x.id}</a></td></tr>`).join(''):'<tr><td class="l note">Ingen observasjoner i perioden.</td></tr>';
 }
 function renderGts(d){
-  const win=[-2,-1,0].map(n=>addD(SEL,n));
-  gtsTbl.innerHTML=`<tr><th class="l">Delområde</th><th>Rute moh.</th><th>Løsneomr. moh.</th>${win.map(x=>`<th>RR ${fmtD(x)}</th>`).join('')}<th>RR 7 d</th>${win.map(x=>`<th>Nysnø ${fmtD(x)}</th>`).join('')}<th>Tm</th><th>HS seNorge</th><th>ΔHS seNorge 3 d</th><th title="Regn ≈ nedbør − nysnø i seNorge-ruta, når det lå snø døgnet før (prøve)">Regn på snø ${fmtD(SEL)}</th></tr>`+
-   d.delomr.map(x=>{const g=x.gts,v=(dd,k)=>g[dd]?.[k]??null;const s7=[...Array(7)].map((_,i)=>v(addD(SEL,-i),'rr'));const rr7=s7.some(z=>z==null)?null:s7.reduce((a,b)=>a+b,0);
+  /* kumulativt: døgn som slutter kl. 07, siste 24 t = valgt døgn, 48 t = to døgn, 72 t = tre døgn; mangler ett døgn vises «–» */
+  const ak=(g,k,n)=>{let t=0;for(let i=0;i<n;i++){const v=g[addD(SEL,-i)]?.[k];if(v==null)return null;t+=v}return t};
+  const N=[24,48,72];
+  gtsTbl.innerHTML=`<tr><th class="l">Delområde</th><th>Rute moh.</th><th>Løsneomr. moh.</th>${N.map(n=>`<th data-tip="Nedbør (seNorge) summert over døgnene som slutter kl. 07, de siste ${n} t.">RR ${n} t</th>`).join('')}${N.map(n=>`<th data-tip="Nysnø (seNorge) summert over døgnene som slutter kl. 07, de siste ${n} t.">Nysnø ${n} t</th>`).join('')}<th>Tm</th><th>HS seNorge</th><th>ΔHS seNorge 3 d</th></tr>`+
+   d.delomr.map(x=>{const g=x.gts,v=(dd,k)=>g[dd]?.[k]??null;
     const hs=v(SEL,'sd'),hs3=v(addD(SEL,-3),'sd');
-    return`<tr><td class="l">${x.navn}</td><td>${x.gmeta?.moh??'–'}</td><td>${x.bunn}–${x.topp}</td>${win.map(dd=>`<td>${nb(v(dd,'rr'))}</td>`).join('')}<td>${r1(rr7)}</td>${win.map(dd=>`<td>${ns(v(dd,'sdfsw'))}</td>`).join('')}<td>${tC(v(SEL,'tm'))}</td><td>${r1(hs)}</td><td>${hs!=null&&hs3!=null?Math.round(hs-hs3):'–'}</td><td>${rsCelle(rsObs(x,SEL))}</td></tr>`}).join('')+
-   `<tr><td class="l note" colspan="15" style="white-space:normal">Enheter: mm, cm (nysnø, snødybde), °C. Dato = døgnets slutt kl. ${kl06(SEL)}. «Rute moh.» = høyden til seNorge-ruta ved tyngdepunktet, kan avvike fra løsneområdet. Regn på snø (prøve, observert): regn ≈ RR − nysnø (antar 1 cm ≈ 1 mm) når ruta hadde ≥ ${RS.hs} cm snø døgnet før og Tm ≥ ${String(RS.tmObs).replace('-','−')} °C. ${erObs(SEL)?'':'Valgt dato er etter siste seNorge-døgn.'}</td></tr>`;
+    return`<tr><td class="l">${x.navn}</td><td>${x.gmeta?.moh??'–'}</td><td>${x.bunn}–${x.topp}</td>${N.map(n=>`<td>${r1(ak(g,'rr',n/24))}</td>`).join('')}${N.map(n=>`<td>${r1(ak(g,'sdfsw',n/24))}</td>`).join('')}<td>${tC(v(SEL,'tm'))}</td><td>${r1(hs)}</td><td>${hs!=null&&hs3!=null?Math.round(hs-hs3):'–'}</td></tr>`}).join('')+
+   `<tr><td class="l note" colspan="12" style="white-space:normal">Enheter: mm (RR), cm (nysnø, snødybde), °C. Dato = døgnets slutt kl. ${kl06(SEL)}; 24, 48 og 72 t er summer over de siste ett, to og tre døgnene som slutter kl. 07. «Rute moh.» = høyden til seNorge-ruta ved tyngdepunktet, kan avvike fra løsneområdet. ${erObs(SEL)?'':'Valgt dato er etter siste seNorge-døgn.'}</td></tr>`;
 }
 let chHs=null;
 function renderSno(d){
