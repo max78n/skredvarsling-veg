@@ -765,13 +765,13 @@ body.tl-a .taRad button{padding:2px 8px;font-size:.8rem;min-height:0}
 
   <div id="side" class="skjul" style="display:contents">
   <section class="hode">
-    <div><h1 id="tittel"></h1><p class="meta" id="meta"></p><p class="mu intro">Viser skredvarslene Statens vegvesen sender ut på e-post til mailinglista for strekningen. Siden oppdateres automatisk når et nytt varsel er sendt ut.</p></div>
+    <div><h1 id="tittel"></h1><p class="meta" id="meta"></p><p class="mu intro" data-nn="Viser skredvarsla Statens vegvesen sender ut på e-post til e-postlista for strekninga. Sida blir oppdatert automatisk når eit nytt varsel er sendt ut.">Viser skredvarslene Statens vegvesen sender ut på e-post til mailinglista for strekningen. Siden oppdateres automatisk når et nytt varsel er sendt ut.</p></div>
     <div class="velg"><select id="strek" title="Vegstrekning"></select></div>
   </section>
   <section class="kort skjul" id="tidsakse">
     <div class="kh"><h2 style="margin:0">Varsel bakover i tid</h2><label class="mu">Vis <select id="taPer"></select></label><span class="mu" id="taTekst"></span></div>
     <div class="sesonger" id="stripe"></div>
-    <div class="taRad" id="taRad"><button id="taF" title="Forrige varsel">◀</button><input type="range" class="skjul" id="taS" min="0" max="0" step="1" aria-label="Velg varsel bakover i tid"><button id="taN" title="Neste varsel">▶</button><button id="taSiste">Siste</button><span class="mu hjelp" style="margin-left:auto;font-size:.8rem">Klikk i stripa eller bruk ◀ ▶ / piltastene</span></div>
+    <div class="taRad" id="taRad"><button id="taF" title="Forrige varsel">◀</button><input type="range" class="skjul" id="taS" min="0" max="0" step="1" aria-label="Velg varsel bakover i tid"><button id="taN" title="Neste varsel">▶</button><button id="taSiste">Siste</button><span class="mu hjelp" style="margin-left:auto;font-size:.8rem" data-nn="Klikk i stripa eller bruk ◀ ▶ / piltastane">Klikk i stripa eller bruk ◀ ▶ / piltastene</span></div>
     <div class="taEnde mu skjul"><span id="taFra"></span><span id="taTil"></span></div>
   </section>
   <div id="utlopt" class="utl skjul"></div>
@@ -789,17 +789,17 @@ body.tl-a .taRad button{padding:2px 8px;font-size:.8rem;min-height:0}
       <p id="toppHvor" style="margin-top:8px;font-size:.92rem"></p>
       <p class="sek">TRAFIKKAVVIKLING</p><div id="trafikk"></div>
       <p class="sek">DRIFT</p><div id="drift"></div>
-      <p class="mu" style="margin-top:10px" id="tiltakKilde">Tiltak definert av vegeier for nivået. Gi beskjed til vegeier ved tegn på høyere skredfare enn varslet.</p>
+      <p class="mu" style="margin-top:10px" id="tiltakKilde" data-nn="Tiltak definert av vegeigar for nivået. Gi beskjed til vegeigar ved teikn på høgare skredfare enn varsla.">Tiltak definert av vegeier for nivået. Gi beskjed til vegeier ved tegn på høyere skredfare enn varslet.</p>
     </div>
   </section>
 
-  <section class="kort"><div class="kh"><h2 style="margin:0">Aktsomhet per delområde</h2><span class="mu">Velg et tidspunkt for å se kart og tiltak</span></div><div class="grid" id="grid"></div><p class="mu" id="umatchet" style="margin-top:6px"></p></section>
+  <section class="kort"><div class="kh"><h2 style="margin:0" data-nn="Aktsemd per delområde">Aktsomhet per delområde</h2><span class="mu" data-nn="Vel eit tidspunkt for å sjå kart og tiltak">Velg et tidspunkt for å se kart og tiltak</span></div><div class="grid" id="grid"></div><p class="mu" id="umatchet" style="margin-top:6px"></p></section>
 
   <section class="tekst">
-    <div class="kort"><h2>Skredfare</h2><p id="t-fare"></p><div id="spBlokk"><h3>Skredproblem</h3><p id="t-sp"></p></div><div id="kontrollBlokk"><h3>Forebyggende skredkontroll</h3><p id="t-kontroll"></p></div></div>
-    <div class="kort" id="vaerKort"><h2>Værprognose</h2><div id="meteo" style="margin-bottom:10px"></div><p id="t-vaer"></p></div>
+    <div class="kort"><h2>Skredfare</h2><p id="t-fare"></p><div id="spBlokk"><h3>Skredproblem</h3><p id="t-sp"></p></div><div id="kontrollBlokk"><h3 data-nn="Førebyggjande skredkontroll">Forebyggende skredkontroll</h3><p id="t-kontroll"></p></div></div>
+    <div class="kort" id="vaerKort"><h2 data-nn="Vêrprognose">Værprognose</h2><div id="meteo" style="margin-bottom:10px"></div><p id="t-vaer"></p></div>
   </section>
-  <section class="kort" id="obsKort"><h2>Observasjoner</h2><div class="tekst" style="gap:12px"><div><h3 style="margin-top:0">Snødekke</h3><p id="t-sno"></p></div><div><h3 style="margin-top:0">Skredaktivitet</h3><p id="t-skred"></p></div><div><h3 style="margin-top:0">Været fram til nå</h3><p id="t-vaerna"></p></div></div></section>
+  <section class="kort" id="obsKort"><h2 data-nn="Observasjonar">Observasjoner</h2><div class="tekst" style="gap:12px"><div><h3 style="margin-top:0">Snødekke</h3><p id="t-sno"></p></div><div><h3 style="margin-top:0">Skredaktivitet</h3><p id="t-skred"></p></div><div><h3 style="margin-top:0" data-nn="Vêret fram til no">Været fram til nå</h3><p id="t-vaerna"></p></div></div></section>
 
   <section class="kort akt"><details><summary>Tiltak for alle nivå</summary><div id="alleTab"></div><div id="alleStd" class="skjul">
   <table><colgroup><col style="width:36%"><col><col><col><col></colgroup>
@@ -851,17 +851,39 @@ body.tl-a .taRad button{padding:2px 8px;font-size:.8rem;min-height:0}
 <script>
 (function(){
 const D=window.VARSLER||{varsler:[]},K=window.KART||{strekninger:[],bakgrunn:{},detalj:{}};
-const NIV=[['Grønt','g','#5cb85c','Normal drift og trafikkavvikling'],['Gult','y','#ffd52e','Økt oppmerksomhet'],['Oransje','o','#ff8f1f','Forberedelser og forebygging'],['Rødt','r','#c62828','Evakuering og stenging']],GRA='#9aa4a9';
+const NIV_NB=[['Grønt','g','#5cb85c','Normal drift og trafikkavvikling'],['Gult','y','#ffd52e','Økt oppmerksomhet'],['Oransje','o','#ff8f1f','Forberedelser og forebygging'],['Rødt','r','#c62828','Evakuering og stenging']],GRA='#9aa4a9';
+const NIV_NN=[['Grønt','g','#5cb85c','Normal drift og trafikkavvikling'],['Gult','y','#ffd52e','Auka merksemd'],['Oransje','o','#ff8f1f','Førebuingar og førebygging'],['Raudt','r','#c62828','Evakuering og stenging']];
+let NIV=NIV_NB;
 const PRO=[['e134','E134 Haukelifjell'],['rv13','Rv13 Vikafjellet'],['rv15','Rv15 Strynefjellet'],['tyin','Fv53 Tyin'],['rv85','Rv85 Gullesfjord'],['beisfjord','Fv7570 Beisfjorden'],['rv94','Rv94 Hammerfest'],['e69','E69 Nordkapp']];
-const KIND={'UNNGÅ':'no','STENG':'no','BEGRENS':'lim','FORBERED':'info','NORMAL':'ok'};
-const TILTAK=[
+const KIND={'UNNGÅ':'no','STENG':'no','BEGRENS':'lim','FORBERED':'info','NORMAL':'ok','AVGRENS':'lim','FØREBU':'info'};
+const TILTAK_NB=[
  {d:[['NORMAL','Normal drift.']],t:[['NORMAL','Normal trafikkavvikling.']]},
  {d:[['UNNGÅ','Arbeid utenfor kjøretøy','kosting av skilt, inspeksjon'],['BEGRENS','Langvarig arbeid i kjøretøy','rydding etter skred']],t:[['UNNGÅ','Stans av trafikk','ved hindringer, lysregulering som danner kø']]},
  {d:[['UNNGÅ','Arbeid utenfor kjøretøy og langvarig arbeid i kjøretøy.'],['BEGRENS','Kortvarig arbeid i kjøretøy','fresing av grøft']],t:[['UNNGÅ','Stans av trafikk.'],['BEGRENS','Kolonnekjøring.'],['FORBERED','Stenging, inkludert varsling via VTS om fare for stengt veg.']]},
  {d:[['UNNGÅ','Arbeid utenfor kjøretøy og alt arbeid i kjøretøy.'],['BEGRENS','Rask passering i kjøretøy','brøyting, nødvendig forflytning']],t:[['STENG','Vegen er stengt. Gjenåpning etter prosedyre.']]}];
+const TILTAK_NN=[
+ {d:[['NORMAL','Normal drift.']],t:[['NORMAL','Normal trafikkavvikling.']]},
+ {d:[['UNNGÅ','Arbeid utanfor køyretøy','kosting av skilt, inspeksjon'],['AVGRENS','Langvarig arbeid i køyretøy','rydding etter skred']],t:[['UNNGÅ','Stans av trafikk','ved hindringar, lysregulering som dannar kø']]},
+ {d:[['UNNGÅ','Arbeid utanfor køyretøy og langvarig arbeid i køyretøy.'],['AVGRENS','Kortvarig arbeid i køyretøy','fresing av grøft']],t:[['UNNGÅ','Stans av trafikk.'],['AVGRENS','Kolonnekøyring.'],['FØREBU','Stenging, inkludert varsling via VTS om fare for stengd veg.']]},
+ {d:[['UNNGÅ','Arbeid utanfor køyretøy og alt arbeid i køyretøy.'],['AVGRENS','Rask passering i køyretøy','brøyting, nødvendig forflytting']],t:[['STENG','Vegen er stengd. Gjenopning etter prosedyre.']]}];
+let TILTAK=TILTAK_NB;
+/* språk: nynorskvarsel (v.sprak==='nn', satt av hent_varsler.py) vises med nynorsk sidetekst */
+let NN=false;const sp=(nb,nn)=>NN?nn:nb;
+/* tiltakstabellen for alle nivå: ord som byttes til nynorsk (\u00ad = &shy; slik innerHTML gir det) */
+const NN_ORD=[['Hovedregel','Hovudregel'],['Driftsoppgaver','Driftsoppgåver'],['Økt opp\u00admerksomhet','Auka merk\u00adsemd'],['Forbered\u00adelser og fore\u00adbygging','Førebu\u00adingar og føre\u00adbygging'],
+ ['Rødt','Raudt'],['Arbeid utenfor kjøretøy','Arbeid utanfor køyretøy'],['arbeid i kjøretøy','arbeid i køyretøy'],['Rask passering i kjøretøy','Rask passering i køyretøy'],['nødvendig forflytning','nødvendig forflytting'],['ved hindringer, lysregulering som danner kø','ved hindringar, lysregulering som dannar kø'],
+ ['Kolonnekjøring','Kolonnekøyring'],['ved uvær og vegarbeid','ved uvêr og vegarbeid'],['Stengt veg','Stengd veg'],['gjenåpning etter prosedyre','gjenopning etter prosedyre'],['Begrens','Avgrens'],['Forbered stenging*','Førebu stenging*'],
+ ['Med forbehold','Med atterhald'],['Gjeldende fra 25.11.2026','Gjeld frå 25.11.2026'],['Forberedelse til stenging omfatter også varsling via VTS om fare for stengt veg. Flere av oppgavene skal følge prosedyre','Førebuing til stenging omfattar også varsling via VTS om fare for stengd veg. Fleire av oppgåvene skal følgje prosedyre'],
+ ['generelle driftsoppgaver','generelle driftsoppgåver'],['rydding/gjenoppretting/åpning','rydding/gjenoppretting/opning']];
+function settSprak(nn){NN=nn;NIV=nn?NIV_NN:NIV_NB;TILTAK=nn?TILTAK_NN:TILTAK_NB;document.documentElement.lang=nn?'nn':'nb';
+  document.querySelectorAll('[data-nn]').forEach(e=>{if(e.dataset.nb==null)e.dataset.nb=e.innerHTML;e.innerHTML=nn?e.dataset.nn:e.dataset.nb});
+  const lg=document.querySelector('.legend.kartlg');if(lg)lg.innerHTML=kartLegende()}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=iso=>iso?new Date(iso).toLocaleString('nb-NO',{timeZone:'Europe/Oslo',weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',',' kl.'):'–';
+/* datoformat: alltid nb-NO (nn-NO mangler i noen nettlesere og faller da til engelsk); nynorske ukedagsnavn byttes inn */
+const LOK=()=>'nb-NO',NN_DAG={mandag:'måndag',tirsdag:'tysdag',lørdag:'laurdag',søndag:'sundag'};
+const fmt=iso=>{if(!iso)return'–';const x=new Date(iso).toLocaleString('nb-NO',{timeZone:'Europe/Oslo',weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',',' kl.');
+  return NN?x.replace(/^(mandag|tirsdag|lørdag|søndag)/,d=>NN_DAG[d]):x};
 const navn=id=>(PRO.find(p=>p[0]===id)||[,id])[1];
 const KS=id=>K.strekninger.find(s=>s.id===id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -888,11 +910,11 @@ function lagKart(){map=L.map('map',{zoomSnap:.5}).setView([65,14],5);
   else{Object.entries(K.bakgrunn||{}).forEach(([id,b])=>{if(id!=='norge')L.imageOverlay('bakgrunn/'+b.fil,b.grenser,{pane:'bg',attribution:'© Kartverket'}).addTo(map)});
     Object.values(K.detalj||{}).flat().forEach(b=>L.imageOverlay('detalj/'+b.fil,b.grenser,{pane:'bg',attribution:'© Kartverket'}).addTo(map))}
   lag=L.layerGroup().addTo(map);
-  const lg=L.control({position:'bottomright'});lg.onAdd=()=>{const e=L.DomUtil.create('div','legend');e.innerHTML=
-   `<i style="width:14px;height:10px;background:rgba(255,143,31,.6);border:1px solid #1f2a30"></i>Løsneområde<br><i style="width:14px;border-top:3px solid #ff8f1f"></i>Skredløp<br>
+  const lg=L.control({position:'bottomright'});lg.onAdd=()=>{const e=L.DomUtil.create('div','legend kartlg');e.innerHTML=kartLegende();return e};lg.addTo(map)}
+function kartLegende(){return `<i style="width:14px;height:10px;background:rgba(255,143,31,.6);border:1px solid #1f2a30"></i>${sp('Løsneområde','Lausneområde')}<br><i style="width:14px;border-top:3px solid #ff8f1f"></i>Skredløp<br>
     <i style="width:12px;height:12px;border-radius:50%;background:#ff8f1f;border:2px solid #1f2a30"></i>Skredpunkt (ved veg)<br>
     <svg width="14" height="12" style="margin-right:6px;vertical-align:middle"><path d="M7 1 L13 11 L1 11Z" fill="#6a3d9a" stroke="#6a3d9a" stroke-width="2"/></svg>Skredtårn<br>
-    <span style="font-size:11px;color:#5b666c">Farge = aktsomhet i delområdet. Grå = ikke varslet.</span>`;return e};lg.addTo(map)}
+    <span style="font-size:11px;color:#5b666c">${sp('Farge = aktsomhet i delområdet. Grå = ikke varslet.','Farge = aktsemd i delområdet. Grå = ikkje varsla.')}</span>`}
 const triIkon=plan=>L.divIcon({className:'',iconSize:[14,12],iconAnchor:[7,8],html:`<svg width="14" height="12"><path d="M7 1 L13 11 L1 11Z" fill="${plan?'#fff':'#6a3d9a'}" stroke="#6a3d9a" stroke-width="2"/></svg>`});
 const spIkon=c=>L.divIcon({className:'',iconSize:[14,14],iconAnchor:[7,7],html:`<div style="width:14px;height:14px;border-radius:50%;background:${c};border:2px solid #1f2a30"></div>`});
 const farge=n=>n==null?GRA:NIV[n][2];
@@ -901,9 +923,9 @@ function tegnKart(){if(!map)lagKart();lag.clearLayers();const s=KS(P);if(!s)retu
   s.veg.forEach(l=>{L.polyline(l,{color:'#fff',weight:7,opacity:.9}).addTo(lag);L.polyline(l,{color:'#1f2a30',weight:3.5}).addTo(lag)});
   s.lop.forEach(l=>L.polyline(l.l,{color:farge(niv[l.del]),weight:3,opacity:.95}).addTo(lag).bindTooltip(`Skredløp · ${esc(l.del)}`));
   s.rader.forEach(r=>{const n=niv[r.del];L.polygon(r.poly,{color:'#1f2a30',weight:1,fillColor:farge(n),fillOpacity:.65}).addTo(lag)
-    .bindTooltip(`<b>${esc(r.navn)}</b><br>${esc(r.del)}: ${n==null?'ikke varslet':NIV[n][0]}<br>Løsneområde ${r.z[0]}–${r.z[1]} moh.`)});
+    .bindTooltip(`<b>${esc(r.navn)}</b><br>${esc(r.del)}: ${n==null?sp('ikke varslet','ikkje varsla'):NIV[n][0]}<br>${sp('Løsneområde','Lausneområde')} ${r.z[0]}–${r.z[1]} moh.`)});
   s.sp.forEach(p=>{const ns=p.del.map(d=>niv[d]).filter(x=>x!=null),n=ns.length?Math.max(...ns):null;
-    L.marker(p.ll,{icon:spIkon(farge(n)),zIndexOffset:500}).addTo(lag).bindTooltip(`Skredpunkt ${esc(p.navn)}: ${n==null?'ikke varslet':NIV[n][0]}`)});
+    L.marker(p.ll,{icon:spIkon(farge(n)),zIndexOffset:500}).addTo(lag).bindTooltip(`Skredpunkt ${esc(p.navn)}: ${n==null?sp('ikke varslet','ikkje varsla'):NIV[n][0]}`)});
   s.taarn.forEach(t=>L.marker(t.ll,{icon:triIkon(t.plan),zIndexOffset:400}).addTo(lag).bindTooltip(`Skredtårn ${esc(t.navn)}${t.plan?' (planlagt)':''}`));
   s.del.forEach(d=>{const p=s.rader.filter(r=>r.del===d).flatMap(r=>r.poly[0]||[]);if(!p.length)return;const n=niv[d];
     L.marker([p.reduce((a,b)=>a+b[0],0)/p.length,p.reduce((a,b)=>a+b[1],0)/p.length],{icon:L.divIcon({className:'',iconSize:[0,0]}),interactive:false}).addTo(lag)
@@ -919,7 +941,7 @@ function tegnTid(){const s=KS(P),dels=s?s.del:[];
   const topD=dels.filter((d,i)=>col[i]===top),rest=dels.filter((d,i)=>col[i]!=null&&col[i]!==top).map(d=>d+': '+NIV[nivDel(d)][0].toLowerCase());
   const TT=egenTiltak(v)||{},T=TT[top];
   $('toppMerk').className='merk '+NIV[top][1];$('toppMerk').textContent=NIV[top][0]+' · '+(T?T['Typisk tiltaksnivå']:NIV[top][3]);
-  $('toppHvor').textContent=(topD.length?'Gjelder '+topD.join(', ')+'.':'')+(rest.length?' Øvrige – '+rest.join(', ')+'.':'');
+  $('toppHvor').textContent=(topD.length?sp('Gjelder ','Gjeld ')+topD.join(', ')+'.':'')+(rest.length?sp(' Øvrige – ',' Andre – ')+rest.join(', ')+'.':'');
   if(T){$('trafikk').innerHTML=`<p>${esc(T['Trafikkavvikling']||'–')}</p>`;$('drift').innerHTML=`<p>${esc(T['Drift']||'–')}</p>`}
   else{$('drift').innerHTML=rader(TILTAK[top].d);$('trafikk').innerHTML=rader(TILTAK[top].t)}
   $('tiltakTid').textContent=$('kartTid').textContent=tidTekst(k);if(typeof markAkse==='function')markAkse();
@@ -929,9 +951,9 @@ function tegnTid(){const s=KS(P),dels=s?s.del:[];
 function tegnGrid(){const s=KS(P),dels=s?s.del:[];const dager=[];v.slots.forEach(x=>{const d=dager[dager.length-1];if(d&&d[0]===x[0])d[1]++;else dager.push([x[0],1])});
   let h='<table><tr><th class="dz"></th>'+dager.map(d=>`<th colspan="${d[1]}">${esc(d[0])}</th>`).join('')+'</tr><tr><th class="dz"></th>'+v.slots.map((x,i)=>`<td><button class="tid" data-k="${i}">${esc(x[1])}</button></td>`).join('')+'</tr>';
   dels.forEach(d=>{const i=v.dmap[d];h+=`<tr><th class="dz">${esc(d)}</th>`+v.slots.map((x,j)=>{const n=i==null?null:v.nivaa[i][j];
-    return `<td><button class="${n==null?'x':NIV[n][1]}" data-k="${j}" aria-label="${esc(d)}, ${esc(tidTekst(j))}: ${n==null?'ikke varslet':NIV[n][0]}">${n==null?'–':NIV[n][0]}</button></td>`}).join('')+'</tr>'});
+    return `<td><button class="${n==null?'x':NIV[n][1]}" data-k="${j}" aria-label="${esc(d)}, ${esc(tidTekst(j))}: ${n==null?sp('ikke varslet','ikkje varsla'):NIV[n][0]}">${n==null?'–':NIV[n][0]}</button></td>`}).join('')+'</tr>'});
   $('grid').innerHTML=h+'</table>';$('grid').querySelector('table').style.width=v.slots.length<=4?'auto':'100%';
-  $('umatchet').textContent=v.umatchet.length?`Delområde i varselet som ikke finnes i skredvarslingsplanen: ${v.umatchet.join(', ')}.`:''}
+  $('umatchet').textContent=v.umatchet.length?`${sp('Delområde i varselet som ikke finnes i skredvarslingsplanen','Delområde i varselet som ikkje finst i skredvarslingsplanen')}: ${v.umatchet.join(', ')}.`:''}
 
 /* ---------- side ---------- */
 let L_=[];
@@ -944,7 +966,7 @@ let PER=store.get('skred.varsel.periode')||'7',W=[];
 function lagSlutt(){L_.forEach((x,j)=>{const tt=(x.tt||[]).filter(t=>t!=null);let e=x.neste?Date.parse(x.neste):NaN;
   if(!(e>x.t0))e=(tt.length?Math.max(...tt):x.t0)+DAG;const n=L_[j+1];if(n&&n.t0>x.t0&&n.t0<e)e=n.t0;x.t1=e})}
 function lagPer(){const ys=[...new Set(L_.map(vinter))].sort((a,b)=>b-a);
-  const opt=[['7','Siste 7 dager'],['30','Siste 30 dager'],...ys.map(y=>['v'+y,vNavn(y)]),['alle','Alle vintre']];
+  const opt=[['7',sp('Siste 7 dager','Siste 7 dagar')],['30',sp('Siste 30 dager','Siste 30 dagar')],...ys.map(y=>['v'+y,vNavn(y)]),['alle',sp('Alle vintre','Alle vintrar')]];
   if(!opt.some(o=>o[0]===PER))PER='7';
   $('taPer').innerHTML=opt.map(o=>`<option value="${o[0]}"${o[0]===PER?' selected':''}>${o[1]}</option>`).join('')}
 /* grupper: [{a,b,el:[varsel], lab?}] */
@@ -954,17 +976,17 @@ function grupper(){if(!L_.length)return[];const naa=Date.now(),ny=L_[L_.length-1
     return[{a,b,el:L_.filter(x=>x.t1>a&&x.t0<b),merk:true}]}
   if(PER[0]==='v'){const y=+PER.slice(1),l=vint(y);return l.length?[{...fra(l),el:l,y}]:[]}
   return[...new Set(L_.map(vinter))].sort((a,b)=>a-b).map(y=>{const l=vint(y);return{...fra(l),el:l,y}})}
-const dK=t=>new Date(t).toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo',day:'numeric',month:'numeric'});
-const dY=t=>new Date(t).toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo',day:'numeric',month:'numeric',year:'numeric'});
+const dK=x=>new Date(x).toLocaleDateString(LOK(),{timeZone:'Europe/Oslo',day:'numeric',month:'numeric'});
+const dY=x=>new Date(x).toLocaleDateString(LOK(),{timeZone:'Europe/Oslo',day:'numeric',month:'numeric',year:'numeric'});
 function maksSlot(x,j){let m=null;(x.nivaa||[]).forEach(r=>{const n=r[j];if(n!=null&&(m==null||n>m))m=n});return m}
 function tegnGruppe(g){const A=g.a,B=Math.max(g.b,g.a+3600e3),pos=t=>(Math.max(A,Math.min(B,t))-A)/(B-A)*100,naa=Date.now();
   let h='';
   g.el.forEach(x=>{const j=W.indexOf(x),tt=x.tt||[];
     (x.slots||[[]]).forEach((sl,s)=>{const a=Math.max(x.t0,tt[s]??x.t0);let b=x.t1;for(let q=s+1;q<tt.length;q++)if(tt[q]!=null){b=Math.min(b,tt[q]);break}
       if(b<=A||a>=B||b<=a)return;const n=maksSlot(x,s);
-      h+=`<span class="seg ${n==null?'x':NIV[n][1]}" data-j="${j}" data-s="${s}" style="left:${pos(a)}%;width:${pos(b)-pos(a)}%" title="${esc(fmt(new Date(a).toISOString()))}: ${n==null?'ikke varslet':NIV[n][0]}${x.hist?' (sesongoversikt)':''}"></span>`})});
+      h+=`<span class="seg ${n==null?'x':NIV[n][1]}" data-j="${j}" data-s="${s}" style="left:${pos(a)}%;width:${pos(b)-pos(a)}%" title="${esc(fmt(new Date(a).toISOString()))}: ${n==null?sp('ikke varslet','ikkje varsla'):NIV[n][0]}${x.hist?' (sesongoversikt)':''}"></span>`})});
   if(v&&g.el.includes(v)&&v.t1>A&&v.t0<B)h+=`<div class="valgt" style="left:${pos(v.t0)}%;width:${pos(v.t1)-pos(v.t0)}%"></div>`;
-  let naaLab='';if(naa>A&&naa<B){h+=`<div class="naa" style="left:${pos(naa)}%"></div>`;naaLab=`<span class="naaL" style="left:${pos(naa)}%">nå</span>`}
+  let naaLab='';if(naa>A&&naa<B){h+=`<div class="naa" style="left:${pos(naa)}%"></div>`;naaLab=`<span class="naaL" style="left:${pos(naa)}%">${sp('nå','no')}</span>`}
   const vmL=(x,t,kl)=>`<div class="vm${pos(x)>60?' slutt':''}" style="left:${pos(x)}%"><span>${t}</span></div>`;
   if(g.merk){[...new Set(L_.map(vinter))].forEach(y=>{const l=L_.filter(x=>vinter(x)===y),s0=l[0].t0,s1=l[l.length-1].t1,ferdig=naa-s1>14*DAG||y<vinter(L_[L_.length-1]);
     if(s0>A&&s0<B)h+=vmL(s0,'Start '+vNavn(y).toLowerCase());
@@ -973,9 +995,9 @@ function tegnGruppe(g){const A=g.a,B=Math.max(g.b,g.a+3600e3),pos=t=>(Math.max(A
   const dager=(B-A)/DAG,steg=dager<=10?1:dager<=45?7:dager<=200?30:91;let tk='';
   const d0=new Date(A);d0.setHours(0,0,0,0);let t=d0.getTime()+DAG;
   if(steg===30||steg===91){const d=new Date(A);t=new Date(d.getFullYear(),d.getMonth()+1,1).getTime()}
-  for(let i=0;t<B&&i<60;i++){if(t>A)tk+=`<span style="left:${pos(t)}%">${steg>=30?new Date(t).toLocaleDateString('nb-NO',{month:'short'}).replace('.',''):dK(t)}</span>`;
+  for(let i=0;t<B&&i<60;i++){if(t>A)tk+=`<span style="left:${pos(t)}%">${steg>=30?new Date(t).toLocaleDateString(LOK(),{month:'short'}).replace('.',''):dK(t)}</span>`;
     if(steg>=30){const d=new Date(t);t=new Date(d.getFullYear(),d.getMonth()+(steg===30?1:3),1).getTime()}else t+=steg*DAG}
-  const lab=g.y!=null?`<div class="sesLab"><b>${vNavn(g.y)}</b><span>start ${dK(g.a)}</span><span>${naa<g.b+14*DAG&&g.y===vinter(L_[L_.length-1])?'gyldig til '+dK(g.b):'slutt '+dK(g.b)}</span></div>`:'';
+  const lab=g.y!=null?`<div class="sesLab"><b>${vNavn(g.y)}</b><span>start ${dK(g.a)}</span><span>${naa<g.b+14*DAG&&g.y===vinter(L_[L_.length-1])?sp('gyldig til ','gyldig til ')+dK(g.b):'slutt '+dK(g.b)}</span></div>`:'';
   return`<div class="ses" style="flex-grow:${Math.max(1,Math.round(dager))}"><div class="tl">${h}</div><div class="tk">${tk}${naaLab}</div>${lab}</div>`}
 function tegnAkse(){$('tidsakse').classList.toggle('skjul',L_.length<1);if(!L_.length)return;
   lagSlutt();lagPer();let G=grupper();W=G.flatMap(g=>g.el);
@@ -983,7 +1005,7 @@ function tegnAkse(){$('tidsakse').classList.toggle('skjul',L_.length<1);if(!L_.l
   $('stripe').innerHTML=G.map(tegnGruppe).join('');
   $('stripe').classList.toggle('mange',G.length>2);
   const i=W.indexOf(v),n=W.length;
-  $('taTekst').textContent=v?`Varsel ${i+1} av ${n}${v===L_[L_.length-1]?' (siste)':''} · gyldig ${dK(v.t0)} ${new Date(v.t0).toLocaleTimeString('nb-NO',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit'})} – ${dY(v.t1)}`:'';
+  $('taTekst').textContent=v?`Varsel ${i+1} av ${n}${v===L_[L_.length-1]?' (siste)':''} · gyldig ${dK(v.t0)} ${new Date(v.t0).toLocaleTimeString(LOK(),{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit'})} – ${dY(v.t1)}`:'';
   $('taF').disabled=i<=0;$('taN').disabled=i>=n-1||i<0;$('taSiste').disabled=v===L_[L_.length-1];markAkse()}
 function markAkse(){document.querySelectorAll('#stripe .seg').forEach(e=>e.classList.toggle('on',W[+e.dataset.j]===v&&+e.dataset.s===k))}
 function visVarsel(){L_=V.filter(x=>x.prosjekt===P).sort((a,b)=>a.t0-b.t0||(a.mottatt||'').localeCompare(b.mottatt||''));
@@ -991,21 +1013,22 @@ function visVarsel(){L_=V.filter(x=>x.prosjekt===P).sort((a,b)=>a.t0-b.t0||(a.mo
   L_=L_.filter((x,j)=>!(L_[j+1]&&L_[j+1].t0===x.t0));
   $('tittel').textContent='Skredvarsel for '+navn(P);
   if(!v||v.prosjekt!==P||!L_.includes(v))v=L_[L_.length-1]||null;
+  settSprak(!!v&&v.sprak==='nn');
   $('ingen').classList.toggle('skjul',!!v);$('innhold').classList.toggle('skjul',!v);tegnAkse();
   if(!v){$('meta').textContent='';$('utlopt').classList.add('skjul');$('ingen').innerHTML=`<h2>Ingen utsendte varsel</h2><p>Det finnes ingen utsendte skredvarsel for ${esc(navn(P))} i arkivet ennå.</p>`;return}
   const liste=L_.slice().reverse();
-  $('meta').innerHTML=`Gyldig fra ${esc(fmt(v.gyldig_fra))} · Neste varsel innen ${esc(fmt(v.neste))}${v.utarbeidet?` · Utarbeidet av ${esc(v.utarbeidet)}`:''}${v.kontrollert?` · Kontrollert av ${esc(v.kontrollert)}`:''} ${v.hist?'':` · <a href="varsler/v/${esc(v.id)}.html" target="_blank" rel="noopener" style="color:inherit">originalt varsel</a>`}`;
+  $('meta').innerHTML=`${sp('Gyldig fra','Gyldig frå')} ${esc(fmt(v.gyldig_fra))} · ${sp('Neste varsel innen','Neste varsel innan')} ${esc(fmt(v.neste))}${v.utarbeidet?` · ${sp('Utarbeidet av','Utarbeidd av')} ${esc(v.utarbeidet)}`:''}${v.kontrollert?` · Kontrollert av ${esc(v.kontrollert)}`:''} ${v.hist?'':` · <a href="varsler/v/${esc(v.id)}.html" target="_blank" rel="noopener" style="color:inherit">originalt varsel</a>`}`;
   const naa=Date.now(),siste=liste[0]===v,utl=siste&&v.neste&&Date.parse(v.neste)<naa;
   $('utlopt').classList.toggle('skjul',!utl&&siste&&!v.test&&!v.hist);
-  $('utlopt').textContent=v.hist?`Historisk aktsomhetsnivå fra sesongoversikt (gyldig fra ${fmt(v.gyldig_fra)} ${new Date(v.t0).getFullYear()}). Fullstendig varseltekst finnes ikke i arkivet.`:v.test?'EKSEMPEL: utkast lagt inn for test. Dette er ikke et gjeldende skredvarsel.':!siste?`Du ser på et tidligere varsel (gyldig fra ${fmt(v.gyldig_fra)}). Trykk «Siste» for gjeldende varsel.`:utl?`Tidspunktet for neste varsel (${fmt(v.neste)}) er passert. Kontakt skredvarsler hvis nytt varsel ikke er mottatt.`:'';
+  $('utlopt').textContent=v.hist?`Historisk aktsomhetsnivå fra sesongoversikt (gyldig fra ${fmt(v.gyldig_fra)} ${new Date(v.t0).getFullYear()}). Fullstendig varseltekst finnes ikke i arkivet.`:v.test?'EKSEMPEL: utkast lagt inn for test. Dette er ikke et gjeldende skredvarsel.':!siste?sp(`Du ser på et tidligere varsel (gyldig fra ${fmt(v.gyldig_fra)}). Trykk «Siste» for gjeldende varsel.`,`Du ser på eit tidlegare varsel (gyldig frå ${fmt(v.gyldig_fra)}). Trykk «Siste» for gjeldande varsel.`):utl?sp(`Tidspunktet for neste varsel (${fmt(v.neste)}) er passert. Kontakt skredvarsler hvis nytt varsel ikke er mottatt.`,`Tidspunktet for neste varsel (${fmt(v.neste)}) er passert. Kontakt skredvarslar dersom nytt varsel ikkje er motteke.`):'';
   const T=v.tekst||{},sett=(id,x)=>{$(id).textContent=x||'–'};
   sett('t-fare',T['Vurdering']||T['Skredfare']);sett('t-kontroll',T['Forebyggende skredkontroll']);sett('t-vaer',T['Kommentar til værprognose']||T['Værprognose']);
   const mg=v.meteogram;$('meteo').innerHTML=mg&&mg.img?`<a href="${esc(mg.href||mg.img)}" target="_blank" rel="noopener"><img src="${esc(mg.img)}" alt="Meteogram fra yr.no" style="width:100%;max-width:560px;display:block" onerror="this.replaceWith(document.createTextNode('Meteogram på yr.no ↗'))"></a>`:'';
   /* tiltakstabell fra varselet */
   const TV=egenTiltak(v);
   if(TV&&Object.keys(TV).length){const h=Object.keys(TV[Object.keys(TV)[0]]);
-    $('alleTab').innerHTML=`<table class="vt"><thead><tr><th>Nivå</th>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${[0,1,2,3].filter(i=>TV[i]).map(i=>`<tr><td class="${NIV[i][1]}" data-lv="${i}"><b>${NIV[i][0]}</b></td>${h.map(x=>`<td>${esc(TV[i][x]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="mu" style="margin-top:6px">Oversikt over aktsomhetsnivå og tiltak definert av vegeier (fra varselet).</p>`}
-  else $('alleTab').innerHTML=$('alleStd').innerHTML;
+    $('alleTab').innerHTML=`<table class="vt"><thead><tr><th>Nivå</th>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${[0,1,2,3].filter(i=>TV[i]).map(i=>`<tr><td class="${NIV[i][1]}" data-lv="${i}"><b>${NIV[i][0]}</b></td>${h.map(x=>`<td>${esc(TV[i][x]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="mu" style="margin-top:6px">${sp('Oversikt over aktsomhetsnivå og tiltak definert av vegeier (fra varselet).','Oversikt over aktsemdnivå og tiltak definert av vegeigar (frå varselet).')}</p>`}
+  else $('alleTab').innerHTML=NN?NN_ORD.reduce((h,[a,b])=>h.split(a).join(b),$('alleStd').innerHTML):$('alleStd').innerHTML;
   $('t-sp').textContent=T['Skredproblem']||'';$('spBlokk').classList.toggle('skjul',!T['Skredproblem']);
   $('t-fare').classList.toggle('skjul',!!(v.hist&&!T['Vurdering']&&!T['Skredfare']));
   $('vaerKort').classList.toggle('skjul',!!v.hist);$('kontrollBlokk').classList.toggle('skjul',!!v.hist);
