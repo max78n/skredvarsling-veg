@@ -58,7 +58,7 @@ h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}
 #brief .card{overflow-x:auto}
 #brief h3{font-size:15px;margin:0}
 #brief .tekst{font-size:14px;margin:6px 0 10px;white-space:pre-line;line-height:1.55}
-#brief .tekst.auto2{color:var(--muted);font-style:italic}
+#brief .tekst.auto2{color:var(--muted);font-style:italic;font-size:12px}
 #brief table.sum{border-collapse:collapse;width:100%}
 #brief table.sum th,#brief table.sum td{border-bottom:1px solid var(--line);padding:3px 4px;font-size:12px;text-align:right;white-space:nowrap}
 #brief table.sum th{background:#eef0f1;font-weight:600}
@@ -67,7 +67,7 @@ h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}
 #brief tr.laast td{box-shadow:inset 0 -2px 0 var(--acc)}#brief tr.laast td:first-child{box-shadow:inset 4px -2px 0 var(--acc)}
 #brief .fg{display:inline-block;min-width:20px;text-align:center;font-weight:700;border-radius:3px;padding:0 5px}
 #brief .fg0{background:#eef0f1;color:#8a979e;font-weight:400}#brief .fg1{background:#56b528;color:#fff}#brief .fg2{background:#ffe800}#brief .fg3{background:#f18700}#brief .fg4{background:#e3001a;color:#fff}#brief .fg5{background:#000;color:#fff}
-#brief .sk{display:inline-block;min-width:46px;text-align:center;padding:1px 4px;border-radius:3px;font-weight:600;font-size:11px}
+#brief .sk{display:inline-block;width:22px;height:14px;vertical-align:-2px;text-align:center;border-radius:3px;font-size:11px}
 #brief .sk0{background:#3a9b5c;color:#fff}#brief .sk1{background:#f2d21a}#brief .sk2{background:#ed9300}#brief .sk3{background:#d0342c;color:#fff}#brief .skx{background:#eef0f1;color:#8a979e;font-weight:400}
 #brief .fv{font-size:12.5px;margin:2px 0}#brief .fvn{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 #brief .yellow{background:#f2d21a}#brief .orange{background:#ed9300}#brief .red{background:#d0342c}
@@ -75,13 +75,13 @@ h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}
 #brief .gr{color:#9aa4a9}
 #brief{--obs:#e4eedf;--obs2:#f6f9f4;--prog:#dbe8f6;--prog2:#f3f7fc;--ana:#ebe3f4;--ana2:#f7f3fb}
 #brief .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:3px;margin-right:4px;vertical-align:1px}
-#brief .tag.o,#brief .tag.m{background:#5d7a52;color:#fff}#brief .tag.a{background:#6a3d9a;color:#fff}#brief .tag.p{background:#2b6cb0;color:#fff}
+#brief .tag.o,#brief .tag.m{background:#5d7a52;color:#fff}#brief .tag.a{background:#6a3d9a;color:#fff}#brief .tag.v{background:#00796b;color:#fff}#brief .tag.p{background:#2b6cb0;color:#fff}
 #brief .forkl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;margin:4px 0 8px}
 #brief table.sum th.go{background:var(--obs)}#brief table.sum th.ga{background:var(--ana)}#brief table.sum th.gp{background:var(--prog)}
-#brief table.sum td:nth-child(n+2):nth-child(-n+4){background:var(--ana2)}#brief table.sum td:nth-child(5){background:var(--obs2)}#brief table.sum td:nth-child(n+6){background:var(--prog2)}
-#brief table.sum td:nth-child(2),#brief table.sum td:nth-child(5),#brief table.sum td:nth-child(6),#brief table.sum td:nth-child(11){border-left:2px solid #8a979e}
-#brief table.sum tr.h2 th:nth-child(-n+3){background:var(--ana)}#brief table.sum tr.h2 th:nth-child(4){background:var(--obs)}#brief table.sum tr.h2 th:nth-child(n+5){background:var(--prog)}
-#brief table.sum tr.h2 th:nth-child(1),#brief table.sum tr.h2 th:nth-child(4),#brief table.sum tr.h2 th:nth-child(5),#brief table.sum tr.h2 th:nth-child(10){border-left:2px solid #8a979e}
+#brief table.sum td:nth-child(n+2):nth-child(-n+4){background:var(--ana2)}#brief table.sum td:nth-child(n+5):nth-child(-n+7){background:var(--obs2)}#brief table.sum td:nth-child(n+8){background:var(--prog2)}
+#brief table.sum td:nth-child(2),#brief table.sum td:nth-child(5),#brief table.sum td:nth-child(8),#brief table.sum td:nth-child(13){border-left:2px solid #8a979e}
+#brief table.sum tr.h2 th:nth-child(-n+3){background:var(--ana)}#brief table.sum tr.h2 th:nth-child(n+4):nth-child(-n+6){background:var(--obs)}#brief table.sum tr.h2 th:nth-child(n+7){background:var(--prog)}
+#brief table.sum tr.h2 th:nth-child(1),#brief table.sum tr.h2 th:nth-child(4),#brief table.sum tr.h2 th:nth-child(7),#brief table.sum tr.h2 th:nth-child(12){border-left:2px solid #8a979e}
 #brief table.sum th.sko{font-weight:700}
 #brief table.sum th.gs{border-left:2px solid #8a979e}
 #brief .tneg{color:#1f6fd1;font-weight:600}#brief .tpos{color:#d0202e;font-weight:600}
@@ -101,7 +101,7 @@ h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}
   <section id="brief">
     <div class="chips" id="briefChips"></div>
     <div class="auto" id="briefNote"></div>
-    <div class="forkl"><span><span class="tag a">ANALYSE</span>seNorge – døgnet som slutter kl. 07:00</span><span><span class="tag m">MÅLT</span>Værstasjoner – samme døgn</span><span><span class="tag p">PROGNOSE</span>MET Locationforecast (MEPS) i løsneområdet</span><span><span class="tag p">VARSEL</span>Varsom og MET farevarsler</span><span class="note">Hold musepekeren over en verdi for forklaring.</span></div>
+    <div class="forkl"><span><span class="tag a">ANALYSE</span>seNorge – døgnet som slutter kl. 07:00</span><span><span class="tag m">MÅLT</span>Værstasjoner – samme døgn</span><span><span class="tag p">PROGNOSE</span>MET Locationforecast (MEPS) i løsneområdet</span><span><span class="tag v">VARSEL</span>Varsom og MET farevarsler</span></div>
     <div class="ld" id="briefLd"><div class="card note">Henter morgenbriefen …</div></div>
     <p class="note" id="briefFot"></p>
   </section>
@@ -161,8 +161,8 @@ tegnTid();setInterval(tegnTid,30e3);
 const f=(v,e='')=>v==null||v===''?'<span class="gr">–</span>':`${String(v).replace('.',',')}${e}`;
 const tid=s=>s?new Date(s).toLocaleString('nb-NO',{timeZone:'Europe/Oslo',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–';
 const dag=s=>new Date(s+'T12:00:00Z').toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'});
-const SKN=['Grønt','Gult','Oransje','Rødt'],SKC=SKN;
-const skB=(s,dg)=>s==null?'<span class="sk skx">–</span>':`<span class="sk sk${s.maks}">${SKC[s.maks]}</span>`;
+const SKN=['Grønt','Gult','Oransje','Rødt'];
+const skB=s=>s==null?'<span class="sk skx">–</span>':`<span class="sk sk${s.maks}" aria-label="${SKN[s.maks]}">&nbsp;</span>`;
 const ok_=v=>v!=null&&v!==''&&isFinite(+v);
 /* ingen fargetrinn: verdier vises som tall (unntak 0-iso og skyggevarsel) */
 const nb=v=>f(v);
@@ -172,7 +172,7 @@ const wv=v=>f(v);
 const wvT=(v,hva)=>ok_(v)?`${hva}: ${f(+v)} m/s.`:`${hva}: ingen data.`;
 const rT=t=>!t?'':` Retning ${t}.`;
 const rC=t=>!t?'':`<span class="note">${esc(t)}</span>`;
-const txt=t=>esc(t).replace(/^\s*Observert siste døgn:/gm,'<span class="tag o">OBS</span><b>Observert siste døgn:</b>').replace(/^\s*Prognose i dag og i morgen:/gm,'<span class="tag p">PROGNOSE</span><b>Prognose i dag og i morgen:</b>').replace(/^\s*Varsler:/gm,'<span class="tag p">VARSEL</span><b>Varsler:</b>');
+const txt=t=>esc(t).replace(/^\s*Observert siste døgn:/gm,'<span class="tag o">OBS</span><b>Observert siste døgn:</b>').replace(/^\s*Prognose i dag og i morgen:/gm,'<span class="tag p">PROGNOSE</span><b>Prognose i dag og i morgen:</b>').replace(/^\s*Varsler:/gm,'<span class="tag v">VARSEL</span><b>Varsler:</b>');
 const maks=xs=>{const v=xs.filter(x=>x!=null&&!isNaN(x));return v.length?Math.max(...v):null};
 const fvTxt=x=>`${esc(x.type||'')}, ${esc(x.omrade||'')}, ${tid(x.fra)} – ${tid(x.til)}`;
 let B=null,PID='';
@@ -186,7 +186,11 @@ function rad(id){
   const prN=(per,k)=>{let b=null;d.forEach(x=>{const v=x[per]?.[k];if(v!=null&&!isNaN(v)&&(!b||+v>b.v))b={v:+v,n:x.navn}});return b?.n||''};
   const hvor=n=>n?` Høyest i ${n}.`:'';
   const retn=per=>{let b=null;d.forEach(x=>{const v=x[per];if(v&&v.fg!=null&&(!b||v.fg>b.fg))b=v});return b?.retn||''};
-  let st=null;(p.stasjoner||[]).forEach(s=>{if(s.FGmax!=null&&(!st||s.FGmax>st.FGmax))st=s});
+  /* målt: største (Tmin: laveste) verdi blant stasjonene med data, med stasjonen */
+  const stM=(k,min)=>{let b=null;(p.stasjoner||[]).forEach(s=>{const v=s[k];if(s.data!==false&&v!=null&&!isNaN(v)&&(!b||(min?+v<+b[k]:+v>+b[k])))b=s});return b};
+  const stT=(s,k,e)=>s?`${f(s[k])} ${e} på ${s.navn} (${s.moh} moh.)`:'ingen data';
+  const VEG=' Stasjonene står stort sett ved vegen, ikke i løsneområdet.';
+  const sRR=stM('RR'),sTn=stM('Tmin',true),sTx=stM('Tmax'),sDH=stM('dHS72');
   const PN={p1:'i dag (24 t fra 07:00)',p2:'i morgen'};
   const kast=(per)=>{const v=pr(per,'fg'),r=retn(per);return `<td data-tip="${esc(wvT(v,'Maks vindkast '+PN[per]+' (MEPS, største verdi blant delområdene)')+rT(r)+hvor(prN(per,'fg')))}">${wv(v)}${r?' '+rC(r):''}</td>`};
   const regn=per=>{const lv=d.map(x=>x[per]?.rs).filter(v=>v!=null);const n=lv.length?Math.max(...lv):null;
@@ -203,7 +207,9 @@ function rad(id){
     <td data-tip="${esc(nbT(rr.v,'Nedbør siste døgn (seNorge, største verdi blant delområdene)')+hvor(rr.n))}">${nb(rr.v)}</td>
     <td data-tip="${esc(nsn.v==null?'Nysnø: ingen data.':`Nysnø siste døgn (seNorge, største verdi blant delområdene): ${f(nsn.v)} cm.`+hvor(nsn.n))}">${f(nsn.v)}</td>
     <td data-tip="${esc(dh.v==null?'ΔHS: ingen data.':`Endring i snødybde siste 3 døgn (seNorge, største verdi blant delområdene): ${f(dh.v)} cm.`+hvor(dh.n))}">${f(dh.v)}</td>
-    <td data-tip="${esc(st?`Maks vindkast siste døgn, målt: ${f(st.FGmax)} m/s på ${st.navn} (${st.moh} moh.), største verdi blant stasjonene.`:'Maks vindkast siste døgn: ingen stasjon med kastmåling.')}">${wv(st?.FGmax)}</td>
+    <td data-tip="${esc(`Nedbør siste døgn, målt: ${stT(sRR,'RR','mm')}. Største verdi blant stasjonene. Ukorrigert, undermåler snø i vind.`+VEG)}">${f(sRR?.RR)}</td>
+    <td data-tip="${esc(`Laveste Tmin: ${stT(sTn,'Tmin','°C')}. Høyeste Tmaks: ${stT(sTx,'Tmax','°C')}.`+VEG)}">${sTn||sTx?`${f(sTn?.Tmin)} / ${f(sTx?.Tmax)}`:f(null)}</td>
+    <td data-tip="${esc(`Endring i snødybde siste 72 t, målt: ${stT(sDH,'dHS72','cm')}. Største verdi blant stasjonene med snødybdemåler.`+VEG)}">${f(sDH?.dHS72)}</td>
     <td data-tip="${esc(nbT(pr('p1','rr'),'Nedbør '+PN.p1+' (MEPS i løsneområdet, største verdi blant delområdene)')+hvor(prN('p1','rr')))}">${nb(pr('p1','rr'))}</td>${kast('p1')}${regn('p1')}${iso('p1')}${sky('i_dag','i dag')}
     <td data-tip="${esc(nbT(pr('p2','rr'),'Nedbør '+PN.p2+' (MEPS i løsneområdet, største verdi blant delområdene)')+hvor(prN('p2','rr')))}">${nb(pr('p2','rr'))}</td>${kast('p2')}${regn('p2')}${iso('p2')}${sky('i_morgen','i morgen')}</tr>`}
 function tegn(){
@@ -220,11 +226,11 @@ function tegn(){
     const fv=L.farevarsler.length?L.farevarsler.map(x=>`<div class="fv"><span class="fvn ${esc(x.niva)}"></span>${fvTxt(x)}</div>`).join(''):'<span class="note">Ingen farevarsler for land.</span>';
     const tx=T.landsdel?.[k];
     return `<div class="card"><h3>${esc(L.navn)}</h3>
-      <div class="tekst ${tx?'':'auto2'}">${tx?txt(tx):'Største verdi blant delområdene (hold musepekeren over en verdi for å se hvilket). Analyse: nedbør, nysnø og ΔHS fra seNorge. Målt: kast fra værstasjonene. Prognose: MEPS i løsneområdet (i dag = 24 t fra 07:00), kast med retning, og skyggevarsel for dagen.'}</div>
-      <table class="sum"><tr><th class="l" rowspan="2">Strekning</th><th colspan="3" class="ga gs" style="text-align:center"><span class="tag a">ANALYSE</span>seNorge siste døgn</th><th class="go gs" style="text-align:center"><span class="tag m">MÅLT</span></th><th colspan="5" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I dag</th><th colspan="5" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I morgen</th></tr>
-      <tr class="h2"><th data-tip="Nedbør siste døgn, mm (seNorge). Største verdi blant delområdene.">RR</th><th data-tip="Nysnø siste døgn, cm (seNorge). Største verdi blant delområdene.">Nysnø</th><th data-tip="Endring i snødybde siste 3 døgn, cm (seNorge). Største verdi blant delområdene.">ΔHS 3d</th><th data-tip="Maks vindkast siste døgn, m/s, målt på værstasjonene. Største verdi blant stasjonene.">Kast</th><th data-tip="Nedbør, mm per døgn. Største verdi blant delområdene.">RR</th><th data-tip="Maks vindkast, m/s, med retning (MEPS).">Kast</th><th data-tip="Regn på snø (prøve): mm regn i bunnen av løsneområdet når seNorge har snø.">Regn</th><th data-tip="Maks nullgradersgrense, moh., ekstrapolert fra topp og bunn av løsneområdet.">0-iso</th><th class="sko" data-tip="Skyggevarsel for i dag (Grønt, Gult, Oransje, Rødt).">Skygge</th><th data-tip="Nedbør, mm per døgn. Største verdi blant delområdene.">RR</th><th data-tip="Maks vindkast, m/s, med retning (MEPS).">Kast</th><th data-tip="Regn på snø (prøve): mm regn i bunnen av løsneområdet når seNorge har snø.">Regn</th><th data-tip="Maks nullgradersgrense, moh., ekstrapolert fra topp og bunn av løsneområdet.">0-iso</th><th class="sko" data-tip="Skyggevarsel for i morgen (Grønt, Gult, Oransje, Rødt).">Skygge</th></tr>
+      <div class="tekst ${tx?'':'auto2'}">${tx?txt(tx):'Største verdi per strekning: blant delområdene for seNorge og MEPS, blant stasjonene for målt. Prognose: i dag = 24 t fra 07:00.'}</div>
+      <table class="sum"><tr><th class="l" rowspan="2">Strekning</th><th colspan="3" class="ga gs" style="text-align:center"><span class="tag a">ANALYSE</span>seNorge siste døgn</th><th colspan="3" class="go gs" style="text-align:center"><span class="tag m">MÅLT</span>Stasjoner siste døgn</th><th colspan="5" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I dag</th><th colspan="5" class="gp gs" style="text-align:center"><span class="tag p">PROGNOSE</span>I morgen</th></tr>
+      <tr class="h2"><th data-tip="Nedbør siste døgn, mm (seNorge). Største verdi blant delområdene.">RR</th><th data-tip="Nysnø siste døgn, cm (seNorge). Største verdi blant delområdene.">Nysnø</th><th data-tip="Endring i snødybde siste 3 døgn, cm (seNorge). Største verdi blant delområdene.">ΔHS 3d</th><th data-tip="Nedbør siste døgn, mm, målt. Største verdi blant stasjonene. Ukorrigert, undermåler snø i vind.">RR</th><th data-tip="Laveste Tmin / høyeste Tmaks siste døgn, °C, blant stasjonene.">T min/maks</th><th data-tip="Endring i målt snødybde siste 72 t, cm. Største verdi blant stasjonene med snødybdemåler.">ΔHS 72 t</th><th data-tip="Nedbør, mm per døgn. Største verdi blant delområdene.">RR</th><th data-tip="Maks vindkast, m/s, med retning (MEPS).">Kast</th><th data-tip="Regn på snø (prøve): mm regn i bunnen av løsneområdet når seNorge har snø.">Regn</th><th data-tip="Maks nullgradersgrense, moh., ekstrapolert fra topp og bunn av løsneområdet.">0-iso</th><th class="sko" data-tip="Skyggevarsel for i dag (farge: Grønt, Gult, Oransje, Rødt).">Skygge</th><th data-tip="Nedbør, mm per døgn. Største verdi blant delområdene.">RR</th><th data-tip="Maks vindkast, m/s, med retning (MEPS).">Kast</th><th data-tip="Regn på snø (prøve): mm regn i bunnen av løsneområdet når seNorge har snø.">Regn</th><th data-tip="Maks nullgradersgrense, moh., ekstrapolert fra topp og bunn av løsneområdet.">0-iso</th><th class="sko" data-tip="Skyggevarsel for i morgen (farge: Grønt, Gult, Oransje, Rødt).">Skygge</th></tr>
       ${L.prosj.map(rad).join('')}</table>
-      <div><b style="font-size:13px"><span class="tag p">VARSEL</span>MET farevarsler</b><div style="margin-top:4px">${fv}</div></div>
+      <div><b style="font-size:13px"><span class="tag v">VARSEL</span>MET farevarsler</b><div style="margin-top:4px">${fv}</div></div>
       </div>`}).join('');
   briefFot.innerHTML=`Briefen lages automatisk kl. 07:00 (ferdig ca. 07:05) og endres ikke av senere oppdateringer samme dag. Eldre utgaver: velg dato under Utgave eller bla med ◀ ▶. Oppdaterte data gjennom dagen: fanen Værpakke.`+
     (B.feil.length?`<br><b>Feil ved henting:</b> ${B.feil.map(esc).join(' · ')}`:'');
