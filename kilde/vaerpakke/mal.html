@@ -753,7 +753,7 @@ table.robs td.w{white-space:normal;min-width:110px;max-width:280px;line-height:1
 .legend i{display:inline-block;vertical-align:middle;margin-right:6px}
 .vprob{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
 .vprob svg{flex:none}
-.vsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:1000px){.vsgrid{grid-template-columns:1fr}}
+.vsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:1000px){.vsgrid{grid-template-columns:1fr}}
 .vsd{border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-width:0}.vsd.sel{background:#eef6ff;border-color:#9cc0e6}
 .vsd h4{margin:0 0 3px;font-size:13px}
 .vp2{display:grid;grid-template-columns:40px 132px minmax(0,1fr);gap:8px;align-items:center;border-top:1px solid var(--line);padding:5px 0}
@@ -1536,7 +1536,7 @@ function eaws(t){t=String(t||'').toLowerCase();let f,k;
   return`<img class="eaws" src="${EAWS_IKON[f]||`ikoner/eaws/${f}.svg`}" alt="${k}" title="${k} (© EAWS)">`}
 function hoyde(p){const h1=p.h1,h2=p.h2;if(h1==null)return'–';if(p.fill===1)return`over ${h1} moh.`;if(p.fill===2)return`under ${h1} moh.`;return`<span title="Varsom høydekode ${p.fill}">mellom ${Math.min(h1,h2)} og ${Math.max(h1,h2)} moh.</span>`}
 function renderVarsom(d){
-  const win=[-1,0,1].map(n=>addD(SEL,n)).filter(x=>d.varsom[x]||x>D0);
+  const win=[0,1].map(n=>addD(SEL,n)).filter(x=>d.varsom[x]||x>D0);   /* i dag og i morgen (Varsom varsler aldri lenger frem) */
   /* kommende døgn uten skredproblem: varselet er ikke lagt ut ennå (Varsom publiserer ca. kl. 16) */
   const kommer=x=>x>D0&&!(d.varsom[x]?.problemer?.length);
   if(!win.length){varsomBox.innerHTML=`<h3>Varsom</h3><p class="note">Ingen data fra Varsom for ${fmtD(SEL)}.</p>`;return}
