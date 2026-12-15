@@ -770,8 +770,6 @@ table.robs td.w{white-space:normal;min-width:110px;max-width:280px;line-height:1
 .mgcard{padding:10px 12px;min-width:0}.mgvalg{font-size:12px;color:var(--muted);white-space:nowrap;cursor:pointer;border:1px solid var(--line);border-radius:3px;padding:1px 6px}.mgvalg:has(input:checked){background:#fff1d6;border-color:var(--acc);color:var(--ink)}.mghead{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
 .mgwrap{position:relative;overflow-x:auto}.mgsvg{display:block}
 .mgtip{position:absolute;display:none;pointer-events:none;background:#fff;border:1px solid #bbb;border-radius:3px;padding:6px 8px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.15);white-space:nowrap;z-index:5}
-.notat{margin:0 0 12px;padding:10px 12px}.notat textarea{width:100%;min-height:58px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:3px;resize:vertical;margin:4px 0 6px}
-.notat .nrad{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.notat button.til{background:var(--acc);border-color:var(--acc);font-weight:600}
 .bf{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:8px;margin-left:3px;vertical-align:1px;white-space:nowrap;background:#eef0f1;color:#3d4a50}
 .bf5{background:#e3f1d6}.bf6{background:#fff1b8}.bf7{background:#ffd9a6}.bf8,.bf9{background:#f7b2a8;color:#5a1410}
 .seg .b.on{background:var(--svv);color:#fff;border-color:var(--svv)}
@@ -863,9 +861,6 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
   <table id="robsTbl" class="robs"></table>
   <h2><span class="dt dt-a">ANALYSE/MODELL</span>seNorge ved løsneområdene (døgnverdier <span class="dgnTxt2"></span>)</h2>
   <table id="gtsTbl"></table>
-  <div class="card notat"><b>Notat – været fram til nå</b> <span class="note">(lagres i nettleseren per strekning)</span>
-    <textarea id="obsNotat" placeholder="Beskriv været de siste 48 t som påvirket snødekket og skredfaren. Inkluder måleverdier."></textarea>
-    <div class="nrad"><button class="b til" id="obsTilVarsel">Overfør til Notat («Været fram til nå») →</button><span class="note" id="obsNotatInfo"></span></div></div>
 </section>
 
 <section id="prog">
@@ -878,9 +873,6 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
   <h2 id="langHead">Lengre prognose – 6-timers verdier</h2>
   <div class="chartbox" style="height:340px"><canvas id="cPrL"></canvas></div>
   <p class="note">Kilde: MET Locationforecast. De første ca. 2,5 døgn er MEPS (2,5 km), deretter ECMWF (ca. 9 km) – usikkerheten øker kraftig utover. Temperatur høydekorrigert til topp og bunn av løsneområdet; nedbør og vind gjelder punktet.</p>
-  <div class="card notat"><b>Notat – kommentar til værprognose</b> <span class="note">(lagres i nettleseren per strekning)</span>
-    <textarea id="progNotat" placeholder="Referer til prognoseverdier. Spesifiser for hvilket delområde beskrivelsen gjelder."></textarea>
-    <div class="nrad"><button class="b til" id="progTilVarsel">Overfør til Notat («Kommentar til værprognose») →</button><span class="note" id="progNotatInfo"></span></div></div>
 </section>
 
 <section id="mgram">
@@ -1489,7 +1481,7 @@ function renderObsCharts(){
   klAkse(chObsT,o,6);klAkse(chObsW,o,6);
   dagband(chObsT,o.map(x=>x.t),null,'y');dagband(chObsW,o.map(x=>x.t),null);
 }
-obsRoad.onchange=()=>{obsStation.value='';renderObs();lastNotat('obs')};obsStation.onchange=renderObsCharts;robsVindu.onchange=()=>{const d=DATA.find(x=>x.id===obsRoad.value);if(d)renderRegobs(d)};
+obsRoad.onchange=()=>{obsStation.value='';renderObs()};obsStation.onchange=renderObsCharts;robsVindu.onchange=()=>{const d=DATA.find(x=>x.id===obsRoad.value);if(d)renderRegobs(d)};
 
 /* ---------- Varsom ---------- */
 function rose(p){const e=String(p.eksp||'00000000');let w='';for(let i=0;i<8;i++){const a0=(i*45-22.5-90)*Math.PI/180,a1=(i*45+22.5-90)*Math.PI/180;
@@ -1561,7 +1553,7 @@ function renderLang(x){chPrL&&chPrL.destroy();chPrL=null;const L=x?.lang||[];
     options:opt('Temperatur, nedbør og vind – hele prognoseperioden',{y:{title:{display:true,text:'°C'}},y1:{position:'right',min:0,title:{display:true,text:'mm'},grid:{drawOnChartArea:false}},yw:{position:'right',min:0,title:{display:true,text:'m/s'},grid:{drawOnChartArea:false}},y2:{display:false,min:0}}),plugins:[skille]});
   klAkse(chPrL,L,0,2);dagband(chPrL,L.map(v=>v.t),null,'y');
 }
-progRoad.onchange=()=>{selDel=0;renderProg();lastNotat('prog')};
+progRoad.onchange=()=>{selDel=0;renderProg()};
 
 /* ---------- MEPS-kart ---------- */
 const MP=BAKED?.meps;let kTimer=null,kmap=null,kOv={},kPilLag=null,kLeg=null;
@@ -1753,27 +1745,16 @@ function MGW(){const w=mgBody.clientWidth||1400,en=getComputedStyle(mgBody).grid
 let mgRT;addEventListener('resize',()=>{clearTimeout(mgRT);mgRT=setTimeout(()=>{if(document.getElementById('mgram').classList.contains('active'))renderMgram()},250)});
 document.querySelectorAll('.mgv').forEach(b=>b.onclick=()=>{MGV=b.dataset.v;renderMgram()});
 
-/* ---------- notater -> Notat-fanen ---------- */
-const NOT={obs:{ta:'obsNotat',sel:()=>obsRoad.value,felt:'vaerhittil',navn:'Været fram til nå',btn:'obsTilVarsel',info:'obsNotatInfo'},
-           prog:{ta:'progNotat',sel:()=>progRoad.value,felt:'vaerkomm',navn:'Kommentar til værprognose',btn:'progTilVarsel',info:'progNotatInfo'}};
-const notKey=(k,id)=>`vp_notat_${k}_${id}`;
-const notGet=(k,id)=>{try{return localStorage.getItem(notKey(k,id))||''}catch(e){return ''}};
-const notSet=(k,id,v)=>{try{localStorage.setItem(notKey(k,id),v)}catch(e){}};
-function lastNotat(k){const n=NOT[k];document.getElementById(n.ta).value=notGet(k,n.sel());document.getElementById(n.info).textContent=''}
-Object.entries(NOT).forEach(([k,n])=>{const ta=document.getElementById(n.ta);
-  ta.oninput=()=>notSet(k,n.sel(),ta.value);
-  document.getElementById(n.btn).onclick=()=>{const t=ta.value.trim(),id=n.sel(),r=DATA.find(x=>x.id===id);
-    if(!t){document.getElementById(n.info).textContent='Notatet er tomt.';return}
-    SKRED.send('notat',{kilde:'vaerpakke',del:k,prosjekt:id,navn:r?.navn,tekst:t,merk:(k==='obs'?'Observasjoner':'Prognose')+' · '+(r?.navn||id)});
-    document.getElementById(n.info).textContent=`Sendt til «${n.navn}» for ${r?.navn||id}.`}});
+/* De faste notatboksene under Observasjoner og Prognose er fjernet 15.12.2026. Notatet åpnes til høyre med «Notat ▸» i menyen;
+   tekst som lå i boksene (vp_notat_obs_<id>, vp_notat_prog_<id>) flyttes inn i notatet av notat.html. */
 
 /* ---------- arbeidsprosjekt (låst fra menysiden) ---------- */
 SKRED.on((id,laas)=>{const sel=[obsRoad,progRoad,terRoad,skRoad,kamRoad,mgRoad];
   sel.forEach(s=>{if(laas&&[...s.options].some(o=>o.value===id))s.value=id;s.disabled=laas;s.title=laas?'Låst til arbeidsprosjektet (velges i menyen øverst)':''});
   selDel=0;renderAll();
-  const a=document.querySelector('section.active')?.id;if(a==='kamera')renderKamera();if(a==='mgram')renderMgram();lastNotat('obs');lastNotat('prog')});
+  const a=document.querySelector('section.active')?.id;if(a==='kamera')renderKamera();if(a==='mgram')renderMgram()});
 
-renderStatus();setSel(DAGER.indexOf(SEL));setInterval(renderStatus,60e3);lastNotat('obs');lastNotat('prog');
+renderStatus();setSel(DAGER.indexOf(SEL));setInterval(renderStatus,60e3);
 </script>
 <script>
 /* hover-forklaring: viser data-tip ved musepeker eller tastaturfokus */
