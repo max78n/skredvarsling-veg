@@ -683,6 +683,7 @@ header h1{font-size:18px;margin:0;font-weight:600}
 nav{background:#fff;border-bottom:1px solid var(--line);display:flex;padding:0 20px;flex-wrap:wrap}
 nav button{border:0;background:none;padding:12px 16px;font-size:14px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent}
 nav button.active{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+nav button.kilder{margin-left:auto;font-size:13px;border-left:1px solid var(--line)}
 main{padding:16px 20px;max-width:1500px;margin:0 auto}
 section{display:none}section.active{display:block}
 h2{font-size:16px;margin:18px 0 8px}h3{font-size:14px;margin:0 0 6px}
@@ -822,14 +823,14 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
 <div id="datobar"><button class="b" id="dPrev" title="Forrige døgn">◀ Forrige døgn</button><span class="note" id="dFra"></span><input type="range" id="dSlider" min="0" step="1" aria-label="Velg døgn"><span class="note" id="dTil"></span><button class="b" id="dNext" title="Neste døgn">Neste døgn ▶</button><button class="b" id="dIdag">Siste observerte døgn</button><span id="dLbl"></span></div>
 <nav>
   <button data-tab="terskel" class="ta">Terskler</button>
-  <button data-tab="obs">Observasjoner</button>
-  <button data-tab="prog" class="active">Prognose og Varsom</button>
+  <button data-tab="obs" class="active">Observasjoner</button>
+  <button data-tab="prog">Prognose og Varsom</button>
   <button data-tab="mgram">Meteogram</button>
   <button data-tab="kart">Prognosekart</button>
   <button data-tab="skygge">Skyggevarsel</button>
   <button data-tab="kamera">Webkamera</button>
   <button data-tab="snodekke">Snødekke</button>
-  <button data-tab="kilder">Datakilder</button>
+  <button data-tab="kilder" class="kilder" title="Kilder, metode og forklaringer">ⓘ Datakilder</button>
 </nav>
 <main>
 
@@ -850,7 +851,7 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
   <details class="fold" style="margin-top:12px"><summary>Sammenligning, ikke forslag (forklaring)</summary><p class="note" id="skNote"></p></details>
 </section>
 
-<section id="obs">
+<section id="obs" class="active">
   <div class="ctrl"><label>Strekning <select id="obsRoad"></select></label>
     <select id="obsStation" style="display:none"></select><span class="note" id="obsNote"></span></div>
   <h2><span class="dt dt-m">MÅLT</span>Værstasjoner</h2>
@@ -870,7 +871,7 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
     <div class="nrad"><button class="b til" id="obsTilVarsel">Overfør til Notat («Været fram til nå») →</button><span class="note" id="obsNotatInfo"></span></div></div>
 </section>
 
-<section id="prog" class="active">
+<section id="prog">
   <div class="ctrl"><label>Strekning <select id="progRoad"></select></label><span class="note" id="progMeta"></span></div>
   <div class="card" id="varsomBox"></div>
   <h2><span class="dt dt-p">PROGNOSE</span>Prognose for løsneområdene <a href="#" class="forkl-lenke" onclick="gotoTab('kilder');forklProg.scrollIntoView();return false">Forklaring ↗</a></h2>
