@@ -69,7 +69,6 @@ h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}
 #brief .fg0{background:#eef0f1;color:#8a979e;font-weight:400}#brief .fg1{background:#56b528;color:#fff}#brief .fg2{background:#ffe800}#brief .fg3{background:#f18700}#brief .fg4{background:#e3001a;color:#fff}#brief .fg5{background:#000;color:#fff}
 #brief .sk{display:inline-block;min-width:14px;text-align:center;padding:0 2px;border-radius:3px;font-weight:600;font-size:11px}
 #brief .sk0{background:#3a9b5c;color:#fff}#brief .sk1{background:#f2d21a}#brief .sk2{background:#ed9300}#brief .sk3{background:#d0342c;color:#fff}#brief .skx{background:#eef0f1;color:#8a979e;font-weight:400}
-#brief .hi{background:#fff1b8}#brief .hi2{background:#ffd0a1}
 #brief .fv{font-size:12.5px;margin:2px 0}#brief .fvn{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 #brief .yellow{background:#f2d21a}#brief .orange{background:#ed9300}#brief .red{background:#d0342c}
 #brief .merk{margin:4px 0 8px;padding-left:18px;font-size:12.5px}#brief .merk li{margin:1px 0}#brief .merk ul{margin:1px 0 4px;padding-left:16px}#brief .merk ul li{list-style:none;margin:2px 0}
@@ -171,7 +170,6 @@ const tid=s=>s?new Date(s).toLocaleString('nb-NO',{timeZone:'Europe/Oslo',weekda
 const dag=s=>new Date(s+'T12:00:00Z').toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'});
 const SKN=['Grønt','Gult','Oransje','Rødt'];
 const skB=s=>s==null?'<span class="sk skx">–</span>':`<span class="sk sk${s.maks}">&nbsp;</span>`;
-const hl=(v,g)=>v!=null&&g!=null&&v>=g?'hi':'';
 const ok_=v=>v!=null&&v!==''&&isFinite(+v);
 /* fargetrinn: én tabell per parameter brukes både til farge og forklaring (data-tip) */
 const RRG=[0.5,5,10,20,30],RRN=['ingen farge','lys blå','blå','sterk blå','mørk blå','lilla'];
@@ -182,7 +180,7 @@ const nb=v=>{if(!ok_(v))return f(v);v=+v;return`<span class="vv vrr${trinn(v,RRG
 const nbT=(v,hva)=>ok_(v)?`${hva}: ${f(+v)} mm. Farge: ${RRN[trinn(+v,RRG)]} (${omr(trinn(+v,RRG),RRG,'mm')}).`:`${hva}: ingen data.`;
 const NSN=['ingen farge','blå tekst','blå boks','mørk blå boks'],nsG=g=>{g=g||20;return[g/2,g,2*g]};
 const ns=(v,g)=>{if(!ok_(v))return f(v);v=+v;return`<span class="vv vsn${trinn(v,nsG(g))}">${f(v)}</span>`};
-const nsT=(v,g)=>ok_(v)?`Nysnø siste døgn (seNorge, høyeste delområde): ${f(+v)} cm. Farge: ${NSN[trinn(+v,nsG(g))]} (${omr(trinn(+v,nsG(g)),nsG(g),'cm')}; indikativ grense ${g||20} cm).`:'Nysnø: ingen data.';
+const nsT=(v,g)=>ok_(v)?`Nysnø siste døgn (seNorge, høyeste delområde): ${f(+v)} cm. Farge: ${NSN[trinn(+v,nsG(g))]} (${omr(trinn(+v,nsG(g)),nsG(g),'cm')}).`:'Nysnø: ingen data.';
 /* vind (prøve): grenser for snøtransport fra briefen (B.vt); eldre briefer uten vt: MET kuling */
 let VT={transport:10.8,kraftig:17.2,sterk:24.5};
 const WGN=['ingen farge','gul','oransje','rød'],wG=()=>[VT.transport,VT.kraftig,VT.sterk];
@@ -214,7 +212,7 @@ function rad(id){
   const iso=per=>{const v=pr(per,'iso1');return `<td data-tip="${v==null?'0-iso: ingen data.':`Maks nullgradersgrense ${PN[per]}: ${v} moh. (ekstrapolert fra topp og bunn). `+(over(per)?'Rød: over bunnen av løsneområdet i minst ett delområde.':'Blå: under bunnen, kuldegrader i hele løsneområdet.')}">${v==null?f(v):`<span class="${over(per)?'tpos':'tneg'}">${f(v)}</span>`}</td>`};
   return `<tr data-id="${id}" class="${PID===id?'laast':''}"><td class="l"><b>${esc(p.navn)}</b></td>
     <td data-tip="${esc(nbT(ob('rr'),'Nedbør siste døgn (seNorge, høyeste delområde)'))}">${nb(ob('rr'))}</td><td data-tip="${esc(nsT(ob('nysno'),B.merk?.nysno))}">${ns(ob('nysno'),B.merk?.nysno)}</td>
-    <td class="${hl(ob('dhs3'),B.merk?.dHS3)}" data-tip="${ob('dhs3')==null?'ΔHS: ingen data.':`Endring i snødybde siste 3 døgn (seNorge, høyeste delområde): ${f(ob('dhs3'))} cm.`+(B.merk?.dHS3!=null?(hl(ob('dhs3'),B.merk.dHS3)?` Uthevet: ≥ ${B.merk.dHS3} cm.`:` Uthevet fra ${B.merk.dHS3} cm.`):'')}">${f(ob('dhs3'))}</td>
+    <td data-tip="${ob('dhs3')==null?'ΔHS: ingen data.':`Endring i snødybde siste 3 døgn (seNorge, høyeste delområde): ${f(ob('dhs3'))} cm.`}">${f(ob('dhs3'))}</td>
     <td data-tip="${esc(wvT(kastSt,'Maks vindkast siste døgn (stasjonene)'))}">${wv(kastSt)}</td>
     <td data-tip="${esc(nbT(pr('p1','rr'),'Nedbør '+PN.p1+' (MEPS i løsneområdet, høyeste delområde)'))}">${nb(pr('p1','rr'))}</td>${kast('p1')}${regn('p1')}${iso('p1')}
     <td data-tip="${esc(nbT(pr('p2','rr'),'Nedbør '+PN.p2+' (MEPS i løsneområdet, høyeste delområde)'))}">${nb(pr('p2','rr'))}</td>${kast('p2')}${regn('p2')}${iso('p2')}
