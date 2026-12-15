@@ -813,7 +813,7 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
 .tip{position:fixed;z-index:1000;max-width:360px;background:#1f2a30;color:#fff;font-size:12px;line-height:1.4;padding:5px 8px;border-radius:3px;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 [data-tip]{cursor:help}
 .dt{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;border-radius:3px;padding:1px 6px;margin-right:6px;vertical-align:2px;color:#fff}
-.dt-m{background:#2c6e49}.dt-a{background:#6a3d9a}.dt-p{background:#2b6cb0}
+.dt-m{background:#5d7a52}.dt-a{background:#6a3d9a}.dt-p{background:#2b6cb0}
 .mgl{color:#b45309;font-weight:700}.mgl2{color:#9aa5ad}.ufull{font-style:italic;color:#6b5b2a}.ufull sup{font-size:9px;margin-left:1px}.gml{color:#a0a8ae}
 .ppkt{font-size:12px;color:var(--muted);margin:2px 0 8px}.ppkt b{color:var(--ink)}
 .rosebox svg{width:210px;height:210px}.rosebox .rleg{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:center;font-size:10.5px}.rosebox .rleg i{display:inline-block;width:10px;height:10px;margin-right:3px;vertical-align:-1px}
@@ -1452,11 +1452,14 @@ let chObsT,chObsW;
 const nbDS=(rows,k,start,lbl,extra)=>({type:'bar',yAxisID:'y1',grouped:false,order:2,...extra});
 
 /* ---------- vindrose (oppsummering) ---------- */
-const VKL=[[0,VT.lav,'#cfe8c4','< '+kk(VT.lav),'svak'],[VT.lav,VT.transport,'#7fbf6a',kk(VT.lav)+'–'+kk(VT.transport),'løs snø kan flyttes'],[VT.transport,VT.kraftig,'#ed9300',kk(VT.transport)+'–'+kk(VT.kraftig),'transport'],[VT.kraftig,99,'#c41f2a','≥ '+kk(VT.kraftig),'kraftig']];
+/* klasser etter Beaufort-skalaen (BFG, m/s); 0–3 slått sammen */
+const VKL=[[0,BFG[3],'#d4e6c8','< '+kk(BFG[3]),'0–3 svak/lett'],[BFG[3],BFG[4],'#9cc98a',kk(BFG[3])+'–'+kk(BFG[4]),'4 laber bris'],[BFG[4],BFG[5],'#5ba35a',kk(BFG[4])+'–'+kk(BFG[5]),'5 frisk bris'],
+  [BFG[5],BFG[6],'#f0b23b',kk(BFG[5])+'–'+kk(BFG[6]),'6 liten kuling'],[BFG[6],BFG[7],'#e07020',kk(BFG[6])+'–'+kk(BFG[7]),'7 stiv kuling'],[BFG[7],999,'#c41f2a','≥ '+kk(BFG[7]),'≥ 8 sterk kuling']];
+const VKU=3; /* første kulingklasse (Beaufort 6) i VKL */
 const D16=['N','NNØ','NØ','ØNØ','Ø','ØSØ','SØ','SSØ','S','SSV','SV','VSV','V','VNV','NV','NNV'];
 function vindrose(rows,tittel){const v=rows.filter(x=>x.DD!=null&&x.FF!=null);if(!v.length)return`<h4>${tittel}</h4><p class="note">Ingen vinddata.</p>`;
-  const n=v.length,cnt=[...Array(16)].map(()=>[0,0,0,0]);let stille=0;
-  v.forEach(x=>{if(x.FF<0.5){stille++;return}const s=Math.round(x.DD/22.5)%16,k=VKL.findIndex(c=>x.FF>=c[0]&&x.FF<c[1]);cnt[s][k<0?3:k]++});
+  const n=v.length,cnt=[...Array(16)].map(()=>VKL.map(()=>0));let stille=0;
+  v.forEach(x=>{if(x.FF<0.5){stille++;return}const s=Math.round(x.DD/22.5)%16,k=VKL.findIndex(c=>x.FF>=c[0]&&x.FF<c[1]);cnt[s][k<0?VKL.length-1:k]++});
   const tot=cnt.map(c=>c.reduce((a,b)=>a+b,0)),mx=Math.max(...tot,1),R=88,c=105;
   let g='';[.25,.5,.75,1].forEach(f=>g+=`<circle cx="${c}" cy="${c}" r="${R*Math.sqrt(f)}" fill="none" stroke="#dde2e5"/>`);
   ['N','Ø','S','V'].forEach((t,i)=>{const a=i*Math.PI/2;g+=`<text x="${c+(R+10)*Math.sin(a)}" y="${c-(R+10)*Math.cos(a)+4}" text-anchor="middle" font-size="11" font-weight="600">${t}</text>`});
@@ -1464,11 +1467,11 @@ function vindrose(rows,tittel){const v=rows.filter(x=>x.DD!=null&&x.FF!=null);if
     cs.forEach((k,j)=>{if(!k)return;const r0=R*Math.sqrt(acc/mx),r1=R*Math.sqrt((acc+k)/mx);acc+=k;
       const P=(a,r)=>`${c+r*Math.sin(a)},${c-r*Math.cos(a)}`;
       g+=`<path d="M${P(a0,r0)} L${P(a0,r1)} A${r1},${r1} 0 0 1 ${P(a1,r1)} L${P(a1,r0)} A${r0},${r0} 0 0 0 ${P(a0,r0)}Z" fill="${VKL[j][2]}" stroke="#fff" stroke-width=".5"><title>${D16[s]}: ${k} t (${Math.round(k/n*100)} %) ${VKL[j][3]} m/s</title></path>`})});
-  const dom=tot.indexOf(Math.max(...tot)),ffm=v.reduce((a,x)=>a+x.FF,0)/n,ffx=Math.max(...v.map(x=>x.FF)),t108=v.filter(x=>x.FF>=VT.transport).length;
-  const tr=cnt.map((cs,s)=>cs[2]+cs[3]),dt=tr.some(x=>x)?D16[tr.indexOf(Math.max(...tr))]:null;
+  const dom=tot.indexOf(Math.max(...tot)),ffm=v.reduce((a,x)=>a+x.FF,0)/n,ffx=Math.max(...v.map(x=>x.FF)),t108=v.filter(x=>x.FF>=BFG[5]).length;
+  const tr=cnt.map(cs=>cs.slice(VKU).reduce((a,b)=>a+b,0)),dt=tr.some(x=>x)?D16[tr.indexOf(Math.max(...tr))]:null;
   return`<h4>${tittel}</h4><svg viewBox="0 0 210 210">${g}<circle cx="${c}" cy="${c}" r="3" fill="#1f2a30"/></svg>
    <div class="rleg">${VKL.map(k=>`<span title="${k[3]} m/s"><i style="background:${k[2]}"></i>${k[4]}</span>`).join('')}</div>
-   <div class="note" style="text-align:center;margin-top:3px">Mest fra <b>${D16[dom]}</b> · middel ${r1(ffm)}, maks ${r1(ffx)} m/s<br>≥ ${kk(VT.transport)} m/s: <b>${t108} t</b>${dt?` (mest fra ${dt})`:''}${stille?` · stille ${stille} t`:''} · n = ${n} t</div>`}
+   <div class="note" style="text-align:center;margin-top:3px">Mest fra <b>${D16[dom]}</b> · middel ${r1(ffm)}, maks ${r1(ffx)} m/s<br>kuling (≥ ${kk(BFG[5])} m/s): <b>${t108} t</b>${dt?` (mest fra ${dt})`:''}${stille?` · stille ${stille} t`:''} · n = ${n} t</div>`}
 
 function renderObs(){
   const d=DATA.find(x=>x.id===obsRoad.value);if(!d)return;const keep=obsStation.value;obsStation.innerHTML='';
@@ -1477,7 +1480,7 @@ function renderObs(){
     const b=[...obsStation.options].map(o=>+o.value).sort((a,c)=>sk(c)-sk(a))[0];if(b!=null)obsStation.value=b}
   const f=v=>v==null?'–':v,sf=v=>v==null?'–':r1(v/1000);
   /* kolonner uten verdier for noen stasjon på strekningen tas bort; stasjoner uten data listes under tabellen */
-  const KOL=[['Tmin','Tmin',tC],['Tmax','Tmaks',tC],['RR','Nedbør',nb],['FFm','Vind middel',wv],['FFmax','Vind maks',wv],['FGmax','Kast maks',wv],['HS','HS målt',f],
+  const KOL=[['Tmin','Tmin',tC],['Tmax','Tmaks',tC],['RR','Nedbør',r1],['FFm','Vind middel',r1],['FFmax','Vind maks',r1],['FGmax','Kast maks',r1],['HS','HS målt',f],
     ['SFl','Snøfokk lav/høy (kg/m²)',(v,x)=>sf(x.SFl)+' / '+sf(x.SFh)]];
   const OBSK={Tmin:'T',Tmax:'T',RR:'RR',FFm:'FF',FFmax:'FF',FGmax:'FG',HS:'HS',SFl:'SFl'};
   const maaler=(s,k)=>s.obs.some(x=>x[OBSK[k]]!=null)||Object.values(s.dag).some(x=>x[k]!=null);
@@ -1550,7 +1553,8 @@ function renderObsCharts(){
     {label:'Retning (°)',data:o.map(x=>x.DD),borderColor:'#999',showLine:false,pointRadius:2,yAxisID:'yd'},
     ...(sfx?[{type:'bar',label:'Snøfokk lav (g/m² per t)',data:o.map(x=>x.SFl),backgroundColor:'rgba(106,61,154,.45)',yAxisID:'ys'},{type:'bar',label:'Snøfokk høy (g/m² per t)',data:o.map(x=>x.SFh),backgroundColor:'rgba(106,61,154,.85)',yAxisID:'ys'}]:[])]},
     options:opt(`${s.navn} – vind${sfx?' og snøfokk':''}`,{y:{min:0,title:{display:true,text:'m/s'}},yd:{position:'right',min:0,max:360,ticks:{stepSize:90},grid:{drawOnChartArea:false}},...(sfx?{ys:{position:'right',min:0,title:{display:true,text:'g/m²'},grid:{drawOnChartArea:false}}}:{})})});
-  dagband(chObsT,o.map(x=>x.t),null,'y');dagband(chObsW,o.map(x=>x.t),'y');
+  [chObsT,chObsW].forEach(ch=>Object.assign(ch.options.scales.x.ticks,{autoSkip:false,minRotation:0,maxRotation:0,callback:(v,i)=>{const h=+osloParts(o[i].t).hour;return h%6?null:String(h).padStart(2,'0')}}));
+  dagband(chObsT,o.map(x=>x.t),null,'y');dagband(chObsW,o.map(x=>x.t),null);
 }
 obsRoad.onchange=()=>{obsStation.value='';renderObs();lastNotat('obs')};obsStation.onchange=renderObsCharts;
 
