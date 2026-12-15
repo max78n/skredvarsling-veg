@@ -10,12 +10,12 @@
    "utarbeidet": "Tore Humstad",
    "kontrollert": "Jeanette Kvalvågnes",
    "tekst": {
-    "Førebyggjande skredkontroll": "",
+    "Forebyggende skredkontroll": "",
     "Vurdering": "Både tørre og våte snøskred kan lausne av seg sjølve som følgje av nysnø og etter kvart regn opp til 1200 moh. Det ligg lite snø på bakken frå før, noko som gir stor friksjon mot underlaget og avgrensa medriving av snø. Dei fleste skred vil difor truleg vere for små til å nå veg.\nUsikre nedbørsmengder gjer skredfarevurderinga litt usikker. Ein bør difor følgje med på korleis snøforholda utviklar seg på strekninga mellom Grasdaltunnelen og skredoverbygget (Sætreskardsfjellet sør), der det skal lite til før skred kan nå vegen.",
-    "Kommentar til vêrprognose": "Det er venta om lag 30 mm nedbør fram til onsdag. Temperaturen vil stige noko, og nedbøren vil kome som snø, sludd eller regn, avhengig av høgda. Over 1300 moh. vil all nedbør kome som snø. Det er venta lett til frisk bris frå sør, etter kvart dreiande vestleg.",
+    "Kommentar til værprognose": "Det er venta om lag 30 mm nedbør fram til onsdag. Temperaturen vil stige noko, og nedbøren vil kome som snø, sludd eller regn, avhengig av høgda. Over 1300 moh. vil all nedbør kome som snø. Det er venta lett til frisk bris frå sør, etter kvart dreiande vestleg.",
     "Snødekke": "Det er lite snø i terrenget. Stein og vegetasjon stikk fram mellom vindpåverka snø.",
     "Skredaktivitet": "Ingen registrerte skred sidan torsdag.",
-    "Vêret fram til no": "I helga det vore kaldt og for det meste klårt vêr, med varierande vindstryrke og -retning. Siste større snøfall var torsdag - fredag."
+    "Været fram til nå": "I helga det vore kaldt og for det meste klårt vêr, med varierande vindstryrke og -retning. Siste større snøfall var torsdag - fredag."
    },
    "kilde": "<46RPSQV03VU4.32P5WIXQ7VW1@svvpsn3kartgc01>",
    "soner": [
@@ -134,6 +134,7 @@
     "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
    },
+   "sprak": "nn",
    "id": "c60715abf172"
   },
   {
@@ -146,12 +147,12 @@
    "utarbeidet": "Tore Humstad",
    "kontrollert": "Jeanette Kvalvågnes",
    "tekst": {
-    "Førebyggjande skredkontroll": "",
+    "Forebyggende skredkontroll": "",
     "Vurdering": "Frå natt til tysdag vil regn og stigande temperatur auke faren for naturleg utløyste, våte laussnøskred. Det er framleis lite snø i skredløpa, og eventuelle skred vil truleg bli små. Det er derfor lite sannsynleg at skred vil nå ned til vegen.",
-    "Kommentar til vêrprognose": "Måndag er det venta 10–15 mm nedbør som snø under rolege vindforhold. Frå natt til tysdag kjem eit markert vêromslag med rask temperaturauke og plussgrader i dei fleste skredløpa. Det er venta ytterlegare 25–30 mm nedbør, hovudsakleg som sludd og regn. Samstundes aukar vestleg til sørvestleg vind til kuling styrke.",
+    "Kommentar til værprognose": "Måndag er det venta 10–15 mm nedbør som snø under rolege vindforhold. Frå natt til tysdag kjem eit markert vêromslag med rask temperaturauke og plussgrader i dei fleste skredløpa. Det er venta ytterlegare 25–30 mm nedbør, hovudsakleg som sludd og regn. Samstundes aukar vestleg til sørvestleg vind til kuling styrke.",
     "Snødekke": "Det er framleis lite snø og usamanhengande snødekke i skredløpa. Nysnø og vind har danna fokksnøflak enkelte stader. Snøoverflata varierer, med stadvis tynne skarelag og kantkorn under (Regobs 473505, 473494).",
     "Skredaktivitet": "Det er ikkje registrert ferske skred.",
-    "Vêret fram til no": "I helga har det kome inntil 15 mm nedbør som snø. Det har vore minusgrader og roleg vind."
+    "Været fram til nå": "I helga har det kome inntil 15 mm nedbør som snø. Det har vore minusgrader og roleg vind."
    },
    "kilde": "<HIMEXLZZ2VU4.L2GFTQ8P68DJ2@svvpsn3kartgc01>",
    "soner": [
@@ -265,6 +266,7 @@
     "img": "https://www.yr.no/nb/innhold/1-66480/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-66480"
    },
+   "sprak": "nn",
    "id": "a4855b5252a3"
   },
   {
@@ -277,12 +279,12 @@
    "utarbeidet": "Tore Humstad",
    "kontrollert": "Jeanette Kvalvågnes",
    "tekst": {
-    "Førebyggjande skredkontroll": "Følg spesielt med på utviklinga ved Skjelingavatnet-Ygnisdal. Om det blir vesentleg flakdanning før regnet kjem, kan skredkontroll ha god effekt.",
+    "Forebyggende skredkontroll": "Følg spesielt med på utviklinga ved Skjelingavatnet-Ygnisdal. Om det blir vesentleg flakdanning før regnet kjem, kan skredkontroll ha god effekt.",
     "Vurdering": "Måndag ettermiddag vil nysnø og frisk bris frå sør-søraust føre til fokksnødanning og auka fare for små snøskred ved Ygnisdalshamrane.\nFrå natt til tysdag vil regn på snødekket auke faren for små, våte snøskred i dei fleste skredløpa. Faren for at skred skal nå vegen, er størst ved Ygnisdalshamrane og Skjelingavatnet, fordi sjølv små skred kan treffe vegen der.",
-    "Kommentar til vêrprognose": "Det er venta rundt 15 mm nedbør per døgn måndag, tysdag og onsdag. Måndag kjem nedbøren som snø i alle lausneområde. Frå natt til tysdag er det venta mildvêr, og både tysdag og onsdag vil nedbøren kome som sludd og regn i dei fleste lausneområda. Måndag blir det frisk bris frå sør-søraust, aukande til stiv kuling frå sørvest tysdag. Onsdag minkar vinden til frisk bris frå sør.",
+    "Kommentar til værprognose": "Det er venta rundt 15 mm nedbør per døgn måndag, tysdag og onsdag. Måndag kjem nedbøren som snø i alle lausneområde. Frå natt til tysdag er det venta mildvêr, og både tysdag og onsdag vil nedbøren kome som sludd og regn i dei fleste lausneområda. Måndag blir det frisk bris frå sør-søraust, aukande til stiv kuling frå sørvest tysdag. Onsdag minkar vinden til frisk bris frå sør.",
     "Snødekke": "Det kom rundt 10 cm nysnø søndag. Under nysnøen er snødekket tynt og prega av vind og tidlegare mildvêr. Før helga vart det observert dårlege bindingar både i fokksnøen og mellom fokksnø og underliggjande skarelag (Regobs 473611, 473565, 473710, 473512).",
     "Skredaktivitet": "Fredag vart eit lite skred løyst ut av skiløparar sørvest for Skjelingavatnet (Regobs 473565).",
-    "Vêret fram til no": "Fredag og laurdag var det kaldt opphaldsvêr og lite vind. Søndag kom det inntil 10 cm nysnø, samtidig som vinden auka til frisk bris og liten kuling frå sør-sørvest."
+    "Været fram til nå": "Fredag og laurdag var det kaldt opphaldsvêr og lite vind. Søndag kom det inntil 10 cm nysnø, samtidig som vinden auka til frisk bris og liten kuling frå sør-sørvest."
    },
    "kilde": "<VBGFTLGZ2VU4.YJQSK2REGLWJ@svvpsn3kartgc01>",
    "soner": [
@@ -396,6 +398,7 @@
     "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
    },
+   "sprak": "nn",
    "id": "9819f4c68694"
   },
   {
@@ -503,6 +506,7 @@
     "img": "https://www.yr.no/nb/innhold/5-94280/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/5-94280"
    },
+   "sprak": "nb",
    "id": "b68fd4e79703"
   },
   {
@@ -621,6 +625,7 @@
     "img": "https://www.yr.no/nb/innhold/1-326091/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-326091"
    },
+   "sprak": "nb",
    "id": "e19f7db38c30"
   },
   {
@@ -633,12 +638,12 @@
    "utarbeidet": "Tore Humstad",
    "kontrollert": "Jeanette Kvalvågnes",
    "tekst": {
-    "Førebyggjande skredkontroll": "Skredkontroll anbefales ikke.",
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
     "Vurdering": "Nysnø kan torsdag føre til små snøskred i enkelte heng. Det er lite snø frå før i dei kjente skredløpa, noko som gir stor friksjon og lite medriving av snø. Det er difor lite sannsynleg at eventuelle skred vil nå veg. Frå fredag og gjennom helga er det venta mindre nedbør og vind, og dermed mindre sannsyn for naturleg utløyste skred.",
-    "Kommentar til vêrprognose": "Det er meldt rundt 10 mm nedbør i løpet av torsdag. Det vil blåse frisk bris frå nordvest. Deretter blir det kaldt, klårt og roleg vintervêr gjennom helga. Neste runde med nedbør er venta frå måndag ettermiddag.",
+    "Kommentar til værprognose": "Det er meldt rundt 10 mm nedbør i løpet av torsdag. Det vil blåse frisk bris frå nordvest. Deretter blir det kaldt, klårt og roleg vintervêr gjennom helga. Neste runde med nedbør er venta frå måndag ettermiddag.",
     "Snødekke": "Snødekket er tynt og usamanhengande. Eldre snø er smelteomdanna og gjenfrose. Oppå denne ligg kombinasjonar av fokksnø, nysnø og skare (Regobs 472941, 472687, 473082). I Skredene og Kvassdalen er det svært lite snø.",
     "Skredaktivitet": "Ingen ferske skred.",
-    "Vêret fram til no": "Dei siste tre dagane har det kome rundt 4 mm nedbør. Det siste døgnet har den kome med lett bris frå vest. Det er torsdag morgon minusgrader i alle skredløp."
+    "Været fram til nå": "Dei siste tre dagane har det kome rundt 4 mm nedbør. Det siste døgnet har den kome med lett bris frå vest. Det er torsdag morgon minusgrader i alle skredløp."
    },
    "kilde": "<AHT9MODT1VU4.UD5ZP7OJ6CEO1@svvpsn3kartgc01>",
    "soner": [
@@ -704,6 +709,7 @@
     "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
    },
+   "sprak": "nn",
    "id": "b6e9af1b390e"
   },
   {
@@ -716,12 +722,12 @@
    "utarbeidet": "Tore Humstad",
    "kontrollert": "Jeanette Kvalvågnes",
    "tekst": {
-    "Førebyggjande skredkontroll": "",
+    "Forebyggende skredkontroll": "",
     "Vurdering": "Nysnø og snøfokk torsdag kan føre til små og middels store snøskred. Det er likevel lite snø i terrenget frå før, noko som gir stor friksjon og lite medriving av snø langs skredløpa. Det er difor lite sannsynleg at eventuelle skred vil nå veg. Frå fredag og gjennom helga er det venta mindre nedbør og vind, og dermed mindre sannsyn for naturleg utløyste skred.",
-    "Kommentar til vêrprognose": "I løpet av torsdagen er det venta om lag 30 mm nedbør som snø i alle skredløp. Vinden kjem frøst frå sørvest, deretter frå nordvest. Vindstyrke frå frisk bris til stiv kuling. Frå natt til fredag blir det opphald, roleg vind og litt kaldare. Slik blir det gjennom helga.",
+    "Kommentar til værprognose": "I løpet av torsdagen er det venta om lag 30 mm nedbør som snø i alle skredløp. Vinden kjem frøst frå sørvest, deretter frå nordvest. Vindstyrke frå frisk bris til stiv kuling. Frå natt til fredag blir det opphald, roleg vind og litt kaldare. Slik blir det gjennom helga.",
     "Snødekke": "Det er kome 6-12 cm snø det siste døgnet. Men det er lite snø i terrenget. Stein og vegetasjon stikk fram. Under 1100 moh. er snøpakka smelteomdanna, bortsett fra nysnøen som ligg på toppen. Over 1500 moh. finst tørr fokksnø, men også mildvêrskare med innslag av kantkorn over (Regobs 472472, 473204).",
     "Skredaktivitet": "Det er ikkje observert skred siste døgn (Regobs 473204).",
-    "Vêret fram til no": "6-8 mm nedbør siste døgn. Vind frå vest og nordvest, 9-16 m/s. Det har siste døgn vore minusgarder i alle skredløp. Det er tett skydekke og lite utstråling."
+    "Været fram til nå": "6-8 mm nedbør siste døgn. Vind frå vest og nordvest, 9-16 m/s. Det har siste døgn vore minusgarder i alle skredløp. Det er tett skydekke og lite utstråling."
    },
    "kilde": "<KFWS4ADT1VU4.ZC1PWTWY7NL52@svvpsn3kartgc01>",
    "soner": [
@@ -795,6 +801,7 @@
     "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
    },
+   "sprak": "nn",
    "id": "dda284b28400"
   },
   {
@@ -918,6 +925,7 @@
     "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
    },
+   "sprak": "nb",
    "id": "277dd8f1b5c7"
   },
   {
@@ -1054,6 +1062,7 @@
     "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
    },
+   "sprak": "nb",
    "id": "d1ade9c189a7"
   },
   {
@@ -1153,6 +1162,7 @@
     "img": "https://www.yr.no/nb/innhold/1-66480/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-66480"
    },
+   "sprak": "nb",
    "id": "6b6b96650389"
   },
   {
@@ -1244,6 +1254,7 @@
     "img": "https://www.yr.no/nb/innhold/1-326091/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-326091"
    },
+   "sprak": "nb",
    "id": "d9237d2c8704"
   },
   {
@@ -1327,6 +1338,7 @@
     "img": "https://www.yr.no/nb/innhold/5-94280/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/5-94280"
    },
+   "sprak": "nb",
    "id": "e4ce39107931"
   },
   {
@@ -1406,6 +1418,7 @@
     "img": "https://www.yr.no/nb/innhold/1-283732/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-283732"
    },
+   "sprak": "nb",
    "id": "38c14786b1d2"
   },
   {
@@ -1509,6 +1522,7 @@
     "img": "https://www.yr.no/nb/innhold/1-283732/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-283732"
    },
+   "sprak": "nb",
    "id": "5dafdb346544"
   },
   {
@@ -1591,6 +1605,7 @@
     "img": "https://www.yr.no/nb/innhold/1-326091/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-326091"
    },
+   "sprak": "nb",
    "id": "377c6143e250"
   },
   {
@@ -1674,6 +1689,7 @@
     "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
    },
+   "sprak": "nb",
    "id": "483bb8cef3ac"
   },
   {
@@ -1749,6 +1765,7 @@
     "img": "https://www.yr.no/nb/innhold/5-94280/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/5-94280"
    },
+   "sprak": "nb",
    "id": "b132ac76236b"
   },
   {
@@ -1832,6 +1849,7 @@
     "img": "https://www.yr.no/nb/innhold/1-66480/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-66480"
    },
+   "sprak": "nb",
    "id": "b9569addec28"
   },
   {
@@ -1923,6 +1941,7 @@
     "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
    },
+   "sprak": "nb",
    "id": "e809463e1b63"
   },
   {
@@ -1998,6 +2017,7 @@
     "img": "https://www.yr.no/nb/innhold/1-66480/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-66480"
    },
+   "sprak": "nb",
    "id": "293cecf4c7d9"
   },
   {
@@ -2073,6 +2093,7 @@
     "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
    },
+   "sprak": "nb",
    "id": "2986a98889f9"
   },
   {
@@ -2155,6 +2176,7 @@
     "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
    },
+   "sprak": "nb",
    "id": "b4499d0d4e1c"
   },
   {
@@ -2230,6 +2252,7 @@
     "img": "https://www.yr.no/nb/innhold/5-94280/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/5-94280"
    },
+   "sprak": "nb",
    "id": "d5cb6c05e0a0"
   },
   {
@@ -2312,6 +2335,7 @@
     "img": "https://www.yr.no/nb/innhold/1-326091/meteogram.svg",
     "href": "https://www.yr.no/nb/værvarsel/graf/1-326091"
    },
+   "sprak": "nb",
    "id": "e18ae66761b8"
   },
   {
@@ -47281,5 +47305,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-14T12:56+01:00"
+ "hentet": "2026-12-15T10:44+01:00"
 }

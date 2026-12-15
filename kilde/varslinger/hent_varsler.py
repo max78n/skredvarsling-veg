@@ -147,6 +147,13 @@ def rader_i(tab):
 
 # nynorske varsel (f.eks. Rv13 Vikafjellet): metafelt får bokmålsnøkler
 NYNORSK_META = {'Gyldig frå': 'Gyldig fra', 'Utarbeidd av': 'Utarbeidet av', 'Neste varsel innan': 'Neste varsel innen'}
+# tekstfelt: nynorske overskrifter lagres under bokmålsnøkkelen viseren slår opp; språket lagres i 'sprak'
+NYNORSK_TEKST = {'Førebyggjande skredkontroll': 'Forebyggende skredkontroll', 'Kommentar til vêrprognose': 'Kommentar til værprognose',
+                 'Vêrprognose': 'Værprognose', 'Vêret fram til no': 'Været fram til nå'}
+
+def normaliser_tekst(felt):
+    """(felt med bokmålsnøkler, True hvis minst én overskrift var nynorsk)"""
+    return {NYNORSK_TEKST.get(k, k): x for k, x in felt.items()}, any(k in NYNORSK_TEKST for k in felt)
 
 DAG = re.compile(r'(mandag|måndag|tirsdag|tysdag|onsdag|torsdag|fredag|lørdag|laurdag|søndag|sundag)\s+\d{1,2}\.\d{1,2}', re.I)
 
@@ -164,6 +171,7 @@ def tolk_epost(src):
             k = tekst(c[i])
             if k.endswith(':') and len(k) < 30:
                 k = k[:-1].strip(); ut['meta'][NYNORSK_META.get(k, k)] = tekst(c[i + 1])
+                if k in NYNORSK_META: ut['nn'] = True
     # aktsomhetstabell
     for tab in alle(t.rot, 'table'):
         rr = rader_i(tab)
@@ -244,19 +252,23 @@ def tolk(src, mottatt=None, kilde=''):
         pers = dict(re.findall(r'(Utarbeidet|Kontrollert) av ([^·]+)', meta))
         utarb, kontr = pers.get('Utarbeidet', ''), pers.get('Kontrollert', '')
         soner, slots, lev, tiltak, meteo = data.get('zones', []), data.get('slots', []), data.get('levels') or [], {}, None
+        nn = 'Gyldig frå' in meta
     else:  # e-postformatet
         e = tolk_epost(src); m = e['meta']
         tittel, felt = e.get('tittel', ''), e['tekst']
         gyldig, neste = tid(m.get('Gyldig fra')), tid(m.get('Neste varsel innen'))
         utarb, kontr = m.get('Utarbeidet av', ''), m.get('Kontrollert av', '')
         soner, slots, lev, tiltak, meteo = e['soner'], e['slots'], e['nivaa'], e['tiltak'], e.get('meteogram')
+        nn = bool(e.get('nn'))
+    felt, nn_felt = normaliser_tekst(felt or {})
     mk = re.search(r'\b(E|Rv|Fv)\.?\s*(\d+)', tittel, re.I)
     kode = (mk.group(1) + mk.group(2)).upper() if mk else ''
     v = {'prosjekt': PROSJ.get(kode, ''), 'strekning': NAVN.get(PROSJ.get(kode, ''), tittel.replace('Skredvarsel for', '').strip()),
          'tittel': tittel, 'gyldig_fra': gyldig, 'neste': neste, 'mottatt': mottatt,
          'utarbeidet': (utarb or '').strip(), 'kontrollert': (kontr or '').strip(), 'tekst': felt, 'kilde': kilde,
          'soner': soner, 'slots': slots, 'tider': slot_tider({'slots': slots}, gyldig), 'nivaa': lev,
-         'maks': max((x for r in lev for x in r), default=None), 'tiltak': tiltak, 'meteogram': meteo}
+         'maks': max((x for r in lev for x in r), default=None), 'tiltak': tiltak, 'meteogram': meteo,
+         'sprak': 'nn' if nn or nn_felt else 'nb'}
     if not any(lev): v['feil'] = 'Fant ikke aktsomhetstabellen – bare originalen vises'
     return v
 
