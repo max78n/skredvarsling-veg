@@ -220,14 +220,14 @@ function rad(id){
     <td data-tip="${esc(nbT(pr('p2','rr'),'Nedbør '+PN.p2+' (MEPS i løsneområdet, høyeste delområde)'))}">${nb(pr('p2','rr'))}</td>${kast('p2')}${regn('p2')}${iso('p2')}
     <td data-tip="Skyggevarsel i dag: ${p.skygge?.i_dag?SKN[p.skygge.i_dag.maks]:'ingen data'}; i morgen: ${p.skygge?.i_morgen?SKN[p.skygge.i_morgen.maks]:'ingen data'}. ▲ = øker, ▼ = avtar fra i dag til i morgen.">${skB(p.skygge?.i_dag)} ${skB(p.skygge?.i_morgen)}${pilN(p.skygge?.i_morgen?.maks,p.skygge?.i_dag?.maks)}</td></tr>`}
 function tegn(){
-  const T=B.tekst||{},M=B.merk||{},RS=B.rs;
+  const T=B.tekst||{};
   VT=B.vt||{transport:10.8,kraftig:17.2,sterk:24.5};
   briefDato.textContent=dag(B.i_dag);
   const alder=VIS?0:(Date.now()-new Date(B.laget))/36e5;
   briefChips.innerHTML=[`<span class="chip ${alder>20?'adv':'ok'}">Laget ${tid(B.laget)}</span>`,`<span class="chip">Obs til ${tid(B.obs_siste)}</span>`,
     `<span class="chip">MEPS ${esc(B.meps||'–')}</span>`,`<span class="chip ${B.feil.length?'adv':'ok'}">${B.feil.length?B.feil.length+' feil ved henting':'Alle kilder hentet'}</span>`,
     B.varsom_utstedt?'':`<span class="chip">Varsom: ingen regionale varsler utstedt</span>`].join('');
-  briefNote.innerHTML=`<b>Automatisk generert, ikke kvalitetssikret.</b> Tall fra MET Frost, NVE seNorge, MET Locationforecast (MEPS), Varsom og MET farevarsler. Utheving etter indikative grenser (nysnø ≥ ${M.nysno} cm, ΔHS ≥ ${M.dHS3} cm på 3 døgn${RS?`, regn på snø ≥ ${RS.g[0]} mm i bunnen av løsneområdet`:''}) – ikke terskler.`+
+  briefNote.innerHTML=`<b>Automatisk generert, ikke kvalitetssikret.</b> Tall fra MET Frost, NVE seNorge, MET Locationforecast (MEPS), Varsom og MET farevarsler.`+
     (alder>20?` <b style="color:#b0302a">Briefen er ${Math.round(alder)} timer gammel.</b>`:'');
   briefLd.innerHTML=Object.entries(B.landsdeler).map(([k,L])=>{
     const fv=L.farevarsler.length?L.farevarsler.map(x=>`<div class="fv"><span class="fvn ${esc(x.niva)}"></span>${fvTxt(x)}</div>`).join(''):'<span class="note">Ingen farevarsler for land.</span>';
