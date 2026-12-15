@@ -41,7 +41,7 @@ Skred AS-stasjonen (Vikafjell cs001) og Wyssen-tårnene er ikke offentlige data 
 - **Ny geometri** (løsneområder, veglinje): kjør `kilde/engangs/lag_kartbilder.py` og last opp `site/fliser`, `site/bakgrunn` og `site/detalj` på nytt.
 
 ## Fanen Notat
-- Menyrekkefølge: Morgenbrief, Værpakke, Stabilitetssolver, Setningskatalog, Notat, Prosjektinfo, Skredvarsel-viser. Varselskriver og SP-solver er fjernet (25.11.2026).
+- Menyrekkefølge: Morgenbrief, Værpakke, Stabilitetssolver, Notat, Prosjektinfo, Skredvarsel-viser, Lengdeprofil (prøve). Varselskriver og SP-solver er fjernet (25.11.2026). Setningskatalog og Dashboard (prøve) er tatt ut av menyen 15.12.2026; filene (`site/setninger.html`, `site/dashboard.html`) ligger fortsatt og kan åpnes direkte, og dashboardet bygges fortsatt.
 - Notat samler per strekning det som overføres fra Værpakke (notatene under Observasjoner og Prognose), Stabilitetssolver og Setningskatalog, i hver sin del. Tekstene kan redigeres, slettes og kopieres. Lagres i nettleseren (`skred.notat.<strekning>`).
 - Delt visning: valgt fane til venstre, Notat til høyre.
 - Stabilitet vises med farger som i Stabilitetssolver: utløsbarhet × utbredelse = sannsynlighet, fordeling av utløsbarhet og matrisen med treffet markert.
