@@ -3,6 +3,15 @@
   {
    "id": "e134",
    "navn": "E134 Haukelifjell",
+   "regobs_tillegg": [
+    {
+     "navn": "Røldal",
+     "lat": 59.835,
+     "lon": 6.722,
+     "radius_m": 1500,
+     "merknad": "Fast observasjonspunkt (obskorps) vest for Røldal, ca. 7 km fra veglinja. Tatt med i tillegg til 3 km-bufferen (Max 15.12.2026)."
+    }
+   ],
    "delomr": [
     {
      "navn": "Austmannalia",
