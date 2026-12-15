@@ -1,0 +1,35 @@
+{
+"strekning": "Rv85 Gullesfjord",
+"kilde": "Posisjon: site/varsler/kart_data.js. Høyde: Kartverket høydedata, DTM 1 m (terrenghøyde i posisjonen)",
+"hentet": "2026-12-10",
+"taarn": [
+{
+"navn": "UP1",
+"lat": 68.54899,
+"lon": 15.72602,
+"plan": false,
+"moh": 408
+},
+{
+"navn": "UP2",
+"lat": 68.5508,
+"lon": 15.72909,
+"plan": false,
+"moh": 449
+},
+{
+"navn": "UP3",
+"lat": 68.55151,
+"lon": 15.73252,
+"plan": false,
+"moh": 438
+},
+{
+"navn": "UP4",
+"lat": 68.55228,
+"lon": 15.73845,
+"plan": false,
+"moh": 308
+}
+]
+}

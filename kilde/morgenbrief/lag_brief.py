@@ -7,7 +7,7 @@ Bruk:
 --kort skriver et kompakt tekstsammendrag.
 --tekst legger inn skrevne oppsummeringer: {"landsdel": {"S": "...", "N": "..."}, "prosjekt": {"e134": "...", ...}}.
    (Brukes ikke i GitHub-versjonen; briefen viser da bare tall.)
-Grensene i MERK brukes bare til fargetrinn i tabellene; de er indikative, ikke terskler for varsling."""
+MERK lagres i briefen (merk), men brukes ikke lenger til farger eller utheving i visningen."""
 import json, sys, math, time, datetime as dt, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
@@ -40,6 +40,15 @@ I_MORGEN = I_DAG + dt.timedelta(days=1)
 D0 = B['d0']                                         # siste observerte døgn (slutter kl. 06 UTC denne datoen)
 P1 = dt.datetime.combine(dt.date.fromisoformat(D0), dt.time(6), dt.timezone.utc)   # start prognosedøgn 1
 feil = list(B.get('feil', []))
+# seNorge/GTS-feil slås sammen til én linje (ved utfall hos NVE feiler alle 2 × delområder med samme melding)
+_gts = [x for x in feil if x.startswith(('gts ', 'gtsveg '))]
+if len(_gts) > 2:
+    _st = B.get('status', {}).get('gts') or {}
+    _msg = sorted({x.split(': ', 1)[-1] for x in _gts})
+    feil = [x for x in feil if x not in _gts] + [
+        f"seNorge/GTS (gts.nve.no): {len(_gts)} av {_st.get('tot', '?')} punkt feilet ({'; '.join(_msg)}). "
+        + ('Feil hos NVE. ' if all('HTTP Error 5' in m for m in _msg) else '')
+        + "Briefen lages på nytt automatisk ved neste kjøring fram til kl. 10."]
 
 def get(url, forsok=3, timeout=60):
     for i in range(forsok):
@@ -109,11 +118,11 @@ with ThreadPoolExecutor(4) as ex:
 def prog_periode(rows, a, b, d):
     xs = [x for x in rows if a < dt.datetime.fromisoformat(x['t'].replace('Z', '+00:00')) + dt.timedelta(hours=1) <= b]
     if not xs: return None
-    rr = sum(x.get('RR') or 0 for x in xs); rrx = sum(x.get('RRmax') or x.get('RR') or 0 for x in xs)
+    rr = sum(x.get('RR') or 0 for x in xs); rrx = mx(x.get('RRmax') if x.get('RRmax') is not None else x.get('RR') for x in xs)   # høyeste timeverdi (90-persentil), mm/t – ikke summert
     ns = sum((x.get('RR') or 0) for x in xs if x.get('T') is not None and x['T'] <= 0.5)
     iso = [isoterm(x.get('T'), x.get('Tb'), d['topp'], d['bunn']) for x in xs]
     rs = regn_pa_sno(xs, d)
-    return {'timer': len(xs), 'rr': r1(rr), 'rrx': r1(rrx), 'nysno': r1(ns), 'Tt0': r1(mn(x.get('T') for x in xs)), 'Tt1': r1(mx(x.get('T') for x in xs)),
+    return {'timer': len(xs), 'rr': r1(rr), 'rrx': r1(rrx) if rrx is not None else None, 'nysno': r1(ns), 'Tt0': r1(mn(x.get('T') for x in xs)), 'Tt1': r1(mx(x.get('T') for x in xs)),
             'Tb1': r1(mx(x.get('Tb') for x in xs)), 'ff': r1(mx(x.get('FF') for x in xs)), 'fg': r1(mx(x.get('FG') for x in xs)),
             'retn': hovedretning(xs), 'iso0': mn(iso), 'iso1': mx(iso), 'regn_bunn': rs['rb'], 'regn_topp': rs['rt'], 'regn_hmax': rs['hmax'],
             'tr': sum(1 for x in xs if (x.get('FF') or 0) >= VT['transport']), 'tr_retn': hovedretning(xs, VT['transport'])}
@@ -157,7 +166,10 @@ def skygge_dag(rid, dato):
         dl = (E.get(en) or {}).get('del') or ''
         per[dl] = max(per.get(dl, 0), v[0])
     hoy = [E.get(en, {}).get('navn', en) for en, v in x['enheter'].items() if v[0] > 0]
-    return {'maks': max([v[0] for v in x['enheter'].values()], default=0), 'per_del': per, 'baner': hoy}
+    fl = (((B.get('skyggeflagg') or {}).get(rid) or {}).get('dager') or {}).get(dato)   # flagg mot utsendt varsel (ikke nivåforslag)
+    over = [E.get(en, {}).get('navn', en) for en, f in (fl or {}).get('en', {}).items() if f[0] == 'over']
+    return {'maks': max([v[0] for v in x['enheter'].values()], default=0), 'per_del': per, 'baner': hoy,
+            'varslet': fl is not None, 'n_over': len(over), 'flagget': over}
 
 def frost_rader24(sid):
     f = B.get('frost', {}).get(sid)
@@ -239,11 +251,12 @@ def kort():
             o.append(f"Varsom {v0.get('region', '–')}: skredproblem i dag: " +
                      ('; '.join(f"{p['type']} ({p['h']} moh., {p['eksp']}, {p['str']}, {p['sens']})" for p in v0.get('problemer', [])) or 'ingen'))
             s0, s1 = P['skygge']['i_dag'], P['skygge']['i_morgen']
-            o.append(f"Skyggevarsel maks (0 grønt–3 rødt): i dag {f(s0 and s0['maks'])}, i morgen {f(s1 and s1['maks'])}")
+            fs = lambda x: '–' if not x else ('ingen utsendt varsel' if not x['varslet'] else (f"{x['n_over']} flagget ({', '.join(x['flagget'])})" if x['n_over'] else 'ingen flagg'))
+            o.append(f"Skyggevarsel (flagg der Varsom-kjeden er høyere enn utsendt varsel, ikke nivåforslag): i dag {fs(s0)}, i morgen {fs(s1)}")
             for d in P['deler']:
                 ob, p1, p2 = d['obs'] or {}, d['p1'] or {}, d['p2'] or {}
                 o.append(f"- {d['navn']} ({d['bunn']}–{d['topp']} moh.): siste døgn RR {f(ob.get('rr'), ' mm')}, nysnø {f(ob.get('nysno'), ' cm')}, Tm {f(ob.get('tm'), ' °C')}, HS {f(ob.get('hs'), ' cm')} (Δ3d {f(ob.get('dhs3'))}). "
-                         f"I dag: RR {f(p1.get('rr'))} (maks {f(p1.get('rrx'))}) mm, nysnø est. {f(p1.get('nysno'))} mm, T topp {f(p1.get('Tt0'))}/{f(p1.get('Tt1'))} °C, vind {f(p1.get('ff'))}/kast {f(p1.get('fg'))} m/s fra {f(p1.get('retn'))}, 0-iso {f(p1.get('iso0'))}–{f(p1.get('iso1'))} moh. "
+                         f"I dag: RR {f(p1.get('rr'))} mm (maks {f(p1.get('rrx'))} mm/t), nysnø est. {f(p1.get('nysno'))} mm, T topp {f(p1.get('Tt0'))}/{f(p1.get('Tt1'))} °C, vind {f(p1.get('ff'))}/kast {f(p1.get('fg'))} m/s fra {f(p1.get('retn'))}, 0-iso {f(p1.get('iso0'))}–{f(p1.get('iso1'))} moh. "
                          f"I morgen: RR {f(p2.get('rr'))} mm, T topp {f(p2.get('Tt0'))}/{f(p2.get('Tt1'))}, vind {f(p2.get('ff'))}/kast {f(p2.get('fg'))} fra {f(p2.get('retn'))}, 0-iso {f(p2.get('iso1'))}.")
             sx = [s for s in P['stasjoner'] if s['data']]
             if sx:

@@ -10,6 +10,7 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 | `kilde/morgenbrief/` | `lag_brief.py` og `mal_brief.html` |
 | `kilde/skredbaner/` | `hent_bilder.py` (hendelsesbilder fra PowerPoint) |
 | `kilde/varslinger/` | `hent_varsler.py` (henter utsendte skredvarsel fra Gmail), `mal_varsler.html` + `bygg_side.py` (lager `site/varsler.html`), `lag_kartdata.py` (kartdata til fanen) |
+| `kilde/dashboard/` | `bygg_dashboard.py` + `mal_dashboard.html`: lager `site/dashboard.html` (prøve) av `data.json` fra Værpakke-bygget og `site/varsler/varsler.json` |
 | `kilde/engangs/` | `lag_kartbilder.py` (lager kartfliser og bakgrunnsbilder på nytt ved ny geometri) |
 | `data/` | Excel- og PowerPoint-filer som brukes av skriptene |
 | `.github/workflows/oppdater.yml` | Kjøreplan |
@@ -24,14 +25,14 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 
 ## Oppsett (én gang)
 1. Lag et offentlig repo, for eksempel `skredvarsling-veg`, og last opp innholdet i denne mappa.
-2. **Settings → Secrets and variables → Actions → New repository secret**. Legg inn tre hemmeligheter:
+2. **Settings → Secrets and variables → Actions → New repository secret**. Legg inn hemmelighetene:
    - `FROST_CLIENT_ID`: Frost client-ID
-   - `SKREDAS_TOKEN`: Skred AS-token
-   - `WYSSEN_KEY`: Wyssen-nøkkel
    - `GMAIL_BRUKER`, `GMAIL_APP_PASSORD` (app-passord), `VARSEL_AVSENDER` (avsenderadressen til varslingsverktøyet): for fanen Varslinger. Uten disse hentes ingen varsel.
 3. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 4. **Actions**: slå på arbeidsflytene hvis GitHub spør om det. Kjør så **Oppdater data → Run workflow**.
 5. Sida ligger på `https://<brukernavn>.github.io/<repo>/`.
+
+Skred AS-stasjonen (Vikafjell cs001) og Wyssen-tårnene er ikke offentlige data og skal ikke ligge i dette repoet eller på Pages. `bygg.py` og `lag_forcing.py` tar dem bare med når `VAERPAKKE_INTERN=1` er satt (intern kjøring med egen config og egne nøkler).
 
 ## Endringer
 - **Strekninger, stasjoner, kameraer og meteogrampunkter** endres i `kilde/vaerpakke/config.json`. Gjelder fra neste kjøring.
@@ -40,9 +41,10 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 - **Ny geometri** (løsneområder, veglinje): kjør `kilde/engangs/lag_kartbilder.py` og last opp `site/fliser`, `site/bakgrunn` og `site/detalj` på nytt.
 
 ## Fanen Notat
-- Menyrekkefølge: Morgenbrief, Værpakke, Stabilitetssolver, Setningskatalog, Notat, Prosjektinfo, Skredvarsel-viser. Varselskriver og SP-solver er fjernet (25.11.2026).
-- Notat samler per strekning det som overføres fra Værpakke (notatene under Observasjoner og Prognose), Stabilitetssolver og Setningskatalog, i hver sin del. Tekstene kan redigeres, slettes og kopieres. Lagres i nettleseren (`skred.notat.<strekning>`).
-- Delt visning: valgt fane til venstre, Notat til høyre.
+- Menyrekkefølge: Morgenbrief, Værpakke, Stabilitetssolver, Lengdeprofil (prøve) som varslingsverktøy, deretter gruppen «Informasjon» (Prosjektinfo, Prosedyre, Skredvarsel-viser) med lenke ↗ til `site/oversikt.html`, en egen inngangsside uten verktøymeny som kan deles med andre enn varslere. Fanene i gruppen merkes med `info:true` i `SIDER` i `site/index.html`. Varselskriver og SP-solver er fjernet (25.11.2026). Setningskatalog og Dashboard (prøve) er tatt ut av menyen 15.12.2026; filene (`site/setninger.html`, `site/dashboard.html`) ligger fortsatt og kan åpnes direkte, og dashboardet bygges fortsatt.
+- Notat er ikke lenger i menyen (15.12.2026). Knappen **Notat ▸** i menylinja åpner notatet til høyre for fanen man ser på (delt visning, bredden kan dras); **Notat ◂** lukker det. I vindu smalere enn 900 px vises notatet over hele bredden. Gamle lenker til `#notat` åpner notatet til høyre.
+- Notatet er ett fritt tekstfelt per strekning, og under det en liste «Overført» med det som sendes fra Stabilitetssolver. Setningskatalogen og meteogramvalget «i varsel» i Værpakke sender ikke lenger noe (fjernet 15.12.2026). En overføring åpner notatet automatisk. Lagres i nettleseren (`skred.notat.<strekning>`, feltet `fri` + listene).
+- De faste notatboksene under Observasjoner og Prognose i Værpakke er fjernet. Tekst som lå i dem (`vp_notat_obs_<id>`, `vp_notat_prog_<id>`) flyttes én gang inn i det frie notatet første gang notatet åpnes; de gamle nøklene slettes ikke. Tidligere overførte poster fra boksene vises i «Overført».
 - Stabilitet vises med farger som i Stabilitetssolver: utløsbarhet × utbredelse = sannsynlighet, fordeling av utløsbarhet og matrisen med treffet markert.
 - Morgenbrief-fanen (`start.html`) har ikke lenger tidsplan, verktøylenker eller timeføring (25.11.2026).
 - Dimensjonerende skredstørrelser og konsekvensmatriser vises nederst i Prosjektinfo for valgt strekning (`skredbaner.html?inne=1`), ikke som egen fane.
@@ -67,7 +69,30 @@ Statisk nettside for stedsspesifikk skredvarsling (Statens vegvesen). GitHub Act
 - **Vind (prøve)**: farger og vindrose etter snøtransport (5/8/15/20 m/s) i stedet for Beaufort, timer med middelvind ≥ 8 m/s, og ingen fargekoding av retning. Grensene står i `config.json` (`vind_transport`).
 - Tomme kolonner i stasjonstabellene skjules; stasjoner uten data listes under tabellen.
 
+## Skyggevarsel (fra 10.12.2026: flagg, ikke nivåforslag)
+- Varsom-varselet kjøres gjennom kjeden skredproblem (høyde, himmelretning) → løsneområde → S (utløsbarhet × utbredelse, God × Mange = S1) → D → relativt utløp (middels, kort ved våt snø) → K fra skredbanens matrise → nivå. Resultatet sammenlignes med nivået i det utsendte varselet for delområdet.
+- Fanen Skyggevarsel (fra 11.12.2026) viser hver skredbane og hvert døgn som en diagonalt delt celle: øvre trekant er nivået Varsom-varselet gir gjennom skredbanekjeden, nedre trekant er nivået i det utsendte varselet for delområdet (Grønt/Gult/Oransje/Rødt). Ensfarget celle = samme nivå. ⚑ Varsom-kjeden høyere, ◇ varslet høyere, • treff uten konsekvensmatrise. Periode: alle døgn i arkivet eller 5 døgn rundt valgt dato. Ved siden av står en matrise (utsendt × Varsom-kjeden) med antall skredbane-døgn i perioden. Bakgrunn: baseline 2025/26 (Rv13, Rv15, E134) ga POD 61/106 og FAR 153/214 for gult eller høyere.
+- Varsleren kan sette avvikskode per skredbane (lagres i nettleseren, eksporteres som CSV fra fanen). Morgenbriefen viser antall flagg (⚑ n).
+- **Avvikslogg** `data/skyggelogg/skyggelogg_<sesong>.jsonl`: én linje per utsendt varsel × skredbane, skrevet første gang varselet sees (arbeidsflyten committer fila). Inneholder varslet nivå per døgn, Varsom-problemene og kjeden for Varsom-varsel publisert før varselet ble mottatt (senere publiseringer merkes `ved_sending: false`), flagg, prognose fra Locationforecast/MEPS (bare når linja skrives innen 6 t etter mottak) og regObs-treff for strekningen. Varslerens komponentvalg (problem, høyde, retning, S, D, utløp, K), avvikskode, «skredproblem gyldig hele perioden» og NVDB 445 står som `null` og må fylles fra varslingsverktøyet eller i etterkant. Slå av med miljøvariabelen `SKYGGELOGG=0`.
+- Fanen Skyggevarsel viser POD og FAR for sesongen, regnet ut av bygg.py fra loggen (`skyggestat`). Enhet: delområde × døgn × varsel, kjeden = høyeste nivå blant skredbanene i delområdet, fasit = nivået i utsendt varsel (ikke observerte skred), bare døgn der Varsom var publisert før varselet ble mottatt.
+- Delområdenavn i varselet matches mot skyggeconfig med navnelikhet (Breidalen/Breiddalen osv.). Skredbaner uten treff vises med (?) i fanen.
+
 ## Merknader
 - Repoet er offentlig. Ikke legg inn nøkler, passord eller telefonnumre i filene. Nøkler hører bare hjemme i Secrets.
 - Lagrede notater, innstillinger og lærte setninger ligger i nettleseren (localStorage) for hver adresse. Det som er lagret på claude.ai-versjonen, følger ikke med automatisk.
 - Bakgrunnskart: © Kartverket. MEPS: MET Norway (CC BY 4.0). Værsymboler: MET Norway (MIT-lisens).
+
+## Fanen Dashboard (prøve)
+- Lages i hver kjøring av `kilde/dashboard/bygg_dashboard.py` (steg «Dashboard (prøve)» i `oppdater.yml`, `continue-on-error`, stopper ikke publiseringen). Leser `data.json` (offentlig config + innebygde Værpakke-data) og `site/varsler/varsler.json`. Ingen nøkler leses eller bygges inn.
+- Faste plasser: A (tidsakse, bare tidsserier), B1, B2 og C (paneler). Moduler dras fra biblioteket til valgt plass. Låste felt: gjeldende skredvarsel og datastatus. Moduser: Tilbakeblikk, Nowcast, Prognose. Alle strekninger.
+- Utsendte varsel vises som tidsserie (nivå per sone) på samme akse som observasjon og prognose.
+- Notat lagres i nettleseren under `vp.dash.notat.<strekning>` og deles ikke med Notat-fanen. Oppsett lagres under `vp.dash.proto.v1`.
+- Lokalt: `python3 kilde/dashboard/bygg_dashboard.py <data.json eller vaerpakke.html> site/varsler/varsler.json kilde/dashboard/mal_dashboard.html site/dashboard.html`.
+- Kobling til prosjektlåsen i menyen (postMessage) er ikke gjort.
+
+## Datatyper og datakvalitet (analyse 14.12.2026)
+- Alle visninger merker data som **MÅLT** (værstasjon), **ANALYSE/MODELL** (seNorge, SNOWPACK) eller **PROGNOSE** (MEPS/ECMWF). seNorge er en interpolert analyse og snømodell, ikke observasjon.
+- Vindfarger og vindrose bruker grensene for snøtransport i `config.json → vind_transport` (lav 5, transport 8, kraftig 15, sterk 20 m/s) i hele Værpakke, Morgenbrief og dashboard.
+- Frost-timesverdier med `qualityCode` ≥ 5 eller utenfor fysiske grenser forkastes (`KV_MAX`, `KV_GRENSER` i `bygg.py`); antallet vises under stasjonstabellen. Døgnverdier lagrer antall timer (`nT`, `nRR`); døgn med færre enn 24 timer vises kursivt med n/24. `?` = mangler, `·` = stasjonen måler ikke elementet.
+- Interne kamera-IP-adresser (10.x.x.x) tas bare med ved `VAERPAKKE_INTERN=1`.
+- Ikke gjort: klimatologisk persentil for nedbør/nysnø, og avvik MEPS mot stasjon siste 24 t (krever lagret prognosearkiv).

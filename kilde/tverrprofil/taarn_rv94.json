@@ -1,0 +1,42 @@
+{
+"strekning": "Rv94 Hammerfest",
+"kilde": "Posisjon: site/varsler/kart_data.js. Høyde: Kartverket høydedata, DTM 1 m (terrenghøyde i posisjonen)",
+"hentet": "2026-12-10",
+"taarn": [
+{
+"navn": "St1",
+"lat": 70.51551,
+"lon": 23.93946,
+"plan": false,
+"moh": 96
+},
+{
+"navn": "St2",
+"lat": 70.51516,
+"lon": 23.9382,
+"plan": false,
+"moh": 94
+},
+{
+"navn": "St3",
+"lat": 70.51486,
+"lon": 23.93728,
+"plan": false,
+"moh": 90
+},
+{
+"navn": "Kl1",
+"lat": 70.6545,
+"lon": 23.66242,
+"plan": false,
+"moh": 103
+},
+{
+"navn": "Kl2",
+"lat": 70.65485,
+"lon": 23.66399,
+"plan": false,
+"moh": 106
+}
+]
+}
