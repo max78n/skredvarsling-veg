@@ -796,6 +796,12 @@ def skyggestat(sti):
     return st
 try: B['skyggestat'] = skyggestat(_LOGG)
 except Exception as e: B['skyggestat'] = None; B['feil'].append(f'skyggestat: {type(e).__name__}: {e}')
+# POD/FAR vises ikke i Værpakka (Max 15.12.2026), men beregnes fortløpende og lagres ved siden av skyggeloggen
+if B.get('skyggestat'):
+    try:
+        with open(os.path.join(os.path.dirname(_LOGG), 'skyggestat.json'), 'w', encoding='utf-8') as fh:
+            json.dump(B['skyggestat'], fh, ensure_ascii=False, indent=1)   # uten tidsstempel: fila endres bare når tallene endres
+    except Exception as e: B['feil'].append(f'skyggestat.json: {type(e).__name__}: {e}')
 
 
 # ---------------- webkamera (offentlige bilder bakes inn som filer) ----------------
@@ -889,7 +895,7 @@ try:
     if not B['snowpack']: B['snowpack'] = None
 except Exception as e: B['snowpack'] = None; B['feil'].append(f'SNOWPACK-data: {type(e).__name__}: {e}')
 cfg_pub = {k: v for k, v in cfg.items() if k not in ('frost_client_id', 'skredas', 'wyssen', 'skygge')}
-cfg_pub['skygge'] = {'parametre': (cfg.get('skygge') or {}).get('parametre'), 'enheter': {k: {e: {'navn': x['navn'], 'del': x['del'], 'merk': x['merk']} for e, x in v['enheter'].items()} for k, v in (cfg.get('skygge') or {}).get('strekninger', {}).items()}}
+cfg_pub['skygge'] = {'parametre': (cfg.get('skygge') or {}).get('parametre'), 'enheter': {k: {e: {'navn': x['navn'], 'del': x['del'], 'merk': x['merk'], 'umat': not x.get('mat')} for e, x in v['enheter'].items()} for k, v in (cfg.get('skygge') or {}).get('strekninger', {}).items()}}
 html = open(MAL, encoding='utf-8').read()
 html = html.replace('/*__CONFIG__*/null', json.dumps(cfg_pub, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('/*__BAKED__*/null', json.dumps(B, ensure_ascii=False, separators=(',', ':')))
