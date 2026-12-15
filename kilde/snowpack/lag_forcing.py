@@ -1,13 +1,18 @@
 """Forcing til SNOWPACK flat field for én stasjon (kilde/snowpack/stasjoner.json).
 Observasjoner (Frost og/eller Skred AS) fylt med MEPS 2,5 km (arkiv, deretter mepslatest) der de mangler; stråling fra MEPS.
 Bruk: lag_forcing.py ID UTMAPPE   (FROST_CLIENT_ID og ved behov SKREDAS_TOKEN fra miljøet)
-Skriver ID_ukorr.smet, ID_wolff.smet, forcing.json og forcing_logg.txt."""
+Skriver ID_ukorr.smet, ID_wolff.smet, forcing.json og forcing_logg.txt.
+Modus «modell» (virtuell stasjon, "modus": "modell" i stasjoner.json): ingen observasjoner. MEPS fra nærmeste gridpunkt,
+TA og RH flyttet til stasjonens høyde med lokal vertikalgradient (regresjon over 5x5 gridpunkt per time), ILWR skalert med T^4.
+Varianten «wolff» er da MEPS-nedbør høydejustert etter Liston og Elder (2006), ikke Wolff-korreksjon."""
 import os, sys, re, json, math, base64, time, datetime as dt, urllib.request, urllib.parse, urllib.error
 import numpy as np, netCDF4
 from pyproj import Transformer
 
 ID = sys.argv[1]
 SPEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stasjoner.json')))[ID]
+MODELL = SPEC.get('modus') == 'modell'
+if os.environ.get('SP_START'): SPEC['start'] = os.environ['SP_START']     # bare for test (kort periode)
 if SPEC.get('lat') is None:      # koordinater og høyde fra Frost-metadata (sn i første frost-kilde)
     _sn = [o['sn'] for o in SPEC['obs'] if o['type'] == 'frost'][0] if SPEC.get('stasjon_sn') is None else SPEC['stasjon_sn']
     _h = {'Authorization': 'Basic ' + base64.b64encode((os.environ['FROST_CLIENT_ID'] + ':').encode()).decode()}
@@ -175,6 +180,11 @@ def les_kjoring(arg):
         ser = {}
         for n, v in VAR.items():
             q = d[v]
+            if MODELL and n in ('TA', 'RH'):
+                r = q[n0:n1 + 1, 0, j - 2:j + 3, i - 2:i + 3] if q.ndim == 4 else q[n0:n1 + 1, j - 2:j + 3, i - 2:i + 3]
+                ser[n + '5'] = np.ma.filled(np.ma.asarray(r, dtype=float), nan).reshape(len(tid), 25)
+                ser[n] = ser[n + '5'][:, 12]
+                continue
             r = q[n0:n1 + 1, 0, j, i] if q.ndim == 4 else q[n0:n1 + 1, j, i]
             ser[n] = np.ma.filled(np.ma.asarray(r, dtype=float), nan)
         d.close()
@@ -197,6 +207,11 @@ def sett(k, tid, ser, tider):
         M['RR'][r] = max(0, ser['P'][n] - ser['P'][m])
         M['SW'][r] = max(0, (ser['SW'][n] - ser['SW'][m]) / 3600); M['LW'][r] = (ser['LW'][n] - ser['LW'][m]) / 3600
         kilde_k[r] = k
+        if MODELL and ZG is not None:              # vertikalgradient fra 5x5 gridpunkt (minste kvadrat mot terrenghøyde i MEPS)
+            for nn, gk in (('TA', 'gTA'), ('RH', 'gRH')):
+                a = ser[nn + '5'][n]; ok = np.isfinite(a)
+                if ok.sum() >= 10:
+                    zz = ZG[ok]; M[gk][r] = 1000 * float(np.sum((zz - zz.mean()) * (a[ok] - a[ok].mean())) / np.sum((zz - zz.mean()) ** 2))   # per km
 
 alle = {}
 for dag in sorted({(t - dt.timedelta(hours=1)).date() for t in timer} | {START.date() - dt.timedelta(days=1)}):
@@ -204,7 +219,19 @@ for dag in sorted({(t - dt.timedelta(hours=1)).date() for t in timer} | {START.d
 for k, url in LATEST.items(): alle.setdefault(k, url)
 cyc = {dt.datetime.strptime(k, '%Y%m%dT%HZ').replace(tzinfo=dt.timezone.utc): k for k in alle}
 logg('MEPS-kjøringer tilgjengelig:', len(cyc), 'fra', min(cyc) if cyc else None, 'til', max(cyc) if cyc else None)
-M = {k: tom() for k in ('TA', 'RH', 'FF', 'DD', 'RR', 'SW', 'LW')}
+M = {k: tom() for k in ('TA', 'RH', 'FF', 'DD', 'RR', 'SW', 'LW') + (('gTA', 'gRH') if MODELL else ())}
+# modellmodus: terrenghøyde i MEPS (nærmeste gridpunkt og 5x5 rundt) fra surface_geopotential
+ZG = None; ZC = None
+if MODELL:
+    for k_ in sorted(cyc, reverse=True)[:6]:
+        try:
+            d_ = netCDF4.Dataset(alle[cyc[k_]]); x_ = d_['x'][:]; y_ = d_['y'][:]
+            j_, i_ = int(np.abs(y_ - Y0).argmin()), int(np.abs(x_ - X0).argmin())
+            ZG = np.asarray(d_['surface_geopotential'][0, 0, j_ - 2:j_ + 3, i_ - 2:i_ + 3], dtype=float).reshape(25) / 9.80665
+            ZC = float(ZG[12]); AVST = float(math.hypot(x_[i_] - X0, y_[j_] - Y0)); d_.close(); break
+        except Exception as e: logg('MEPS-geopotensial', k_, type(e).__name__, str(e)[:80])
+    if ZG is None: raise SystemExit('Modellmodus: fant ikke terrenghøyde i MEPS')
+    logg(f'MEPS nærmeste gridpunkt {ZC:.0f} moh. ({AVST:.0f} m unna), 5x5-område {ZG.min():.0f}–{ZG.max():.0f} moh.; mål {MOH} moh. (dz {MOH - ZC:+.0f} m)')
 kilde_k = [''] * N
 # MEPS-arkivet på thredds er rullerende (ca. 14 døgn), så hentede MEPS-verdier lagres i repoet og gjenbrukes
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'snowpack', 'meps_cache', ID + '.json')
@@ -244,6 +271,34 @@ for k, v in M.items(): logg(f'MEPS {k}: {int(np.isfinite(v).sum())}/{N} timer')
 os.makedirs(os.path.dirname(CACHE), exist_ok=True)
 rr_ = lambda a: [None if not np.isfinite(x) else round(float(x), 3) for x in a]
 json.dump({'t0': START.isoformat(), 'v': {k: rr_(v) for k, v in M.items()}}, open(CACHE, 'w'), separators=(',', ':'))
+
+# ---------------- modellmodus: flytt MEPS til stasjonshøyden ----------------
+MODINFO = None
+if MODELL:
+    dz = MOH - ZC
+    gT = np.where(np.isfinite(M['gTA']), np.clip(M['gTA'], -9.8, 10.0), -6.5) / 1000   # K/m; tørradiabat til sterk inversjon, standard -6,5 K/km der gradient mangler
+    gR = np.where(np.isfinite(M['gRH']), M['gRH'], 0.0) / 1000
+    TAc = M['TA'].copy()
+    M['TA'] = TAc + gT * dz
+    M['RH'] = np.clip(M['RH'] + gR * dz, 0.05, 1.0)
+    ok = np.isfinite(M['LW']) & np.isfinite(TAc)
+    M['LW'][ok] = M['LW'][ok] * ((M['TA'][ok] + 273.15) / (TAc[ok] + 273.15)) ** 4
+    # tidshull i MEPS (ingen obs å falle tilbake på): lineær interpolasjon for TA, RH, FF, DD; nedbør fylles fra seNorge lenger ned
+    n_int = {}
+    for k in ('TA', 'RH', 'FF', 'DD'):
+        a = M[k]; ok = np.isfinite(a); n_int[k] = int((~ok).sum())
+        if ok.sum() >= 2 and (~ok).any(): a[~ok] = np.interp(np.flatnonzero(~ok), np.flatnonzero(ok), a[ok])
+    # Liston og Elder (2006, MicroMet): P(z) = P0 (1 + chi dz)/(1 - chi dz), chi per måned (1/km)
+    CHI = [0.35, 0.35, 0.35, 0.30, 0.25, 0.20, 0.20, 0.20, 0.20, 0.25, 0.30, 0.35]
+    chi = np.array([CHI[(t - dt.timedelta(minutes=30)).month - 1] for t in timer]) * dz / 1000
+    PFAK = (1 + chi) / (1 - chi)
+    gTo = M['gTA'][np.isfinite(M['gTA'])]
+    MODINFO = {'meps_moh': round(ZC), 'mal_moh': MOH, 'dz': round(dz), 'avstand_m': round(AVST), 'meps_5x5_moh': [round(float(ZG.min())), round(float(ZG.max()))],
+               'gradient_TA_median': None if not gTo.size else round(float(np.median(gTo)), 2),
+               'gradient_TA_p10_p90': None if not gTo.size else [round(float(np.percentile(gTo, 10)), 2), round(float(np.percentile(gTo, 90)), 2)],
+               'timer_inversjon': int((gTo > 0).sum()), 'timer_standardgradient': int((~np.isfinite(M['gTA'])).sum()),
+               'nedbor_faktor': [round(float(PFAK.min()), 3), round(float(PFAK.max()), 3)], 'interpolert': n_int}
+    logg('Modellmodus:', json.dumps(MODINFO, ensure_ascii=False))
 
 # ---------------- sammenligning obs mot MEPS (der begge finnes) ----------------
 sam = {}
@@ -337,6 +392,7 @@ vce = np.where(np.isfinite(vind_rr), vind_rr, FF)     # vind ved nedbørsmålere
 CE = wolff(TA, vce); RRw = RR / CE
 # Frost-nedbør (obs) korrigeres, MEPS-nedbør er modellert (ikke målefeil) og skaleres ikke
 RRw = np.where(fRR == 0, RR / CE, RR)
+if MODELL: CE = np.ones(N); RRw = RR * PFAK      # andre variant = høydejustert MEPS-nedbør (Liston og Elder, 2006)
 
 HSo = np.where(obs['HS'] < 0, 0.0, obs['HS'])   # Frost: -1 = ingen snø; NaN der stasjonen ikke måler
 def smet(fil, rr):
@@ -352,6 +408,7 @@ r1 = lambda a, d=1: [None if not np.isfinite(x) else round(float(x), d) for x in
 json.dump({'id': ID, 'beskrivelse': SPEC['beskrivelse'], 'stasjon': {'navn': NAVN, 'lat': LAT, 'lon': LON, 'moh': MOH}, 'start': iso(START), 'slutt': iso(SLUTT),
            't0': START.isoformat(), 'TA': r1(TA), 'RH': r1(RH * 100, 0), 'FF': r1(FF), 'DD': r1(DD, 0), 'RR': r1(RR, 2), 'RRw': r1(RRw, 2),
            'CE': r1(CE, 2), 'HSobs': r1(HSo, 1), 'SW': r1(SW, 0), 'LW': r1(LW, 0), 'kilde_TA': [int(x) for x in fTA], 'kilde_RR': [int(x) for x in fRR],
-           'sammenligning': sam, 'HSref': HSREF, 'har_HS': bool(np.isfinite(obs['HS']).any()), 'stral_kilde': stral_kilde}, open(os.path.join(UT, 'forcing.json'), 'w'), separators=(',', ':'))
+           'sammenligning': sam, 'HSref': HSREF, 'modell': MODINFO,
+           'varianter': ({'ukorr': 'MEPS-nedbør uten justering', 'wolff': 'MEPS-nedbør høydejustert (Liston og Elder, 2006)'} if MODELL else None), 'har_HS': bool(np.isfinite(obs['HS']).any()), 'stral_kilde': stral_kilde}, open(os.path.join(UT, 'forcing.json'), 'w'), separators=(',', ':'))
 logg(f'Skrev forcing {timer[0]} – {timer[-1]} ({N} timer); sum RR ukorr {RR.sum():.0f} mm, Wolff {RRw.sum():.0f} mm')
 open(os.path.join(UT, 'forcing_logg.txt'), 'w').write('\n'.join(LOGG))
