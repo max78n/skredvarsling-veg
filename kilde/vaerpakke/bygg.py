@@ -574,7 +574,9 @@ def skyggevarsel(sk, dager):
                 res[en][1].append([p.get('ptype'), S, D, rel, spes, K, nv, nrs, vin]); res[en][0] = max(res[en][0], nv)
         ut[dato] = {'region': w.get('region'), 'utstedt': w.get('utstedt'), 'publisert': w.get('publisert'), 'enheter': res}
     return ut
-# ---------------- regObs (snø, 7 døgn, buffer 3 km rundt veglinja) ----------------
+# ---------------- regObs (snø, 7 døgn, buffer 3 km rundt veglinja + ev. tilleggsområder) ----------------
+# Tilleggsområder: config strekninger[].regobs_tillegg = [{navn, lat, lon, radius_m}], sirkel rundt et fast
+# observasjonspunkt utenfor bufferen. Obs. der får feltet 'tillegg' = navn; 'avst' er fortsatt avstand til veglinja.
 ROBS_BUFFER_M, ROBS_DAGER = 3000, 7
 def _avstand_m(px, py, a, b):
     ax, ay = a; bx, by = b; dx, dy = bx - ax, by - ay
@@ -584,11 +586,18 @@ def regobs(r):
     linjer = [[utm33(la, lo) for la, lo in l] for l in r['veglinje']['linjer']]
     pts = [p for l in linjer for p in l]
     lat = [la for l in r['veglinje']['linjer'] for la, lo in l]; lon = [lo for l in r['veglinje']['linjer'] for la, lo in l]
-    dlat, dlon = ROBS_BUFFER_M / 111000 * 1.2, ROBS_BUFFER_M / (111000 * math.cos(math.radians(sum(lat) / len(lat)))) * 1.2
+    cl = math.cos(math.radians(sum(lat) / len(lat)))
+    dlat, dlon = ROBS_BUFFER_M / 111000 * 1.2, ROBS_BUFFER_M / (111000 * cl) * 1.2
+    nord, sor, vest, ost = max(lat) + dlat, min(lat) - dlat, min(lon) - dlon, max(lon) + dlon
+    tillegg = []
+    for z in r.get('regobs_tillegg') or []:
+        rad = z['radius_m']; tillegg.append((z['navn'], utm33(z['lat'], z['lon']), rad))
+        tl, tn = rad / 111000 * 1.2, rad / (111000 * cl) * 1.2
+        nord, sor, vest, ost = max(nord, z['lat'] + tl), min(sor, z['lat'] - tl), min(vest, z['lon'] - tn), max(ost, z['lon'] + tn)
     fra = (NOW - dt.timedelta(days=ROBS_DAGER)).strftime('%Y-%m-%dT%H:%M:%S')
     body = {'FromDtObsTime': fra, 'SelectedGeoHazards': [10], 'LangKey': 1,
-            'Extent': {'TopLeft': {'Latitude': max(lat) + dlat, 'Longitude': min(lon) - dlon},
-                       'BottomRight': {'Latitude': min(lat) - dlat, 'Longitude': max(lon) + dlon}}}
+            'Extent': {'TopLeft': {'Latitude': nord, 'Longitude': vest},
+                       'BottomRight': {'Latitude': sor, 'Longitude': ost}}}
     hdr = {'Content-Type': 'application/json'}
     alle, off = [], 0
     while True:
@@ -603,7 +612,10 @@ def regobs(r):
         if loc.get('Latitude') is None: continue
         x, y = utm33(loc['Latitude'], loc['Longitude'])
         d = min((_avstand_m(x, y, l[i], l[i + 1]) for l in linjer for i in range(len(l) - 1)), default=min(math.hypot(x - px, y - py) for px, py in pts))
-        if d > ROBS_BUFFER_M: continue
+        tl = None
+        if d > ROBS_BUFFER_M:
+            tl = next((n for n, (tx, ty), rad in tillegg if math.hypot(x - tx, y - ty) <= rad), None)
+            if tl is None: continue
         typer, skred = [], None
         for sm in o.get('Summaries') or []:
             navn = sm.get('RegistrationName'); typer.append(navn)
@@ -613,7 +625,7 @@ def regobs(r):
         ingen = skred is not None and 'ingen skredaktivitet' in skred.lower()
         ut[o['RegId']] = {'id': o['RegId'], 't': o.get('DtObsTime'), 'lat': round(loc['Latitude'], 5), 'lon': round(loc['Longitude'], 5),
                           'sted': loc.get('LocationName') or loc.get('Title'), 'moh': loc.get('Height'), 'avst': round(d),
-                          'typer': typer, 'skred': skred, 'harSkred': bool(skred) and not ingen,
+                          'typer': typer, 'skred': skred, 'harSkred': bool(skred) and not ingen, 'tillegg': tl,
                           'faretegn': next((z.get('Value') for sm in o.get('Summaries') or [] if sm.get('RegistrationName') == 'Faretegn' for z in (sm.get('Summaries') or []) if z.get('Header') == 'Type'), None)}
     return sorted(ut.values(), key=lambda z: z['t'] or '', reverse=True)
 B['regobs'] = {}
