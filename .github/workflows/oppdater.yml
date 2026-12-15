@@ -130,7 +130,9 @@ jobs:
         env:
           FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
         run: |
-          python3 ../kilde/vaerpakke/bygg.py ../kilde/vaerpakke/config.json ../kilde/vaerpakke/mal.html vaerpakke.html --json ../data.json
+          # forrige publiserte side: reserve for seNorge-verdier hvis NVE/GTS feiler
+          curl -sfL --max-time 60 -o ../forrige.html "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/vaerpakke.html" || echo "::warning::Fant ikke forrige vaerpakke.html"
+          python3 ../kilde/vaerpakke/bygg.py ../kilde/vaerpakke/config.json ../kilde/vaerpakke/mal.html vaerpakke.html --json ../data.json --forrige ../forrige.html
           rm -f kart_filer.txt
 
       - name: Lagre skyggelogg (varsel × skredbane mot skyggevarsel)
