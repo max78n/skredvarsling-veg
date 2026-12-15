@@ -857,7 +857,8 @@ h2 .forkl-lenke{font-size:12px;font-weight:400;margin-left:10px;color:var(--mute
   <h2><span class="dt dt-m">MÅLT</span>Værstasjoner</h2>
   <table id="obsTbl"></table>
   <div class="charts charts3" style="margin-top:14px"><div class="chartbox"><canvas id="cObsT"></canvas></div><div class="chartbox"><canvas id="cObsW"></canvas></div><div class="chartbox rosebox" id="rObs"></div></div>
-  <h2>regObs – snø, siste 7 døgn, innen 3 km fra veg</h2>
+  <h2>regObs – snø, innen 3 km fra veg</h2>
+  <div class="ctrl"><label title="Hentet: siste 7 døgn fra kjøringen. «I dag» = fra kl. 00 norsk tid; ellers døgn regnet bakover fra nå.">Vis <select id="robsVindu"><option value="idag">I dag</option><option value="1">Siste 1 døgn</option><option value="2" selected>Siste 2 døgn</option><option value="3">Siste 3 døgn</option><option value="5">Siste 5 døgn</option><option value="7" title="Alt som ble hentet i kjøringen (7 døgn bakover fra kjøretidspunktet)">Siste 7 døgn (alt hentet)</option></select></label></div>
   <p class="note" id="robsNote"></p>
   <table id="robsTbl" class="robs"></table>
   <h2><span class="dt dt-a">ANALYSE/MODELL</span>seNorge ved løsneområdene (døgnverdier <span class="dgnTxt2"></span>)</h2>
@@ -1457,10 +1458,13 @@ function renderObs(){
   renderGts(d);renderSno(d);renderRegobs(d);renderObsCharts();
 }
 function renderRegobs(d){
-  const L=BAKED?.regobs?.[d.id];
+  let L=BAKED?.regobs?.[d.id];
   if(!L){robsTbl.innerHTML='';robsNote.textContent=BAKED?.regobs?'Ingen regObs-data for strekningen i denne kjøringen.':'regObs er ikke hentet i denne versjonen av siden (krever bygging med nettilgang til api.regobs.no).';return}
+  const vv=robsVindu.value,nu=new Date();
+  const fra=vv==='idag'?new Date(nu.getFullYear(),nu.getMonth(),nu.getDate()).getTime():nu.getTime()-(+vv)*864e5;
+  const alleN=L.length;if(vv!=='7')L=L.filter(x=>x.t&&new Date(x.t).getTime()>=fra);
   const sk=L.filter(x=>x.harSkred).length;
-  robsNote.textContent=`${L.length} observasjoner, ${sk} med skredaktivitet. Hentet ${BAKED.regobs_hentet?new Date(BAKED.regobs_hentet).toLocaleString('nb-NO',{dateStyle:'short',timeStyle:'short'}):'–'}. Avstand = til veglinja. Kilde: regObs (NVE).`;
+  robsNote.textContent=`${L.length} observasjoner (av ${alleN} siste 7 døgn), ${sk} med skredaktivitet. Hentet ${BAKED.regobs_hentet?new Date(BAKED.regobs_hentet).toLocaleString('nb-NO',{dateStyle:'short',timeStyle:'short'}):'–'}. Avstand = til veglinja. Kilde: regObs (NVE).`;
   robsTbl.innerHTML=L.length?`<tr><th class="l">Tidspunkt</th><th class="l">Sted</th><th>moh.</th><th>Avstand (m)</th><th class="l">Skredaktivitet</th><th class="l">Faretegn</th><th class="l">Registreringer</th><th class="l">regObs</th></tr>`+
    L.map(x=>`<tr style="${x.harSkred?'font-weight:700':''}"><td class="l">${esc((x.t||'').slice(0,16).replace('T',' '))}</td><td class="l w">${esc(x.sted||'–')}</td><td>${x.moh??'–'}</td><td${x.tillegg?` title="Utenfor 3 km-bufferen, tatt med fra tilleggsområdet ${esc(x.tillegg)}"`:''}>${x.avst}${x.tillegg?` (${esc(x.tillegg)})`:''}</td><td class="l w">${esc(x.skred||'–')}</td><td class="l w">${esc(x.faretegn||'–')}</td><td class="l w">${esc((x.typer||[]).join(', '))}</td><td class="l"><a href="https://regobs.no/Registration/${x.id}" target="_blank" rel="noopener">${x.id}</a></td></tr>`).join(''):'<tr><td class="l note">Ingen observasjoner i perioden.</td></tr>';
 }
@@ -1509,7 +1513,7 @@ function renderObsCharts(){
   klAkse(chObsT,o,6);klAkse(chObsW,o,6);
   dagband(chObsT,o.map(x=>x.t),null,'y');dagband(chObsW,o.map(x=>x.t),null);
 }
-obsRoad.onchange=()=>{obsStation.value='';renderObs();lastNotat('obs')};obsStation.onchange=renderObsCharts;
+obsRoad.onchange=()=>{obsStation.value='';renderObs();lastNotat('obs')};obsStation.onchange=renderObsCharts;robsVindu.onchange=()=>{const d=DATA.find(x=>x.id===obsRoad.value);if(d)renderRegobs(d)};
 
 /* ---------- Varsom ---------- */
 function rose(p){const e=String(p.eksp||'00000000');let w='';for(let i=0;i<8;i++){const a0=(i*45-22.5-90)*Math.PI/180,a1=(i*45+22.5-90)*Math.PI/180;
