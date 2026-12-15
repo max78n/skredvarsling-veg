@@ -11,6 +11,11 @@ html,body{margin:0;height:100%;font-family:"Segoe UI",Arial,sans-serif;backgroun
 #meny b{color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;margin-right:18px;white-space:nowrap}
 #meny a{color:#c9d1d5;text-decoration:none;font-size:14px;display:flex;align-items:center;padding:0 14px;border-bottom:3px solid transparent;white-space:nowrap}
 #meny a:hover{color:#fff}
+/* informasjonsfaner: visualisering for andre enn varslere, egen gruppe til høyre for verktøyfanene */
+#meny .infogr{display:flex;align-items:stretch;margin-left:14px;padding-left:10px;border-left:1px solid #5a666c}
+#meny .infogr i{font-style:normal;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#8d999f;display:flex;align-items:center;margin-right:4px}
+#meny .infogr a{font-size:13px;color:#aeb8bd;padding:0 10px}
+#meny .infogr a.ut{color:#8d999f;padding:0 6px}
 #meny{position:relative;z-index:10}
 #underMeny{display:none;height:34px;background:#e3e7e9;border-bottom:1px solid #cfd5d8;align-items:stretch;padding:0 12px;gap:2px;overflow-x:auto}
 body.harUnder #underMeny{display:flex}
@@ -64,8 +69,8 @@ const SIDER=[
   {id:'utlosbarhet',navn:'Stabilitetssolver',fil:'utlosbarhet.html'},
   // {id:'setninger',navn:'Setningskatalog',fil:'setninger.html'},   // tatt ut av menyen 15.12.2026, fila beholdes
   {id:'notat',navn:'Notat',fil:'notat.html'},
-  {id:'prosjektinfo',navn:'Prosjektinfo',fil:'info.html'},
-  {id:'skredvarsel',navn:'Skredvarsel-viser',fil:'varsler.html'},
+  {id:'prosjektinfo',navn:'Prosjektinfo',fil:'info.html',info:true},
+  {id:'skredvarsel',navn:'Skredvarsel-viser',fil:'varsler.html',info:true},
   // {id:'dashboard',navn:'Dashboard (prøve)',fil:'dashboard.html'},   // tatt ut av menyen 15.12.2026, bygges fortsatt
   {id:'lengdeprofil',navn:'Lengdeprofil (prøve)',fil:'lengdeprofil.html'},
 ];
@@ -80,7 +85,11 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}cat
 const ram={},vent={};
 let PID=store.get('skred.prosjekt','');if(!PROSJ.some(p=>p.id===PID))PID='';
 const lenkeA=s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.navn;a.dataset.id=s.id;return a};
-SIDER.filter(s=>!s.under).forEach(s=>meny.appendChild(lenkeA(s)));
+SIDER.filter(s=>!s.under&&!s.info).forEach(s=>meny.appendChild(lenkeA(s)));
+{const g=document.createElement('span');g.className='infogr';g.innerHTML='<i>Informasjon</i>';
+ SIDER.filter(s=>s.info).forEach(s=>g.appendChild(lenkeA(s)));
+ const ut=document.createElement('a');ut.className='ut';ut.href='oversikt.html';ut.target='_blank';ut.rel='noopener';ut.textContent='↗';ut.title='Åpne som egen side uten verktøymeny (kan deles med andre)';g.appendChild(ut);
+ meny.appendChild(g)}
 const ps=document.createElement('label');ps.id='prosj';
 ps.innerHTML=`Arbeidsprosjekt <select id="prosjSel" title="Låser strekningsvalget i alle faner"><option value="">– ingen (fritt valg) –</option>${PROSJ.map(p=>`<option value="${p.id}">🔒 ${p.navn}</option>`).join('')}</select>`;
 const dk=document.createElement('button');dk.id='deltKnapp';dk.type='button';dk.title='Vis valgt fane til venstre og Notat til høyre samtidig';dk.textContent='⇆ Delt visning';meny.appendChild(dk);
