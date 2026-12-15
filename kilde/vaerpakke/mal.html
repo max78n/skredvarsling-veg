@@ -1538,6 +1538,12 @@ const MC={tt:'#c0392b',tb:'#e0796e',iso:'#d98200',rr:'#3d7fb5',ff:'#256847',fg:'
 const MLW={hoved:1.6,bi:1.25};
 const mDag=t=>{const p=osloParts(t),wd=t.toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo',weekday:'short'}).replace('.','');return `${wd} ${+p.day}.${+p.month}`};
 const mR1=v=>v==null?'–':(Math.round(v*10)/10).toString().replace('.',',');
+/* timesmarkør: tynn, prikket vertikal hjelpelinje ved hvert klokkeslett som står på x-aksen (alle prognose- og obs-grafene) */
+const M_TIME={id:'mtime',beforeDatasetsDraw(ch){const o=ch.options.plugins?.mtime;if(!o?.rows)return;const a=ch.chartArea,xs=ch.scales.x,c=ch.ctx;
+  c.save();c.strokeStyle='rgba(31,42,48,.18)';c.lineWidth=1;c.setLineDash([1.5,3]);c.beginPath();
+  o.rows.forEach((v,i)=>{const h=+osloParts(new Date(v.t)).hour;if(o.k?i%o.k:h%o.n)return;const px=Math.round(xs.getPixelForValue(i))+.5;c.moveTo(px,a.top);c.lineTo(px,a.bottom)});
+  c.stroke();c.restore()}};
+Chart.register(M_TIME);
 const M_DAG={id:'mdag',beforeDatasetsDraw(ch){const o=ch.options.plugins?.mdag;if(!o?.t?.length)return;const {ctx,chartArea:a,scales:{x}}=ch;
   const t=o.t,n=t.length,half=n>1?(x.getPixelForValue(1)-x.getPixelForValue(0))/2:0,key=d=>{const p=osloParts(d);return p.year+p.month+p.day};
   ctx.save();ctx.beginPath();ctx.rect(a.left,a.top,a.right-a.left,a.bottom-a.top);ctx.clip();let i=0,nr=0;
@@ -1574,7 +1580,7 @@ const mTittel=t=>({font:{size:12.5,weight:'600',family:MF},color:MC.ink,align:'s
 const mY=(tittel,extra)=>({grid:{color:MC.grid,drawTicks:false},border:{display:false},ticks:{color:MC.mut,font:{size:10.5,family:MF},padding:6,maxTicksLimit:6},title:{display:true,text:tittel,color:MC.mut,font:{size:11,family:MF},padding:{bottom:2}},...extra});
 const mYs=(tittel,w,extra)=>mY(tittel,{stack:'v',stackWeight:w,offset:true,...extra});
 function mOpt(rows,tittel,undertittel,{n=6,k=0,hoyre=78}={}){return{locale:'nb-NO',responsive:true,maintainAspectRatio:false,animation:false,spanGaps:true,interaction:{mode:'index',intersect:false},layout:{padding:{top:2,right:hoyre}},
-  plugins:{legend:{display:false},title:{display:true,text:tittel,...mTittel()},subtitle:{display:true,text:undertittel,color:MC.mut,font:{size:11,family:MF},align:'start',padding:{bottom:8}},metikett:{},
+  plugins:{mtime:{rows,n,k},legend:{display:false},title:{display:true,text:tittel,...mTittel()},subtitle:{display:true,text:undertittel,color:MC.mut,font:{size:11,family:MF},align:'start',padding:{bottom:8}},metikett:{},
     tooltip:{backgroundColor:'rgba(255,255,255,.97)',titleColor:MC.ink,bodyColor:MC.ink,borderColor:'#cfd6da',borderWidth:1,padding:8,boxPadding:4,titleFont:{family:MF,weight:'600',size:12},bodyFont:{family:MF,size:12},
       callbacks:{label:c=>{const v=c.parsed.y;if(v==null)return null;const l=c.dataset.label;return ` ${l}: ${/0-iso/.test(l)?Math.round(v):mR1(v)}`}}}},
   scales:{x:{grid:{display:false},border:{display:true,color:'#c9d0d4'},ticks:mTick(rows,n,k)}}}}
