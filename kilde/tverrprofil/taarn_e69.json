@@ -1,0 +1,98 @@
+{
+"strekning": "E69 Nordkapp",
+"kilde": "Posisjon: site/varsler/kart_data.js. Høyde: Kartverket høydedata, DTM 1 m (terrenghøyde i posisjonen)",
+"hentet": "2026-12-10",
+"taarn": [
+{
+"navn": "B1",
+"lat": 70.67246,
+"lon": 25.4236,
+"plan": true,
+"moh": 127
+},
+{
+"navn": "B2",
+"lat": 70.67233,
+"lon": 25.4256,
+"plan": true,
+"moh": 135
+},
+{
+"navn": "B3",
+"lat": 70.67245,
+"lon": 25.42829,
+"plan": true,
+"moh": 173
+},
+{
+"navn": "C1",
+"lat": 70.67415,
+"lon": 25.43966,
+"plan": true,
+"moh": 229
+},
+{
+"navn": "C2",
+"lat": 70.67452,
+"lon": 25.44167,
+"plan": true,
+"moh": 234
+},
+{
+"navn": "V1",
+"lat": 70.88648,
+"lon": 25.70917,
+"plan": true,
+"moh": 61
+},
+{
+"navn": "V2",
+"lat": 70.88597,
+"lon": 25.71125,
+"plan": true,
+"moh": 78
+},
+{
+"navn": "SF1",
+"lat": 71.02034,
+"lon": 25.87919,
+"plan": false,
+"moh": 75
+},
+{
+"navn": "SF2",
+"lat": 71.01956,
+"lon": 25.87532,
+"plan": false,
+"moh": 190
+},
+{
+"navn": "SF3",
+"lat": 71.01714,
+"lon": 25.87199,
+"plan": false,
+"moh": 218
+},
+{
+"navn": "S1",
+"lat": 71.00912,
+"lon": 25.91089,
+"plan": false,
+"moh": 49
+},
+{
+"navn": "S2",
+"lat": 71.00947,
+"lon": 25.91623,
+"plan": false,
+"moh": 83
+},
+{
+"navn": "S3",
+"lat": 71.00855,
+"lon": 25.91462,
+"plan": false,
+"moh": 139
+}
+]
+}

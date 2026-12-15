@@ -1,0 +1,49 @@
+{
+"strekning": "Rv15 Strynefjellet",
+"kilde": "Posisjon: site/varsler/kart_data.js. Høyde: Kartverket høydedata, DTM 1 m (terrenghøyde i posisjonen)",
+"hentet": "2026-12-10",
+"taarn": [
+{
+"navn": "SN",
+"lat": 61.99138,
+"lon": 7.29808,
+"plan": false,
+"moh": 1298
+},
+{
+"navn": "SA1",
+"lat": 61.99076,
+"lon": 7.30001,
+"plan": false,
+"moh": 1225
+},
+{
+"navn": "SA2",
+"lat": 61.99023,
+"lon": 7.29996,
+"plan": false,
+"moh": 1222
+},
+{
+"navn": "SS1",
+"lat": 61.98919,
+"lon": 7.30186,
+"plan": false,
+"moh": 1123
+},
+{
+"navn": "SS2",
+"lat": 61.98803,
+"lon": 7.30674,
+"plan": false,
+"moh": 945
+},
+{
+"navn": "OT",
+"lat": 61.99478,
+"lon": 7.3199,
+"plan": false,
+"moh": 1059
+}
+]
+}

@@ -145,7 +145,17 @@ def rader_i(tab):
                 elif b['tag'] in ('tbody', 'thead'): gaa(b)
     gaa(tab); return ut
 
-DAG = re.compile(r'(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)\s+\d{1,2}\.\d{1,2}', re.I)
+# nynorske varsel (f.eks. Rv13 Vikafjellet): metafelt får bokmålsnøkler
+NYNORSK_META = {'Gyldig frå': 'Gyldig fra', 'Utarbeidd av': 'Utarbeidet av', 'Neste varsel innan': 'Neste varsel innen'}
+# tekstfelt: nynorske overskrifter lagres under bokmålsnøkkelen viseren slår opp; språket lagres i 'sprak'
+NYNORSK_TEKST = {'Førebyggjande skredkontroll': 'Forebyggende skredkontroll', 'Kommentar til vêrprognose': 'Kommentar til værprognose',
+                 'Vêrprognose': 'Værprognose', 'Vêret fram til no': 'Været fram til nå'}
+
+def normaliser_tekst(felt):
+    """(felt med bokmålsnøkler, True hvis minst én overskrift var nynorsk)"""
+    return {NYNORSK_TEKST.get(k, k): x for k, x in felt.items()}, any(k in NYNORSK_TEKST for k in felt)
+
+DAG = re.compile(r'(mandag|måndag|tirsdag|tysdag|onsdag|torsdag|fredag|lørdag|laurdag|søndag|sundag)\s+\d{1,2}\.\d{1,2}', re.I)
 
 def tolk_epost(src):
     t = Tre(); t.feed(src)
@@ -159,7 +169,9 @@ def tolk_epost(src):
         c = celler(tr)
         for i in range(len(c) - 1):
             k = tekst(c[i])
-            if k.endswith(':') and len(k) < 30: ut['meta'][k[:-1].strip()] = tekst(c[i + 1])
+            if k.endswith(':') and len(k) < 30:
+                k = k[:-1].strip(); ut['meta'][NYNORSK_META.get(k, k)] = tekst(c[i + 1])
+                if k in NYNORSK_META: ut['nn'] = True
     # aktsomhetstabell
     for tab in alle(t.rot, 'table'):
         rr = rader_i(tab)
@@ -197,7 +209,7 @@ def tolk_epost(src):
             img = next(alle(tr, 'img'), None); a = next(alle(tr, 'a'), None)
             if sist.lower() == 'meteogram' and img is not None:
                 ut['meteogram'] = {'img': img['a'].get('src'), 'href': a['a'].get('href') if a else None}
-            elif sist.lower() != 'anbefalt aktsomhetsnivå':
+            elif sist.lower() not in ('anbefalt aktsomhetsnivå', 'tilrådd aktsemd'):
                 ut['tekst'][sist] = tekst(tr)
             sist = None
     # tiltakstabell (Nivå | Typisk tiltaksnivå | Trafikkavvikling | Drift)
@@ -240,19 +252,23 @@ def tolk(src, mottatt=None, kilde=''):
         pers = dict(re.findall(r'(Utarbeidet|Kontrollert) av ([^·]+)', meta))
         utarb, kontr = pers.get('Utarbeidet', ''), pers.get('Kontrollert', '')
         soner, slots, lev, tiltak, meteo = data.get('zones', []), data.get('slots', []), data.get('levels') or [], {}, None
+        nn = 'Gyldig frå' in meta
     else:  # e-postformatet
         e = tolk_epost(src); m = e['meta']
         tittel, felt = e.get('tittel', ''), e['tekst']
         gyldig, neste = tid(m.get('Gyldig fra')), tid(m.get('Neste varsel innen'))
         utarb, kontr = m.get('Utarbeidet av', ''), m.get('Kontrollert av', '')
         soner, slots, lev, tiltak, meteo = e['soner'], e['slots'], e['nivaa'], e['tiltak'], e.get('meteogram')
+        nn = bool(e.get('nn'))
+    felt, nn_felt = normaliser_tekst(felt or {})
     mk = re.search(r'\b(E|Rv|Fv)\.?\s*(\d+)', tittel, re.I)
     kode = (mk.group(1) + mk.group(2)).upper() if mk else ''
     v = {'prosjekt': PROSJ.get(kode, ''), 'strekning': NAVN.get(PROSJ.get(kode, ''), tittel.replace('Skredvarsel for', '').strip()),
          'tittel': tittel, 'gyldig_fra': gyldig, 'neste': neste, 'mottatt': mottatt,
          'utarbeidet': (utarb or '').strip(), 'kontrollert': (kontr or '').strip(), 'tekst': felt, 'kilde': kilde,
          'soner': soner, 'slots': slots, 'tider': slot_tider({'slots': slots}, gyldig), 'nivaa': lev,
-         'maks': max((x for r in lev for x in r), default=None), 'tiltak': tiltak, 'meteogram': meteo}
+         'maks': max((x for r in lev for x in r), default=None), 'tiltak': tiltak, 'meteogram': meteo,
+         'sprak': 'nn' if nn or nn_felt else 'nb'}
     if not any(lev): v['feil'] = 'Fant ikke aktsomhetstabellen – bare originalen vises'
     return v
 
@@ -325,11 +341,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ut', required=True)
     ap.add_argument('--fil', nargs='*', help='lokale .html/.eml-filer i stedet for IMAP')
+    ap.add_argument('--tolk-pa-nytt', action='store_true', help='tolk e-postvarsel i arkivet på nytt fra originalene i v/ (etter parserendring)')
     ap.add_argument('--innebygd', action='store_true', help='legg originalene inn i varsler_data.js (forhåndsvisning)')
     a = ap.parse_args()
     os.makedirs(a.ut, exist_ok=True)
     arkiv = last_arkiv(a.ut)
     tillatt = [x.strip().lower() for x in os.environ.get('VARSEL_AVSENDER', '').split(',') if x.strip()]
+    if a.tolk_pa_nytt:
+        nye = 0
+        for i, x in enumerate(arkiv['varsler']):
+            f = os.path.join(a.ut, 'v', x['id'] + '.html')
+            if not str(x.get('kilde', '')).startswith('<') or not os.path.exists(f): continue
+            v = tolk(open(f, encoding='utf-8').read(), x.get('mottatt'), x['kilde']); v['id'] = x['id']
+            if v != x: arkiv['varsler'][i] = v; nye += 1
+        skriv(arkiv, a.ut, a.innebygd); print(f'{nye} varsel tolket på nytt, {len(arkiv["varsler"])} totalt'); return
     if a.fil is not None:
         nye = 0
         for f in a.fil:
