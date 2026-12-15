@@ -1616,7 +1616,6 @@ function renderLang(x){chPrL&&chPrL.destroy();chPrL=null;chPrA&&chPrA.destroy();
   const skille={id:'modellskille',afterDatasetsDraw(ch){if(iSk<1)return;const xs=ch.scales.x,a=ch.chartArea,px=(xs.getPixelForValue(iSk-1)+xs.getPixelForValue(iSk))/2,c=ch.ctx;c.save();c.strokeStyle='#6a3d9a';c.setLineDash([5,4]);c.lineWidth=1.5;c.beginPath();c.moveTo(px,a.top);c.lineTo(px,a.bottom);c.stroke();c.setLineDash([]);c.fillStyle='#6a3d9a';c.font='11px sans-serif';c.textAlign='right';c.fillText('MEPS 2,5 km',px-4,a.bottom-6);c.textAlign='left';c.fillText('ECMWF ca. 9 km (mer usikker)',px+4,a.bottom-6);c.restore()}};
   chPrL=new Chart(cPrL,{data:{labels:L.map(v=>tLab(v.t)),datasets:[
     nbDS(L,'RR',true,'',{label:'Nedbør 6 t (mm)',data:L.map(v=>v.RR),backgroundColor:'#4a90c2'}),
-    {type:'bar',label:'Nedbør 6 t maks (mm)',data:L.map(v=>v.RRmax),backgroundColor:'rgba(74,144,194,.25)',yAxisID:'y1',grouped:false,order:3},
     {type:'line',label:`T topp ${x.topp} moh. (°C)`,data:L.map(v=>v.T),borderColor:'#d0342c',pointRadius:0,yAxisID:'y',order:1},
     {type:'line',label:`T bunn ${x.bunn} moh. (°C)`,data:L.map(v=>v.Tb),borderColor:'#f08a7e',borderDash:[4,3],pointRadius:0,yAxisID:'y',order:1},
     {type:'line',label:'Middelvind (m/s)',data:L.map(v=>v.FF),borderColor:'#2c6e49',pointRadius:0,yAxisID:'yw',order:1},
@@ -1629,8 +1628,8 @@ function renderLang(x){chPrL&&chPrL.destroy();chPrL=null;chPrA&&chPrA.destroy();
     {label:'Akkumulert regn (mm), T topp > 0,5 °C',data:AR,borderColor:'#c2410c',backgroundColor:'rgba(194,65,12,.15)',fill:true,pointRadius:0,stepped:true}]},
     options:opt('Akkumulert nedbør fra prognosestart – snø og regn i toppen av løsneområdet (ca. 1 mm ≈ 1–1,5 cm nysnø)',{y:{min:0,title:{display:true,text:'mm'}}}),plugins:[skille]});
   klAkse(chPrL,L,0,2);klAkse(chPrA,L,0,2);dagband(chPrL,L.map(v=>v.t),null,'y');dagband(chPrA,L.map(v=>v.t),null);
-  langTbl.innerHTML=`<tr><th class="l">Periode fra</th><th>T topp (°C)</th><th>T bunn (°C)</th><th>T maks/min 6 t</th><th>RR 6 t (mm)</th><th>RR maks 6 t (mm)</th><th>Vind (m/s)</th><th>Kast (m/s)</th><th>Retning</th><th>0-isoterm (moh.)</th></tr>`+
-   L.map(v=>`<tr><td class="l">${fmtT(v.t)}</td><td>${tC(v.T)}</td><td>${tC(v.Tb)}</td><td>${tC(v.Tx)} / ${tC(v.Tn)}</td><td>${r1(v.RR)}</td><td>${r1(v.RRmax)}</td><td>${wv(v.FF)}</td><td>${wv(v.FG)}</td><td>${arrow(v.DD)} ${dirC(v.DD)}</td><td>${isoC(v.ISO,x.bunn)}</td></tr>`).join('');
+  langTbl.innerHTML=`<tr><th class="l">Periode fra</th><th>T topp (°C)</th><th>T bunn (°C)</th><th>T maks/min 6 t</th><th>RR 6 t (mm)</th><th>Vind (m/s)</th><th>Kast (m/s)</th><th>Retning</th><th>0-isoterm (moh.)</th></tr>`+
+   L.map(v=>`<tr><td class="l">${fmtT(v.t)}</td><td>${tC(v.T)}</td><td>${tC(v.Tb)}</td><td>${tC(v.Tx)} / ${tC(v.Tn)}</td><td>${r1(v.RR)}</td><td>${wv(v.FF)}</td><td>${wv(v.FG)}</td><td>${arrow(v.DD)} ${dirC(v.DD)}</td><td>${isoC(v.ISO,x.bunn)}</td></tr>`).join('');
 }
 progRoad.onchange=()=>{selDel=0;renderProg();lastNotat('prog')};
 
