@@ -1,37 +1,81 @@
-SN33950 TA: 1799/1799 timer
-SN33950 RH: 1799/1799 timer
-SN33950 FF: 1799/1799 timer
-SN33950 DD: 1797/1799 timer
-SN33950 RR: 617/1799 timer
-SN33950 HS: 1799/1799 timer
-SN33990 TA: 1799/1799 timer
-SN33990 RH: 1799/1799 timer
-SN33990 FF: 1799/1799 timer
-SN33990 DD: 1791/1799 timer
-SN33990 RR: 1779/1799 timer
-Sammenslått obs TA: 1799/1799 timer
-Sammenslått obs RH: 1799/1799 timer
-Sammenslått obs FF: 1799/1799 timer
-Sammenslått obs DD: 1799/1799 timer
-Sammenslått obs RR: 1791/1799 timer
-Sammenslått obs HS: 1799/1799 timer
-seNorge sd: 75 døgn, rute 981 moh.
-mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 606 fra 2026-09-30 00:00:00+00:00 til 2026-12-14 18:00:00+00:00
-MEPS-cache: 1785/1799 timer fra repoet
-MEPS-pass lead 3-9: 14 timer fra 5 kjøringer
-  MEPS-feil: 0 av 5 kjøringer []
-MEPS TA: 1799/1799 timer
-MEPS RH: 1799/1799 timer
-MEPS FF: 1799/1799 timer
-MEPS DD: 1799/1799 timer
-MEPS RR: 1799/1799 timer
-MEPS SW: 1799/1799 timer
-MEPS LW: 1799/1799 timer
-Obs mot MEPS: {"TA": {"n": 1799, "bias_meps_minus_obs": -1.114, "rmse": 1.917, "sum_obs": -1531.0, "sum_meps": -3535.5}, "RH": {"n": 1799, "bias_meps_minus_obs": 0.062, "rmse": 0.101, "sum_obs": 1440.7, "sum_meps": 1552.1}, "FF": {"n": 1799, "bias_meps_minus_obs": 0.282, "rmse": 1.766, "sum_obs": 6462.8, "sum_meps": 6969.6}, "RR": {"n": 1791, "bias_meps_minus_obs": 0.08, "rmse": 0.426, "sum_obs": 239.1, "sum_meps": 382.0}}
+SN33950 TA: 1825/1825 timer
+SN33950 RH: 1825/1825 timer
+SN33950 FF: 1825/1825 timer
+SN33950 DD: 1823/1825 timer
+SN33950 RR: 617/1825 timer
+SN33950 HS: 1825/1825 timer
+SN33990 TA: 1825/1825 timer
+SN33990 RH: 1825/1825 timer
+SN33990 FF: 1825/1825 timer
+SN33990 DD: 1817/1825 timer
+SN33990 RR: 1805/1825 timer
+Sammenslått obs TA: 1825/1825 timer
+Sammenslått obs RH: 1825/1825 timer
+Sammenslått obs FF: 1825/1825 timer
+Sammenslått obs DD: 1825/1825 timer
+Sammenslått obs RR: 1817/1825 timer
+Sammenslått obs HS: 1825/1825 timer
+seNorge sd: 77 døgn, rute 981 moh.
+mepslatest HTTPError HTTP Error 502: Bad Gateway
+mepslatest-kjøringer: 0
+MEPS-arkiv 2026-09-30 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-01 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-02 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-03 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-04 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-05 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-06 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-07 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-08 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-09 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-10 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-11 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-12 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-13 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-14 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-15 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-16 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-17 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-18 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-19 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-20 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-21 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-22 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-23 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-24 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-25 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-26 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-27 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-28 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-29 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-30 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-31 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-01 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-02 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-03 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-04 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-05 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-06 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-07 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-08 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-09 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-10 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-11 HTTPError HTTP Error 502: Bad Gateway
+MEPS-kjøringer tilgjengelig: 272 fra 2026-11-12 00:00:00+00:00 til 2026-12-15 21:00:00+00:00
+MEPS-cache: 1799/1825 timer fra repoet
+MEPS-pass lead 3-9: 26 timer fra 10 kjøringer
+  MEPS-feil: 0 av 10 kjøringer []
+MEPS TA: 1825/1825 timer
+MEPS RH: 1825/1825 timer
+MEPS FF: 1825/1825 timer
+MEPS DD: 1825/1825 timer
+MEPS RR: 1825/1825 timer
+MEPS SW: 1825/1825 timer
+MEPS LW: 1825/1825 timer
+Obs mot MEPS: {"TA": {"n": 1825, "bias_meps_minus_obs": -1.105, "rmse": 1.914, "sum_obs": -1521.8, "sum_meps": -3537.9}, "RH": {"n": 1825, "bias_meps_minus_obs": 0.062, "rmse": 0.101, "sum_obs": 1462.7, "sum_meps": 1576.2}, "FF": {"n": 1825, "bias_meps_minus_obs": 0.3, "rmse": 1.784, "sum_obs": 6624.8, "sum_meps": 7173.0}, "RR": {"n": 1817, "bias_meps_minus_obs": 0.082, "rmse": 0.431, "sum_obs": 243.3, "sum_meps": 392.2}}
 Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 1799, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 1799, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 1799, interpolert 0, MEPS 0, mangler 0
-Fyllrate RR: Frost 1791, interpolert 0, MEPS 8, mangler 0
-Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-14 22:00:00+00:00 (1799 timer); sum RR ukorr 239 mm, Wolff 258 mm
+Fyllrate TA: Frost 1825, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 1825, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 1825, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 1817, interpolert 0, MEPS 8, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-16 00:00:00+00:00 (1825 timer); sum RR ukorr 243 mm, Wolff 262 mm
