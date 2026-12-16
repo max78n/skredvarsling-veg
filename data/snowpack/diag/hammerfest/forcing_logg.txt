@@ -1,32 +1,32 @@
-SN94280 TA: 1826/1826 timer
-SN94280 RH: 1826/1826 timer
-SN94280 FF: 1826/1826 timer
-SN94280 DD: 1826/1826 timer
-SN94280 RR: 1736/1826 timer
-SN94280 HS: 0/1826 timer
-Sammenslått obs TA: 1826/1826 timer
-Sammenslått obs RH: 1826/1826 timer
-Sammenslått obs FF: 1826/1826 timer
-Sammenslått obs DD: 1826/1826 timer
-Sammenslått obs RR: 1736/1826 timer
-Sammenslått obs HS: 0/1826 timer
+SN94280 TA: 1840/1840 timer
+SN94280 RH: 1840/1840 timer
+SN94280 FF: 1840/1840 timer
+SN94280 DD: 1840/1840 timer
+SN94280 RR: 1750/1840 timer
+SN94280 HS: 0/1840 timer
+Sammenslått obs TA: 1840/1840 timer
+Sammenslått obs RH: 1840/1840 timer
+Sammenslått obs FF: 1840/1840 timer
+Sammenslått obs DD: 1840/1840 timer
+Sammenslått obs RR: 1750/1840 timer
+Sammenslått obs HS: 0/1840 timer
 seNorge sd: 77 døgn, rute 72 moh.
 mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 615 fra 2026-09-30 00:00:00+00:00 til 2026-12-15 21:00:00+00:00
-MEPS-cache: 1799/1826 timer fra repoet
-MEPS-pass lead 3-9: 27 timer fra 10 kjøringer
-  MEPS-feil: 0 av 10 kjøringer []
-MEPS TA: 1826/1826 timer
-MEPS RH: 1826/1826 timer
-MEPS FF: 1826/1826 timer
-MEPS DD: 1826/1826 timer
-MEPS RR: 1826/1826 timer
-MEPS SW: 1826/1826 timer
-MEPS LW: 1826/1826 timer
-Obs mot MEPS: {"TA": {"n": 1826, "bias_meps_minus_obs": -0.375, "rmse": 1.176, "sum_obs": 5213.7, "sum_meps": 4528.6}, "RH": {"n": 1826, "bias_meps_minus_obs": 0.06, "rmse": 0.1, "sum_obs": 1387.9, "sum_meps": 1497.0}, "FF": {"n": 1826, "bias_meps_minus_obs": 1.482, "rmse": 2.594, "sum_obs": 10655.8, "sum_meps": 13361.9}, "RR": {"n": 1736, "bias_meps_minus_obs": 0.001, "rmse": 0.479, "sum_obs": 272.8, "sum_meps": 274.9}}
+MEPS-kjøringer tilgjengelig: 620 fra 2026-09-30 00:00:00+00:00 til 2026-12-16 12:00:00+00:00
+MEPS-cache: 1826/1840 timer fra repoet
+MEPS-pass lead 3-9: 14 timer fra 6 kjøringer
+  MEPS-feil: 0 av 6 kjøringer []
+MEPS TA: 1840/1840 timer
+MEPS RH: 1840/1840 timer
+MEPS FF: 1840/1840 timer
+MEPS DD: 1840/1840 timer
+MEPS RR: 1840/1840 timer
+MEPS SW: 1840/1840 timer
+MEPS LW: 1840/1840 timer
+Obs mot MEPS: {"TA": {"n": 1840, "bias_meps_minus_obs": -0.365, "rmse": 1.176, "sum_obs": 5179.7, "sum_meps": 4507.5}, "RH": {"n": 1840, "bias_meps_minus_obs": 0.059, "rmse": 0.099, "sum_obs": 1399.2, "sum_meps": 1508.5}, "FF": {"n": 1840, "bias_meps_minus_obs": 1.469, "rmse": 2.587, "sum_obs": 10712.5, "sum_meps": 13415.5}, "RR": {"n": 1750, "bias_meps_minus_obs": 0.001, "rmse": 0.477, "sum_obs": 273.5, "sum_meps": 275.1}}
 Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 1826, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 1826, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 1826, interpolert 0, MEPS 0, mangler 0
-Fyllrate RR: Frost 1736, interpolert 0, MEPS 90, mangler 0
-Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-16 01:00:00+00:00 (1826 timer); sum RR ukorr 322 mm, Wolff 334 mm
+Fyllrate TA: Frost 1840, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 1840, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 1840, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 1750, interpolert 0, MEPS 90, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-16 15:00:00+00:00 (1840 timer); sum RR ukorr 323 mm, Wolff 335 mm
