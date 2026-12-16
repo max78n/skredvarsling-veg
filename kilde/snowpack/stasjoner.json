@@ -1,6 +1,7 @@
 {
  "honningsvag": {
   "navn": "Honningsvåg lufthavn (SN94680)",
+  "strekning": "e69",
   "lat": 71.0105,
   "lon": 25.9782,
   "moh": 14,
@@ -24,6 +25,7 @@
  },
  "vikafjell": {
   "navn": "Rv13 Vikafjellet (Hestavollen) (SN53010)",
+  "strekning": "rv13",
   "lat": null,
   "lon": null,
   "moh": null,
@@ -46,6 +48,7 @@
  },
  "haukeliseter": {
   "navn": "Haukeliseter testfelt (SN33950)",
+  "strekning": "e134",
   "lat": null,
   "lon": null,
   "moh": null,
@@ -80,6 +83,7 @@
  },
  "vetlebotn": {
   "navn": "Myrkdalen-Vetlebotn (SN51990)",
+  "strekning": "rv13",
   "lat": null,
   "lon": null,
   "moh": null,
@@ -114,6 +118,7 @@
  },
  "breidalen": {
   "navn": "Rv15 Breidalen II (SN15951)",
+  "strekning": "rv15",
   "lat": null,
   "lon": null,
   "moh": null,
@@ -137,6 +142,7 @@
  },
  "tyinosen": {
   "navn": "Fv53 Tyinosen (SN54815)",
+  "strekning": "tyin",
   "lat": null,
   "lon": null,
   "moh": null,
@@ -171,6 +177,7 @@
  },
  "kanstadbotn": {
   "navn": "Kanstadbotn (SN85080)",
+  "strekning": "rv85",
   "lat": null,
   "lon": null,
   "moh": null,
@@ -194,6 +201,7 @@
  },
  "straumsnes": {
   "navn": "Straumsnes (SN84500, Bane NOR)",
+  "strekning": "beisfjord",
   "lat": null,
   "lon": null,
   "moh": null,
@@ -217,6 +225,7 @@
  },
  "hammerfest": {
   "navn": "Hammerfest lufthavn (SN94280)",
+  "strekning": "rv94",
   "lat": null,
   "lon": null,
   "moh": null,
@@ -240,6 +249,7 @@
  },
  "karitinden": {
   "navn": "MODELL Karitinden, Rv85 Gullesfjord (450 moh.)",
+  "strekning": "rv85",
   "lat": 68.5507,
   "lon": 15.7306,
   "moh": 450,
