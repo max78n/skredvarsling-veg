@@ -1,14 +1,14 @@
 {
- "n": 111,
- "eksakt": 97,
+ "n": 131,
+ "eksakt": 111,
  "gult": {
   "fasit": 3,
-  "kjede": 12,
+  "kjede": 18,
   "treff": 1
  },
  "oransje": {
   "fasit": 1,
-  "kjede": 7,
+  "kjede": 10,
   "treff": 0
  },
  "strekning": {
@@ -27,16 +27,16 @@
    }
   },
   "e134": {
-   "n": 18,
-   "eksakt": 15,
+   "n": 24,
+   "eksakt": 19,
    "gult": {
     "fasit": 0,
-    "kjede": 3,
+    "kjede": 5,
     "treff": 0
    },
    "oransje": {
     "fasit": 0,
-    "kjede": 2,
+    "kjede": 3,
     "treff": 0
    }
   },
@@ -55,11 +55,11 @@
    }
   },
   "rv13": {
-   "n": 21,
-   "eksakt": 16,
+   "n": 27,
+   "eksakt": 20,
    "gult": {
     "fasit": 2,
-    "kjede": 4,
+    "kjede": 6,
     "treff": 1
    },
    "oransje": {
@@ -69,16 +69,16 @@
    }
   },
   "rv15": {
-   "n": 28,
-   "eksakt": 22,
+   "n": 36,
+   "eksakt": 28,
    "gult": {
     "fasit": 1,
-    "kjede": 5,
+    "kjede": 7,
     "treff": 0
    },
    "oransje": {
     "fasit": 0,
-    "kjede": 3,
+    "kjede": 5,
     "treff": 0
    }
   },
@@ -97,7 +97,7 @@
    }
   }
  },
- "n_varsel": 24,
+ "n_varsel": 27,
  "fra": "2026-12-01",
- "til": "2026-12-15"
+ "til": "2026-12-17"
 }
