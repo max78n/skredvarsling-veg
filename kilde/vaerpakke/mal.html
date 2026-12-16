@@ -1429,9 +1429,10 @@ function vindrose(rows,tittel){const v=rows.filter(x=>x.DD!=null&&x.FF!=null);if
     cs.forEach((k,j)=>{if(!k)return;const r0=R*Math.sqrt(acc/mx),r1=R*Math.sqrt((acc+k)/mx);acc+=k;
       const P=(a,r)=>`${c+r*Math.sin(a)},${c-r*Math.cos(a)}`;
       g+=`<path d="M${P(a0,r0)} L${P(a0,r1)} A${r1},${r1} 0 0 1 ${P(a1,r1)} L${P(a1,r0)} A${r0},${r0} 0 0 0 ${P(a0,r0)}Z" fill="${VKL[j][2]}" stroke="#fff" stroke-width=".5"><title>${D8[s]}: ${k} t (${Math.round(k/n*100)} %) ${VKL[j][3]} m/s</title></path>`})});
+  let sp='';for(let i=0;i<8;i++){const a=i*Math.PI/4;sp+=`<line x1="${c}" y1="${c}" x2="${c+R*Math.sin(a)}" y2="${c-R*Math.cos(a)}" stroke="#1f2a30" stroke-opacity=".28" stroke-width=".8" stroke-dasharray="2 2"/>`}
   const dom=tot.indexOf(Math.max(...tot)),ffm=v.reduce((a,x)=>a+x.FF,0)/n,ffx=Math.max(...v.map(x=>x.FF)),t108=v.filter(x=>x.FF>=BFG[5]).length;
   const tr=cnt.map(cs=>cs.slice(VKU).reduce((a,b)=>a+b,0)),dt=tr.some(x=>x)?D8[tr.indexOf(Math.max(...tr))]:null;
-  return`<h4>${tittel}</h4><svg viewBox="0 0 210 210">${g}<circle cx="${c}" cy="${c}" r="3" fill="#1f2a30"/></svg>
+  return`<h4>${tittel}</h4><svg viewBox="0 0 210 210">${g}${sp}<circle cx="${c}" cy="${c}" r="3" fill="#1f2a30"/></svg>
    <div class="rleg">${VKL.map(k=>`<span title="${k[3]} m/s"><i style="background:${k[2]}"></i>${k[4]}</span>`).join('')}</div>
    <div class="note" style="text-align:center;margin-top:3px">Mest fra <b>${D8[dom]}</b> · middel ${r1(ffm)}, maks ${r1(ffx)} m/s<br>kuling (≥ ${kk(BFG[5])} m/s): <b>${t108} t</b>${dt?` (mest fra ${dt})`:''}${stille?` · stille ${stille} t`:''} · n = ${n} t</div>`}
 
