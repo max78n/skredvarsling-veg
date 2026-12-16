@@ -1,31 +1,112 @@
-SN53010 TA: 1799/1799 timer
-SN53010 RH: 1799/1799 timer
-SN53010 FF: 1799/1799 timer
-SN53010 DD: 1612/1799 timer
-SN53010 RR: 1593/1799 timer
-Sammenslått obs TA: 1799/1799 timer
-Sammenslått obs RH: 1799/1799 timer
-Sammenslått obs FF: 1799/1799 timer
-Sammenslått obs DD: 1612/1799 timer
-Sammenslått obs RR: 1593/1799 timer
-Sammenslått obs HS: 0/1799 timer
-seNorge sd: 75 døgn, rute 901 moh.
-mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 606 fra 2026-09-30 00:00:00+00:00 til 2026-12-14 18:00:00+00:00
-MEPS-cache: 1785/1799 timer fra repoet
-MEPS-pass lead 3-9: 14 timer fra 5 kjøringer
-  MEPS-feil: 0 av 5 kjøringer []
-MEPS TA: 1799/1799 timer
-MEPS RH: 1799/1799 timer
-MEPS FF: 1799/1799 timer
-MEPS DD: 1799/1799 timer
-MEPS RR: 1799/1799 timer
-MEPS SW: 1799/1799 timer
-MEPS LW: 1799/1799 timer
+SN53010 TA: 1825/1825 timer
+SN53010 RH: 1825/1825 timer
+SN53010 FF: 1825/1825 timer
+SN53010 DD: 1638/1825 timer
+SN53010 RR: 1619/1825 timer
+Sammenslått obs TA: 1825/1825 timer
+Sammenslått obs RH: 1825/1825 timer
+Sammenslått obs FF: 1825/1825 timer
+Sammenslått obs DD: 1638/1825 timer
+Sammenslått obs RR: 1619/1825 timer
+Sammenslått obs HS: 0/1825 timer
+seNorge sd: 77 døgn, rute 901 moh.
+mepslatest HTTPError HTTP Error 502: Bad Gateway
+mepslatest-kjøringer: 0
+MEPS-arkiv 2026-09-30 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-01 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-02 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-03 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-04 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-05 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-06 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-07 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-08 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-09 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-10 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-11 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-12 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-13 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-14 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-15 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-16 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-17 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-18 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-19 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-20 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-21 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-22 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-23 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-24 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-25 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-26 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-27 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-28 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-29 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-30 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-10-31 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-01 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-02 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-03 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-04 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-05 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-06 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-07 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-08 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-09 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-10 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-11 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-12 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-13 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-14 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-15 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-16 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-17 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-18 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-19 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-20 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-21 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-22 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-23 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-24 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-25 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-26 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-27 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-28 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-29 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-11-30 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-01 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-02 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-03 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-04 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-05 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-06 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-07 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-08 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-09 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-10 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-11 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-12 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-13 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-14 HTTPError HTTP Error 502: Bad Gateway
+MEPS-arkiv 2026-12-15 HTTPError HTTP Error 502: Bad Gateway
+MEPS-kjøringer tilgjengelig: 0 fra None til None
+MEPS-cache: 1799/1825 timer fra repoet
+MEPS-pass lead 3-9: 26 timer fra 0 kjøringer
+  MEPS-feil: 0 av 0 kjøringer []
+MEPS-pass lead 10-40: 26 timer fra 0 kjøringer
+  MEPS-feil: 0 av 0 kjøringer []
+MEPS TA: 1799/1825 timer
+MEPS RH: 1799/1825 timer
+MEPS FF: 1799/1825 timer
+MEPS DD: 1799/1825 timer
+MEPS RR: 1799/1825 timer
+MEPS SW: 1799/1825 timer
+MEPS LW: 1799/1825 timer
 Obs mot MEPS: {"TA": {"n": 1799, "bias_meps_minus_obs": -0.972, "rmse": 2.289, "sum_obs": -703.2, "sum_meps": -2451.7}, "RH": {"n": 1799, "bias_meps_minus_obs": 0.032, "rmse": 0.105, "sum_obs": 1528.8, "sum_meps": 1585.7}, "FF": {"n": 1799, "bias_meps_minus_obs": 2.251, "rmse": 3.242, "sum_obs": 8009.7, "sum_meps": 12059.1}, "RR": {"n": 1593, "bias_meps_minus_obs": 0.076, "rmse": 0.38, "sum_obs": 250.3, "sum_meps": 371.9}}
 Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 1799, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 1799, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 1799, interpolert 0, MEPS 0, mangler 0
-Fyllrate RR: Frost 1593, interpolert 0, MEPS 206, mangler 0
-Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-14 22:00:00+00:00 (1799 timer); sum RR ukorr 333 mm, Wolff 369 mm
+Fyllrate TA: Frost 1825, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 1825, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 1825, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 1619, interpolert 0, MEPS 206, mangler 0
+Stråling parametrisert (ikke MEPS) for 26 timer
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-16 00:00:00+00:00 (1825 timer); sum RR ukorr 346 mm, Wolff 385 mm
