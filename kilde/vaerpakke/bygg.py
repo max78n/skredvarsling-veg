@@ -956,9 +956,16 @@ B['status'] = {
 try:
     import glob
     B['snowpack'] = {}
-    for _p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), '..', '..', 'data', 'snowpack', '*.json'))):
+    _kat = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), '..', '..')
+    try: _spst = json.load(open(os.path.join(_kat, 'kilde', 'snowpack', 'stasjoner.json'), encoding='utf-8'))
+    except Exception: _spst = {}
+    for _p in sorted(glob.glob(os.path.join(_kat, 'data', 'snowpack', '*.json'))):
         _d = json.load(open(_p, encoding='utf-8'))
-        B['snowpack'][_d.get('id') or os.path.basename(_p)[:-5]] = _d
+        _id = _d.get('id') or os.path.basename(_p)[:-5]
+        _d['strekning'] = (_spst.get(_id) or {}).get('strekning')   # for låsing til arbeidsprosjekt i SNOWPACK-fanen
+        B['snowpack'][_id] = _d
+    # rekkefølge som i stasjoner.json (hovedstasjonen først per strekning, f.eks. Vikafjell før Vetlebotn)
+    B['snowpack'] = {k: B['snowpack'][k] for k in sorted(B['snowpack'], key=lambda k: list(_spst).index(k) if k in _spst else len(_spst))}
     if not B['snowpack']: B['snowpack'] = None
 except Exception as e: B['snowpack'] = None; B['feil'].append(f'SNOWPACK-data: {type(e).__name__}: {e}')
 cfg_pub = {k: v for k, v in cfg.items() if k not in ('frost_client_id', 'skredas', 'wyssen', 'skygge')}

@@ -1144,9 +1144,20 @@ function sdCol(mode,l,g){
 const sdFit=(c,h)=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=h*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,r.width]};
 const sdDato=(t,m)=>new Date(t).toLocaleString('no-NO',m?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'}:{day:'numeric',month:'short',timeZone:'UTC'});
 function sdTicks(a,b){const span=(b-a)/36e5,st=[3,6,12,24,48,72,168,336,672].find(s=>span/s<=8)||672,s=st*36e5;const o=[];for(let t=Math.ceil(a/s)*s;t<=b;t+=s)o.push(t);return[o,st<24]}
+/* Stasjonsliste: gruppert per strekning. Når arbeidsprosjektet er låst i menyen, vises bare strekningens stasjoner
+   (to stasjoner på Rv13 og Rv85 kan fortsatt velges mellom; én stasjon gir låst meny). */
+let sdFylt=null;
+function sdFyll(){const laas=SKRED.laas&&SKRED.id,nokkel=laas?'L:'+SKRED.id:'*';if(sdFylt===nokkel)return;sdFylt=nokkel;
+  const for_=sdSt.value;sdSt.innerHTML='';
+  CONFIG.strekninger.concat([{id:null,navn:'Andre'}]).forEach(r=>{if(laas&&r.id!==SKRED.id)return;
+    const st=Object.entries(SDALL).filter(([k,v])=>r.id?v.strekning===r.id:!CONFIG.strekninger.some(x=>x.id===v.strekning));if(!st.length)return;
+    const og=document.createElement('optgroup');og.label=r.navn;st.forEach(([k,v])=>og.appendChild(new Option((v.stasjon&&v.stasjon.navn)||k,k)));sdSt.appendChild(og)});
+  if([...sdSt.options].some(o=>o.value===for_))sdSt.value=for_;
+  sdSt.disabled=!!laas&&sdSt.options.length<=1;sdSt.title=laas?'Låst til arbeidsprosjektet (velges i menyen øverst)':''}
 function renderSnodekke(){
   if(!SDALL){sdMeta.textContent='Ingen SNOWPACK-data er lagt inn ennå.';return}
-  if(!sdSt.options.length)Object.entries(SDALL).forEach(([k,v])=>sdSt.add(new Option((v.stasjon&&v.stasjon.navn)||k,k)));
+  sdFyll();
+  if(!sdSt.value){sdS=null;sdLast=null;sdMeta.textContent='Ingen SNOWPACK-stasjon for denne strekningen.';sdPinfo.innerHTML='';sdNote.innerHTML='';[sdCv,sdPc].forEach(c=>{const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height)});return}
   const SD=SDALL[sdSt.value];
   if(sdLast!==sdSt.value){sdLast=sdSt.value;sdSel=null;sdHov=null;sdZ=null;sdVar.innerHTML='';Object.entries(SD.kjoringer).forEach(([k,v])=>sdVar.add(new Option(v.tittel,k)));sdVar.value=SD.kjoringer.wolff&&!(SD.forcing&&SD.forcing.modell)?'wolff':Object.keys(SD.kjoringer)[0]}
   if(sdVar.dataset.init!=='1')sdInit();
@@ -1808,7 +1819,7 @@ document.querySelectorAll('.mgv').forEach(b=>b.onclick=()=>{MGV=b.dataset.v;rend
 SKRED.on((id,laas)=>{const sel=[obsRoad,progRoad,terRoad,skRoad,kamRoad,mgRoad];
   sel.forEach(s=>{if(laas&&[...s.options].some(o=>o.value===id))s.value=id;s.disabled=laas;s.title=laas?'Låst til arbeidsprosjektet (velges i menyen øverst)':''});
   selDel=0;renderAll();
-  const a=document.querySelector('section.active')?.id;if(a==='kamera')renderKamera();if(a==='mgram')renderMgram()});
+  const a=document.querySelector('section.active')?.id;if(a==='kamera')renderKamera();if(a==='mgram')renderMgram();if(a==='snodekke')renderSnodekke()});
 
 renderStatus();setSel(DAGER.indexOf(SEL));setInterval(renderStatus,60e3);
 </script>
