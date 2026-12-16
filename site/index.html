@@ -165,11 +165,11 @@ addEventListener('message',e=>{const d=e.data||{},kilde=Object.keys(ram).find(k=
   if(d.type==='skred-klar'&&kilde){sendProsj(e.source);(vent[kilde]||[]).forEach(x=>e.source.postMessage({type:'skred-overfor',til:kilde,data:x},'*'));delete vent[kilde]}
   if(d.type==='skred-gaa'&&(SIDER.some(s=>s.id===d.tab)||INNI[d.tab]))location.hash=d.tab;
   if(d.type==='skred-overfor'&&SIDER.some(s=>s.id===d.til)){
-    if(d.data?.prosjekt&&d.data.prosjekt!==PID&&PID){melding(`Overføringen gjelder et annet prosjekt enn det låste – ikke overført`);return}
+    if(d.data?.prosjekt&&d.data.prosjekt!==PID&&PID){melding(d.data.fane?`Arbeidsprosjektet er låst til ${PROSJ.find(p=>p.id===PID).navn} – velg «ingen» for å åpne ${PROSJ.find(p=>p.id===d.data.prosjekt)?.navn||'annen strekning'}`:`Overføringen gjelder et annet prosjekt enn det låste – ikke overført`);return}
     const s=SIDER.find(x=>x.id===d.til);
     if(ram[d.til]&&ram[d.til].dataset.klar)ram[d.til].contentWindow.postMessage({type:'skred-overfor',til:d.til,data:d.data},'*');
     else{(vent[d.til]=vent[d.til]||[]).push(d.data);if(!ram[d.til])lagRamme(s)}
-    if(d.til==='notat'){if(!DELT)settDelt(true)}else location.hash=d.til;melding(`Overført til ${s.navn}`)}
+    if(d.til==='notat'){if(!DELT)settDelt(true)}else location.hash=d.til;if(!d.data?.fane)melding(`Overført til ${s.navn}`)}
   if(d.type==='skred-klar'&&kilde)ram[kilde].dataset.klar='1';
 });
 addEventListener('hashchange',vis);settProsj(PID);vis();

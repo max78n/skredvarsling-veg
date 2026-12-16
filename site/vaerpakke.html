@@ -1538,7 +1538,12 @@ SKRED.on((id,laas)=>{const sel=[obsRoad,progRoad,terRoad,skRoad,kamRoad,mgRoad,r
   selDel=0;try{mapZoom.onchange()}catch(e){}renderAll();renderRank();
   const a=document.querySelector('section.active')?.id;if(a==='kamera')renderKamera();if(a==='mgram')renderMgram();lastNotat('obs');lastNotat('prog')});
 
-renderStatus();setSel(DAGER.indexOf(SEL));setInterval(renderStatus,60e3);lastNotat('obs');lastNotat('prog');
+renderStatus();setSel(DAGER.indexOf(SEL));setInterval(renderStatus,60e3);
+/* åpnet fra Morgenbrief: {fane, prosjekt, del, dato} */
+SKRED.paMottak('vaerpakke',d=>{if(!d||!d.fane||!document.querySelector(`nav button[data-tab="${d.fane}"]`))return;
+  gotoTab(d.fane,d.prosjekt);
+  if(d.fane==='prog'){const r=DATA.find(x=>x.id===progRoad.value),i=r?r.delomr.findIndex(x=>x.navn===d.del):-1;if(i>=0){selDel=i;renderProg()}}
+  if(d.fane==='skygge'&&d.dato&&DAGER.includes(d.dato)){setSel(DAGER.indexOf(d.dato))}});lastNotat('obs');lastNotat('prog');
 </script>
 </body>
 </html>

@@ -86,8 +86,9 @@ h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}
 #brief table.sum th.gs{border-left:2px solid #8a979e}
 #brief .tneg{color:#1f6fd1;font-weight:600}#brief .tpos{color:#d0202e;font-weight:600}
 #brief .to{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){#brief .to{grid-template-columns:1fr}}
-.tip{position:fixed;z-index:1000;max-width:360px;background:#1f2a30;color:#fff;font-size:12px;line-height:1.4;padding:5px 8px;border-radius:3px;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tip{white-space:pre-line;position:fixed;z-index:1000;max-width:360px;background:#1f2a30;color:#fff;font-size:12px;line-height:1.4;padding:5px 8px;border-radius:3px;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 [data-tip]{cursor:help}
+#brief .lk{cursor:pointer}#brief .lk:hover,#brief .lk:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .agenda{margin-top:4px;font-size:13px}.agenda summary{cursor:pointer;color:var(--muted)}.agenda ul,.agenda ol{margin:4px 0 6px;padding-left:20px}
 </style>
 </head>
@@ -111,6 +112,8 @@ h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}
 /* SKRED – felles klient for arbeidsprosjekt (snakker med menysiden) */
 (function(){const R=window.SKRED={id:null,laas:false,cb:[]};R.on=f=>{R.cb.push(f);if(R.id!==null)f(R.id,R.laas)};
   R.gaa=tab=>{try{parent.postMessage({type:'skred-gaa',tab},'*')}catch(e){}};
+  /* åpne en fane inne i Værpakke (fane, prosjekt, evt. delområde og dato) via menysiden */
+  R.til=(fane,d)=>{try{parent.postMessage({type:'skred-overfor',til:'vaerpakke',data:Object.assign({fane},d)},'*')}catch(e){}};
   addEventListener('message',e=>{const d=e.data||{};if(d.type==='skred-prosjekt'){R.id=d.id||'';R.laas=!!d.id;R.cb.forEach(f=>{try{f(R.id,R.laas)}catch(x){}})}});
   try{if(parent!==window)parent.postMessage({type:'skred-klar'},'*')}catch(e){}})();
 </script>
@@ -178,6 +181,9 @@ const fvTxt=x=>`${esc(x.type||'')}, ${esc(x.omrade||'')}, ${tid(x.fra)} – ${ti
 let B=null,PID='';
 /* regn på snø (prøve): høyeste nivå og mm regn i bunnen blant delområdene; eldre briefer uten nivå (rs) får «–» */
 const rsC=(lvl,mm)=>lvl==null?f(null):lvl<0?'<span class="note">lite snø</span>':lvl===0&&!(mm>=0.5)?f(null):f(mm);
+/* klikkbar celle: åpner Værpakke i riktig fane for strekningen (og delområdet/datoen der det finnes) */
+const FANE={obs:'Observasjoner',prog:'Prognose og Varsom',skygge:'Skyggevarsel'};
+const gaa=(fane,id,o={},kl='')=>` class="${kl?kl+' ':''}lk" data-gaa="${fane}" data-p="${id}"${o.del?` data-del="${esc(o.del)}"`:''}${o.dato?` data-dato="${esc(o.dato)}"`:''} tabindex="0" role="link"`;
 function rad(id){
   const p=B.prosjekt[id],d=p.deler||[];
   /* største verdi blant delområdene, med navnet på delområdet */
@@ -192,26 +198,27 @@ function rad(id){
   const VEG=' Stasjonene står stort sett ved vegen, ikke i løsneområdet.';
   const sRR=stM('RR'),sTn=stM('Tmin',true),sTx=stM('Tmax'),sDH=stM('dHS72');
   const PN={p1:'i dag (24 t fra 07:00)',p2:'i morgen'};
-  const kast=(per)=>{const v=pr(per,'fg'),r=retn(per);return `<td data-tip="${esc(wvT(v,'Maks vindkast '+PN[per]+' (MEPS, største verdi blant delområdene)')+rT(r)+hvor(prN(per,'fg')))}">${wv(v)}${r?' '+rC(r):''}</td>`};
+  const kast=(per)=>{const v=pr(per,'fg'),r=retn(per);return `<td${gaa('prog',id,{del:prN(per,'fg')})} data-tip="${esc(wvT(v,'Maks vindkast '+PN[per]+' (MEPS, største verdi blant delområdene)')+rT(r)+hvor(prN(per,'fg')))}">${wv(v)}${r?' '+rC(r):''}</td>`};
   const regn=per=>{const lv=d.map(x=>x[per]?.rs).filter(v=>v!=null);const n=lv.length?Math.max(...lv):null;
     const mm=n==null?null:maks(d.filter(x=>x[per]?.rs===n).map(x=>x[per].regn_bunn));   /* mm fra delområdet med høyest nivå */
     const RSx=B.rs;
     const tip=n==null?'Regn på snø: ingen data (eldre brief).':n<0?`Regn på snø ${PN[per]}: lite eller ikke snø i seNorge-ruta${RSx?` (under ${RSx.hs} cm)`:''}.`
       :`Regn på snø ${PN[per]} (prøve): ${f(mm)} mm regn i bunnen av løsneområdet.`+(RSx?` Regn = T ≥ ${f(RSx.T)} °C i bunnen og ≥ ${RSx.hs} cm snø i seNorge.`:'');
-    return `<td data-tip="${esc(tip)}">${rsC(n,mm)}</td>`};
+    const dn=d.find(x=>x[per]?.rs===n)?.navn;
+    return `<td${gaa('prog',id,{del:dn})} data-tip="${esc(tip)}">${rsC(n,mm)}</td>`};
   const over=per=>d.some(x=>x[per]&&x[per].iso1!=null&&x[per].iso1>x.bunn);
-  const iso=per=>{const v=pr(per,'iso1');return `<td data-tip="${v==null?'0-iso: ingen data.':`Maks nullgradersgrense ${PN[per]}: ${v} moh. (ekstrapolert fra topp og bunn). `+(over(per)?'Rød: over bunnen av løsneområdet i minst ett delområde.':'Blå: under bunnen, kuldegrader i hele løsneområdet.')}">${v==null?f(v):`<span class="${over(per)?'tpos':'tneg'}">${f(v)}</span>`}</td>`};
-  const sky=(k,txt)=>{const s=p.skygge?.[k];return `<td data-tip="Skyggevarsel ${txt}: ${s?SKN[s.maks]:'ingen data'}.">${skB(s)}</td>`};
+  const iso=per=>{const v=pr(per,'iso1');return `<td${gaa('prog',id,{del:prN(per,'iso1')})} data-tip="${v==null?'0-iso: ingen data.':`Maks nullgradersgrense ${PN[per]}: ${v} moh. (ekstrapolert fra topp og bunn). `+(over(per)?'Rød: over bunnen av løsneområdet i minst ett delområde.':'Blå: under bunnen, kuldegrader i hele løsneområdet.')}">${v==null?f(v):`<span class="${over(per)?'tpos':'tneg'}">${f(v)}</span>`}</td>`};
+  const sky=(k,txt)=>{const s=p.skygge?.[k];return `<td${gaa('skygge',id,{dato:k==='i_dag'?B.i_dag:B.i_morgen})} data-tip="Skyggevarsel ${txt}: ${s?SKN[s.maks]:'ingen data'}.">${skB(s)}</td>`};
   const rr=obM('rr'),nsn=obM('nysno'),dh=obM('dhs3');
-  return `<tr data-id="${id}" class="${PID===id?'laast':''}"><td class="l"><b>${esc(p.navn)}</b></td>
-    <td data-tip="${esc(nbT(rr.v,'Nedbør siste døgn (seNorge, største verdi blant delområdene)')+hvor(rr.n))}">${nb(rr.v)}</td>
-    <td data-tip="${esc(nsn.v==null?'Nysnø: ingen data.':`Nysnø siste døgn (seNorge, største verdi blant delområdene): ${f(nsn.v)} cm.`+hvor(nsn.n))}">${f(nsn.v)}</td>
-    <td data-tip="${esc(dh.v==null?'ΔHS: ingen data.':`Endring i snødybde siste 3 døgn (seNorge, største verdi blant delområdene): ${f(dh.v)} cm.`+hvor(dh.n))}">${f(dh.v)}</td>
-    <td data-tip="${esc(`Nedbør siste døgn, målt: ${stT(sRR,'RR','mm')}. Største verdi blant stasjonene. Ukorrigert, undermåler snø i vind.`+VEG)}">${f(sRR?.RR)}</td>
-    <td data-tip="${esc(`Laveste Tmin: ${stT(sTn,'Tmin','°C')}. Høyeste Tmaks: ${stT(sTx,'Tmax','°C')}.`+VEG)}">${sTn||sTx?`${f(sTn?.Tmin)} / ${f(sTx?.Tmax)}`:f(null)}</td>
-    <td data-tip="${esc(`Endring i snødybde siste 72 t, målt: ${stT(sDH,'dHS72','cm')}. Største verdi blant stasjonene med snødybdemåler.`+VEG)}">${f(sDH?.dHS72)}</td>
-    <td data-tip="${esc(nbT(pr('p1','rr'),'Nedbør '+PN.p1+' (MEPS i løsneområdet, største verdi blant delområdene)')+hvor(prN('p1','rr')))}">${nb(pr('p1','rr'))}</td>${kast('p1')}${regn('p1')}${iso('p1')}${sky('i_dag','i dag')}
-    <td data-tip="${esc(nbT(pr('p2','rr'),'Nedbør '+PN.p2+' (MEPS i løsneområdet, største verdi blant delområdene)')+hvor(prN('p2','rr')))}">${nb(pr('p2','rr'))}</td>${kast('p2')}${regn('p2')}${iso('p2')}${sky('i_morgen','i morgen')}</tr>`}
+  return `<tr data-id="${id}" class="${PID===id?'laast':''}"><td${gaa('obs',id,{},'l')} data-tip="Åpne Observasjoner for ${esc(p.navn)}."><b>${esc(p.navn)}</b></td>
+    <td${gaa('obs',id)} data-tip="${esc(nbT(rr.v,'Nedbør siste døgn (seNorge, største verdi blant delområdene)')+hvor(rr.n))}">${nb(rr.v)}</td>
+    <td${gaa('obs',id)} data-tip="${esc(nsn.v==null?'Nysnø: ingen data.':`Nysnø siste døgn (seNorge, største verdi blant delområdene): ${f(nsn.v)} cm.`+hvor(nsn.n))}">${f(nsn.v)}</td>
+    <td${gaa('obs',id)} data-tip="${esc(dh.v==null?'ΔHS: ingen data.':`Endring i snødybde siste 3 døgn (seNorge, største verdi blant delområdene): ${f(dh.v)} cm.`+hvor(dh.n))}">${f(dh.v)}</td>
+    <td${gaa('obs',id)} data-tip="${esc(`Nedbør siste døgn, målt: ${stT(sRR,'RR','mm')}. Største verdi blant stasjonene. Ukorrigert, undermåler snø i vind.`+VEG)}">${f(sRR?.RR)}</td>
+    <td${gaa('obs',id)} data-tip="${esc(`Laveste Tmin: ${stT(sTn,'Tmin','°C')}. Høyeste Tmaks: ${stT(sTx,'Tmax','°C')}.`+VEG)}">${sTn||sTx?`${f(sTn?.Tmin)} / ${f(sTx?.Tmax)}`:f(null)}</td>
+    <td${gaa('obs',id)} data-tip="${esc(`Endring i snødybde siste 72 t, målt: ${stT(sDH,'dHS72','cm')}. Største verdi blant stasjonene med snødybdemåler.`+VEG)}">${f(sDH?.dHS72)}</td>
+    <td${gaa('prog',id,{del:prN('p1','rr')})} data-tip="${esc(nbT(pr('p1','rr'),'Nedbør '+PN.p1+' (MEPS i løsneområdet, største verdi blant delområdene)')+hvor(prN('p1','rr')))}">${nb(pr('p1','rr'))}</td>${kast('p1')}${regn('p1')}${iso('p1')}${sky('i_dag','i dag')}
+    <td${gaa('prog',id,{del:prN('p2','rr')})} data-tip="${esc(nbT(pr('p2','rr'),'Nedbør '+PN.p2+' (MEPS i løsneområdet, største verdi blant delområdene)')+hvor(prN('p2','rr')))}">${nb(pr('p2','rr'))}</td>${kast('p2')}${regn('p2')}${iso('p2')}${sky('i_morgen','i morgen')}</tr>`}
 function tegn(){
   const T=B.tekst||{};
   VT=B.vt||{transport:10.8,kraftig:17.2,sterk:24.5};
@@ -251,13 +258,15 @@ briefArkiv.onchange=()=>velg(briefArkiv.value);
 eldre.onclick=()=>{const v=ARK[pos()+1];if(v)velg(v)};
 nyere.onclick=()=>{const v=ARK[pos()-1];velg(v&&v!==iDag()?v:'')};
 hent();arkiv();setInterval(()=>{if(!VIS)hent();arkiv()},30*60e3);
+briefLd.addEventListener('click',e=>{const el=e.target.closest('[data-gaa]');if(!el)return;SKRED.til(el.dataset.gaa,{prosjekt:el.dataset.p,del:el.dataset.del,dato:el.dataset.dato})});
+briefLd.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target.closest&&e.target.closest('[data-gaa]');if(!el)return;e.preventDefault();el.click()});
 SKRED.on(id=>{PID=id||'';document.querySelectorAll('#brief tr[data-id]').forEach(e=>e.classList.toggle('laast',e.dataset.id===PID))});
 })();
 </script>
 <script>
 /* hover-forklaring: viser data-tip ved musepeker eller tastaturfokus */
 (function(){const t=document.createElement('div');t.className='tip';t.hidden=true;document.body.appendChild(t);
-  const vis=(el,x,y)=>{t.textContent=el.dataset.tip;t.hidden=false;const r=t.getBoundingClientRect();let L=x+14,T=y+16;
+  const vis=(el,x,y)=>{t.textContent=el.dataset.tip+(el.dataset.gaa?'\nKlikk: åpne Værpakke → '+({obs:'Observasjoner',prog:'Prognose og Varsom',skygge:'Skyggevarsel'})[el.dataset.gaa]+(el.dataset.del?' ('+el.dataset.del+')':'')+'.':'');t.hidden=false;const r=t.getBoundingClientRect();let L=x+14,T=y+16;
     if(L+r.width>innerWidth-6)L=x-r.width-10;if(T+r.height>innerHeight-6)T=y-r.height-10;t.style.left=Math.max(4,L)+'px';t.style.top=Math.max(4,T)+'px'};
   document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(!el){t.hidden=true;return}vis(el,e.clientX,e.clientY)});
   document.addEventListener('mouseleave',()=>t.hidden=true);
