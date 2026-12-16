@@ -1418,22 +1418,22 @@ const VKL=[[0,BFG[3],'#d4e6c8','< '+kk(BFG[3]),'0–3 svak/lett'],[BFG[3],BFG[4]
   [BFG[5],BFG[6],'#f0b23b',kk(BFG[5])+'–'+kk(BFG[6]),'6 liten kuling'],[BFG[6],BFG[7],'#e07020',kk(BFG[6])+'–'+kk(BFG[7]),'7 stiv kuling'],[BFG[7],999,'#c41f2a','≥ '+kk(BFG[7]),'≥ 8 sterk kuling']];
 const VKU=3; /* første kulingklasse (Beaufort 6) i VKL */
 lagForklaring();
-const D16=['N','NNØ','NØ','ØNØ','Ø','ØSØ','SØ','SSØ','S','SSV','SV','VSV','V','VNV','NV','NNV'];
+const D8=['N','NØ','Ø','SØ','S','SV','V','NV'];
 function vindrose(rows,tittel){const v=rows.filter(x=>x.DD!=null&&x.FF!=null);if(!v.length)return`<h4>${tittel}</h4><p class="note">Ingen vinddata.</p>`;
-  const n=v.length,cnt=[...Array(16)].map(()=>VKL.map(()=>0));let stille=0;
-  v.forEach(x=>{if(x.FF<0.5){stille++;return}const s=Math.round(x.DD/22.5)%16,k=VKL.findIndex(c=>x.FF>=c[0]&&x.FF<c[1]);cnt[s][k<0?VKL.length-1:k]++});
+  const n=v.length,cnt=[...Array(8)].map(()=>VKL.map(()=>0));let stille=0;
+  v.forEach(x=>{if(x.FF<0.5){stille++;return}const s=Math.round(x.DD/45)%8,k=VKL.findIndex(c=>x.FF>=c[0]&&x.FF<c[1]);cnt[s][k<0?VKL.length-1:k]++});
   const tot=cnt.map(c=>c.reduce((a,b)=>a+b,0)),mx=Math.max(...tot,1),R=88,c=105;
   let g='';[.25,.5,.75,1].forEach(f=>g+=`<circle cx="${c}" cy="${c}" r="${R*Math.sqrt(f)}" fill="none" stroke="#dde2e5"/>`);
   ['N','Ø','S','V'].forEach((t,i)=>{const a=i*Math.PI/2;g+=`<text x="${c+(R+10)*Math.sin(a)}" y="${c-(R+10)*Math.cos(a)+4}" text-anchor="middle" font-size="11" font-weight="600">${t}</text>`});
-  cnt.forEach((cs,s)=>{let acc=0;const a0=(s*22.5-10)*Math.PI/180,a1=(s*22.5+10)*Math.PI/180;
+  cnt.forEach((cs,s)=>{let acc=0;const a0=(s*45-20)*Math.PI/180,a1=(s*45+20)*Math.PI/180;
     cs.forEach((k,j)=>{if(!k)return;const r0=R*Math.sqrt(acc/mx),r1=R*Math.sqrt((acc+k)/mx);acc+=k;
       const P=(a,r)=>`${c+r*Math.sin(a)},${c-r*Math.cos(a)}`;
-      g+=`<path d="M${P(a0,r0)} L${P(a0,r1)} A${r1},${r1} 0 0 1 ${P(a1,r1)} L${P(a1,r0)} A${r0},${r0} 0 0 0 ${P(a0,r0)}Z" fill="${VKL[j][2]}" stroke="#fff" stroke-width=".5"><title>${D16[s]}: ${k} t (${Math.round(k/n*100)} %) ${VKL[j][3]} m/s</title></path>`})});
+      g+=`<path d="M${P(a0,r0)} L${P(a0,r1)} A${r1},${r1} 0 0 1 ${P(a1,r1)} L${P(a1,r0)} A${r0},${r0} 0 0 0 ${P(a0,r0)}Z" fill="${VKL[j][2]}" stroke="#fff" stroke-width=".5"><title>${D8[s]}: ${k} t (${Math.round(k/n*100)} %) ${VKL[j][3]} m/s</title></path>`})});
   const dom=tot.indexOf(Math.max(...tot)),ffm=v.reduce((a,x)=>a+x.FF,0)/n,ffx=Math.max(...v.map(x=>x.FF)),t108=v.filter(x=>x.FF>=BFG[5]).length;
-  const tr=cnt.map(cs=>cs.slice(VKU).reduce((a,b)=>a+b,0)),dt=tr.some(x=>x)?D16[tr.indexOf(Math.max(...tr))]:null;
+  const tr=cnt.map(cs=>cs.slice(VKU).reduce((a,b)=>a+b,0)),dt=tr.some(x=>x)?D8[tr.indexOf(Math.max(...tr))]:null;
   return`<h4>${tittel}</h4><svg viewBox="0 0 210 210">${g}<circle cx="${c}" cy="${c}" r="3" fill="#1f2a30"/></svg>
    <div class="rleg">${VKL.map(k=>`<span title="${k[3]} m/s"><i style="background:${k[2]}"></i>${k[4]}</span>`).join('')}</div>
-   <div class="note" style="text-align:center;margin-top:3px">Mest fra <b>${D16[dom]}</b> · middel ${r1(ffm)}, maks ${r1(ffx)} m/s<br>kuling (≥ ${kk(BFG[5])} m/s): <b>${t108} t</b>${dt?` (mest fra ${dt})`:''}${stille?` · stille ${stille} t`:''} · n = ${n} t</div>`}
+   <div class="note" style="text-align:center;margin-top:3px">Mest fra <b>${D8[dom]}</b> · middel ${r1(ffm)}, maks ${r1(ffx)} m/s<br>kuling (≥ ${kk(BFG[5])} m/s): <b>${t108} t</b>${dt?` (mest fra ${dt})`:''}${stille?` · stille ${stille} t`:''} · n = ${n} t</div>`}
 
 /* gruppeoverskrifter over kolonnene: g = [[navn, første kolonne (0-basert), antall kolonner], …]; tynn vertikal linje foran hver gruppe */
 function grupper(tbl,g){const rows=[...tbl.rows],n=rows[0].cells.length;
@@ -1549,6 +1549,13 @@ const MC={tt:'#c0392b',tb:'#e0796e',iso:'#d98200',rr:'#3d7fb5',ff:'#256847',fg:'
 const MLW={hoved:1.6,bi:1.25};
 const mDag=t=>{const p=osloParts(t),wd=t.toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo',weekday:'short'}).replace('.','');return `${wd} ${+p.day}.${+p.month}`};
 const mR1=v=>v==null?'–':(Math.round(v*10)/10).toString().replace('.',',');
+/* timesmarkør: tynne, prikkede vertikale hjelpelinjer for hver time (hvert datapunkt); de som har klokkeslett på x-aksen er litt tydeligere */
+const M_TIME={id:'mtime',beforeDatasetsDraw(ch){const o=ch.options.plugins?.mtime;if(!o?.rows)return;const a=ch.chartArea,xs=ch.scales.x,c=ch.ctx;
+  c.save();c.setLineDash([1.5,3]);c.lineWidth=1;
+  [false,true].forEach(merket=>{c.strokeStyle=merket?'rgba(31,42,48,.26)':'rgba(31,42,48,.11)';c.beginPath();
+    o.rows.forEach((v,i)=>{const h=+osloParts(new Date(v.t)).hour,m=!(o.k?i%o.k:h%o.n);if(m!==merket)return;const px=Math.round(xs.getPixelForValue(i))+.5;c.moveTo(px,a.top);c.lineTo(px,a.bottom)});c.stroke()});
+  c.restore()}};
+Chart.register(M_TIME);
 const M_DAG={id:'mdag',beforeDatasetsDraw(ch){const o=ch.options.plugins?.mdag;if(!o?.t?.length)return;const {ctx,chartArea:a,scales:{x}}=ch;
   const t=o.t,n=t.length,half=n>1?(x.getPixelForValue(1)-x.getPixelForValue(0))/2:0,key=d=>{const p=osloParts(d);return p.year+p.month+p.day};
   ctx.save();ctx.beginPath();ctx.rect(a.left,a.top,a.right-a.left,a.bottom-a.top);ctx.clip();let i=0,nr=0;
@@ -1585,7 +1592,7 @@ const mTittel=t=>({font:{size:12.5,weight:'600',family:MF},color:MC.ink,align:'s
 const mY=(tittel,extra)=>({grid:{color:MC.grid,drawTicks:false},border:{display:false},ticks:{color:MC.mut,font:{size:10.5,family:MF},padding:6,maxTicksLimit:6},title:{display:true,text:tittel,color:MC.mut,font:{size:11,family:MF},padding:{bottom:2}},...extra});
 const mYs=(tittel,w,extra)=>mY(tittel,{stack:'v',stackWeight:w,offset:true,...extra});
 function mOpt(rows,tittel,undertittel,{n=6,k=0,hoyre=78}={}){return{locale:'nb-NO',responsive:true,maintainAspectRatio:false,animation:false,spanGaps:true,interaction:{mode:'index',intersect:false},layout:{padding:{top:2,right:hoyre}},
-  plugins:{legend:{display:false},title:{display:true,text:tittel,...mTittel()},subtitle:{display:true,text:undertittel,color:MC.mut,font:{size:11,family:MF},align:'start',padding:{bottom:8}},metikett:{},
+  plugins:{mtime:{rows,n,k},legend:{display:false},title:{display:true,text:tittel,...mTittel()},subtitle:{display:true,text:undertittel,color:MC.mut,font:{size:11,family:MF},align:'start',padding:{bottom:8}},metikett:{},
     tooltip:{backgroundColor:'rgba(255,255,255,.97)',titleColor:MC.ink,bodyColor:MC.ink,borderColor:'#cfd6da',borderWidth:1,padding:8,boxPadding:4,titleFont:{family:MF,weight:'600',size:12},bodyFont:{family:MF,size:12},
       callbacks:{label:c=>{const v=c.parsed.y;if(v==null)return null;const l=c.dataset.label;return ` ${l}: ${/0-iso/.test(l)?Math.round(v):mR1(v)}`}}}},
   scales:{x:{grid:{display:false},border:{display:true,color:'#c9d0d4'},ticks:mTick(rows,n,k)}}}}
