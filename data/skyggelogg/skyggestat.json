@@ -1,14 +1,14 @@
 {
- "n": 131,
- "eksakt": 111,
+ "n": 157,
+ "eksakt": 134,
  "gult": {
-  "fasit": 3,
-  "kjede": 18,
-  "treff": 1
+  "fasit": 5,
+  "kjede": 21,
+  "treff": 2
  },
  "oransje": {
   "fasit": 1,
-  "kjede": 10,
+  "kjede": 11,
   "treff": 0
  },
  "strekning": {
@@ -27,22 +27,22 @@
    }
   },
   "e134": {
-   "n": 24,
-   "eksakt": 19,
+   "n": 30,
+   "eksakt": 23,
    "gult": {
     "fasit": 0,
-    "kjede": 5,
+    "kjede": 7,
     "treff": 0
    },
    "oransje": {
     "fasit": 0,
-    "kjede": 3,
+    "kjede": 4,
     "treff": 0
    }
   },
   "e69": {
-   "n": 24,
-   "eksakt": 24,
+   "n": 32,
+   "eksakt": 32,
    "gult": {
     "fasit": 0,
     "kjede": 0,
@@ -55,12 +55,12 @@
    }
   },
   "rv13": {
-   "n": 27,
-   "eksakt": 20,
+   "n": 33,
+   "eksakt": 25,
    "gult": {
-    "fasit": 2,
-    "kjede": 6,
-    "treff": 1
+    "fasit": 4,
+    "kjede": 7,
+    "treff": 2
    },
    "oransje": {
     "fasit": 1,
@@ -83,8 +83,8 @@
    }
   },
   "rv94": {
-   "n": 18,
-   "eksakt": 18,
+   "n": 24,
+   "eksakt": 24,
    "gult": {
     "fasit": 0,
     "kjede": 0,
@@ -97,7 +97,7 @@
    }
   }
  },
- "n_varsel": 27,
+ "n_varsel": 31,
  "fra": "2026-12-01",
- "til": "2026-12-17"
+ "til": "2026-12-19"
 }
