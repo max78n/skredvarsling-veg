@@ -1,37 +1,37 @@
-SN54815 TA: 1907/1907 timer
-SN54815 RH: 1907/1907 timer
-SN54815 FF: 1907/1907 timer
-SN54815 DD: 1895/1907 timer
-SN54815 RR: 1882/1907 timer
-SN54815 HS: 1159/1907 timer
-SN54710 TA: 1907/1907 timer
-SN54710 RH: 1907/1907 timer
-SN54710 FF: 1907/1907 timer
-SN54710 DD: 1905/1907 timer
-SN54710 RR: 1907/1907 timer
-Sammenslått obs TA: 1907/1907 timer
-Sammenslått obs RH: 1907/1907 timer
-Sammenslått obs FF: 1907/1907 timer
-Sammenslått obs DD: 1907/1907 timer
-Sammenslått obs RR: 1907/1907 timer
-Sammenslått obs HS: 1159/1907 timer
-seNorge sd: 80 døgn, rute 1083 moh.
+SN54815 TA: 1931/1931 timer
+SN54815 RH: 1931/1931 timer
+SN54815 FF: 1931/1931 timer
+SN54815 DD: 1919/1931 timer
+SN54815 RR: 1906/1931 timer
+SN54815 HS: 1183/1931 timer
+SN54710 TA: 1931/1931 timer
+SN54710 RH: 1931/1931 timer
+SN54710 FF: 1931/1931 timer
+SN54710 DD: 1929/1931 timer
+SN54710 RR: 1931/1931 timer
+Sammenslått obs TA: 1931/1931 timer
+Sammenslått obs RH: 1931/1931 timer
+Sammenslått obs FF: 1931/1931 timer
+Sammenslått obs DD: 1931/1931 timer
+Sammenslått obs RR: 1931/1931 timer
+Sammenslått obs HS: 1183/1931 timer
+seNorge sd: 81 døgn, rute 1083 moh.
 mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 642 fra 2026-09-30 00:00:00+00:00 til 2026-12-19 06:00:00+00:00
-MEPS-cache: 1883/1907 timer fra repoet
+MEPS-kjøringer tilgjengelig: 650 fra 2026-09-30 00:00:00+00:00 til 2026-12-20 06:00:00+00:00
+MEPS-cache: 1907/1931 timer fra repoet
 MEPS-pass lead 3-9: 24 timer fra 9 kjøringer
   MEPS-feil: 0 av 9 kjøringer []
-MEPS TA: 1907/1907 timer
-MEPS RH: 1907/1907 timer
-MEPS FF: 1907/1907 timer
-MEPS DD: 1907/1907 timer
-MEPS RR: 1907/1907 timer
-MEPS SW: 1907/1907 timer
-MEPS LW: 1907/1907 timer
-Obs mot MEPS: {"TA": {"n": 1907, "bias_meps_minus_obs": -0.988, "rmse": 2.081, "sum_obs": -3917.9, "sum_meps": -5802.6}, "RH": {"n": 1907, "bias_meps_minus_obs": -0.013, "rmse": 0.099, "sum_obs": 1678.5, "sum_meps": 1654.7}, "FF": {"n": 1907, "bias_meps_minus_obs": 0.619, "rmse": 2.348, "sum_obs": 7158.9, "sum_meps": 8340.3}, "RR": {"n": 1907, "bias_meps_minus_obs": 0.076, "rmse": 0.312, "sum_obs": 144.6, "sum_meps": 290.0}}
+MEPS TA: 1931/1931 timer
+MEPS RH: 1931/1931 timer
+MEPS FF: 1931/1931 timer
+MEPS DD: 1931/1931 timer
+MEPS RR: 1931/1931 timer
+MEPS SW: 1931/1931 timer
+MEPS LW: 1931/1931 timer
+Obs mot MEPS: {"TA": {"n": 1931, "bias_meps_minus_obs": -0.989, "rmse": 2.071, "sum_obs": -3956.1, "sum_meps": -5865.3}, "RH": {"n": 1931, "bias_meps_minus_obs": -0.012, "rmse": 0.099, "sum_obs": 1700.6, "sum_meps": 1678.3}, "FF": {"n": 1931, "bias_meps_minus_obs": 0.603, "rmse": 2.34, "sum_obs": 7244.1, "sum_meps": 8409.3}, "RR": {"n": 1931, "bias_meps_minus_obs": 0.076, "rmse": 0.31, "sum_obs": 144.6, "sum_meps": 291.3}}
 Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 1907, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 1907, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 1907, interpolert 0, MEPS 0, mangler 0
-Fyllrate RR: Frost 1907, interpolert 0, MEPS 0, mangler 0
-Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-19 10:00:00+00:00 (1907 timer); sum RR ukorr 145 mm, Wolff 169 mm
+Fyllrate TA: Frost 1931, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 1931, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 1931, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 1931, interpolert 0, MEPS 0, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-20 10:00:00+00:00 (1931 timer); sum RR ukorr 145 mm, Wolff 169 mm
