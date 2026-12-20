@@ -1,6 +1,82 @@
 {
  "varsler": [
   {
+   "prosjekt": "rv13",
+   "strekning": "Rv13 Vikafjellet",
+   "tittel": "Skredvarsel for rv. 13 Vikafjellet",
+   "gyldig_fra": "2026-12-20T11:30:00+01:00",
+   "neste": "2026-12-23T14:00:00+01:00",
+   "mottatt": "2026-12-20T11:32+01:00",
+   "utarbeidet": "Emil Solbakken",
+   "kontrollert": "Ole-Andre Helgaas",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Fokksnøflak dannet av vinden fredag antas å ha stabilisert seg. Snøoverflaten er påvirket av mildværet og det er trolig kun nysnø som vil flyttes på av vind de kommende dagene. Litt nysnø og vind vil i perioder kunne danne små flak i heng mot nord og nordvest. Det ventes ikke at skred vil løsne av seg selv, og flakene vil trolig være for små til å utgjøre noen fare for veg.",
+    "Kommentar til værprognose": "Fram til onsdag ventes noe kaldere vær og periodevis litt nedbør, totalt 10-15 cm som snø. Laber til frisk bris fra sør.",
+    "Snødekke": "Fredag ble det meldt om mye snøtransport i fjellet, og to små skred ble utløst av skikjørere ved Finnbunuten (Regobs 474501, 474507, 474558). Snødekket består i hovedsak av fokksnø fra den siste uka over eldre, smelteomvandlet snø. Under 800 moh. er det lite snø.",
+    "Skredaktivitet": "Det er ikke registrert fersk skredaktivitet.",
+    "Været fram til nå": "Fredag ettermiddag ble det målt vind opptil stiv kuling fra sørøst. Det har siden vært plussgrader på fjellet og lite nedbør."
+   },
+   "kilde": "<5GQRS5FU4VU4.3ME5BGIJ8L3O1@svvpsn3kartgc01>",
+   "soner": [
+    "Kvassdalen",
+    "Skjelingavatnet-Ygnisdal",
+    "Skredene"
+   ],
+   "slots": [
+    [
+     "Søndag 20.12",
+     "11"
+    ],
+    [
+     "Mandag 21.12",
+     "00"
+    ],
+    [
+     "Tirsdag 22.12",
+     "00"
+    ],
+    [
+     "Onsdag 23.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-20T11:00:00+01:00",
+    "2026-12-21T00:00:00+01:00",
+    "2026-12-22T00:00:00+01:00",
+    "2026-12-23T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
+   },
+   "sprak": "nb",
+   "id": "0e9c5d80a47a"
+  },
+  {
    "prosjekt": "e134",
    "strekning": "E134 Haukelifjell",
    "tittel": "Skredvarsel for E134 Haukelifjell",
@@ -48099,5 +48175,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-18T14:05+01:00"
+ "hentet": "2026-12-20T13:01+01:00"
 }
