@@ -1,32 +1,32 @@
-SN85080 TA: 1931/1931 timer
-SN85080 RH: 1931/1931 timer
-SN85080 FF: 0/1931 timer
-SN85080 DD: 0/1931 timer
-SN85080 RR: 1931/1931 timer
-SN85080 HS: 1929/1931 timer
-Sammenslått obs TA: 1931/1931 timer
-Sammenslått obs RH: 1931/1931 timer
-Sammenslått obs FF: 0/1931 timer
-Sammenslått obs DD: 0/1931 timer
-Sammenslått obs RR: 1931/1931 timer
-Sammenslått obs HS: 1929/1931 timer
-seNorge sd: 81 døgn, rute 6 moh.
+SN85080 TA: 1957/1957 timer
+SN85080 RH: 1957/1957 timer
+SN85080 FF: 0/1957 timer
+SN85080 DD: 0/1957 timer
+SN85080 RR: 1957/1957 timer
+SN85080 HS: 1955/1957 timer
+Sammenslått obs TA: 1957/1957 timer
+Sammenslått obs RH: 1957/1957 timer
+Sammenslått obs FF: 0/1957 timer
+Sammenslått obs DD: 0/1957 timer
+Sammenslått obs RR: 1957/1957 timer
+Sammenslått obs HS: 1955/1957 timer
+seNorge sd: 82 døgn, rute 6 moh.
 mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 650 fra 2026-09-30 00:00:00+00:00 til 2026-12-20 06:00:00+00:00
-MEPS-cache: 1907/1931 timer fra repoet
-MEPS-pass lead 3-9: 24 timer fra 9 kjøringer
-  MEPS-feil: 0 av 9 kjøringer []
-MEPS TA: 1931/1931 timer
-MEPS RH: 1931/1931 timer
-MEPS FF: 1931/1931 timer
-MEPS DD: 1931/1931 timer
-MEPS RR: 1931/1931 timer
-MEPS SW: 1931/1931 timer
-MEPS LW: 1931/1931 timer
-Obs mot MEPS: {"TA": {"n": 1931, "bias_meps_minus_obs": 1.054, "rmse": 3.459, "sum_obs": 1306.9, "sum_meps": 3341.4}, "RH": {"n": 1931, "bias_meps_minus_obs": -0.011, "rmse": 0.107, "sum_obs": 1719.3, "sum_meps": 1698.0}, "RR": {"n": 1931, "bias_meps_minus_obs": -0.059, "rmse": 0.7, "sum_obs": 888.2, "sum_meps": 774.0}}
+MEPS-kjøringer tilgjengelig: 659 fra 2026-09-30 00:00:00+00:00 til 2026-12-21 09:00:00+00:00
+MEPS-cache: 1931/1957 timer fra repoet
+MEPS-pass lead 3-9: 26 timer fra 10 kjøringer
+  MEPS-feil: 0 av 10 kjøringer []
+MEPS TA: 1957/1957 timer
+MEPS RH: 1957/1957 timer
+MEPS FF: 1957/1957 timer
+MEPS DD: 1957/1957 timer
+MEPS RR: 1957/1957 timer
+MEPS SW: 1957/1957 timer
+MEPS LW: 1957/1957 timer
+Obs mot MEPS: {"TA": {"n": 1957, "bias_meps_minus_obs": 1.034, "rmse": 3.444, "sum_obs": 1363.2, "sum_meps": 3386.6}, "RH": {"n": 1957, "bias_meps_minus_obs": -0.01, "rmse": 0.108, "sum_obs": 1742.2, "sum_meps": 1722.5}, "RR": {"n": 1957, "bias_meps_minus_obs": -0.056, "rmse": 0.696, "sum_obs": 890.4, "sum_meps": 780.8}}
 Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 1931, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 1931, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 0, interpolert 0, MEPS 1931, mangler 0
-Fyllrate RR: Frost 1931, interpolert 0, MEPS 0, mangler 0
-Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-20 10:00:00+00:00 (1931 timer); sum RR ukorr 888 mm, Wolff 908 mm
+Fyllrate TA: Frost 1957, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 1957, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 0, interpolert 0, MEPS 1957, mangler 0
+Fyllrate RR: Frost 1957, interpolert 0, MEPS 0, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-21 12:00:00+00:00 (1957 timer); sum RR ukorr 890 mm, Wolff 910 mm
