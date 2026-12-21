@@ -1,6 +1,82 @@
 {
  "varsler": [
   {
+   "prosjekt": "e134",
+   "strekning": "E134 Haukelifjell",
+   "tittel": "Skredvarsel for E134 Haukelifjell",
+   "gyldig_fra": "2026-12-21T13:20:00+01:00",
+   "neste": "2026-12-24T14:00:00+01:00",
+   "mottatt": "2026-12-21T13:26+01:00",
+   "utarbeidet": "Emil Solbakken",
+   "kontrollert": "Ole-Andre Helgaas",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Nysnø og vind kan tirsdag og onsdag danne små, ustabile flak i nord- og vestvendte heng. Relativt lite vind og mildt vær tilsier at nysnøen vil stabilisere seg raskt, og det er ikke ventet naturlig utløste skred som kan nå veg.",
+    "Kommentar til værprognose": "Fram til torsdag ventes rundt 30 mm nedbør og vind opptil frisk bris fra sørøst-øst. Det skal holde seg mildt og nedbøren kan komme som regn opp til 900-1000 moh.",
+    "Snødekke": "Det er generelt lite snø og stor terrengruhet i skredløpene (Regobs 474382).",
+    "Skredaktivitet": "Det er ikke registrert ferske skred.",
+    "Været fram til nå": "Mandag formiddag er det plussgrader opp til ca. 900 moh. I løpet av helga har det blåst opp mot sterk kuling fra øst og kommet noen få cm nysnø."
+   },
+   "kilde": "<PJZ3JIB65VU4.KHNI986USOIH@svvpsn3kartgc01>",
+   "soner": [
+    "Austmannalia",
+    "Bergsstølen-Midtlæger",
+    "Pepparstein"
+   ],
+   "slots": [
+    [
+     "Mandag 21.12",
+     "13"
+    ],
+    [
+     "Tirsdag 22.12",
+     "00"
+    ],
+    [
+     "Onsdag 23.12",
+     "00"
+    ],
+    [
+     "Torsdag 24.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-21T13:00:00+01:00",
+    "2026-12-22T00:00:00+01:00",
+    "2026-12-23T00:00:00+01:00",
+    "2026-12-24T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-66480/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-66480"
+   },
+   "sprak": "nb",
+   "id": "be40da9efb49"
+  },
+  {
    "prosjekt": "beisfjord",
    "strekning": "Fv7570 Beisfjorden",
    "tittel": "Skredvarsel for fv. 7570 Beisfjord",
@@ -48279,5 +48355,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-21T10:01+01:00"
+ "hentet": "2026-12-21T13:31+01:00"
 }
