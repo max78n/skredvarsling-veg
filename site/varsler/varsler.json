@@ -1,6 +1,110 @@
 {
  "varsler": [
   {
+   "prosjekt": "beisfjord",
+   "strekning": "Fv7570 Beisfjorden",
+   "tittel": "Skredvarsel for fv. 7570 Beisfjord",
+   "gyldig_fra": "2026-12-21T09:11:00+01:00",
+   "neste": "2026-12-23T14:00:00+01:00",
+   "mottatt": "2026-12-21T09:12+01:00",
+   "utarbeidet": "Linn Asplin",
+   "kontrollert": "Linn Asplin",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Skredfaren vurderes som lav. Det er lite snø i hele skredløpet. Løsneområdene er oppdelt av mye stein og terrengformasjoner. Det er ikke observert noen stor utbredelse av svakt lag. Høy temperaturgradient i snødekket og mulig nedsnødd rim/kantkorn kan gi opphav til svake lag. Overflaten er vindpåvirket i varierende grad fra myk til hard.\nSamlet vurderes sannsynligheten for skred som når vegen som svært liten. Det vurderes også lav sannsynlighet for størrelse 2-3 skred. Det ventes ingen vesentlig endring i skredfaren de nærmeste dagene.",
+    "Kommentar til værprognose": "Det er mildt ved havnivå, -1.7 til +5.1°C , og -9.1 til -1.6°C på 1000 moh.. Det er ventet ca. 3 cm snø neste døgnet fra SV i høyden. Det er meldt maksvind 8.5 m/s fra V ved Moskocohhka.",
+    "Snødekke": "Det er lite snø for årstiden. Overflaten er vindpåvirket, myk til hard, med avblåste rygger og enkelte lommer med løs snø. Observasjoner fra området viser at mildværsgrensen nådde til ca. 1000 meters høyde (smelteomvandlet lag). Det er fukt ved pakken.",
+    "Skredaktivitet": "Det er ikke registrert skredaktivitet i området.",
+    "Været fram til nå": "Det har ikke kommet noen nedbør siste 72 t. I fjellet har det vært plussgrader, temperaturen har ligget mellom -1.6 og 1.9°C på 1000 moh. Maks middelvind siste 24 t har vært 15,4 m/s fra SØ."
+   },
+   "kilde": "<63JZUBD45VU4.UZU3K7Y6Y79F2@svvpsn3kartgc01>",
+   "soner": [
+    "Blomlia"
+   ],
+   "slots": [
+    [
+     "Mandag 21.12",
+     "09"
+    ],
+    [
+     "Mandag 21.12",
+     "12"
+    ],
+    [
+     "Mandag 21.12",
+     "18"
+    ],
+    [
+     "Tirsdag 22.12",
+     "00"
+    ],
+    [
+     "Tirsdag 22.12",
+     "06"
+    ],
+    [
+     "Tirsdag 22.12",
+     "12"
+    ],
+    [
+     "Tirsdag 22.12",
+     "18"
+    ],
+    [
+     "Onsdag 23.12",
+     "00"
+    ],
+    [
+     "Onsdag 23.12",
+     "06"
+    ],
+    [
+     "Onsdag 23.12",
+     "12"
+    ],
+    [
+     "Onsdag 23.12",
+     "18"
+    ]
+   ],
+   "tider": [
+    "2026-12-21T09:00:00+01:00",
+    "2026-12-21T12:00:00+01:00",
+    "2026-12-21T18:00:00+01:00",
+    "2026-12-22T00:00:00+01:00",
+    "2026-12-22T06:00:00+01:00",
+    "2026-12-22T12:00:00+01:00",
+    "2026-12-22T18:00:00+01:00",
+    "2026-12-23T00:00:00+01:00",
+    "2026-12-23T06:00:00+01:00",
+    "2026-12-23T12:00:00+01:00",
+    "2026-12-23T18:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-283732/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-283732"
+   },
+   "sprak": "nb",
+   "id": "782261b7ff69"
+  },
+  {
    "prosjekt": "rv13",
    "strekning": "Rv13 Vikafjellet",
    "tittel": "Skredvarsel for rv. 13 Vikafjellet",
@@ -48175,5 +48279,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-20T13:01+01:00"
+ "hentet": "2026-12-21T10:01+01:00"
 }
