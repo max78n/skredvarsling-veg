@@ -1,37 +1,38 @@
-SN51990 TA: 1957/1957 timer
-SN51990 RH: 1957/1957 timer
-SN51990 FF: 0/1957 timer
-SN51990 DD: 0/1957 timer
-SN51990 RR: 1957/1957 timer
-SN51990 HS: 1213/1957 timer
-SN51991 TA: 1957/1957 timer
-SN51991 RH: 1957/1957 timer
-SN51991 FF: 1685/1957 timer
-SN51991 DD: 1685/1957 timer
-SN51991 RR: 0/1957 timer
-Sammenslått obs TA: 1957/1957 timer
-Sammenslått obs RH: 1957/1957 timer
-Sammenslått obs FF: 1685/1957 timer
-Sammenslått obs DD: 1685/1957 timer
-Sammenslått obs RR: 1957/1957 timer
-Sammenslått obs HS: 1213/1957 timer
-seNorge sd: 82 døgn, rute 793 moh.
+SN51990 TA: 1980/1980 timer
+SN51990 RH: 1980/1980 timer
+SN51990 FF: 0/1980 timer
+SN51990 DD: 0/1980 timer
+SN51990 RR: 1980/1980 timer
+SN51990 HS: 1236/1980 timer
+SN51991 TA: 1980/1980 timer
+SN51991 RH: 1980/1980 timer
+SN51991 FF: 1708/1980 timer
+SN51991 DD: 1708/1980 timer
+SN51991 RR: 0/1980 timer
+Sammenslått obs TA: 1980/1980 timer
+Sammenslått obs RH: 1980/1980 timer
+Sammenslått obs FF: 1708/1980 timer
+Sammenslått obs DD: 1708/1980 timer
+Sammenslått obs RR: 1980/1980 timer
+Sammenslått obs HS: 1236/1980 timer
+seNorge sd feilet URLError <urlopen error timed out>
+seNorge sd: None
 mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 659 fra 2026-09-30 00:00:00+00:00 til 2026-12-21 09:00:00+00:00
-MEPS-cache: 1931/1957 timer fra repoet
-MEPS-pass lead 3-9: 26 timer fra 10 kjøringer
-  MEPS-feil: 0 av 10 kjøringer []
-MEPS TA: 1957/1957 timer
-MEPS RH: 1957/1957 timer
-MEPS FF: 1957/1957 timer
-MEPS DD: 1957/1957 timer
-MEPS RR: 1957/1957 timer
-MEPS SW: 1957/1957 timer
-MEPS LW: 1957/1957 timer
-Obs mot MEPS: {"TA": {"n": 1957, "bias_meps_minus_obs": -0.765, "rmse": 1.717, "sum_obs": 2315.8, "sum_meps": 818.3}, "RH": {"n": 1957, "bias_meps_minus_obs": 0.026, "rmse": 0.094, "sum_obs": 1606.3, "sum_meps": 1657.2}, "FF": {"n": 1685, "bias_meps_minus_obs": 0.29, "rmse": 1.568, "sum_obs": 3598.0, "sum_meps": 4087.3}, "RR": {"n": 1957, "bias_meps_minus_obs": -0.132, "rmse": 0.729, "sum_obs": 766.5, "sum_meps": 507.7}}
+MEPS-kjøringer tilgjengelig: 667 fra 2026-09-30 00:00:00+00:00 til 2026-12-22 09:00:00+00:00
+MEPS-cache: 1957/1980 timer fra repoet
+MEPS-pass lead 3-9: 23 timer fra 8 kjøringer
+  MEPS-feil: 0 av 8 kjøringer []
+MEPS TA: 1980/1980 timer
+MEPS RH: 1980/1980 timer
+MEPS FF: 1980/1980 timer
+MEPS DD: 1980/1980 timer
+MEPS RR: 1980/1980 timer
+MEPS SW: 1980/1980 timer
+MEPS LW: 1980/1980 timer
+Obs mot MEPS: {"TA": {"n": 1980, "bias_meps_minus_obs": -0.785, "rmse": 1.737, "sum_obs": 2330.4, "sum_meps": 775.2}, "RH": {"n": 1980, "bias_meps_minus_obs": 0.026, "rmse": 0.094, "sum_obs": 1626.8, "sum_meps": 1679.1}, "FF": {"n": 1708, "bias_meps_minus_obs": 0.283, "rmse": 1.561, "sum_obs": 3629.8, "sum_meps": 4114.0}, "RR": {"n": 1980, "bias_meps_minus_obs": -0.131, "rmse": 0.725, "sum_obs": 767.5, "sum_meps": 508.2}}
 Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 1957, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 1957, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 1685, interpolert 62, MEPS 210, mangler 0
-Fyllrate RR: Frost 1957, interpolert 0, MEPS 0, mangler 0
-Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-21 12:00:00+00:00 (1957 timer); sum RR ukorr 766 mm, Wolff 781 mm
+Fyllrate TA: Frost 1980, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 1980, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 1708, interpolert 62, MEPS 210, mangler 0
+Fyllrate RR: Frost 1980, interpolert 0, MEPS 0, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-22 11:00:00+00:00 (1980 timer); sum RR ukorr 768 mm, Wolff 782 mm
