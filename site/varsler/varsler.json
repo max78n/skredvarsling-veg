@@ -1,6 +1,213 @@
 {
  "varsler": [
   {
+   "prosjekt": "rv13",
+   "strekning": "Rv13 Vikafjellet",
+   "tittel": "Skredvarsel for rv. 13 Vikafjellet",
+   "gyldig_fra": "2026-12-23T13:54:00+01:00",
+   "neste": "2026-12-25T14:00:00+01:00",
+   "mottatt": "2026-12-23T14:01+01:00",
+   "utarbeidet": "Emil Solbakken",
+   "kontrollert": "Ole-Andre Helgaas",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll bør vurderes i Ygnisdal i forkant av mildværet som kommer 1. juledag. Gunstige tidspunkt kan være onsdag ettermiddag/kveld eller tidlig 1. juledag. Skjelingavatnet kan også vurderes, men her vil flakene trolig være mindre og vanskeligere å løse ut.",
+    "Vurdering": "Litt nysnø og perioder med snøfokk har ført til noe pålagring i løsneområdene i Ygnisdalen siste døgn, og dette kan fortsette til vinden løyer i kveld. Små nedbørmengder og lite snø å flytte på gjør at ferske flak er små, og det er ikke ventet at skred vil løsne av seg selv onsdag.\nFra sent på julaften øker skredfaren igjen som følge av snøvær, vind og temperaturstigning. I Kvassdalen og Skredene ventes små, våte løssnøskred, men her er det lite snø og det er lite trolig at skred kan nå veg. På fjellet kan det etter hvert løsne skred i fersk fokksnø som kan treffe veg, men dette avhenger av både nedbørmengde, vind og hvor høyt vi får nedbør som regn. Det er først og fremst Ygnisdalen som regnes som utsatt, men det har også lagt seg en del snø i løsneområder langs Skjelingavatnet den siste uka.",
+    "Kommentar til værprognose": "Fram til julaften ventes 5-10 mm nedbør og avtakende vind. Nedbøren vil komme som snø i de fleste løsneområdene. Fra sent på julaften stiger temperaturen, og 1. juledag ventes en kort periode med mildvær og mulighet for regn opp til ca. 1100 moh. Det er for øyeblikket bare ventet rundt 10 mm nedbør 1. juledag, men nedbørsprognosene er usikre og det kan komme betydelig mer enn dette.",
+    "Snødekke": "Det finnes ferske fokksnøflak i nordlig sektor dannet av nysnø og vind siste døgn. Snødekket består i hovedsak av fokksnø fra den siste uka over eldre, smelteomvandlet snø. Under 800 moh. er det lite snø.",
+    "Skredaktivitet": "Det er ikke registrert fersk skredaktivitet.",
+    "Været fram til nå": "Natt til onsdag ble det målt snøfokk og vind opptil liten kuling fra sør. Entreprenør anslår at det har kommet 10-15 cm nysnø siste døgn. Onsdag formiddag er det sørlig frisk bris og rundt null grader på 900 moh."
+   },
+   "kilde": "<4JVHDTMS5VU4.8BPHK2R2H4QU3@svvpsn3kartgc01>",
+   "soner": [
+    "Kvassdalen",
+    "Skjelingavatnet-Ygnisdal",
+    "Skredene"
+   ],
+   "slots": [
+    [
+     "Onsdag 23.12",
+     "13"
+    ],
+    [
+     "Onsdag 23.12",
+     "18"
+    ],
+    [
+     "Torsdag 24.12",
+     "00"
+    ],
+    [
+     "Torsdag 24.12",
+     "06"
+    ],
+    [
+     "Torsdag 24.12",
+     "12"
+    ],
+    [
+     "Torsdag 24.12",
+     "18"
+    ],
+    [
+     "Fredag 25.12",
+     "00"
+    ],
+    [
+     "Fredag 25.12",
+     "06"
+    ],
+    [
+     "Fredag 25.12",
+     "12"
+    ],
+    [
+     "Fredag 25.12",
+     "18"
+    ]
+   ],
+   "tider": [
+    "2026-12-23T13:00:00+01:00",
+    "2026-12-23T18:00:00+01:00",
+    "2026-12-24T00:00:00+01:00",
+    "2026-12-24T06:00:00+01:00",
+    "2026-12-24T12:00:00+01:00",
+    "2026-12-24T18:00:00+01:00",
+    "2026-12-25T00:00:00+01:00",
+    "2026-12-25T06:00:00+01:00",
+    "2026-12-25T12:00:00+01:00",
+    "2026-12-25T18:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 1,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
+   },
+   "sprak": "nb",
+   "id": "386ecc2e3a8b"
+  },
+  {
+   "prosjekt": "rv15",
+   "strekning": "Rv15 Strynefjellet",
+   "tittel": "Skredvarsel for rv. 15 Strynefjellet",
+   "gyldig_fra": "2026-12-23T13:51:00+01:00",
+   "neste": "2026-12-26T14:00:00+01:00",
+   "mottatt": "2026-12-23T13:54+01:00",
+   "utarbeidet": "Emil Solbakken",
+   "kontrollert": "Ole-Andre Helgaas",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "I forbindelse med mildværet som ventes 1. juledag kan det gå en del små, våte skred i bratte fjellsider. Over mildværsgrensa kan nysnø og vind danne ustabile flak i nord- til østvendte leheng, men både nysnømengde og snømengde i terrenget tilsier at flakene vil være små. Det ventes ikke naturlig utløste skred som kan nå veg.",
+    "Kommentar til værprognose": "Fra sent på julaften ventes en lengre periode med lavtrykksaktivitet. 1. juledag blir det mildt og regn opp til 1200-1300 moh., før temperatur og snøgrense gradvis synker. Til og med lørdag er det meldt rundt 20 mm nedbør og vind opptil stiv kuling fra sør og sørvest. Nedbørsmengde er usikker.",
+    "Snødekke": "Snødekket er påvirket av mye vind i høyden, og av mildvær og regn i lavlandet. Det er lite snø og stor terrengruhet i skredløpene.",
+    "Skredaktivitet": "Det er ikke registrert fersk skredaktivitet.",
+    "Været fram til nå": "Det har ikke kommet nedbør av betydning den siste uka. I samme periode har det blåst opptil sterk kuling fra sør-sørøst. Det har stort sett vært mildt, og i korte perioder er det målt plussgrader opp til 1200-1300 moh."
+   },
+   "kilde": "<8CQMG2LS5VU4.BUL9FM8RRN393@svvpsn3kartgc01>",
+   "soner": [
+    "Breiddalen",
+    "Grasdalen",
+    "Skjerdingsdalen",
+    "Skoresvingane"
+   ],
+   "slots": [
+    [
+     "Onsdag 23.12",
+     "13"
+    ],
+    [
+     "Torsdag 24.12",
+     "00"
+    ],
+    [
+     "Fredag 25.12",
+     "00"
+    ],
+    [
+     "Lørdag 26.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-23T13:00:00+01:00",
+    "2026-12-24T00:00:00+01:00",
+    "2026-12-25T00:00:00+01:00",
+    "2026-12-26T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
+   },
+   "sprak": "nb",
+   "id": "b747852c26b6"
+  },
+  {
    "prosjekt": "e134",
    "strekning": "E134 Haukelifjell",
    "tittel": "Skredvarsel for E134 Haukelifjell",
@@ -48355,5 +48562,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-21T13:31+01:00"
+ "hentet": "2026-12-23T15:06+01:00"
 }
