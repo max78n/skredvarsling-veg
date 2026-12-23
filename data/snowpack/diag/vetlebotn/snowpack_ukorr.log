@@ -2,7 +2,7 @@
  Please use MAX_GAP_SIZE instead.
 [W] Using deprecated key: WINDOW_SIZE in section Interpolations1D.
  Please use MAX_GAP_SIZE instead.
-[i] [2026-12-22T13:09:46] ---> Start SNOWPACK in RESEARCH mode
+[i] [2026-12-23T12:44:45] ---> Start SNOWPACK in RESEARCH mode
 [i] []                 snowpack compiled on Dec  4 2026 at 14:07:04
 [i] []                 Experiment : ukorr
 [i] []                 Output dir : /tmp/sp_arb/ukorr/out
@@ -13,8 +13,8 @@
 [i] []                 No *.haz file(s) to erase
 [i] []                 No *.sno file(s) to erase
 [i] []                 No file /tmp/sp_arb/ukorr/out/vetlebotn_ukorr.ini to erase
-[i] [2026-12-22T13:09:46] ---> Start simulation for vetlebotn on 2026-09-30T23:00:00+00:00
-[i] []                 End date specified by user: 2026-12-22T11:00:00+00:00
+[i] [2026-12-23T12:44:45] ---> Start simulation for vetlebotn on 2026-09-30T23:00:00+00:00
+[i] []                 End date specified by user: 2026-12-23T11:00:00+00:00
 [i] []                 Integration step length: 60.000000 min
 [i] [2026-10-15T08:00:00] : using adaptive timestepping
                             --> time step temporarily reduced to: 1800
@@ -26,13 +26,13 @@
 [i] [2026-11-15T00:00:00] ---> Station vetlebotn (1 slope(s)): advanced to 15.11.2026 00:00:00 station time
 [i] [2026-11-30T00:00:00] ---> Station vetlebotn (1 slope(s)): advanced to 30.11.2026 00:00:00 station time
 [i] [2026-12-15T00:00:00] ---> Station vetlebotn (1 slope(s)): advanced to 15.12.2026 00:00:00 station time
-[i] [2026-12-22T13:09:46] ---> Writing data to sno file(s) for vetlebotn (station vetlebotn) on 2026-12-22T11:00:00
-[i] []                 Total time to read meteo data : 0.011915 s
-[i] []                 Runtime for station vetlebotn: 0.530005 s
+[i] [2026-12-23T12:44:45] ---> Writing data to sno file(s) for vetlebotn (station vetlebotn) on 2026-12-23T11:00:00
+[i] []                 Total time to read meteo data : 0.015102 s
+[i] []                 Runtime for station vetlebotn: 0.662028 s
 
-[i] []                 STARTED  running SLF RESEARCH Snowpack Model on Tue Dec 22 13:09:46 2026
+[i] []                 STARTED  running SLF RESEARCH Snowpack Model on Wed Dec 23 12:44:45 2026
                        ========================================================================
-                       FINISHED running SLF RESEARCH Snowpack Model on Tue Dec 22 13:09:46 2026
+                       FINISHED running SLF RESEARCH Snowpack Model on Wed Dec 23 12:44:45 2026
 
 
 [W] The precipitation should be re-accumulated over CALCULATION_STEP_LENGTH, not doing it is most probably an error!
