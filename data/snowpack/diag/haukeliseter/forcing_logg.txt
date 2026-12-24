@@ -1,37 +1,37 @@
-SN33950 TA: 2004/2004 timer
-SN33950 RH: 2004/2004 timer
-SN33950 FF: 2004/2004 timer
-SN33950 DD: 2000/2004 timer
-SN33950 RR: 617/2004 timer
-SN33950 HS: 2004/2004 timer
-SN33990 TA: 2004/2004 timer
-SN33990 RH: 2004/2004 timer
-SN33990 FF: 2004/2004 timer
-SN33990 DD: 1992/2004 timer
-SN33990 RR: 1977/2004 timer
-Sammenslått obs TA: 2004/2004 timer
-Sammenslått obs RH: 2004/2004 timer
-Sammenslått obs FF: 2004/2004 timer
-Sammenslått obs DD: 2004/2004 timer
-Sammenslått obs RR: 1989/2004 timer
-Sammenslått obs HS: 2004/2004 timer
-seNorge sd: 84 døgn, rute 981 moh.
+SN33950 TA: 2028/2028 timer
+SN33950 RH: 2028/2028 timer
+SN33950 FF: 2028/2028 timer
+SN33950 DD: 2024/2028 timer
+SN33950 RR: 617/2028 timer
+SN33950 HS: 2028/2028 timer
+SN33990 TA: 2028/2028 timer
+SN33990 RH: 2028/2028 timer
+SN33990 FF: 2028/2028 timer
+SN33990 DD: 2016/2028 timer
+SN33990 RR: 2000/2028 timer
+Sammenslått obs TA: 2028/2028 timer
+Sammenslått obs RH: 2028/2028 timer
+Sammenslått obs FF: 2028/2028 timer
+Sammenslått obs DD: 2028/2028 timer
+Sammenslått obs RR: 2012/2028 timer
+Sammenslått obs HS: 2028/2028 timer
+seNorge sd: 85 døgn, rute 981 moh.
 mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 675 fra 2026-09-30 00:00:00+00:00 til 2026-12-23 09:00:00+00:00
-MEPS-cache: 1980/2004 timer fra repoet
+MEPS-kjøringer tilgjengelig: 683 fra 2026-09-30 00:00:00+00:00 til 2026-12-24 09:00:00+00:00
+MEPS-cache: 2004/2028 timer fra repoet
 MEPS-pass lead 3-9: 24 timer fra 8 kjøringer
   MEPS-feil: 0 av 8 kjøringer []
-MEPS TA: 2004/2004 timer
-MEPS RH: 2004/2004 timer
-MEPS FF: 2004/2004 timer
-MEPS DD: 2004/2004 timer
-MEPS RR: 2004/2004 timer
-MEPS SW: 2004/2004 timer
-MEPS LW: 2004/2004 timer
-Obs mot MEPS: {"TA": {"n": 2004, "bias_meps_minus_obs": -1.061, "rmse": 1.853, "sum_obs": -1755.6, "sum_meps": -3881.0}, "RH": {"n": 2004, "bias_meps_minus_obs": 0.06, "rmse": 0.098, "sum_obs": 1626.9, "sum_meps": 1746.7}, "FF": {"n": 2004, "bias_meps_minus_obs": 0.329, "rmse": 1.793, "sum_obs": 7296.8, "sum_meps": 7956.2}, "RR": {"n": 1989, "bias_meps_minus_obs": 0.087, "rmse": 0.419, "sum_obs": 254.7, "sum_meps": 427.1}}
+MEPS TA: 2028/2028 timer
+MEPS RH: 2028/2028 timer
+MEPS FF: 2028/2028 timer
+MEPS DD: 2028/2028 timer
+MEPS RR: 2028/2028 timer
+MEPS SW: 2028/2028 timer
+MEPS LW: 2028/2028 timer
+Obs mot MEPS: {"TA": {"n": 2028, "bias_meps_minus_obs": -1.046, "rmse": 1.843, "sum_obs": -1806.0, "sum_meps": -3927.3}, "RH": {"n": 2028, "bias_meps_minus_obs": 0.059, "rmse": 0.097, "sum_obs": 1649.8, "sum_meps": 1770.1}, "FF": {"n": 2028, "bias_meps_minus_obs": 0.327, "rmse": 1.785, "sum_obs": 7356.6, "sum_meps": 8019.2}, "RR": {"n": 2012, "bias_meps_minus_obs": 0.09, "rmse": 0.421, "sum_obs": 256.5, "sum_meps": 437.2}}
 Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 2004, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 2004, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 2004, interpolert 0, MEPS 0, mangler 0
-Fyllrate RR: Frost 1989, interpolert 0, MEPS 15, mangler 0
-Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-23 11:00:00+00:00 (2004 timer); sum RR ukorr 256 mm, Wolff 278 mm
+Fyllrate TA: Frost 2028, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 2028, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 2028, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 2012, interpolert 0, MEPS 16, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-24 11:00:00+00:00 (2028 timer); sum RR ukorr 258 mm, Wolff 280 mm
