@@ -1,6 +1,82 @@
 {
  "varsler": [
   {
+   "prosjekt": "e134",
+   "strekning": "E134 Haukelifjell",
+   "tittel": "Skredvarsel for E134 Haukelifjell",
+   "gyldig_fra": "2026-12-24T11:04:00+01:00",
+   "neste": "2026-12-27T14:00:00+01:00",
+   "mottatt": "2026-12-24T11:12+01:00",
+   "utarbeidet": "Halgeir Dahle",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Mildvær og regn i alle løsneområder fredag og lørdag kan føre til skredaktivitet i form av små våte skred. Disse vil ikke nå vei. Nysnø søndag kombinert med liten kuling fra vest vil danne nye fokksnøflak i leområder. Mildværet i forkant av dette har stabilisert det eldre snødekket, og eventuell skredaktivitet forventes ikke å nå vei.",
+    "Kommentar til værprognose": "En nedbørsperiode starter natt til fredag, med 15 mm nedbør fredag. Snøfallsgrensen stiger fra 900 til 1100 moh. Lørdag ventes 35 mm nedbør, som regn i alle løsneområder. Søndag ventes 25 mm nedbør og liten kuling fra sørvest. Synkende temperatur gir snøfallsgrense ned mot 800-900 moh.",
+    "Snødekke": "Det er fortsatt stor ruhet i terrenget, men litt nedbør og vind fører til at ruheten er avtagende (Regobs 474963). Det finnes noe tørr løssnø i terrenget som kan flyttes med vind.",
+    "Skredaktivitet": "Det er ikke registrert ferske skred.",
+    "Været fram til nå": "Tirsdag var det plussgrader opp mot 1000 moh. Lett snøfokk var observert tirsdag (Regobs 474963) som følge av litt nysnø og vind. Torsdag formiddag er det minusgrader i alle løsneområder og nesten vindstille."
+   },
+   "kilde": "<FJR4K9D26VU4.6IWOI8BXFA5O2@svvpsn3kartgc01>",
+   "soner": [
+    "Austmannalia",
+    "Bergsstølen-Midtlæger",
+    "Pepparstein"
+   ],
+   "slots": [
+    [
+     "Torsdag 24.12",
+     "11"
+    ],
+    [
+     "Fredag 25.12",
+     "00"
+    ],
+    [
+     "Lørdag 26.12",
+     "00"
+    ],
+    [
+     "Søndag 27.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-24T11:00:00+01:00",
+    "2026-12-25T00:00:00+01:00",
+    "2026-12-26T00:00:00+01:00",
+    "2026-12-27T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-66480/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-66480"
+   },
+   "sprak": "nb",
+   "id": "62fbe9d23d5e"
+  },
+  {
    "prosjekt": "rv13",
    "strekning": "Rv13 Vikafjellet",
    "tittel": "Skredvarsel for rv. 13 Vikafjellet",
@@ -48562,5 +48638,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-23T15:06+01:00"
+ "hentet": "2026-12-24T13:01+01:00"
 }
