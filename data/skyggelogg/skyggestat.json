@@ -1,9 +1,9 @@
 {
- "n": 185,
- "eksakt": 162,
+ "n": 191,
+ "eksakt": 167,
  "gult": {
   "fasit": 5,
-  "kjede": 21,
+  "kjede": 22,
   "treff": 2
  },
  "oransje": {
@@ -27,11 +27,11 @@
    }
   },
   "e134": {
-   "n": 36,
-   "eksakt": 29,
+   "n": 42,
+   "eksakt": 34,
    "gult": {
     "fasit": 0,
-    "kjede": 7,
+    "kjede": 8,
     "treff": 0
    },
    "oransje": {
@@ -97,7 +97,7 @@
    }
   }
  },
- "n_varsel": 36,
+ "n_varsel": 37,
  "fra": "2026-12-01",
- "til": "2026-12-24"
+ "til": "2026-12-25"
 }
