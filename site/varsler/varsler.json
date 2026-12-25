@@ -1,6 +1,104 @@
 {
  "varsler": [
   {
+   "prosjekt": "beisfjord",
+   "strekning": "Fv7570 Beisfjorden",
+   "tittel": "Skredvarsel for fv. 7570 Beisfjord",
+   "gyldig_fra": "2026-12-25T15:46:00+01:00",
+   "neste": "2026-12-27T14:00:00+01:00",
+   "mottatt": "2026-12-25T15:47+01:00",
+   "utarbeidet": "SØLVE UTSTØL PETTERSEN",
+   "kontrollert": "SØLVE UTSTØL PETTERSEN",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Skredfaren vurderes som lav. Det er lite snø i hele skredløpet, og løsneområdene er oppdelt av mye stein og terrengformasjoner. Det er ikke observert svake lag med stor utbredelse. Snøoverflaten er i varierende grad vindpåvirket og varierer fra myk til hard.\nVærforhold fredag-lørdag ventes ikke å endre stabiliteten.\nSøndag kan nedbør og vind fra NV gi sidelasting og danne et mindre flak.\nSamlet vurderes sannsynligheten for skred som når vegen som svært liten. Sannsynligheten for skred av størrelse 2–3 vurderes også som lav. Det ventes ingen vesentlig endring i skredfaren de nærmeste dagene.",
+    "Kommentar til værprognose": "Det blir mildt ved havnivå, -2 til +3.8°C , og -5.2 til -1.8°C på 1000 moh. Det er meldt ca. 2 mm nedbør neste 24 t. Søndag meldes det 8 mm.\nVindretning varierer i hovedsak fra østlig-retning, Ø-SØ. Maksvind 9-11 m/s ved Moskocohhka. Dreining til NV søndag kveld.",
+    "Snødekke": "Det er lite snø for årstiden. Snøoverflaten over tredgrensen er vindpåvirket, myk til hard, med avblåste rygger og enkelte lommer med løs snø. Observasjoner fra området viser at tidligere regnvær nådde til ca. 1000 meters høyde.",
+    "Skredaktivitet": "Det er ikke registrert skredaktivitet i området.",
+    "Været fram til nå": "Det har kommet ca. 1 cm nysnø siste 72 t. Temperaturen har ligget mellom -4 og -0.6°C på 1000 moh siste 24 t. Maks middelvind siste 24 t har vært 20 m/s fra SSØ."
+   },
+   "kilde": "<5OW9IVHF6VU4.0MLG2FVWTI85@svvpsn3kartgc01>",
+   "soner": [
+    "Blomlia"
+   ],
+   "slots": [
+    [
+     "Fredag 25.12",
+     "15"
+    ],
+    [
+     "Fredag 25.12",
+     "18"
+    ],
+    [
+     "Lørdag 26.12",
+     "00"
+    ],
+    [
+     "Lørdag 26.12",
+     "06"
+    ],
+    [
+     "Lørdag 26.12",
+     "12"
+    ],
+    [
+     "Lørdag 26.12",
+     "18"
+    ],
+    [
+     "Søndag 27.12",
+     "00"
+    ],
+    [
+     "Søndag 27.12",
+     "06"
+    ],
+    [
+     "Søndag 27.12",
+     "12"
+    ],
+    [
+     "Søndag 27.12",
+     "18"
+    ]
+   ],
+   "tider": [
+    "2026-12-25T15:00:00+01:00",
+    "2026-12-25T18:00:00+01:00",
+    "2026-12-26T00:00:00+01:00",
+    "2026-12-26T06:00:00+01:00",
+    "2026-12-26T12:00:00+01:00",
+    "2026-12-26T18:00:00+01:00",
+    "2026-12-27T00:00:00+01:00",
+    "2026-12-27T06:00:00+01:00",
+    "2026-12-27T12:00:00+01:00",
+    "2026-12-27T18:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-283732/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-283732"
+   },
+   "sprak": "nb",
+   "id": "e5ce39a498d1"
+  },
+  {
    "prosjekt": "rv94",
    "strekning": "Rv94 Hammerfest",
    "tittel": "Skredvarsel for rv. 94 Hammerfest",
@@ -49089,5 +49187,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-25T13:15+01:00"
+ "hentet": "2026-12-25T16:21+01:00"
 }
