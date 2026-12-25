@@ -1,6 +1,6 @@
 {
- "n": 219,
- "eksakt": 193,
+ "n": 220,
+ "eksakt": 194,
  "gult": {
   "fasit": 7,
   "kjede": 24,
@@ -13,8 +13,8 @@
  },
  "strekning": {
   "beisfjord": {
-   "n": 4,
-   "eksakt": 4,
+   "n": 5,
+   "eksakt": 5,
    "gult": {
     "fasit": 0,
     "kjede": 0,
@@ -97,7 +97,7 @@
    }
   }
  },
- "n_varsel": 41,
+ "n_varsel": 42,
  "fra": "2026-12-01",
  "til": "2026-12-26"
 }
