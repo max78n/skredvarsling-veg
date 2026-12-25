@@ -1,6 +1,230 @@
 {
  "varsler": [
   {
+   "prosjekt": "rv15",
+   "strekning": "Rv15 Strynefjellet",
+   "tittel": "Skredvarsel for rv. 15 Strynefjellet",
+   "gyldig_fra": "2026-12-25T11:59:00+01:00",
+   "neste": "2026-12-29T14:00:00+01:00",
+   "mottatt": "2026-12-25T12:00+01:00",
+   "utarbeidet": "Halgeir Dahle",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Mildvær og regn lørdag kan føre til små våte skred i bratte fjellsider, men disse forventes ikke å nå vei. Fra lørdag kveld synker temperaturen, og nedbør som snø søndag, mandag og tirsdag vil føre til dannelse av nye fokksnøflak som kan bli ustabile. Løsneområdene har imidlertid ikke sammenhengende snødekke, noe som begrenser størrelsen på fokksnøflakene. Det forventes derfor ikke skred som kan nå vei. Stor terrengruhet i skredløpene vil i tillegg bidra til å begrense utløpslengden.",
+    "Kommentar til værprognose": "Fredag, 5 mm nedbør, snøfallgrense på 1000-1100 moh. Lørdag, 20 mm nedbør, synkende snøfallsgrense til 800-900 moh mot kvelden. Opp mot frisk bris fra vest lørdag kveld. Kaldere søndag, mandag og tirsdag med nedbør som snø, til sammen inntil 40 mm.",
+    "Snødekke": "Generelt tynt snødekke med en del steiner og rygger som stikker opp fra snøen. I høyden er snødekket påvirket av vind. Snøoverflaten er påvirket av mildvær opp til ca. 1000 moh. Det er stor terrengruhet i skredløpene.",
+    "Skredaktivitet": "Det er ikke registrert fersk skredaktivitet.",
+    "Været fram til nå": "Det har ikke kommet nedbør av betydning den siste uka. I samme periode har det blåst opptil i liten kuling fra sørlig sektor. Natt til fredag ble det kortvarig plussgrader opp til 1300 moh."
+   },
+   "kilde": "<0A2DEGRD6VU4.DU2G60HGXKOH2@svvpsn3kartgc01>",
+   "soner": [
+    "Breiddalen",
+    "Grasdalen",
+    "Skjerdingsdalen",
+    "Skoresvingane"
+   ],
+   "slots": [
+    [
+     "Fredag 25.12",
+     "11"
+    ],
+    [
+     "Lørdag 26.12",
+     "00"
+    ],
+    [
+     "Søndag 27.12",
+     "00"
+    ],
+    [
+     "Mandag 28.12",
+     "00"
+    ],
+    [
+     "Tirsdag 29.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-25T11:00:00+01:00",
+    "2026-12-26T00:00:00+01:00",
+    "2026-12-27T00:00:00+01:00",
+    "2026-12-28T00:00:00+01:00",
+    "2026-12-29T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
+   },
+   "sprak": "nb",
+   "id": "ca20ef58b490"
+  },
+  {
+   "prosjekt": "rv13",
+   "strekning": "Rv13 Vikafjellet",
+   "tittel": "Skredvarsel for rv. 13 Vikafjellet",
+   "gyldig_fra": "2026-12-25T11:39:00+01:00",
+   "neste": "2026-12-27T14:00:00+01:00",
+   "mottatt": "2026-12-25T11:59+01:00",
+   "utarbeidet": "Halgeir Dahle",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll kan vurderes gjennomført i denne perioden i Ygnisdalen. Ved Skjelingavatnet kan det bli aktuelt med skredkontroll i løpet av søndag for å redusere usikkerhet knyttet til skredfare. Dette kommer an på hvor kraftig nedbøren og vinden blir.",
+    "Vurdering": "Mildvær med sludd og regn i alle løsneområder fredag og lørdag vil føre til fare for små våte snøskred. Mest utsatt er løsneområdene i Ygnisdalen.\nLørdag kveld synker temperaturen, og snøfallsgrensen søndag vil være ned mot 600-700 moh. Ca. 20 mm nedbør som snø, sammen med inntil frisk bris fra sør og vest, vil føre til nye flak som gir økt skredfare ved Skjelingavatnet og Ygnisdalen.",
+    "Kommentar til værprognose": "Temperaturen ved Skjelingavatnet vil fredag og lørdag veksle mellom minus og plussgrader. Ca. 5 mm nedbør fredag, inntil 30 mm lørdag, det meste som regn.\nNatt til søndag synker temperaturen og ca. 20 mm nedbør kommer som snø ned til 600-700 moh. Inntil frisk bris fra sør i hele perioden.",
+    "Snødekke": "Det finnes små ferske fokksnøflak i nordlig sektor dannet av nysnø og vind de siste dagene. Snødekket består i hovedsak av fokksnø fra den siste uka over eldre smelteomvandlet snø. Under 800 moh. er det lite snø. Stigende temperatur fredag morgen har ført til fuktig snøoverflate.",
+    "Skredaktivitet": "Skredkontroll i Ygnisdalen natt til fredag førte til små skred på vei.",
+    "Været fram til nå": "Natt til fredag ble det målt litt snøfokk og vind inntil frisk bris fra sør. Ca 10 mm nedbør siste tre døgn.\nFredag formiddag er det sørlig frisk bris og +1 grader på 900 moh."
+   },
+   "kilde": "<6JWAL4RD6VU4.5EFAQHRMML383@svvpsn3kartgc01>",
+   "soner": [
+    "Kvassdalen",
+    "Skjelingavatnet-Ygnisdal",
+    "Skredene"
+   ],
+   "slots": [
+    [
+     "Fredag 25.12",
+     "11"
+    ],
+    [
+     "Fredag 25.12",
+     "12"
+    ],
+    [
+     "Fredag 25.12",
+     "18"
+    ],
+    [
+     "Lørdag 26.12",
+     "00"
+    ],
+    [
+     "Lørdag 26.12",
+     "06"
+    ],
+    [
+     "Lørdag 26.12",
+     "12"
+    ],
+    [
+     "Lørdag 26.12",
+     "18"
+    ],
+    [
+     "Søndag 27.12",
+     "00"
+    ],
+    [
+     "Søndag 27.12",
+     "06"
+    ],
+    [
+     "Søndag 27.12",
+     "12"
+    ],
+    [
+     "Søndag 27.12",
+     "18"
+    ]
+   ],
+   "tider": [
+    "2026-12-25T11:00:00+01:00",
+    "2026-12-25T12:00:00+01:00",
+    "2026-12-25T18:00:00+01:00",
+    "2026-12-26T00:00:00+01:00",
+    "2026-12-26T06:00:00+01:00",
+    "2026-12-26T12:00:00+01:00",
+    "2026-12-26T18:00:00+01:00",
+    "2026-12-27T00:00:00+01:00",
+    "2026-12-27T06:00:00+01:00",
+    "2026-12-27T12:00:00+01:00",
+    "2026-12-27T18:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 1,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
+   },
+   "sprak": "nb",
+   "id": "3b0c39d51f17"
+  },
+  {
    "prosjekt": "e134",
    "strekning": "E134 Haukelifjell",
    "tittel": "Skredvarsel for E134 Haukelifjell",
@@ -48638,5 +48862,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-24T13:01+01:00"
+ "hentet": "2026-12-25T13:01+01:00"
 }
