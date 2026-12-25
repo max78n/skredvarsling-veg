@@ -1,6 +1,114 @@
 {
  "varsler": [
   {
+   "prosjekt": "rv94",
+   "strekning": "Rv94 Hammerfest",
+   "tittel": "Skredvarsel for rv. 94 Hammerfest",
+   "gyldig_fra": "2026-12-25T13:08:00+01:00",
+   "neste": "2027-01-01T14:00:00+01:00",
+   "mottatt": "2026-12-25T13:09+01:00",
+   "utarbeidet": "Dag Theodor Røsvik Andreassen",
+   "kontrollert": "Halgeir Dahle",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Det er lite eller ingen snø i skredområdene, og det ventes lite nedbør den kommende perioden. Det forventes ikke snøskred på veg.",
+    "Kommentar til værprognose": "Det er ventet opptil 15 mm nedbør fordelt utover den kommende uka. I helga er det mildvær, og nedbør vil komme som regn og sludd. Temperaturen synker utover søndag, og fra mandag ventes temperaturer under null grader. Vind opptil stiv kuling fra sørlig sektor i helga, mindre vind utover uka.",
+    "Snødekke": "Det er lite eller ingen snø i løsneområdene.",
+    "Skredaktivitet": "Ingen skredaktivitet observert.",
+    "Været fram til nå": "Det er ikke registrert nedbør av betydning siste 3 døgn."
+   },
+   "kilde": "<JJJZ8CAE6VU4.VG03UY3UJ9GH@svvpsn3kartgc01>",
+   "soner": [
+    "Stallogargo",
+    "Leirvikfloget",
+    "Klinkastupet"
+   ],
+   "slots": [
+    [
+     "Fredag 25.12",
+     "13"
+    ],
+    [
+     "Lørdag 26.12",
+     "00"
+    ],
+    [
+     "Søndag 27.12",
+     "00"
+    ],
+    [
+     "Mandag 28.12",
+     "00"
+    ],
+    [
+     "Tirsdag 29.12",
+     "00"
+    ],
+    [
+     "Onsdag 30.12",
+     "00"
+    ],
+    [
+     "Torsdag 31.12",
+     "00"
+    ],
+    [
+     "Fredag 1.1",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-25T13:00:00+01:00",
+    "2026-12-26T00:00:00+01:00",
+    "2026-12-27T00:00:00+01:00",
+    "2026-12-28T00:00:00+01:00",
+    "2026-12-29T00:00:00+01:00",
+    "2026-12-30T00:00:00+01:00",
+    "2026-12-31T00:00:00+01:00",
+    "2027-01-01T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-325345/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-325345"
+   },
+   "sprak": "nb",
+   "id": "b88a5d5c3d39"
+  },
+  {
    "prosjekt": "rv15",
    "strekning": "Rv15 Strynefjellet",
    "tittel": "Skredvarsel for rv. 15 Strynefjellet",
@@ -91,6 +199,125 @@
    },
    "sprak": "nb",
    "id": "ca20ef58b490"
+  },
+  {
+   "prosjekt": "e69",
+   "strekning": "E69 Nordkapp",
+   "tittel": "Skredvarsel for E69 Nordkapp",
+   "gyldig_fra": "2026-12-25T11:39:00+01:00",
+   "neste": "2027-01-01T14:00:00+01:00",
+   "mottatt": "2026-12-25T13:07+01:00",
+   "utarbeidet": "Dag Theodor Røsvik Andreassen",
+   "kontrollert": "Halgeir Dahle",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Det er lite eller ingen snø i skredområdene, og det ventes lite nedbør i kommende periode. Det forventes ikke snøskred på veg.",
+    "Kommentar til værprognose": "Det er ventet opptil 15 mm nedbør fordelt utover den kommende uka, mest nedbør søndag til mandag. Det meste av nedbøren vil trolig komme som snø og sludd i løsneområdene. I helga kan det i perioder bli plussgrader også i høyden, men utover neste uke synker temperaturen. Vind opptil liten kuling fra sør i helga, mindre vind utover neste uke.",
+    "Snødekke": "Det er generelt lite snø i området (Regobs 475058), og nesten bart i alle skredområdene.",
+    "Skredaktivitet": "Ingen skredaktivitet observert.",
+    "Været fram til nå": "1mm nedbør registrert siste 3 døgn. Siste døgn har det blåst opptil stiv kuling fra sør, med temperaturer mellom -3 og +2 grader i lavlandet."
+   },
+   "kilde": "<X9CMPZ9E6VU4.9BYKR5Z1T8VC@svvpsn3kartgc01>",
+   "soner": [
+    "Skipsfjorden-Seibukta",
+    "Vesterpollen",
+    "Nova",
+    "Bibelberget"
+   ],
+   "slots": [
+    [
+     "Fredag 25.12",
+     "11"
+    ],
+    [
+     "Lørdag 26.12",
+     "00"
+    ],
+    [
+     "Søndag 27.12",
+     "00"
+    ],
+    [
+     "Mandag 28.12",
+     "00"
+    ],
+    [
+     "Tirsdag 29.12",
+     "00"
+    ],
+    [
+     "Onsdag 30.12",
+     "00"
+    ],
+    [
+     "Torsdag 31.12",
+     "00"
+    ],
+    [
+     "Fredag 1.1",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-25T11:00:00+01:00",
+    "2026-12-26T00:00:00+01:00",
+    "2026-12-27T00:00:00+01:00",
+    "2026-12-28T00:00:00+01:00",
+    "2026-12-29T00:00:00+01:00",
+    "2026-12-30T00:00:00+01:00",
+    "2026-12-31T00:00:00+01:00",
+    "2027-01-01T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-329957/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-329957"
+   },
+   "sprak": "nb",
+   "id": "3de56de4fa95"
   },
   {
    "prosjekt": "rv13",
@@ -48862,5 +49089,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-25T13:01+01:00"
+ "hentet": "2026-12-25T13:15+01:00"
 }
