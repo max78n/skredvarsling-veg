@@ -1,30 +1,30 @@
-Sammenslått obs TA: 0/2052 timer
-Sammenslått obs RH: 0/2052 timer
-Sammenslått obs FF: 0/2052 timer
-Sammenslått obs DD: 0/2052 timer
-Sammenslått obs RR: 0/2052 timer
-Sammenslått obs HS: 0/2052 timer
-seNorge sd: 86 døgn, rute 518 moh.
+Sammenslått obs TA: 0/2076 timer
+Sammenslått obs RH: 0/2076 timer
+Sammenslått obs FF: 0/2076 timer
+Sammenslått obs DD: 0/2076 timer
+Sammenslått obs RR: 0/2076 timer
+Sammenslått obs HS: 0/2076 timer
+seNorge sd: 87 døgn, rute 518 moh.
 mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 691 fra 2026-09-30 00:00:00+00:00 til 2026-12-25 09:00:00+00:00
+MEPS-kjøringer tilgjengelig: 699 fra 2026-09-30 00:00:00+00:00 til 2026-12-26 09:00:00+00:00
 MEPS nærmeste gridpunkt 196 moh. (125 m unna), 5x5-område 88–557 moh.; mål 450 moh. (dz +254 m)
-MEPS-cache: 2028/2052 timer fra repoet
+MEPS-cache: 2052/2076 timer fra repoet
 MEPS-pass lead 3-9: 24 timer fra 8 kjøringer
   MEPS-feil: 0 av 8 kjøringer []
-MEPS TA: 2052/2052 timer
-MEPS RH: 2052/2052 timer
-MEPS FF: 2052/2052 timer
-MEPS DD: 2052/2052 timer
-MEPS RR: 2052/2052 timer
-MEPS SW: 2052/2052 timer
-MEPS LW: 2052/2052 timer
-MEPS gTA: 2052/2052 timer
-MEPS gRH: 2052/2052 timer
-Modellmodus: {"meps_moh": 196, "mal_moh": 450, "dz": 254, "avstand_m": 125, "meps_5x5_moh": [88, 557], "gradient_TA_median": -6.32, "gradient_TA_p10_p90": [-9.02, -2.33], "timer_inversjon": 64, "timer_standardgradient": 0, "nedbor_faktor": [1.107, 1.195], "interpolert": {"TA": 0, "RH": 0, "FF": 0, "DD": 0}}
+MEPS TA: 2076/2076 timer
+MEPS RH: 2076/2076 timer
+MEPS FF: 2076/2076 timer
+MEPS DD: 2076/2076 timer
+MEPS RR: 2076/2076 timer
+MEPS SW: 2076/2076 timer
+MEPS LW: 2076/2076 timer
+MEPS gTA: 2076/2076 timer
+MEPS gRH: 2076/2076 timer
+Modellmodus: {"meps_moh": 196, "mal_moh": 450, "dz": 254, "avstand_m": 125, "meps_5x5_moh": [88, 557], "gradient_TA_median": -6.3, "gradient_TA_p10_p90": [-9.02, -2.33], "timer_inversjon": 64, "timer_standardgradient": 0, "nedbor_faktor": [1.107, 1.195], "interpolert": {"TA": 0, "RH": 0, "FF": 0, "DD": 0}}
 Obs mot MEPS: {}
 Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 0, interpolert 0, MEPS 2052, mangler 0
-Fyllrate RH: Frost 0, interpolert 0, MEPS 2052, mangler 0
-Fyllrate FF: Frost 0, interpolert 0, MEPS 2052, mangler 0
-Fyllrate RR: Frost 0, interpolert 0, MEPS 2052, mangler 0
-Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-25 11:00:00+00:00 (2052 timer); sum RR ukorr 888 mm, Wolff 1033 mm
+Fyllrate TA: Frost 0, interpolert 0, MEPS 2076, mangler 0
+Fyllrate RH: Frost 0, interpolert 0, MEPS 2076, mangler 0
+Fyllrate FF: Frost 0, interpolert 0, MEPS 2076, mangler 0
+Fyllrate RR: Frost 0, interpolert 0, MEPS 2076, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-26 11:00:00+00:00 (2076 timer); sum RR ukorr 905 mm, Wolff 1054 mm
