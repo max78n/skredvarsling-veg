@@ -1,13 +1,13 @@
 {
- "n": 226,
- "eksakt": 199,
+ "n": 240,
+ "eksakt": 211,
  "gult": {
-  "fasit": 8,
+  "fasit": 10,
   "kjede": 24,
   "treff": 3
  },
  "oransje": {
-  "fasit": 1,
+  "fasit": 2,
   "kjede": 11,
   "treff": 0
  },
@@ -55,22 +55,22 @@
    }
   },
   "rv13": {
-   "n": 51,
-   "eksakt": 41,
+   "n": 57,
+   "eksakt": 45,
    "gult": {
-    "fasit": 6,
+    "fasit": 8,
     "kjede": 9,
     "treff": 3
    },
    "oransje": {
-    "fasit": 1,
+    "fasit": 2,
     "kjede": 2,
     "treff": 0
    }
   },
   "rv15": {
-   "n": 52,
-   "eksakt": 44,
+   "n": 60,
+   "eksakt": 52,
    "gult": {
     "fasit": 1,
     "kjede": 7,
@@ -97,7 +97,7 @@
    }
   }
  },
- "n_varsel": 43,
+ "n_varsel": 45,
  "fra": "2026-12-01",
  "til": "2026-12-28"
 }
