@@ -1,6 +1,267 @@
 {
  "varsler": [
   {
+   "prosjekt": "rv15",
+   "strekning": "Rv15 Strynefjellet",
+   "tittel": "Skredvarsel for rv. 15 Strynefjellet",
+   "gyldig_fra": "2026-12-27T13:12:00+01:00",
+   "neste": "2026-12-29T14:00:00+01:00",
+   "mottatt": "2026-12-27T13:13+01:00",
+   "utarbeidet": "Halgeir Dahle",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Mildværet den siste uka har stabilisert snødekket, men i de høyeste løsneområdene finnes det sannsynligvis fortsatt lagdelt, tørr snø. I løsneområdene er noen steiner og rabber synlige. Det er varslet betydelige nedbørsmengder som, kombinert med frisk bris fra sørvest, vil danne nye fokksnøflak i leområder, særlig i de høyeste løsneområdene. Det forventes skredaktivitet i fjellet, men ikke skred av en størrelse som vil nå vei. Nedbørsprognosene er imidlertid noe usikre.",
+    "Kommentar til værprognose": "Søndag ventes lett snø med snøfallsgrense rundt 400 moh. Mandag ventes 40 mm nedbør, med stigende snøfallsgrense til 800 moh. midt på dagen, før den synker igjen utover kvelden. Frisk bris fra sørvest. Tirsdag ventes inntil 30 mm nedbør med snøfallsgrense rundt 600 moh. og frisk bris fra sørvest.",
+    "Snødekke": "Generelt tynt snødekke med en del steiner og rygger som stikker opp fra snøen. I høyden er snødekket påvirket av vind. Snødekket ble påvirket av mildvær opp til ca. 1000 moh fredag og lørdag. Dette har kanskje dannet skarelag. Det er stor terrengruhet i skredløpene og løsneområdene har oppstikkende steiner og rabber. Det er ikke observasjoner fra terrenget siste uka.",
+    "Skredaktivitet": "Det er ikke registrert fersk skredaktivitet.",
+    "Været fram til nå": "Det har ikke kommet nedbør av betydning den siste uka. Mildt til 1000 moh lørdag. Natt til søndag sank temperaturen. Søndag er temperaturen -5 grader på Kvitenova, frisk bris fra vest."
+   },
+   "kilde": "<YBXHFED07VU4.RFW4K6FMKSXW1@svvpsn3kartgc01>",
+   "soner": [
+    "Breiddalen",
+    "Grasdalen",
+    "Skjerdingsdalen",
+    "Skoresvingane"
+   ],
+   "slots": [
+    [
+     "Søndag 27.12",
+     "13"
+    ],
+    [
+     "Søndag 27.12",
+     "18"
+    ],
+    [
+     "Mandag 28.12",
+     "00"
+    ],
+    [
+     "Mandag 28.12",
+     "06"
+    ],
+    [
+     "Mandag 28.12",
+     "12"
+    ],
+    [
+     "Mandag 28.12",
+     "18"
+    ],
+    [
+     "Tirsdag 29.12",
+     "00"
+    ],
+    [
+     "Tirsdag 29.12",
+     "06"
+    ],
+    [
+     "Tirsdag 29.12",
+     "12"
+    ],
+    [
+     "Tirsdag 29.12",
+     "18"
+    ]
+   ],
+   "tider": [
+    "2026-12-27T13:00:00+01:00",
+    "2026-12-27T18:00:00+01:00",
+    "2026-12-28T00:00:00+01:00",
+    "2026-12-28T06:00:00+01:00",
+    "2026-12-28T12:00:00+01:00",
+    "2026-12-28T18:00:00+01:00",
+    "2026-12-29T00:00:00+01:00",
+    "2026-12-29T06:00:00+01:00",
+    "2026-12-29T12:00:00+01:00",
+    "2026-12-29T18:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
+   },
+   "sprak": "nb",
+   "id": "c856093c6caf"
+  },
+  {
+   "prosjekt": "rv13",
+   "strekning": "Rv13 Vikafjellet",
+   "tittel": "Skredvarsel for rv. 13 Vikafjellet",
+   "gyldig_fra": "2026-12-27T13:08:00+01:00",
+   "neste": "2026-12-29T14:00:00+01:00",
+   "mottatt": "2026-12-27T13:12+01:00",
+   "utarbeidet": "Halgeir Dahle",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll ved Skjelingavatnet og Ygnishamrane anbefales gjennomført sent søndag kveld eller natt til mandag. Ytterligere skredkontroll blir også aktuelt mandag og/eller tirsdag.",
+    "Vurdering": "Mye nedbør mandag og tirsdag, sammen med frisk bris fra vest fører til nye flak som vil gi naturlig utløste skred i leområder. Observatør melder søndag om at øvre del av snødekket er ustabilt. Skredløpene ved Skjelingavatnet er mest utsatt, men Ygnishamrane vil også få økt snøskredfare.",
+    "Kommentar til værprognose": "Søndag er det lett snø over ca 600 moh, frisk bris fra sør. Mandag ventes ca 40 mm nedbør, som snø over ca 500-800 moh. Høyest snøfallsgrense natt til mandag. Liten kuling fra vest. Tirsdag ventes 30 mm nedbør, som snø over ca 600 moh. Frisk bris fra vest.",
+    "Snødekke": "Snødekket ble fuktet under mildværet i det siste. Lørdag kveld sank temperaturen. Det gamle snødekket ble stabilisert. Nysnø og vind fra sørvest lørdag kveld dannet svært ustabile små flak (Regobs 475426).",
+    "Skredaktivitet": "Ingen ny skredaktivitet observert.",
+    "Været fram til nå": "10-20 mm nedbør siste døgn, som snø over ca 800 moh. Synkende snøfallsgrense i løpet av søndag."
+   },
+   "kilde": "<1VLB1ZC07VU4.IX9D4XHUUA472@svvpsn3kartgc01>",
+   "soner": [
+    "Kvassdalen",
+    "Skjelingavatnet-Ygnisdal",
+    "Skredene"
+   ],
+   "slots": [
+    [
+     "Søndag 27.12",
+     "13"
+    ],
+    [
+     "Søndag 27.12",
+     "18"
+    ],
+    [
+     "Mandag 28.12",
+     "00"
+    ],
+    [
+     "Mandag 28.12",
+     "06"
+    ],
+    [
+     "Mandag 28.12",
+     "12"
+    ],
+    [
+     "Mandag 28.12",
+     "18"
+    ],
+    [
+     "Tirsdag 29.12",
+     "00"
+    ],
+    [
+     "Tirsdag 29.12",
+     "06"
+    ],
+    [
+     "Tirsdag 29.12",
+     "12"
+    ],
+    [
+     "Tirsdag 29.12",
+     "18"
+    ]
+   ],
+   "tider": [
+    "2026-12-27T13:00:00+01:00",
+    "2026-12-27T18:00:00+01:00",
+    "2026-12-28T00:00:00+01:00",
+    "2026-12-28T06:00:00+01:00",
+    "2026-12-28T12:00:00+01:00",
+    "2026-12-28T18:00:00+01:00",
+    "2026-12-29T00:00:00+01:00",
+    "2026-12-29T06:00:00+01:00",
+    "2026-12-29T12:00:00+01:00",
+    "2026-12-29T18:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 2,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
+   },
+   "sprak": "nb",
+   "id": "99d428f52e1e"
+  },
+  {
    "prosjekt": "e134",
    "strekning": "E134 Haukelifjell",
    "tittel": "Skredvarsel for E134 Haukelifjell",
@@ -49263,5 +49524,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-27T13:01+01:00"
+ "hentet": "2026-12-27T13:15+01:00"
 }
