@@ -1,6 +1,82 @@
 {
  "varsler": [
   {
+   "prosjekt": "e134",
+   "strekning": "E134 Haukelifjell",
+   "tittel": "Skredvarsel for E134 Haukelifjell",
+   "gyldig_fra": "2026-12-27T12:43:00+01:00",
+   "neste": "2026-12-30T14:00:00+01:00",
+   "mottatt": "2026-12-27T12:45+01:00",
+   "utarbeidet": "Halgeir Dahle",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll for Pepparstein mandag eller tirsdag kan bli aktuelt å vurdere for å teste stabiliteten til snødekket, og for å komme i gang med å fjerne snø fra løsneområdene.",
+    "Vurdering": "Mildværet lørdag har nullstilt snødekket, og det gamle snødekket vurderes som stabilt. Nysnø kombinert med stiv kuling fra vest vil danne nye fokksnøflak som kan føre til skredaktivitet. Vestlig vindretning fører ofte til at løsneområdene ved Pepparstein blåses reine, men dette må vurderes mens nedbøren pågår. Relativt milde temperaturer vil bidra til at flakene stabiliseres over tid. Store snømengder kan likevel føre til skred som kan nærme seg veien.",
+    "Kommentar til værprognose": "Søndag ventes ca. 10 mm nedbør som snø ned til 800 moh., kombinert med frisk bris fra vest. Mandag ventes inntil 40 mm nedbør. Temperaturen stiger natt til mandag, med nullgradersgrense rundt 1100 moh., før den synker utover dagen. Vinden øker til stiv kuling fra vest. Tirsdag ventes inntil 30 mm nedbør som snø ned til ca. 800 moh., kombinert med frisk bris fra vest.",
+    "Snødekke": "Mildvær og regn opp til ca. 1400 moh har fuktet snøen i alle løsneområder og \"nullstilt\" snødekket. Snødybden er begrenset slik at løsneområdene ikke har sammenhengende snødekke. Terrengruheten i skredløpene er fortsatt ganske stor.",
+    "Skredaktivitet": "Det er observert små våte løssnøskred ved Pepparstein (Regobs 475412).",
+    "Været fram til nå": "35 mm som regn lørdag opp til 1400 moh. Avtagende nedbør og synkende temperatur frem til nå. Søndag formiddag er det -2 grader, frisk bris fra vest og lett snøfokk ved Pepparstein."
+   },
+   "kilde": "<AI3ZXQ507VU4.N43I16PYPU9S@svvpsn3kartgc01>",
+   "soner": [
+    "Austmannalia",
+    "Bergsstølen-Midtlæger",
+    "Pepparstein"
+   ],
+   "slots": [
+    [
+     "Søndag 27.12",
+     "12"
+    ],
+    [
+     "Mandag 28.12",
+     "00"
+    ],
+    [
+     "Tirsdag 29.12",
+     "00"
+    ],
+    [
+     "Onsdag 30.12",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-27T12:00:00+01:00",
+    "2026-12-28T00:00:00+01:00",
+    "2026-12-29T00:00:00+01:00",
+    "2026-12-30T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   "maks": 1,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-66480/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-66480"
+   },
+   "sprak": "nb",
+   "id": "fdfa6eed2e26"
+  },
+  {
    "prosjekt": "beisfjord",
    "strekning": "Fv7570 Beisfjorden",
    "tittel": "Skredvarsel for fv. 7570 Beisfjord",
@@ -49187,5 +49263,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-25T16:21+01:00"
+ "hentet": "2026-12-27T13:01+01:00"
 }
