@@ -1,6 +1,80 @@
 {
  "varsler": [
   {
+   "prosjekt": "beisfjord",
+   "strekning": "Fv7570 Beisfjorden",
+   "tittel": "Skredvarsel for fv. 7570 Beisfjord",
+   "gyldig_fra": "2026-12-27T16:02:00+01:00",
+   "neste": "2026-12-28T14:00:00+01:00",
+   "mottatt": "2026-12-27T16:03+01:00",
+   "utarbeidet": "SØLVE UTSTØL PETTERSEN",
+   "kontrollert": "SØLVE UTSTØL PETTERSEN",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Skredfaren vurderes som lav. Det er lite snø i hele skredløpet, og løsneområdene er oppdelt av mye stein og terrengformasjoner. Det er ikke observert svake lag med stor utbredelse. Snøoverflaten er i varierende grad vindpåvirket og varierer fra myk til hard.\nNedbør og vind fra V, natt til mandag, kan gi sidelasting og flakdannelse i løsneområdene. Skredfaren øker men, men det vurderes ikke å gi fare for skred på veg.\nSamlet vurderes sannsynligheten for skred som når vegen som svært liten. Sannsynligheten for skred av størrelse 3 vurderes også som lav.",
+    "Kommentar til værprognose": "Det er meldt -5.9 til -2,6°C på 1000 moh. Det er meldt ca. 20 mm nedbør natt til mandag, med liten kuling fra V.\nVindretning varierer i hovedsak fra V-SV. Maksvind 14,9 m/s ved Moskocohhka.",
+    "Snødekke": "Det er lite snø for årstiden. Snøoverflaten over tredgrensen er vindpåvirket, myk til hard, med avblåste rygger og enkelte lommer med løs snø. Observasjoner fra området viser at tidligere regnvær nådde til ca. 1000 meters høyde.",
+    "Skredaktivitet": "Det er ikke registrert skredaktivitet i området.",
+    "Været fram til nå": "Det har kommet ca. 0-1 cm nysnø siste 72 t. Temperaturen har ligget mellom -4,3 og -0.1°C på 1000 moh. siste 24 t. Maks middelvind siste 24 t har vært 18 m/s fra SØ."
+   },
+   "kilde": "<EL2LZ5O17VU4.WFWHDGPEZUFH3@svvpsn3kartgc01>",
+   "soner": [
+    "Blomlia"
+   ],
+   "slots": [
+    [
+     "Søndag 27.12",
+     "16"
+    ],
+    [
+     "Søndag 27.12",
+     "18"
+    ],
+    [
+     "Mandag 28.12",
+     "00"
+    ],
+    [
+     "Mandag 28.12",
+     "06"
+    ],
+    [
+     "Mandag 28.12",
+     "12"
+    ],
+    [
+     "Mandag 28.12",
+     "18"
+    ]
+   ],
+   "tider": [
+    "2026-12-27T16:00:00+01:00",
+    "2026-12-27T18:00:00+01:00",
+    "2026-12-28T00:00:00+01:00",
+    "2026-12-28T06:00:00+01:00",
+    "2026-12-28T12:00:00+01:00",
+    "2026-12-28T18:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-283732/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-283732"
+   },
+   "sprak": "nb",
+   "id": "e37d5825db82"
+  },
+  {
    "prosjekt": "rv15",
    "strekning": "Rv15 Strynefjellet",
    "tittel": "Skredvarsel for rv. 15 Strynefjellet",
@@ -49524,5 +49598,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-27T13:15+01:00"
+ "hentet": "2026-12-27T16:20+01:00"
 }
