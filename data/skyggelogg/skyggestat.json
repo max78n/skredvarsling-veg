@@ -1,15 +1,15 @@
 {
- "n": 244,
- "eksakt": 215,
+ "n": 258,
+ "eksakt": 224,
  "gult": {
-  "fasit": 10,
-  "kjede": 24,
-  "treff": 3
+  "fasit": 14,
+  "kjede": 27,
+  "treff": 4
  },
  "oransje": {
-  "fasit": 2,
-  "kjede": 11,
-  "treff": 0
+  "fasit": 4,
+  "kjede": 13,
+  "treff": 1
  },
  "strekning": {
   "beisfjord": {
@@ -55,30 +55,30 @@
    }
   },
   "rv13": {
-   "n": 57,
-   "eksakt": 45,
+   "n": 63,
+   "eksakt": 48,
    "gult": {
-    "fasit": 8,
-    "kjede": 9,
-    "treff": 3
+    "fasit": 12,
+    "kjede": 10,
+    "treff": 4
    },
    "oransje": {
-    "fasit": 2,
-    "kjede": 2,
-    "treff": 0
+    "fasit": 4,
+    "kjede": 3,
+    "treff": 1
    }
   },
   "rv15": {
-   "n": 60,
-   "eksakt": 52,
+   "n": 68,
+   "eksakt": 58,
    "gult": {
     "fasit": 1,
-    "kjede": 7,
+    "kjede": 9,
     "treff": 0
    },
    "oransje": {
     "fasit": 0,
-    "kjede": 5,
+    "kjede": 6,
     "treff": 0
    }
   },
@@ -97,7 +97,7 @@
    }
   }
  },
- "n_varsel": 47,
+ "n_varsel": 49,
  "fra": "2026-12-01",
  "til": "2026-12-30"
 }
