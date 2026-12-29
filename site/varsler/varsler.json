@@ -4,6 +4,110 @@
    "prosjekt": "beisfjord",
    "strekning": "Fv7570 Beisfjorden",
    "tittel": "Skredvarsel for fv. 7570 Beisfjord",
+   "gyldig_fra": "2026-12-29T09:46:00+01:00",
+   "neste": "2026-12-31T14:00:00+01:00",
+   "mottatt": "2026-12-29T09:47+01:00",
+   "utarbeidet": "SØLVE UTSTØL PETTERSEN",
+   "kontrollert": "SØLVE UTSTØL PETTERSEN",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Skredfaren vurderes som lav. Det er lite snø i hele skredløpet, og løsneområdene er oppdelt av mye stein og terrengformasjoner. Det er observet VVS lag høyt i snødekket mot svenskegrensen, men det er ikke registrert svake lag med bruddforplantningsevne. Snøoverflaten er i varierende grad vindpåvirket og varierer fra myk til hard.\nNedbør og vind fra V, natt til mandag, dannet ferske flak som kan være lett å påvirke.\nSamlet vurderes sannsynligheten for skred som når vegen som svært liten. Sannsynligheten for skred av størrelse 3 vurderes som lav.",
+    "Kommentar til værprognose": "Det er meldt -12,9 til -3,3 °C på 1000 moh. Det er meldt ca. 5 mm nedbør neste 24t.\nDet meldes rolige vindforhold.\nMaksvind 6,7 m/s fra NV ved Moskocohhka.",
+    "Snødekke": "Det er lite snø for årstiden. Snøoverflaten over tredgrensen er vindpåvirket, myk til hard, med avblåste rygger. Observasjoner fra området viser at tidligere regnvær nådde til ca. 1000 meters høyde.\nNatt til mandag ga nedbør og kraftig snøfokk fra SSV-V sidelasting. PTZ-kamera viser mindre skavler som indikerer sidelasting. Det ligger ferske fokksnøflak med ukjent tykkelse og utbredelse i løsneområdene.",
+    "Skredaktivitet": "Det er ikke registrert skredaktivitet i området.",
+    "Været fram til nå": "Det har kommet ca. 6-11 mm nedbør siste 72 t, 0-2 mm siste 24 t. Temperaturen har ligget mellom -4,7 og -2,9°C på 1000 moh. siste 24 t. Maks middelvind siste 24 t har vært 29 m/s fra SSV i Fagernesfjellet. 9 m/s i Narvik sentrum."
+   },
+   "kilde": "<YU29GIUK7VU4.O2T202CJZA3Q2@svvpsn3kartgc01>",
+   "soner": [
+    "Blomlia"
+   ],
+   "slots": [
+    [
+     "Tirsdag 29.12",
+     "09"
+    ],
+    [
+     "Tirsdag 29.12",
+     "12"
+    ],
+    [
+     "Tirsdag 29.12",
+     "18"
+    ],
+    [
+     "Onsdag 30.12",
+     "00"
+    ],
+    [
+     "Onsdag 30.12",
+     "06"
+    ],
+    [
+     "Onsdag 30.12",
+     "12"
+    ],
+    [
+     "Onsdag 30.12",
+     "18"
+    ],
+    [
+     "Torsdag 31.12",
+     "00"
+    ],
+    [
+     "Torsdag 31.12",
+     "06"
+    ],
+    [
+     "Torsdag 31.12",
+     "12"
+    ],
+    [
+     "Torsdag 31.12",
+     "18"
+    ]
+   ],
+   "tider": [
+    "2026-12-29T09:00:00+01:00",
+    "2026-12-29T12:00:00+01:00",
+    "2026-12-29T18:00:00+01:00",
+    "2026-12-30T00:00:00+01:00",
+    "2026-12-30T06:00:00+01:00",
+    "2026-12-30T12:00:00+01:00",
+    "2026-12-30T18:00:00+01:00",
+    "2026-12-31T00:00:00+01:00",
+    "2026-12-31T06:00:00+01:00",
+    "2026-12-31T12:00:00+01:00",
+    "2026-12-31T18:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-283732/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-283732"
+   },
+   "sprak": "nb",
+   "id": "e69062229f33"
+  },
+  {
+   "prosjekt": "beisfjord",
+   "strekning": "Fv7570 Beisfjorden",
+   "tittel": "Skredvarsel for fv. 7570 Beisfjord",
    "gyldig_fra": "2026-12-27T16:02:00+01:00",
    "neste": "2026-12-28T14:00:00+01:00",
    "mottatt": "2026-12-27T16:03+01:00",
@@ -49598,5 +49702,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-27T16:20+01:00"
+ "hentet": "2026-12-29T10:01+01:00"
 }
