@@ -1,6 +1,174 @@
 {
  "varsler": [
   {
+   "prosjekt": "rv15",
+   "strekning": "Rv15 Strynefjellet",
+   "tittel": "Skredvarsel for rv. 15 Strynefjellet",
+   "gyldig_fra": "2026-12-29T13:00:00+01:00",
+   "neste": "2027-01-02T14:00:00+01:00",
+   "mottatt": "2026-12-29T13:01+01:00",
+   "utarbeidet": "Halgeir Dahle",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke siden flakene i løsneområdene er relativt små.",
+    "Vurdering": "Nysnø og vind fra vest og sør fører til dannelse av ferske fokksnøflak, som kan gi skredaktivitet tirsdag og onsdag. Eventuelle skred ventes å bli små eller inntil middels store, men vil ikke nå vei. Skredfaren avtar utover onsdag ettermiddag når nedbøren og vinden løyer.",
+    "Kommentar til værprognose": "Nedbørsaktiviteten avtar tirsdag og onsdag, med totalt ca. 10 mm nedbør som snø i perioden. Onsdag dreier vinden til sørlig frisk bris. Temperaturene synker.",
+    "Snødekke": "Det gamle snødekket har blitt påvirket av flere mildværsrunder. De høyestliggende løsneområdene er påvirket i liten grad, og kan ha lag med kantkorn som kan utgjøre et svakt lag i snødekket. Nysnøen, sammen med vind fra vest siste dager, begynner å dekke mye av oppstikkende terreng og har dannet flak av myk fokksnø. Vindstyrken har typisk vært frisk bris fra vest.",
+    "Skredaktivitet": "Det er ikke registrert fersk skredaktivitet.",
+    "Været fram til nå": "Temperaturen sank søndag, og siden da er det kommet inntil 40 mm nedbør sammen med vind, typisk av frisk bris styrke, fra vest."
+   },
+   "kilde": "<K85N9TBM7VU4.GZ4I7ZC3GTIL3@svvpsn3kartgc01>",
+   "soner": [
+    "Breiddalen",
+    "Grasdalen",
+    "Skjerdingsdalen",
+    "Skoresvingane"
+   ],
+   "slots": [
+    [
+     "Tirsdag 29.12",
+     "13"
+    ],
+    [
+     "Onsdag 30.12",
+     "00"
+    ],
+    [
+     "Torsdag 31.12",
+     "00"
+    ],
+    [
+     "Fredag 1.1",
+     "00"
+    ],
+    [
+     "Lørdag 2.1",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-29T13:00:00+01:00",
+    "2026-12-30T00:00:00+01:00",
+    "2026-12-31T00:00:00+01:00",
+    "2027-01-01T00:00:00+01:00",
+    "2027-01-02T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
+   },
+   "sprak": "nb",
+   "id": "4a254efb7746"
+  },
+  {
+   "prosjekt": "rv13",
+   "strekning": "Rv13 Vikafjellet",
+   "tittel": "Skredvarsel for rv. 13 Vikafjellet",
+   "gyldig_fra": "2026-12-29T13:00:00+01:00",
+   "neste": "2027-01-01T14:00:00+01:00",
+   "mottatt": "2026-12-29T13:00+01:00",
+   "utarbeidet": "Halgeir Dahle",
+   "kontrollert": "Halgeir Dahle",
+   "tekst": {
+    "Forebyggende skredkontroll": "Det anbefales å vurdere skredkontroll ved Skjelingavatnet og Ygnishamrane før den pågående nedbørsperioden er over, for å få utløst mest mulig snø fra løsneområdene. Skredkontroll i Kvassdalen kan også være nyttig for å redusere snømengdene i løsneområdene. I Skredene er snømengdene mindre, men det kan likevel være mulig å løse ut skred. All skredkontroll bør være gjennomført innen utgangen av onsdag.",
+    "Vurdering": "Mye nedbør kombinert med frisk bris fra vest har dannet, og vil fortsatt danne, ferske fokksnøflak med fare for naturlig utløste skred. Skjelingavatnet og Ygnisdalen er mest utsatt. Onsdag dreier vinden til sør, og nye flak kan dannes i andre leområder. De store snømengdene de siste dagene gjør at naturlig utløste skred også kan forekomme i Kvassdalen.",
+    "Kommentar til værprognose": "Avtagende nedbør fremover med til dels oppholdvær torsdag. Totalt inntil 20 mm kommende 48 timer. Inntil frisk bris fra vest tirsdag. Mot tirsdag kveld dreier vinden til sørlig retning. Synkende temperaturer.",
+    "Snødekke": "Det gamle snødekket er påvirket av mildvær. Lørdag kveld sank temperaturen, og siden da er det kommet inntil 80 mm i de høyestliggende områdene. Frisk bris fra vest og sørvest har i perioden fraktet snø inn i lesider og dannet ferske fokksnøflak.",
+    "Skredaktivitet": "Natt til mandag ble tårna avfyrt ved Skjelingavatnet og Ygnisdalen. Små utslag. De samme tårna ble avført mandag kveld og skred ble utløst som kom nært inntil vei ved Skjelingavatnet.",
+    "Været fram til nå": "Ca. 30 mm nedbør som snøbyger siste døgn sammen med frisk bris fra vest og sørvest. Vegen stengt natt til tirsdag, kolonnekjøring tirsdag morgen. Snøgrensa har vært lavere enn 500 moh."
+   },
+   "kilde": "<7BH9PKBM7VU4.W0M81WTRAH2B@svvpsn3kartgc01>",
+   "soner": [
+    "Kvassdalen",
+    "Skjelingavatnet-Ygnisdal",
+    "Skredene"
+   ],
+   "slots": [
+    [
+     "Tirsdag 29.12",
+     "13"
+    ],
+    [
+     "Onsdag 30.12",
+     "00"
+    ],
+    [
+     "Torsdag 31.12",
+     "00"
+    ],
+    [
+     "Fredag 1.1",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-29T13:00:00+01:00",
+    "2026-12-30T00:00:00+01:00",
+    "2026-12-31T00:00:00+01:00",
+    "2027-01-01T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 2,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
+   },
+   "sprak": "nb",
+   "id": "55c11ece93f0"
+  },
+  {
    "prosjekt": "beisfjord",
    "strekning": "Fv7570 Beisfjorden",
    "tittel": "Skredvarsel for fv. 7570 Beisfjord",
@@ -49702,5 +49870,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-29T10:01+01:00"
+ "hentet": "2026-12-29T13:01+01:00"
 }
