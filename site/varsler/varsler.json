@@ -1,6 +1,90 @@
 {
  "varsler": [
   {
+   "prosjekt": "e134",
+   "strekning": "E134 Haukelifjell",
+   "tittel": "Skredvarsel for E134 Haukelifjell",
+   "gyldig_fra": "2026-12-30T11:16:00+01:00",
+   "neste": "2027-01-03T14:00:00+01:00",
+   "mottatt": "2026-12-30T11:17+01:00",
+   "utarbeidet": "Halgeir Dahle",
+   "kontrollert": "Dag Theodor Røsvik Andreassen",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Nedbøren som snø og vind fra vest har dannet fokksnøflak i flere løsneområder, men fortsatt stikker det opp steiner og rabber. Det er ikke observert skredaktivitet i området. Skredfaren er avtagende og det forventes ingen skredaktivitet i varslingsperioden.",
+    "Kommentar til værprognose": "Ca. 15 mm nedbør som snø onsdag. Deretter oppholdsvær, kaldere og dreining til østlig vindretning.",
+    "Snødekke": "Det gamle snødekket ble fuktet opp til 1400 moh. Fra lørdag kveld sank temperaturen, og sammen med nedbør og vind, er det dannet fokksnøflak over det gamle snødekket. Vestlig vind har blåst bort mye av nedbøren for eksempel ved Pepparstein. Fortsatt stikker det opp steiner og rabber i løsneområdene slik at eventuelle skred ikke blir store. Terrengruheten er fortsatt ganske stor i de fleste skredløpene.",
+    "Skredaktivitet": "Det er ikke observert skredaktivitet siden lørdag. Da i form av våtsnøskred.",
+    "Været fram til nå": "Siste tre døgn er det kommet 30-60 mm nedbør som snø i alle løsneområder. Mest i de høyestliggende områdene. Inntil liten kuling fra vest i hele perioden. Onsdag formiddag er det -5 grader, lette snøbyger og lite vind ved Haukeli."
+   },
+   "kilde": "<AVW015KW7VU4.Z0PSNDBH1IO1@svvpsn3kartgc01>",
+   "soner": [
+    "Austmannalia",
+    "Bergsstølen-Midtlæger",
+    "Pepparstein"
+   ],
+   "slots": [
+    [
+     "Onsdag 30.12",
+     "11"
+    ],
+    [
+     "Torsdag 31.12",
+     "00"
+    ],
+    [
+     "Fredag 1.1",
+     "00"
+    ],
+    [
+     "Lørdag 2.1",
+     "00"
+    ],
+    [
+     "Søndag 3.1",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2026-12-30T11:00:00+01:00",
+    "2026-12-31T00:00:00+01:00",
+    "2027-01-01T00:00:00+01:00",
+    "2027-01-02T00:00:00+01:00",
+    "2027-01-03T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-66480/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-66480"
+   },
+   "sprak": "nb",
+   "id": "35b743e9a507"
+  },
+  {
    "prosjekt": "rv15",
    "strekning": "Rv15 Strynefjellet",
    "tittel": "Skredvarsel for rv. 15 Strynefjellet",
@@ -49870,5 +49954,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-29T13:01+01:00"
+ "hentet": "2026-12-30T13:01+01:00"
 }
