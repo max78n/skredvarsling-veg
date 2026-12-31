@@ -1,6 +1,38 @@
 {
  "varsler": [
   {
+   "prosjekt": "beisfjord",
+   "strekning": "Fv7570 Beisfjorden",
+   "tittel": "Skredvarsel for fv. 7570 Beisfjord",
+   "gyldig_fra": "2026-12-31T09:09:00+01:00",
+   "neste": "2027-01-04T14:00:00+01:00",
+   "mottatt": "2026-12-31T09:10+01:00",
+   "utarbeidet": "Linn Asplin",
+   "kontrollert": "Linn Asplin",
+   "tekst": {
+    "Forebyggende skredkontroll": "",
+    "Vurdering": "Skredfaren mot vegen vurderes som lav. Det er lite snø i hele skredløpet, og løsneområdene er oppdelt av mye stein og terrengformasjoner.\nObservasjon 30.12. i sørvestvendt leheng på 1250 moh. viste et svakt lag av kantkorn, ca. 50–56 cm ned, under et tynt skarelag og over en eldre skarepakke. To ECT i samme profil viste bruddforplantning (ECTP14 og ECTP19). Dette kan være et vedvarende svakt lag, men utbredelsen er usikker. Ingen faretegn observert.\nSnøoverflaten er i varierende grad vindpåvirket og varierer fra myk til hard. Vind og nedbør tidligere i uka kan ha gitt fokksnøflak i leheng. Det ventes rolige værforhold over nyttårshelgen.\nSamlet vurderes sannsynligheten for skred som når vegen som svært liten. Sannsynligheten for skred av størrelse 3 vurderes som lav. Det svake laget følges opp, da det kan gi problemer senere i vinter.\nKontrollert utløsning vurderes i neste uke.",
+    "Kommentar til værprognose": "På 1000 moh. ventes temperaturer mellom -14,1 og -7,8 °C og ca. 2,5 mm nedbør neste døgn. Maksvind ved Moskocohkka er 9,7 m/s fra nordøst. Framover blir det rolige værforhold, hovedsakelig med vind fra øst.",
+    "Snødekke": "Det er lite snø for årstiden. Under tregrensen er det ingen til lite snø, uten såle. I midtre del er det fra ubunden snø uten såle til innlastet snø i leheng. Øvre del varierer fra avblåst ned til vindskare til innblåst snø i leheng. Mot bakken ligger en eldre skarepakke.\nObservasjon 30.12. i sørvestvendt leheng på 1250 moh. viste et svakt lag av kantkorn mellom et tynt skarelag over og en eldre skarepakke under. To ECT i samme profil ga ECTP14 og ECTP19, ca. 50 og 56 cm ned. Utbredelsen av laget er usikker.",
+    "Skredaktivitet": "Det er ikke registrert skredaktivitet i området.",
+    "Været fram til nå": "Det har kommet ca. 4-7 mm nedbør siste 72 t, 0 mm siste 24 t. Temperaturen har ligget mellom -8,5 og -5,0°C på 1000 moh. siste 24 t. Maks middelvind siste 24 t har vært 3,6 m/s fra ØSØ på Fagernesfjellet. 1,2 m/s i Narvik sentrum."
+   },
+   "kilde": "<PXN1X0M68VU4.KI8STMDZ8LHV@svvpsn3kartgc01>",
+   "soner": [],
+   "slots": [],
+   "tider": [],
+   "nivaa": [],
+   "maks": null,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-283732/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-283732"
+   },
+   "sprak": "nb",
+   "feil": "Fant ikke aktsomhetstabellen – bare originalen vises",
+   "id": "a22a700cbb1c"
+  },
+  {
    "prosjekt": "e134",
    "strekning": "E134 Haukelifjell",
    "tittel": "Skredvarsel for E134 Haukelifjell",
@@ -49954,5 +49986,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-30T13:01+01:00"
+ "hentet": "2026-12-31T10:01+01:00"
 }
