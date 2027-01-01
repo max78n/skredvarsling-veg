@@ -1,6 +1,125 @@
 {
  "varsler": [
   {
+   "prosjekt": "e69",
+   "strekning": "E69 Nordkapp",
+   "tittel": "Skredvarsel for E69 Nordkapp",
+   "gyldig_fra": "2027-01-01T11:02:00+01:00",
+   "neste": "2027-01-08T14:00:00+01:00",
+   "mottatt": "2027-01-01T11:02+01:00",
+   "utarbeidet": "Jeanette Kvalvågnes",
+   "kontrollert": "Jens Øyen Tveit",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Det er lite snø i skredområdene og det ventes lite nedbør som snø kommende periode. Mildvær ytterst på kysten lørdag vil redusere snødybden. Det forventes ikke snøskred på veg.",
+    "Kommentar til værprognose": "Det er ventet opp mot 10 mm nedbør lørdag og temperaturøkning som gir nedbør som regn for Vesterpollen, Seibukta og Skipsfjorden. Det forventes snø ved Bibelberget og Cielkavarri. Temperaturen synker søndag og det forventes opp mot 10 mm nedbør som snø søndag og mandag. Varierende vindretning rundt lett bris frem til mandag. Fra tirsdag av økende vind til liten kuling fra sør-sørvest.",
+    "Snødekke": "Det er opp mot 20 cm nysnø i terrenget. I alle skredområdenene er det oppstikkende terreng fra snødekke og snødekke har mindre tegn til vindpåvirkning.",
+    "Skredaktivitet": "Ingen skredaktivitet observert.",
+    "Været fram til nå": "Det har kommet rundt 20 cm nysnø siste døgn med vind opp mot kuling fra nordøst."
+   },
+   "kilde": "<GFGLORHI8VU4.MN3IYA0CG0GA@svvpsn3kartgc01>",
+   "soner": [
+    "Skipsfjorden-Seibukta",
+    "Vesterpollen",
+    "Nova",
+    "Bibelberget"
+   ],
+   "slots": [
+    [
+     "Fredag 1.1",
+     "11"
+    ],
+    [
+     "Lørdag 2.1",
+     "00"
+    ],
+    [
+     "Søndag 3.1",
+     "00"
+    ],
+    [
+     "Mandag 4.1",
+     "00"
+    ],
+    [
+     "Tirsdag 5.1",
+     "00"
+    ],
+    [
+     "Onsdag 6.1",
+     "00"
+    ],
+    [
+     "Torsdag 7.1",
+     "00"
+    ],
+    [
+     "Fredag 8.1",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2027-01-01T11:00:00+01:00",
+    "2027-01-02T00:00:00+01:00",
+    "2027-01-03T00:00:00+01:00",
+    "2027-01-04T00:00:00+01:00",
+    "2027-01-05T00:00:00+01:00",
+    "2027-01-06T00:00:00+01:00",
+    "2027-01-07T00:00:00+01:00",
+    "2027-01-08T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-326091/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-326091"
+   },
+   "sprak": "nb",
+   "id": "8159c68c942b"
+  },
+  {
    "prosjekt": "rv13",
    "strekning": "Rv13 Vikafjellet",
    "tittel": "Skredvarsel for rv. 13 Vikafjellet",
@@ -50237,5 +50356,5 @@
    "hist": true
   }
  ],
- "hentet": "2027-01-01T10:18+01:00"
+ "hentet": "2027-01-01T13:01+01:00"
 }
