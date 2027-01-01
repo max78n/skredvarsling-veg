@@ -1,6 +1,174 @@
 {
  "varsler": [
   {
+   "prosjekt": "rv13",
+   "strekning": "Rv13 Vikafjellet",
+   "tittel": "Skredvarsel for rv. 13 Vikafjellet",
+   "gyldig_fra": "2027-01-01T10:01:00+01:00",
+   "neste": "2027-01-04T14:00:00+01:00",
+   "mottatt": "2027-01-01T10:01+01:00",
+   "utarbeidet": "Jens Øyen Tveit",
+   "kontrollert": "Jeanette Kvalvågnes",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll er ikkje tilrådd.",
+    "Vurdering": "Fokksnøen frå tidlegare i veka har i stor grad stabilisert seg nok til at det ikkje er venta naturleg utløyste skred. Ein roleg vêrtype og lite vind gjer at det ikkje er venta skred mot veg i varslingsperioda.",
+    "Kommentar til værprognose": "I resten av varslingsperioda er det meldt 5-15 minusgrader, ikkje nedbør og flau vind frå varierande retningar. Delvis skya.",
+    "Snødekke": "Snødekket er prega av lett vindpåverka nysnø, avblåse til skare på vindutsette ryggar og laussnø i beskytta formasjonar (Regobs 476005). Snødekket er stort sett samanhengande, og oppe på fjellet stikk det opp lite terreng.",
+    "Skredaktivitet": "Det er ikkje observert skredaktivitet dei siste dagane (Regobs 476005).",
+    "Været fram til nå": "Dei siste par dagane har det vore lite til ingen nedbør, delvis skya og svak vind frå søraust. Fredag morgon er det -4 grader, 2m/s vind frå aust og ikkje nedbør på Vikafjellet."
+   },
+   "kilde": "<4KQ7E11I8VU4.UAE1LZBUIGLB1@svvpsn3kartgc01>",
+   "soner": [
+    "Kvassdalen",
+    "Skjelingavatnet-Ygnisdal",
+    "Skredene"
+   ],
+   "slots": [
+    [
+     "Fredag 1.1",
+     "10"
+    ],
+    [
+     "Laurdag 2.1",
+     "00"
+    ],
+    [
+     "Sundag 3.1",
+     "00"
+    ],
+    [
+     "Måndag 4.1",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2027-01-01T10:00:00+01:00",
+    "2027-01-02T00:00:00+01:00",
+    "2027-01-03T00:00:00+01:00",
+    "2027-01-04T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-123141/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-123141"
+   },
+   "sprak": "nn",
+   "id": "d9815d655370"
+  },
+  {
+   "prosjekt": "rv94",
+   "strekning": "Rv94 Hammerfest",
+   "tittel": "Skredvarsel for rv. 94 Hammerfest",
+   "gyldig_fra": "2027-01-01T09:58:00+01:00",
+   "neste": "2027-01-06T14:00:00+01:00",
+   "mottatt": "2027-01-01T10:03+01:00",
+   "utarbeidet": "Jeanette Kvalvågnes",
+   "kontrollert": "Jens Øyen Tveit",
+   "tekst": {
+    "Forebyggende skredkontroll": "Skredkontroll anbefales ikke.",
+    "Vurdering": "Det er lite snø i skredområdene og det ventes lite nedbør kommende periode. Gunstig temperatur for rask stabilisering av nysnø som kommer lørdag. Påfølgende periode med vind fra sør forventer ikke å øke skredfaren av betydning.\nDet forventes ikke snøskred på veg.",
+    "Kommentar til værprognose": "Det er ventet opptil 6 mm nedbør som snø frem til og med mandag. Temperatur øker lørdag til +1 °C, synkende til minusgrader søndag og kaldt resten av perioden. Svak vind med varierende retning lørdag. Fra søndag er vindretningen fra sør og økende til frisk bris mot onsdag.",
+    "Snødekke": "Det er rundt 20 cm nysnø i terrenget (Regobs 475960). Snødekke på Klinkastupet har ingen tegn til vindpåvirkning. Snødekke på Stallogargo har mindre tegn til vindpåvikning.",
+    "Skredaktivitet": "Ingen skredaktivitet observert.",
+    "Været fram til nå": "Det har kommet rundt 20 cm nysnø siste døgn med opp mot liten kuling fra nordøst."
+   },
+   "kilde": "<0O3ZAM1I8VU4.QDTQA9UD93743@svvpsn3kartgc01>",
+   "soner": [
+    "Stallogargo",
+    "Leirvikfloget",
+    "Klinkastupet"
+   ],
+   "slots": [
+    [
+     "Fredag 1.1",
+     "09"
+    ],
+    [
+     "Lørdag 2.1",
+     "00"
+    ],
+    [
+     "Søndag 3.1",
+     "00"
+    ],
+    [
+     "Mandag 4.1",
+     "00"
+    ],
+    [
+     "Tirsdag 5.1",
+     "00"
+    ],
+    [
+     "Onsdag 6.1",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2027-01-01T09:00:00+01:00",
+    "2027-01-02T00:00:00+01:00",
+    "2027-01-03T00:00:00+01:00",
+    "2027-01-04T00:00:00+01:00",
+    "2027-01-05T00:00:00+01:00",
+    "2027-01-06T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/5-94280/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/5-94280"
+   },
+   "sprak": "nb",
+   "id": "0ac0b054b6a1"
+  },
+  {
    "prosjekt": "rv15",
    "strekning": "Rv15 Strynefjellet",
    "tittel": "Skredvarsel for rv. 15 Strynefjellet",
@@ -50069,5 +50237,5 @@
    "hist": true
   }
  ],
- "hentet": "2027-01-01T10:01+01:00"
+ "hentet": "2027-01-01T10:18+01:00"
 }
