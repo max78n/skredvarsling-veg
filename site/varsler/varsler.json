@@ -1,6 +1,89 @@
 {
  "varsler": [
   {
+   "prosjekt": "rv15",
+   "strekning": "Rv15 Strynefjellet",
+   "tittel": "Skredvarsel for rv. 15 Strynefjellet",
+   "gyldig_fra": "2027-01-01T09:53:00+01:00",
+   "neste": "2027-01-04T14:00:00+01:00",
+   "mottatt": "2027-01-01T09:55+01:00",
+   "utarbeidet": "Jens Øyen Tveit",
+   "kontrollert": "Jeanette Kvalvågnes",
+   "tekst": {
+    "Forebyggende skredkontroll": "Det er ikkje tilrådd skredkontroll i varslingsperioda.",
+    "Vurdering": "Etter nysnø og vind før nyttår er det flak av fokksnø i fjellet. Flaka er av begrensa størrelse og det er mykje oppstikkande terreng. Roleg vêrtype framover gjer at det er lite truleg med naturlege utløyste skred i varslingsperioda.",
+    "Kommentar til værprognose": "Delvis skya, temperaturar mellom 10 og 20 minusgrader og svak vind frå aust i varslingsperioda.",
+    "Snødekke": "Det gamle snødekket er påverka av fleire rundar med mildvêr. I dei høgaste losneområda kan fortsatt eit svakt lag av kantkorn vere intakt. Det er nysnøflak i fjellsidar mot aust, men fortsatt ein del oppstikkande terreng som gjer snødekket usamanhengande.",
+    "Skredaktivitet": "Det er ikkje registrert fersk skredaktivitet.",
+    "Været fram til nå": "Fram til onsdag var det nedbør som snø kombinert med frisk bris frå vest. Frå onsdag har det vore lågare temperatur, svak vind frå aust og lite til ingen nedbør. Fredag morgon er det -9 grader og 7m/s vind frå aust på Kvitenova."
+   },
+   "kilde": "<X044U9ZH8VU4.BL8OUIZEZK692@svvpsn3kartgc01>",
+   "soner": [
+    "Breiddalen",
+    "Grasdalen",
+    "Skjerdingsdalen",
+    "Skoresvingane"
+   ],
+   "slots": [
+    [
+     "Fredag 1.1",
+     "09"
+    ],
+    [
+     "Laurdag 2.1",
+     "00"
+    ],
+    [
+     "Sundag 3.1",
+     "00"
+    ],
+    [
+     "Måndag 4.1",
+     "00"
+    ]
+   ],
+   "tider": [
+    "2027-01-01T09:00:00+01:00",
+    "2027-01-02T00:00:00+01:00",
+    "2027-01-03T00:00:00+01:00",
+    "2027-01-04T00:00:00+01:00"
+   ],
+   "nivaa": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "maks": 0,
+   "tiltak": {},
+   "meteogram": {
+    "img": "https://www.yr.no/nb/innhold/1-2205713/meteogram.svg",
+    "href": "https://www.yr.no/nb/værvarsel/graf/1-2205713"
+   },
+   "sprak": "nn",
+   "id": "ad16b23a9a3a"
+  },
+  {
    "prosjekt": "beisfjord",
    "strekning": "Fv7570 Beisfjorden",
    "tittel": "Skredvarsel for fv. 7570 Beisfjord",
@@ -49986,5 +50069,5 @@
    "hist": true
   }
  ],
- "hentet": "2026-12-31T10:01+01:00"
+ "hentet": "2027-01-01T10:01+01:00"
 }
