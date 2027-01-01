@@ -1,9 +1,9 @@
 {
- "n": 272,
- "eksakt": 238,
+ "n": 284,
+ "eksakt": 249,
  "gult": {
   "fasit": 14,
-  "kjede": 27,
+  "kjede": 28,
   "treff": 4
  },
  "oransje": {
@@ -55,11 +55,11 @@
    }
   },
   "rv13": {
-   "n": 63,
-   "eksakt": 48,
+   "n": 69,
+   "eksakt": 53,
    "gult": {
     "fasit": 12,
-    "kjede": 10,
+    "kjede": 11,
     "treff": 4
    },
    "oransje": {
@@ -83,8 +83,8 @@
    }
   },
   "rv94": {
-   "n": 30,
-   "eksakt": 30,
+   "n": 36,
+   "eksakt": 36,
    "gult": {
     "fasit": 0,
     "kjede": 0,
@@ -97,7 +97,7 @@
    }
   }
  },
- "n_varsel": 51,
+ "n_varsel": 53,
  "fra": "2026-12-01",
  "til": "2027-01-02"
 }
