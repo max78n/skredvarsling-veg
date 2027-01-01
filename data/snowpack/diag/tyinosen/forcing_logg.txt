@@ -1,37 +1,37 @@
-SN54815 TA: 2197/2197 timer
-SN54815 RH: 2197/2197 timer
-SN54815 FF: 2197/2197 timer
-SN54815 DD: 2185/2197 timer
-SN54815 RR: 2163/2197 timer
-SN54815 HS: 1449/2197 timer
-SN54710 TA: 2197/2197 timer
-SN54710 RH: 2197/2197 timer
-SN54710 FF: 2197/2197 timer
-SN54710 DD: 2191/2197 timer
-SN54710 RR: 2197/2197 timer
-Sammenslått obs TA: 2197/2197 timer
-Sammenslått obs RH: 2197/2197 timer
-Sammenslått obs FF: 2197/2197 timer
-Sammenslått obs DD: 2197/2197 timer
-Sammenslått obs RR: 2197/2197 timer
-Sammenslått obs HS: 1449/2197 timer
-seNorge sd: 92 døgn, rute 1083 moh.
+SN54815 TA: 2222/2222 timer
+SN54815 RH: 2222/2222 timer
+SN54815 FF: 2222/2222 timer
+SN54815 DD: 2210/2222 timer
+SN54815 RR: 2176/2222 timer
+SN54815 HS: 1474/2222 timer
+SN54710 TA: 2222/2222 timer
+SN54710 RH: 2222/2222 timer
+SN54710 FF: 2222/2222 timer
+SN54710 DD: 2215/2222 timer
+SN54710 RR: 2222/2222 timer
+Sammenslått obs TA: 2222/2222 timer
+Sammenslått obs RH: 2222/2222 timer
+Sammenslått obs FF: 2222/2222 timer
+Sammenslått obs DD: 2222/2222 timer
+Sammenslått obs RR: 2222/2222 timer
+Sammenslått obs HS: 1474/2222 timer
+seNorge sd: 93 døgn, rute 1083 moh.
 mepslatest-kjøringer: 8
-MEPS-kjøringer tilgjengelig: 739 fra 2026-09-30 00:00:00+00:00 til 2026-12-31 09:00:00+00:00
-MEPS-cache: 2173/2197 timer fra repoet
-MEPS-pass lead 3-9: 24 timer fra 9 kjøringer
+MEPS-kjøringer tilgjengelig: 747 fra 2026-09-30 00:00:00+00:00 til 2027-01-01 09:00:00+00:00
+MEPS-cache: 2197/2222 timer fra repoet
+MEPS-pass lead 3-9: 25 timer fra 9 kjøringer
   MEPS-feil: 0 av 9 kjøringer []
-MEPS TA: 2197/2197 timer
-MEPS RH: 2197/2197 timer
-MEPS FF: 2197/2197 timer
-MEPS DD: 2197/2197 timer
-MEPS RR: 2197/2197 timer
-MEPS SW: 2197/2197 timer
-MEPS LW: 2197/2197 timer
-Obs mot MEPS: {"TA": {"n": 2197, "bias_meps_minus_obs": -0.876, "rmse": 2.044, "sum_obs": -5308.3, "sum_meps": -7233.2}, "RH": {"n": 2197, "bias_meps_minus_obs": -0.008, "rmse": 0.094, "sum_obs": 1947.4, "sum_meps": 1930.4}, "FF": {"n": 2197, "bias_meps_minus_obs": 0.545, "rmse": 2.346, "sum_obs": 8180.9, "sum_meps": 9378.0}, "RR": {"n": 2197, "bias_meps_minus_obs": 0.082, "rmse": 0.31, "sum_obs": 173.7, "sum_meps": 353.9}}
+MEPS TA: 2222/2222 timer
+MEPS RH: 2222/2222 timer
+MEPS FF: 2222/2222 timer
+MEPS DD: 2222/2222 timer
+MEPS RR: 2222/2222 timer
+MEPS SW: 2222/2222 timer
+MEPS LW: 2222/2222 timer
+Obs mot MEPS: {"TA": {"n": 2222, "bias_meps_minus_obs": -0.887, "rmse": 2.045, "sum_obs": -5497.8, "sum_meps": -7469.2}, "RH": {"n": 2222, "bias_meps_minus_obs": -0.008, "rmse": 0.094, "sum_obs": 1970.4, "sum_meps": 1953.3}, "FF": {"n": 2222, "bias_meps_minus_obs": 0.531, "rmse": 2.34, "sum_obs": 8255.9, "sum_meps": 9436.1}, "RR": {"n": 2222, "bias_meps_minus_obs": 0.082, "rmse": 0.308, "sum_obs": 175.6, "sum_meps": 357.7}}
 Nedbør fra seNorge døgnverdi (hull): 0 timer; fortsatt uten verdi: 0 (settes til 0)
-Fyllrate TA: Frost 2197, interpolert 0, MEPS 0, mangler 0
-Fyllrate RH: Frost 2197, interpolert 0, MEPS 0, mangler 0
-Fyllrate FF: Frost 2197, interpolert 0, MEPS 0, mangler 0
-Fyllrate RR: Frost 2197, interpolert 0, MEPS 0, mangler 0
-Skrev forcing 2026-10-01 00:00:00+00:00 – 2026-12-31 12:00:00+00:00 (2197 timer); sum RR ukorr 174 mm, Wolff 211 mm
+Fyllrate TA: Frost 2222, interpolert 0, MEPS 0, mangler 0
+Fyllrate RH: Frost 2222, interpolert 0, MEPS 0, mangler 0
+Fyllrate FF: Frost 2222, interpolert 0, MEPS 0, mangler 0
+Fyllrate RR: Frost 2222, interpolert 0, MEPS 0, mangler 0
+Skrev forcing 2026-10-01 00:00:00+00:00 – 2027-01-01 13:00:00+00:00 (2222 timer); sum RR ukorr 176 mm, Wolff 214 mm
